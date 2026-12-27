@@ -1,0 +1,143 @@
+<h1 align="center">Homo Discens - Human Skill Tree</h1>
+
+<p align="center">
+  <b>Mira todo lo que sabes crecer de un cuerpo humano.</b><br>
+  Responde unas veinte preguntas y obtén tu propio mapa sobre un grabado del Renacimiento:<br>
+  lo que sabes, lo que se te oxidó y lo que tienes a tu alcance.
+</p>
+
+<p align="center">
+  <a href="https://github.com/CrisLottz/homo-discens/tags"><img alt="Versión" src="https://img.shields.io/github/v/tag/CrisLottz/homo-discens?label=versi%C3%B3n&style=flat-square&color=8C1D33"></a>
+  <a href="https://github.com/CrisLottz/homo-discens/actions/workflows/ci.yml"><img alt="Comprobaciones" src="https://img.shields.io/github/actions/workflow/status/CrisLottz/homo-discens/ci.yml?branch=main&label=comprobaciones&style=flat-square"></a>
+  <a href="LICENSE"><img alt="Licencia: MIT" src="https://img.shields.io/github/license/CrisLottz/homo-discens?label=licencia&style=flat-square&color=8C1D33"></a>
+  <img alt="Se abre en un navegador" src="https://img.shields.io/badge/se%20abre%20en-un%20navegador-8C1D33?style=flat-square">
+  <img alt="Funciona sin conexión" src="https://img.shields.io/badge/funciona-sin%20conexi%C3%B3n-8C1D33?style=flat-square">
+</p>
+
+<p align="center">
+  <img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-2A2E35?style=for-the-badge&logo=javascript&logoColor=ECE7DC">
+  <img alt="Canvas" src="https://img.shields.io/badge/Canvas-2A2E35?style=for-the-badge&logo=html5&logoColor=ECE7DC">
+  <img alt="SVG" src="https://img.shields.io/badge/SVG-2A2E35?style=for-the-badge&logo=svg&logoColor=ECE7DC">
+  <img alt="Sin dependencias" src="https://img.shields.io/badge/sin%20dependencias-2A2E35?style=for-the-badge">
+</p>
+
+<p align="center">
+  <a href="https://crislottz.github.io/homo-discens/?lang=es"><b>Abrir el mapa</b></a> ·
+  <a href="https://github.com/CrisLottz/homo-discens/releases/latest/download/homo-discens.html"><b>Descargarlo</b></a> ·
+  <a href="#cómo-se-usa">Cómo se usa</a> ·
+  <a href="#tus-datos">Tus datos</a> ·
+  <a href="#participa">Participa</a> ·
+  <a href="CHANGELOG.md">Changelog (en inglés)</a>
+</p>
+
+<p align="center">
+  <a href="README.md">English</a> · <b>Español</b>
+</p>
+
+<p align="center">
+  <a href="https://crislottz.github.io/homo-discens/?lang=es"><img src="docs/media/es/demo.webp" alt="Al señalar partes del cuerpo grabado, sus habilidades crecen de él; después el mapa muestra solo lo que la persona sabe y lo que tiene a su alcance"></a>
+</p>
+
+<p align="center"><em>El mapa de Bruno, una persona inventada.</em></p>
+
+Un árbol de habilidades como los de los juegos de rol, pero de la vida real: 158 habilidades en 14 partes del cuerpo y 304 conexiones entre ellas, cada una con su motivo. La programación sale del cerebro, los idiomas de la boca y la alfarería de la palma de la mano. Lo que hace casi todo el mundo crece junto al cuerpo, y cuanto más especializada es una habilidad, más lejos queda.
+
+## Cómo se usa
+
+- **En línea:** abre [crislottz.github.io/homo-discens](https://crislottz.github.io/homo-discens/?lang=es) en una computadora o un teléfono. No hay cuenta ni nada que instalar. Se abre en español o en inglés, según lo que pida tu navegador, y en *Opciones* se cambia.
+- **En tu computadora:** descarga [`homo-discens.html`](https://github.com/CrisLottz/homo-discens/releases/latest/download/homo-discens.html) y ábrelo con tu navegador. Es un solo archivo y funciona sin internet.
+
+Después:
+
+1. **Responde las preguntas.** Son entre 19 y 25, elegidas según lo que ya respondiste, y a veces adivina una habilidad. También puedes saltarlas y llenar el mapa a mano.
+2. **Añade lo que falte** con tus palabras («toco ukelele, hablo ruso»). Se une al mapa, que crece cuando no hay sitio.
+3. **Sube de nivel con pruebas.** Cada nivel es algo que puedes demostrar que hiciste, no una opinión. Lo que aprendiste y dejaste se marca como oxidado.
+4. **Explora.** Señala una parte del cuerpo y sus habilidades crecen de ella; señala una habilidad para ver con qué se conecta y por qué.
+5. **Fíltralo:** lo que sabes, lo que tienes a tu alcance (aún no lo sabes, pero se conecta con dos o más cosas que sí), lo que te falta, por nivel, parte del cuerpo o nombre.
+6. **Guárdalo como imagen** para compartirlo.
+
+| Papel viejo | Oscuro |
+|---|---|
+| ![El mapa completo de Bruno en papel viejo](docs/media/es/map-paper.jpg) | ![El mismo mapa en la versión oscura](docs/media/es/map-dark.jpg) |
+
+Para ver un mapa lleno sin llenar el tuyo, descarga [`examples/bruno.es.json`](examples/bruno.es.json) y ábrelo con *Opciones → Abrir datos*. Eso reemplaza el mapa en pantalla, así que guarda antes el tuyo con *Guardar datos*.
+
+### Hombre o mujer
+
+En *Opciones* también se cambia la figura y se puede oscurecer su zona íntima. La figura cambia además un poco el mapa:
+
+- **Tres habilidades son de cada una:** masculinidad, caballerosidad y ser buen padre; feminidad, sororidad y ser buena madre. Las demás son las mismas para los dos.
+- **Las pruebas de fuerza y de carrera cuestan lo mismo a ambos.** Press de banca, dominadas y fondos siguen los estándares de [Strength Level](https://strengthlevel.com/strength-standards), donde una mujer que levanta la mitad de su peso es tan fuerte para su sexo como un hombre que levanta todo el suyo. Los 10 km pasan de 60 a 70 minutos, el 16 % que separa los [tiempos medios de hombres y mujeres](https://marathonhandbook.com/how-long-does-it-take-to-run-10k/).
+
+Lo que marcas en una figura se conserva si cambias a la otra.
+
+## Tus datos
+
+Lo que respondes se queda en tu navegador. No hay servidor, cuenta, estadísticas de uso ni IA, y la política de seguridad de la propia página hace que el navegador rechace cualquier conexión; [una comprobación](scripts/check-page.mjs) detiene la publicación si eso cambia.
+
+- **Borrar los datos del navegador borra el mapa.** *Guardar datos* lo guarda en un archivo y *Abrir datos* lo recupera, también en otro dispositivo.
+- El mapa en línea y el descargado no comparten datos. Pásalo de uno a otro con esos dos botones.
+- Las preguntas sobre intimidad van al final y se pueden saltar, y esa parte no sale en la imagen guardada a menos que lo actives.
+
+## Participa
+
+- **¿Falta una habilidad, o una prueba o una conexión está mal?** [Abre un issue](https://github.com/CrisLottz/homo-discens/issues), en español o en inglés.
+- **¿Quieres cambiarlo tú?** Haz un fork y manda un pull request. Necesita Node 20 o posterior y no hay nada que instalar:
+
+```bash
+node build.mjs    # dist/homo-discens.html
+npm run check     # el catálogo, la entrevista jugada por personas inventadas y la página construida
+```
+
+**Para añadir una habilidad:**
+
+1. Escribe una línea en `src/skills.js`: su id, qué tan especializada es (de 1 a 5) y su icono.
+2. Escribe su nombre, su papel, cinco pruebas que alguien pueda demostrar y sus conexiones en **cada** archivo de `src/lang/`.
+3. Ponla en un tema de `src/questions.js`.
+4. Ejecuta `node icons.mjs <icons.json>` (del paquete npm `@iconify-json/game-icons`), luego `node layout.mjs` para buscarle sitio, y `npm run check`, que dice lo que falta.
+
+**Para añadir un idioma,** copia `src/lang/en.js` con su código nuevo, tradúcelo y añade su botón en `src/index.html`. La comprobación lo compara con el inglés, clave por clave.
+
+## Cómo funciona
+
+- **La entrevista** (`src/questions.js`) tiene 34 temas. Cada uno tiene una probabilidad de «sí» que se mueve con tus respuestas a través de las conexiones entre habilidades. Pregunta el tema que más vale, adivina una habilidad cuando ya sabes casi todas sus vecinas y se detiene cuando lo que queda es probablemente un «no». `src/quiz.js` la dibuja.
+- **Tus propias habilidades** se comparan primero con el catálogo (otros nombres, errores al teclear). Lo demás va al sitio libre más cercano junto a su parte del cuerpo, que se deduce de unas pocas palabras clave. Valen los nombres en español y en inglés, sea cual sea el idioma de la página.
+- **El mapa** (`src/app.js`) dibuja ramas y conexiones en un canvas y las habilidades en SVG. `src/filters.js` tiene los filtros y `src/figures.js` los grabados.
+- **La hoja vieja** (`src/sheet.js`) dibuja las manchas, los dobleces, el marco de carta náutica, el círculo y el cuadrado de Vitruvio, la rosa de los vientos y la escritura en espejo. `tools/paper.py` hace el grano del papel.
+- **Los idiomas** (`src/lang/`) tienen todas las frases de la página. `src/speak.js` elige uno y lo escribe en el catálogo.
+- **El orden** sale de `layout.mjs`: da los sitios junto al cuerpo a las habilidades comunes y los lejanos a las especializadas, mantiene juntas las que se conectan y deja espacio para los nombres en todos los idiomas.
+- `src/icons.js` y `src/layout.js` los escriben las herramientas, no se tocan a mano.
+- **Un mapa incorporado:** un archivo en `profiles/` tiene su propia página en `dist/`. Git ignora las dos carpetas, así que los mapas personales nunca se publican.
+
+## Créditos
+
+- **Figura masculina:** Andrés Vesalio, *De Humani Corporis Fabrica Epitome*, [Wellcome Collection L0048809](https://commons.wikimedia.org/wiki/File:Vesalius,_%27De_Humani_Corporis_Fabrica_Epitome%27_Wellcome_L0048809.jpg), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Recortada y recoloreada.
+- **Figura femenina:** Gérard de Lairesse para Govert Bidloo, *Ontleding des menschelyken lichaams* (1690), [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bidloo_Ontleding_1690_02.jpg), dominio público. Recortada y recoloreada.
+- **Iconos:** [game-icons.net](https://game-icons.net), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
+- **Tipografías:** IM Fell English, Alegreya, Alegreya Sans, Cormorant y Meddon, [SIL Open Font License](assets/fonts/OFL.txt).
+
+## Más proyectos
+
+<table>
+  <tr>
+    <td width="33%" valign="top">
+      <a href="https://github.com/CrisLottz/vaultscapes"><img src="https://raw.githubusercontent.com/CrisLottz/vaultscapes/main/docs/brand/vaultscapes_social_preview.jpg" alt="Vaultscapes"></a><br>
+      <a href="https://github.com/CrisLottz/vaultscapes"><b>Vaultscapes</b></a><br>
+      Tu vault de Obsidian como una galaxia, un cerebro o una carta sinóptica.
+    </td>
+    <td width="33%" valign="top">
+      <a href="https://github.com/CrisLottz/wayfinder"><img src="https://raw.githubusercontent.com/CrisLottz/wayfinder/main/docs/brand/wayfinder_social_preview.jpg" alt="Wayfinder"></a><br>
+      <a href="https://github.com/CrisLottz/wayfinder"><b>Wayfinder</b></a><br>
+      Un agente de voz local que usa tu escritorio de Windows por ti.
+    </td>
+    <td width="33%" valign="top">
+      <a href="https://github.com/CrisLottz/app-walkthrough-skill/blob/main/README.es.md"><img src="https://raw.githubusercontent.com/CrisLottz/app-walkthrough-skill/main/docs/brand/app-walkthrough-skill_social_preview.jpg" alt="App Walkthrough Skill"></a><br>
+      <a href="https://github.com/CrisLottz/app-walkthrough-skill/blob/main/README.es.md"><b>App Walkthrough Skill</b></a><br>
+      Tu agente de IA graba un video narrado de tu app web.
+    </td>
+  </tr>
+</table>
+
+## Licencia
+
+El código es [MIT](LICENSE). Los grabados, iconos y tipografías conservan las licencias de [Créditos](#créditos).

@@ -5,13 +5,13 @@
 (() => {
   const NS = "http://www.w3.org/2000/svg", R = 33; // node radius
   const $ = (id) => document.getElementById(id);
-  const BUILTIN = SKILLS.map((s) => s.id); // the catalogue; own skills are added to SKILLS later
+  const BUILTIN = SKILLS.map((s) => s.id); // what both figures share; adopt() adds the skills of the figure in use and the person's own
   const byId = Object.fromEntries(SKILLS.map((s) => [s.id, s]));
   const regionOf = Object.fromEntries(REGIONS.map((r) => [r.id, r]));
   const members = Object.fromEntries(REGIONS.map((r) => [r.id, SKILLS.filter((s) => s.region === r.id)]));
-  const kin = Object.fromEntries(SKILLS.map((s) => [s.id, []])); // connections of each skill: [other, reason]
-  for (const { a, b, why } of CONNECTIONS) { kin[a].push([b, why]); kin[b].push([a, why]); }
-  const BUILTIN_LINKS = CONNECTIONS.length;
+  const kin = Object.fromEntries(SKILLS.map((s) => [s.id, []])); // connections of each skill: [other, connection]
+  const tie = (c) => { kin[c.a].push([c.b, c]); kin[c.b].push([c.a, c]); };
+  CONNECTIONS.forEach(tie); const BUILTIN_LINKS = CONNECTIONS.length;
   const calm = matchMedia("(prefers-reduced-motion: reduce)"), touch = matchMedia("(hover: none)");
   const at = (id) => PLACE[id]; // [x, y, parent, depth]
   const stage = $("stage");
@@ -33,6 +33,8 @@
     }
   } catch { /* private mode or damaged data: start from the built-in profile */ }
 
+  speak(tongue(base.lang), state.figure);
+
   // Accept only known skills and valid values, so a damaged or foreign file can't break the page.
   function clean(data) {
     const out = { name: String(data.name ?? "").slice(0, 24), figure: Object.hasOwn(FIGURES, data.figure) ? data.figure : "hombre", sheet: data.sheet === "noche" ? "noche" : "papel", cover: !!data.cover, pelvis: !!data.pelvis, own: [], skills: {}, quiz: { answers: {}, guesses: {}, lastGuess: Number(data.quiz?.lastGuess) || 0 } };
@@ -41,8 +43,9 @@
       if (/^mia-[a-z0-9-]{1,40}$/.test(id) && name && regionOf[o.region] && !out.own.some((x) => x.id === id)) out.own.push({ id, name, region: o.region, links: (Array.isArray(o.links) ? o.links : []).map(String).slice(0, 30) });
     }
     for (const t of TOPICS) if (["si", "antes", "no"].includes(data.quiz?.answers?.[t.id])) out.quiz.answers[t.id] = data.quiz.answers[t.id];
-    for (const id of BUILTIN) if (typeof data.quiz?.guesses?.[id] === "boolean") out.quiz.guesses[id] = data.quiz.guesses[id];
-    for (const id of [...BUILTIN, ...out.own.map((o) => o.id)]) {
+    for (const { id } of ALL) if (typeof data.quiz?.guesses?.[id] === "boolean") out.quiz.guesses[id] = data.quiz.guesses[id];
+    for (const id of [...ALL.map((s) => s.id), ...out.own.map((o) => o.id)]) // the skills of the other figure too, so changing it loses nothing
+      {
       const s = data.skills?.[id];
       if (s) out.skills[id] = { level: Math.min(5, Math.max(0, Math.round(Number(s.level) || 0))), rusty: !!s.rusty, unsure: !!s.unsure, why: String(s.why ?? "").slice(0, 400) };
     }
@@ -63,7 +66,7 @@
   const filter = NO_FILTER(), sieve = { on: false, pass: new Set(), carry: new Set() };
   const reach = (id) => kin[id].filter(([o]) => known(o)).length;
   function matches() {
-    const { view, level, parts: some, text } = filter, q = plain(text), named = (s) => [s.name, s.role, ...ALSO.filter(([id]) => id === s.id).flatMap((x) => x[1])].some((n) => plain(n).includes(q));
+    const { view, level, parts: some, text } = filter, q = plain(text), named = (s) => [s.name, s.role, ...(also(TONGUE)[s.id] ?? [])].some((n) => plain(n).includes(q));
     const by = { todo: () => true, se: (id) => get(id).level >= level, falta: (id) => !known(id), alcance: (id) => !known(id) && reach(id) > 1, oxidadas: (id) => rusted(id) && get(id).level >= level, dudas: (id) => !!get(id).unsure, mias: isOwn }[view];
     const found = SKILLS.filter((s) => by(s.id) && (!some.length || some.includes(s.region)) && (!q || named(s)));
     return found.sort((a, b) => (view === "alcance" ? reach(b.id) - reach(a.id) : get(b.id).level - get(a.id).level));
@@ -75,7 +78,7 @@
     for (const s of SKILLS) { const g = parts[s.id].g, off = sieve.on && !sieve.pass.has(s.id); g.classList.toggle("off", off); g.classList.toggle("hit", sieve.on && !off); if (!sieve.on) g.classList.remove("bare"); g.setAttribute("tabindex", s.region === region && !off ? 0 : -1); }
     for (const r of REGIONS) heads[r.id].classList.toggle("none", sieve.on && !members[r.id].some((s) => sieve.pass.has(s.id)));
     for (const b of document.querySelectorAll("[data-view]")) b.setAttribute("aria-pressed", b.dataset.view === filter.view);
-    $("seen").hidden = !sieve.on; $("seen").textContent = `${sieve.pass.size} de ${SKILLS.length} ×`; $("seen").setAttribute("aria-label", `Se ven ${sieve.pass.size} de ${SKILLS.length} habilidades. Quitar los filtros`);
+    $("seen").hidden = !sieve.on; $("seen").textContent = T.ui.seen(sieve.pass.size, SKILLS.length) + " ×"; $("seen").setAttribute("aria-label", T.ui.seenLong(sieve.pass.size, SKILLS.length));
     sifted++; $("views").hidden = !SKILLS.some((s) => known(s.id));
     $("filters").classList.toggle("active", sieve.on || filter.links !== "todas");
   }
@@ -100,10 +103,7 @@
     });
     tidied = `${key}=${k}`; return k;
   }
-  const heading2 = () => { // the title of the plate says what is on it
-    if (!state.name) return "Lo que puede saber un ser humano";
-    return { falta: `Lo que ${state.name} puede aprender`, alcance: `Lo que ${state.name} tiene cerca`, oxidadas: `Lo que ${state.name} dejó oxidar`, dudas: `Lo que ${state.name} debe confirmar` }[filter.view] ?? `Lo que sabe ${state.name}`;
-  };
+  const heading2 = () => (state.name ? (T.ui.title[filter.view] ?? T.ui.title[""])(state.name) : T.ui.anyone); // the title of the plate says what is on it
 
   // ------------------------------------------------------------------ lines
   function random(seed) { // small deterministic generator: the drawing is identical every time
@@ -218,10 +218,10 @@
       const [x, y] = HUBS[r.id], g = el("g", { class: "region", transform: `translate(${x} ${y})`, tabindex: 0, role: "button", "data-region": r.id }, view);
       const title = el("text", { class: "title", y: -24 }, g); el("tspan", {}, title).textContent = r.name; el("tspan", { class: "count", dx: 12 }, title); heads[r.id] = g;
     }
-    for (const s of SKILLS) parts[s.id] = drawNode(s);
+    for (const id of BUILTIN) parts[id] = drawNode(byId[id]);
     const { w, h: hh } = WORLD, right = w - 60;
     el("text", { class: "plate", x: right, y: hh - 128, id: "plate" }, view); el("text", { class: "plate2", x: right, y: hh - 88, id: "plate2" }, view);
-    el("text", { class: "credit", x: right, y: hh - 54, id: "credit" }, view); el("text", { class: "credit", x: right, y: hh - 28, id: "credit2" }, view).textContent = "Iconos: game-icons.net, CC BY 3.0";
+    el("text", { class: "credit", x: right, y: hh - 54, id: "credit" }, view); el("text", { class: "credit", x: right, y: hh - 28, id: "credit2" }, view).textContent = T.ui.icons;
   }
   function drawNode(s) {
     const [x, y, , depth] = at(s.id), g = el("g", { class: "node", transform: `translate(${x} ${y})`, tabindex: -1, role: "button", "data-id": s.id }, view);
@@ -243,7 +243,6 @@
   // What someone adds in their own words. Each one looks for the closest free place next to its part of the body;
   // when there is none, the sheet grows at both sides.
   const isOwn = (id) => id.startsWith("mia-");
-  const OWN_TESTS = ["Lo hiciste una vez, de principio a fin", "Lo haces sin ayuda", "Lo haces a menudo y se nota", "Te buscan o te pagan por hacerlo", "Otros aprenden de ti"];
   function spot(region, name) {
     const left = HUBS[region][0] < WORLD.w / 2, own = [HUBS[region], ...members[region].map((s) => at(s.id))], side = left ? Math.min : Math.max;
     const busy = [...SKILLS.flatMap((s) => footprint(s.name, at(s.id)).boxes), ...REGIONS.map((r) => heading(HUBS[r.id])), ...TAKEN]; let best = null;
@@ -263,16 +262,21 @@
     const from = [{ id: null, q: HUBS[region] }, ...members[region].map((s) => ({ id: s.id, q: at(s.id) }))].map((o) => ({ ...o, cost: Math.hypot(o.q[0] - p[0], o.q[1] - p[1]) + SKILLS.filter((s) => s.id !== o.id && far(at(s.id), o.q, p) < 60).length * 400 }));
     return from.sort((a, b) => a.cost - b.cost)[0].id;
   }
-  function adopt() { // puts the own skills of the state on the map
-    for (const s of SKILLS.filter((x) => isOwn(x.id))) { parts[s.id]?.g.remove(); members[s.region] = members[s.region].filter((x) => x !== s); for (const o of [parts, byId, PLACE, kin]) delete o[s.id]; }
+  function adopt() { // puts on the map what is not the same for everyone: the skills of the figure in use, then the person's own
+    for (const s of SKILLS.slice(BUILTIN.length)) { parts[s.id]?.g.remove(); members[s.region] = members[s.region].filter((x) => x !== s); for (const o of [parts, byId, kin]) delete o[s.id]; if (isOwn(s.id)) delete PLACE[s.id]; }
     SKILLS.splice(BUILTIN.length); CONNECTIONS.splice(BUILTIN_LINKS);
-    for (const id of BUILTIN) kin[id] = kin[id].filter(([o]) => !isOwn(o));
-    for (const o of state.own) {
-      const s = { id: o.id, region: o.region, name: o.name, role: "", tests: OWN_TESTS }, p = spot(o.region, o.name), from = parent(o.region, p);
-      PLACE[s.id] = [...p, from, (from ? at(from)[3] : 0) + 1]; SKILLS.push(s); byId[s.id] = s; members[s.region].push(s); kin[s.id] = [];
+    const fixed = new Set(CONNECTIONS); for (const id of BUILTIN) kin[id] = kin[id].filter(([, c]) => fixed.has(c));
+    const enter = (s) => {
+      SKILLS.push(s); byId[s.id] = s; members[s.region].push(s); kin[s.id] = [];
       parts[s.id] = drawNode(s); if (s.region === region) { parts[s.id].g.classList.add("show"); parts[s.id].g.setAttribute("tabindex", 0); }
+    }, link = (c) => { CONNECTIONS.push(c); tie(c); };
+    for (const s of SEXED) if (s.only === state.figure) enter(s);
+    for (const c of SEXED_LINKS) if (byId[c.a] && byId[c.b]) link(c);
+    for (const o of state.own) {
+      const p = spot(o.region, o.name), from = parent(o.region, p); PLACE[o.id] = [...p, from, (from ? at(from)[3] : 0) + 1];
+      enter({ id: o.id, region: o.region, name: o.name, role: "", tests: T.ui.ownTests });
     }
-    for (const o of state.own) for (const b of new Set(o.links)) if (byId[b] && b !== o.id && !kin[o.id].some(([x]) => x === b)) { const why = "lo conectaste tú"; CONNECTIONS.push({ a: o.id, b, why }); kin[o.id].push([b, why]); kin[b].push([o.id, why]); }
+    for (const o of state.own) for (const b of new Set(o.links)) if (byId[b] && b !== o.id && !kin[o.id].some(([x]) => x === b)) link({ a: o.id, b, why: T.ui.byYou });
     const over = Math.max(0, ...state.own.map((o) => { const x = at(o.id)[0], { half } = footprint(o.name, at(o.id)); return Math.max(half + 12 - x, x + half + 12 - WORLD.w); }));
     if (Math.ceil(over) !== wider) { wider = Math.ceil(over); SHEET.x = -40 - wider; SHEET.w = 3920 + 2 * wider; sheet(); if ($("back").hidden) { cancelAnimationFrame(flight); cam = home(); } }
   }
@@ -286,9 +290,9 @@
   }
   const rebuild = () => { adopt(); shape(); apply(); refresh(); persist(); };
 
-  const levelText = (id) => LEVELS[get(id).level] + (rusted(id) ? ", oxidada" : "");
-  const note = (id) => (filter.view === "alcance" && sieve.pass.has(id) ? `${reach(id)} conexiones` : tag(id));
-  const tag = (id) => (rusted(id) ? "Oxidada" : known(id) ? LEVELS[get(id).level] : ""); // under the name; the ring already shows the level
+  const levelText = (id) => { const name = LEVELS[get(id).level]; return rusted(id) ? T.ui.rustyLevel(name) : name; };
+  const note = (id) => (filter.view === "alcance" && sieve.pass.has(id) ? T.ui.linked(reach(id)) : tag(id));
+  const tag = (id) => (rusted(id) ? T.ui.rusty : known(id) ? LEVELS[get(id).level] : ""); // under the name; the ring already shows the level
   function refresh() { // everything that depends on the levels
     for (const s of SKILLS) {
       const v = get(s.id), p = parts[s.id];
@@ -299,8 +303,8 @@
       p.g.setAttribute("aria-label", `${s.name}: ${levelText(s.id)}`);
     }
     for (const r of REGIONS) {
-      const n = members[r.id].filter((s) => known(s.id)).length, t = `${n} de ${members[r.id].length}`;
-      heads[r.id].querySelector(".count").textContent = `${n}/${members[r.id].length}`; heads[r.id].setAttribute("aria-label", `${r.name}. ${r.motto}. ${t} habilidades`);
+      const n = members[r.id].filter((s) => known(s.id)).length, t = T.ui.skills(n, members[r.id].length);
+      heads[r.id].querySelector(".count").textContent = `${n}/${members[r.id].length}`; heads[r.id].setAttribute("aria-label", `${r.name}. ${r.motto}. ${t}`);
     }
     sift(); $("plate").textContent = heading2();
     $("plate2").textContent = summary();
@@ -314,18 +318,14 @@
 
   function summary(hide) {
     const all = SKILLS.filter((s) => s.region !== hide), links = CONNECTIONS.filter((c) => byId[c.a].region !== hide && byId[c.b].region !== hide);
-    return [title(hide), `${all.filter((s) => known(s.id)).length} de ${all.length} habilidades`, `${links.filter((c) => known(c.a) && known(c.b)).length} de ${links.length} conexiones`].filter(Boolean).join(". ");
+    return [title(hide), T.ui.skills(all.filter((s) => known(s.id)).length, all.length), T.ui.links(links.filter((c) => known(c.a) && known(c.b)).length, links.length)].filter(Boolean).join(". ");
   }
   // The class: the role of the best skill in the two regions whose three best skills add up to most levels.
-  const SHE = { "Jugador": "Jugadora", "Padre o madre": "Madre", "Caballero": "Dama", "Galán": "Seductora", "Sastre": "Modista", "Compañero": "Compañera", "Director de proyecto": "Directora de proyecto", "Ingeniero de redes": "Ingeniera de redes", "Escultor digital": "Escultora digital", "Intérprete de señas": "Intérprete de señas", "Bailarín": "Bailarina", "Capitán": "Capitana", "Guardián": "Guardiana", "Anfitrión": "Anfitriona", "Espadachín": "Espadachina", "Poeta": "Poeta", "Actor": "Actriz", "Campista": "Campista", "B-boy": "B-girl", "Dandi": "Dandi", "Maestro": "Maestra" };
-  const role = (r) => (state.figure !== "mujer" ? r : SHE[r] ?? r.replace(/([dt]or|sor)$/, "$1a").replace(/o$/, "a"));
   function title(hide) {
     const fresh = (s) => (rusted(s.id) ? 0 : get(s.id).level);
-    const roles = REGIONS.filter((r) => r.id !== hide).map((r) => { const own = members[r.id].filter((s) => s.role).sort((a, b) => fresh(b) - fresh(a)); return { sum: own.slice(0, 3).reduce((t, s) => t + fresh(s), 0), role: role(own[0].role) }; })
+    const roles = REGIONS.filter((r) => r.id !== hide).map((r) => { const own = members[r.id].filter((s) => s.role).sort((a, b) => fresh(b) - fresh(a)); return { sum: own.slice(0, 3).reduce((t, s) => t + fresh(s), 0), role: T.role(own[0].role, state.figure) }; })
       .filter((r) => r.sum).sort((a, b) => b.sum - a.sum).slice(0, 2).map((r) => r.role);
-    if (!roles.length) return "";
-    const second = roles[1]?.toLowerCase();
-    return roles[0] + (second ? (/^h?i/.test(second) ? " e " : " y ") + second : "");
+    return roles.length ? T.roles(roles[0], roles[1] && T.low(roles[1])) : "";
   }
 
   // ------------------------------------------------------------------ the engraving
@@ -492,7 +492,7 @@
   }
   function subs(id = hover ?? selected) {
     const why = Object.fromEntries(id ? kin[id] : []);
-    for (const s in parts) { const n = parts[s].sub; n.textContent = why[s] ?? note(s); n.classList.toggle("why", s in why); }
+    for (const s in parts) { const n = parts[s].sub; n.textContent = why[s]?.why ?? note(s); n.classList.toggle("why", s in why); }
   }
   function ask(id) { if (id === hover) return; hover = id; relate(id ?? selected); repaint(); }
 
@@ -583,22 +583,23 @@
       b.onclick = () => { setLevel(s.id, i + 1 === v.level ? i : i + 1); p.querySelectorAll(".test")[i].focus(); };
       return h("li", {}, b);
     });
-    const links = [...kin[s.id]].sort((a, b) => get(b[0]).level - get(a[0]).level).map(([o, why]) =>
+    const links = [...kin[s.id]].sort((a, b) => get(b[0]).level - get(a[0]).level).map(([o, { why }]) =>
       h("li", {}, h("button", { className: rusted(o) ? "rusty" : known(o) ? "on" : "", onclick: () => select(o) }, h("i"), h("b", { textContent: byId[o].name }), h("span", { textContent: `${why[0].toUpperCase()}${why.slice(1)}. ${regionOf[byId[o].region].name}` }))));
-    const x = h("button", { className: "close", textContent: "×", onclick: close }); x.setAttribute("aria-label", "Cerrar");
+    const x = h("button", { className: "close", textContent: "×", onclick: close }); x.setAttribute("aria-label", T.ui.close);
     p.replaceChildren(...[x,
       h("p", { className: "part", textContent: `${regionOf[s.region].name}. ${regionOf[s.region].motto}` }), h("h2", { textContent: s.name }),
-      h("p", { className: "level" + (rusty ? " rusty" : v.level ? "" : " off"), textContent: levelText(s.id) + (v.level ? `. ${v.level} de 5` : "") }),
-      v.why && h("p", { className: "why" + (v.unsure ? " unsure" : ""), textContent: v.why }),
-      h("h3", { textContent: "Marca lo que ya hiciste" }), h("ol", {}, ...tests),
-      v.level > 0 && h("button", { className: "btn", textContent: rusty ? "Ya la practico otra vez" : "Hace tiempo que no la practico", onclick: () => { state.skills[s.id] = { ...v, rusty: !rusty }; persist(); refresh(); panel(); } }),
-      (links.length > 0 || isOwn(s.id)) && h("h3", { className: "gap", textContent: "Se conecta con" }), h("ul", { className: "kin-list" }, ...links), ...(isOwn(s.id) ? ownTools(s) : [])].filter(Boolean));
+      h("p", { className: "level" + (rusty ? " rusty" : v.level ? "" : " off"), textContent: levelText(s.id) + (v.level ? `. ${T.ui.ofFive(v.level)}` : "") }),
+      v.why && reason(v),
+      h("h3", { textContent: T.ui.mark }), h("ol", {}, ...tests),
+      v.level > 0 && h("button", { className: "btn", textContent: rusty ? T.ui.again : T.ui.dropped, onclick: () => { state.skills[s.id] = { ...v, rusty: !rusty }; persist(); refresh(); panel(); } }),
+      (links.length > 0 || isOwn(s.id)) && h("h3", { className: "gap", textContent: T.ui.linkedTo }), h("ul", { className: "kin-list" }, ...links), ...(isOwn(s.id) ? ownTools(s) : [])].filter(Boolean));
   }
+  const reason = (v) => { const n = h("p", { className: "why" + (v.unsure ? " unsure" : ""), textContent: v.why }); n.dataset.note = T.ui.unsure; return n; };
   function ownTools(s) { // an own skill can be connected by hand and removed
-    const mine = state.own.find((o) => o.id === s.id), field = h("input", { className: "field", placeholder: "Conectar con otra habilidad" }), names = h("datalist", { id: "names" }, ...SKILLS.filter((o) => o !== s).map((o) => h("option", { value: o.name })));
+    const mine = state.own.find((o) => o.id === s.id), field = h("input", { className: "field", placeholder: T.ui.linkWith }), names = h("datalist", { id: "names" }, ...SKILLS.filter((o) => o !== s).map((o) => h("option", { value: o.name })));
     field.setAttribute("list", "names"); field.setAttribute("aria-label", field.placeholder);
     field.onchange = () => { const o = findSkill(field.value, SKILLS); if (!o || o === s.id) return void (field.value = ""); mine.links.push(o); rebuild(); select(s.id); };
-    return [field, names, h("button", { className: "link", textContent: "Quitar del mapa", onclick: () => { close(); state.own = state.own.filter((o) => o !== mine); delete state.skills[s.id]; rebuild(); } })];
+    return [field, names, h("button", { className: "link", textContent: T.ui.remove, onclick: () => { close(); state.own = state.own.filter((o) => o !== mine); delete state.skills[s.id]; rebuild(); } })];
   }
   function setLevel(id, level, rusty = !!get(id).rusty) {
     const v = get(id), up = level > v.level;
@@ -609,15 +610,15 @@
 
   // ------------------------------------------------------------------ files
   const download = (blob, name) => { const a = h("a", { href: URL.createObjectURL(blob), download: name }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); };
-  const slug = () => (state.name || "mapa").normalize("NFD").replace(/[^\w]+/g, "-").toLowerCase();
+  const slug = () => (state.name || T.ui.file).normalize("NFD").replace(/[^\w]+/g, "-").toLowerCase();
   $("name").value = state.name;
   $("name").oninput = (e) => { state.name = e.target.value.trim(); persist(); refresh(); };
   $("save").onclick = () => download(new Blob([JSON.stringify(state, null, 2)], { type: "application/json" }), `homo-discens-${slug()}.json`);
   $("load").onclick = () => $("file").click();
   $("file").onchange = async (e) => {
     const file = e.target.files[0]; e.target.value = ""; if (!file) return;
-    try { const d = JSON.parse(await file.text()); if (!d.skills) throw 0; state = clean(d); } catch { return alert("Ese archivo no es un mapa de Homo Discens. Elige el .json que guardaste con «Guardar datos»."); }
-    $("name").value = state.name; persist(); close(); quiz.close(); free(); activate(null); dress(); rebuild();
+    try { const d = JSON.parse(await file.text()); if (!d.skills) throw 0; state = clean(d); } catch { return alert(T.ui.badFile); }
+    $("name").value = state.name; persist(); close(); quiz.close(); free(); activate(null); dress(); redo(); persist();
   };
   $("png").onclick = $("png2").onclick = async () => download(await poster(), `homo-discens-${slug()}.jpg`);
 
@@ -636,7 +637,7 @@
     copy.style.setProperty("--ls", ls); copy.firstChild.removeAttribute("transform");
     copy.querySelectorAll(".sel, .kin, .show, .live").forEach((n) => n.classList.remove("sel", "kin", "show", "live"));
     for (const n of copy.querySelectorAll("[data-id]")) { const t = n.querySelector(".sub"); t.textContent = note(n.dataset.id); t.classList.remove("why"); }
-    copy.querySelector("#credit2").textContent += ". Haz tu mapa en crislottz.github.io/homo-discens";
+    copy.querySelector("#credit2").textContent += `. ${T.ui.yours} crislottz.github.io/homo-discens`;
     if (hide) { // private unless the person says otherwise
       copy.querySelector(`[data-region="${hide}"]`).remove(); copy.querySelector(`[data-root="${hide}"]`).remove(); for (const s of members[hide]) copy.querySelector(`[data-id="${s.id}"]`).remove();
       copy.querySelector("#plate2").textContent = summary(hide);
@@ -647,8 +648,31 @@
     return new Promise((ok) => c.toBlob(ok, "image/jpeg", 0.9)); // the grain of the paper makes a PNG five times bigger
   }
 
+  // ------------------------------------------------------------------ language and figure
+  // Changing either writes every text again; what the person marked stays as it is.
+  function label() { // the texts that are in index.html
+    document.documentElement.lang = TONGUE;
+    for (const n of document.querySelectorAll("[data-t]")) n.textContent = T.ui[n.dataset.t];
+    for (const n of document.querySelectorAll("[data-t-label]")) n.setAttribute("aria-label", T.ui[n.dataset.tLabel]);
+    for (const n of document.querySelectorAll("[data-t-hint]")) n.placeholder = T.ui[n.dataset.tHint];
+    for (const n of document.querySelectorAll("[data-figure]")) n.textContent = FIGURES[n.dataset.figure].name;
+    for (const n of document.querySelectorAll("[data-tongue]")) n.setAttribute("aria-pressed", n.dataset.tongue === TONGUE);
+    $("views").replaceChildren(...VIEWS.slice(0, 4).map((id) => { const [name, help = ""] = T.views[id], b = h("button", { textContent: name, title: help, onclick: () => { filter.view = id; if (!["se", "oxidadas"].includes(id)) filter.level = 1; change(); filters.draw(); } }); b.dataset.view = id; return b; }));
+  }
+  function redo() {
+    const was = region; close(); activate(null); speak(TONGUE, state.figure);
+    view.replaceChildren(roots); draw(); label(); sheet(); rebuild(); filters.write(); quiz.write(); if (was) activate(was);
+  }
+  function figureTo(name) { if (name === state.figure) return; state.figure = name; redo(); }
+  function tongueTo(code) {
+    if (code === TONGUE) return; TONGUE = code;
+    try { localStorage.setItem(TONGUE_KEY, code); history.replaceState(null, "", location.pathname + location.hash); } catch { /* private mode, or a file opened from disk */ }
+    redo();
+  }
+
   // ------------------------------------------------------------------ start
-  for (const b of document.querySelectorAll("[data-figure]")) b.onclick = () => { state.figure = b.dataset.figure; persist(); shape(); refresh(); };
+  for (const b of document.querySelectorAll("[data-figure]")) b.onclick = () => figureTo(b.dataset.figure);
+  for (const b of document.querySelectorAll("[data-tongue]")) b.onclick = () => tongueTo(b.dataset.tongue);
   for (const b of document.querySelectorAll("[data-sheet]")) b.onclick = () => { state.sheet = b.dataset.sheet; persist(); dress(); if ($("back").hidden) cam = home(); apply(); refresh(); };
   $("pelvis").onchange = (e) => { state.pelvis = e.target.checked; persist(); };
   $("cover").onchange = (e) => { state.cover = e.target.checked; persist(); lightBody(); };
@@ -673,7 +697,7 @@
     h, box: $("quiz"), byId, regionOf, rusted, levelText, title, addOwn, rebuild, select, save: persist, state: () => state, levelOf: (id) => get(id).level,
     set: (id, level, rusty) => { show(byId[id].region); setLevel(id, level, rusty); }, show, image: () => $("png").click(),
     mainRegion: (ids) => { const n = {}; for (const id of ids) n[byId[id].region] = (n[byId[id].region] ?? 0) + 1; return Object.keys(n).sort((a, b) => n[b] - n[a])[0]; },
-    rename: (v) => { $("name").value = v; state.name = v.trim(); persist(); refresh(); }, figure: (f) => { state.figure = f; persist(); shape(); refresh(); },
+    rename: (v) => { $("name").value = v; state.name = v.trim(); persist(); refresh(); }, figure: figureTo, tongue: tongueTo,
     whole: () => { goal = {}; topic = null; close(); activate(null); away(false); fly(home()); },
   });
   const whole2 = () => { close(); activate(null); away(false); fly(home()); };
@@ -683,9 +707,7 @@
   $("ask").onclick = $("ask2").onclick = () => { shut(); filters.close(); free(); change(); quiz.start(); }; // the interview needs the whole map
   $("filters").onclick = $("filters2").onclick = () => { shut(); quiz.close(); filters.open(); };
   $("seen").onclick = () => { free(); change(); filters.draw(); };
-  for (const v of VIEWS.slice(0, 4)) $("views").append(Object.assign(h("button", { textContent: v.name, title: v.help ?? "", onclick: () => { filter.view = v.id; if (!["se", "oxidadas"].includes(v.id)) filter.level = 1; change(); filters.draw(); } })));
-  [...$("views").children].forEach((b, i) => (b.dataset.view = VIEWS[i].id));
-  dress(); measure(); draw(); adopt(); shape(); cam = home(); apply(); refresh();
+  dress(); measure(); label(); draw(); adopt(); shape(); cam = home(); apply(); refresh();
   if (!SKILLS.some((s) => known(s.id)) && !state.own.length) quiz.start(); // an empty map starts with the questions
   Promise.all(["34px 'IM Fell English'", "20px Meddon"].map((x) => document.fonts.load(x))).finally(() => { // the sheet is drawn once, when its two typefaces are ready
     ready = true; sheet();

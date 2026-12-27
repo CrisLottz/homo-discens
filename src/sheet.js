@@ -95,7 +95,7 @@ function drawSheet(ctx) {
 
   // ---- notes in mirror writing: hold them up to a mirror to read them
   const note = (x, y, size, rows) => { ctx.save(); ctx.translate(x, y); ctx.scale(-1, 1); ctx.rotate(0.012); ctx.textAlign = "left"; ctx.font = `${size}px Meddon`; ctx.fillStyle = sepia(0.72); rows.forEach((t, i) => ctx.fillText(t, i % 2 ? 5 : 0, i * size * 1.75)); ctx.restore(); };
-  note(412, 1400, 24, ["Todos nacemos iguales,", "lo que aprendes", "se dibuja en ti."]);
-  note(3812, 1634, 25, ["Ninguna habilidad", "crece sola."]);
+  note(412, 1400, 24, T.ui.notes[0]);
+  note(3812, 1634, 25, T.ui.notes[1]);
   ctx.restore();
 }

@@ -4,7 +4,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { load } from "./load.mjs";
 
 const { icons } = JSON.parse(readFileSync(process.argv[2], "utf8"));
-const { SKILLS } = load();
+const { ALL: SKILLS } = load();
 const missing = SKILLS.filter((s) => !icons[s.icon]);
 if (missing.length) throw new Error("Unknown icons: " + missing.map((s) => `${s.id} (${s.icon})`).join(", "));
 const body = SKILLS.map((s) => ` ${JSON.stringify(s.id)}: ${JSON.stringify(icons[s.icon].body.replaceAll('fill="currentColor"', ""))}`).join(",\n");

@@ -4,6 +4,7 @@
 import { mkdirSync, readFileSync, readdirSync, writeFileSync, existsSync } from "node:fs";
 import { dirname, join, parse } from "node:path";
 import { fileURLToPath } from "node:url";
+import { languages } from "./load.mjs";
 
 const root = dirname(fileURLToPath(import.meta.url));
 const text = (...p) => readFileSync(join(root, ...p), "utf8");
@@ -33,7 +34,7 @@ Icons: game-icons.net, CC BY 3.0. Fonts: Cormorant, Alegreya, Alegreya Sans, IM 
 function page(profile) {
   const script = [
     `const BODY_MAN = "${data("image/webp", "assets", "body-man.webp")}", BODY_WOMAN = "${data("image/webp", "assets", "body-woman.webp")}", PAPER = "${data("image/webp", "assets", "paper.webp")}";`,
-    text("src", "figures.js"), text("src", "sheet.js"), text("src", "icons.js"), text("src", "skills.js"), text("src", "layout.js"), text("src", "questions.js"), profile ?? "", text("src", "quiz.js"), text("src", "filters.js"), text("src", "app.js"),
+    text("src", "speak.js"), ...languages.map((n) => text("src", n)), text("src", "figures.js"), text("src", "sheet.js"), text("src", "icons.js"), text("src", "skills.js"), text("src", "layout.js"), text("src", "questions.js"), profile ?? "", text("src", "quiz.js"), text("src", "filters.js"), text("src", "app.js"),
   ].join("\n").replaceAll("</script", "<\\/script");
   // Replacement functions, so "$" inside the code is never read as a pattern.
   return text("src", "index.html")

@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Homo Discens - Human Skill Tree</title>
 <!-- The page may not connect to anything: whatever a person marks stays in their browser. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; base-uri 'none'; form-action 'none'">
-<meta name="description" content="Un mapa de todo lo que puede aprender un ser humano, sobre un grabado del Renacimiento. Responde unas veinte preguntas y se llena con lo que sabes.">
+<meta name="description" content="A map of everything a human being can learn, on a Renaissance engraving. Answer about twenty questions and it fills in with what you know.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Homo Discens - Human Skill Tree">
-<meta property="og:description" content="Un mapa de todo lo que puede aprender un ser humano. Responde unas veinte preguntas y se llena con lo que sabes.">
+<meta property="og:description" content="A map of everything a human being can learn. Answer about twenty questions and it fills in with what you know.">
 <meta property="og:url" content="https://crislottz.github.io/homo-discens/">
 <meta property="og:image" content="https://crislottz.github.io/homo-discens/preview.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -17,41 +17,43 @@
 <!--STYLE-->
 </head>
 <body>
+<!-- data-t, data-t-label and data-t-hint name a text of src/lang/ (the "ui" part); app.js writes it. -->
 <main id="stage">
   <canvas id="sheet"></canvas>
   <canvas id="body" class="flesh"></canvas>
   <canvas id="glow" class="flesh"></canvas>
   <canvas id="lines"></canvas>
-  <svg id="map" role="group" aria-label="Mapa de habilidades alrededor de un cuerpo humano"></svg>
+  <svg id="map" role="group" data-t-label="map"></svg>
   <div id="edge"></div>
 </main>
 <header>
   <h1>Homo Discens</h1>
-  <label class="who">Lo que sabe <input id="name" maxlength="24" autocomplete="off" spellcheck="false" placeholder="tu nombre"></label>
-  <div class="views" id="views" role="group" aria-label="Qué ver"></div>
+  <label class="who"><span data-t="owner"></span> <input id="name" maxlength="24" autocomplete="off" spellcheck="false" data-t-hint="yourName"></label>
+  <div class="views" id="views" role="group" data-t-label="show"></div>
   <button class="btn seen" id="seen" hidden></button>
-  <button class="btn" id="filters">Filtros</button>
-  <button class="btn" id="ask">Hazme preguntas</button>
+  <button class="btn" id="filters" data-t="filters"></button>
+  <button class="btn" id="ask" data-t="ask"></button>
   <details class="tools">
-    <summary class="btn">Opciones</summary>
+    <summary class="btn" id="options" data-t="options"></summary>
     <div>
-      <div class="pair" role="group" aria-label="Fondo"><button data-sheet="papel">Papel viejo</button><button data-sheet="noche">Oscuro</button></div>
-      <div class="pair" role="group" aria-label="Figura"><button data-figure="hombre">Hombre</button><button data-figure="mujer">Mujer</button></div>
-      <label class="check"><input type="checkbox" id="cover"> Oscurecer zona íntima</label>
-      <label class="check"><input type="checkbox" id="pelvis"> Incluir Pelvis en la imagen</label>
-      <button class="row small" id="filters2">Filtros</button>
-      <button class="row small" id="ask2">Hazme preguntas</button>
-      <button class="row" id="load">Abrir datos</button>
-      <button class="row" id="save">Guardar datos</button>
-      <button class="row small" id="png2">Guardar imagen</button>
-      <a class="row" href="https://github.com/CrisLottz/homo-discens#readme" target="_blank" rel="noopener">Código y descarga</a>
+      <div class="pair" role="group" data-t-label="language"><button data-tongue="en" lang="en">English</button><button data-tongue="es" lang="es">Español</button></div>
+      <div class="pair" role="group" data-t-label="background"><button data-sheet="papel" data-t="paper"></button><button data-sheet="noche" data-t="dark"></button></div>
+      <div class="pair" role="group" data-t-label="figure"><button data-figure="hombre"></button><button data-figure="mujer"></button></div>
+      <label class="check"><input type="checkbox" id="cover"> <span data-t="cover"></span></label>
+      <label class="check"><input type="checkbox" id="pelvis"> <span data-t="pelvis"></span></label>
+      <button class="row small" id="filters2" data-t="filters"></button>
+      <button class="row small" id="ask2" data-t="ask"></button>
+      <button class="row" id="load" data-t="load"></button>
+      <button class="row" id="save" data-t="save"></button>
+      <button class="row small" id="png2" data-t="image"></button>
+      <a class="row" href="https://github.com/CrisLottz/homo-discens#readme" target="_blank" rel="noopener" data-t="code"></a>
     </div>
   </details>
-  <button class="btn main" id="png">Guardar imagen</button>
+  <button class="btn main" id="png" data-t="image"></button>
 </header>
-<button id="back" class="btn" hidden>Ver el cuerpo entero</button>
-<aside id="sieve" aria-label="Filtros"></aside>
-<aside id="quiz" aria-label="Preguntas"></aside>
+<button id="back" class="btn" data-t="back" hidden></button>
+<aside id="sieve" data-t-label="filters"></aside>
+<aside id="quiz" data-t-label="questions"></aside>
 <aside id="panel" aria-live="polite"></aside>
 <input type="file" id="file" accept="application/json,.json" hidden>
 <!--SCRIPT-->

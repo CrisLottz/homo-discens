@@ -7,6 +7,13 @@ What changed in Homo Discens, one entry per version, newest first. The commits a
 
 ## Unreleased
 
+- The map speaks English and Spanish. It opens in the one your browser asks for, English for the rest, and you can change it on the first screen or in Options; what you marked stays (#2, #6).
+- Skills are ordered by how common they are: what nearly everyone does grows next to the body, and specialized skills sit farther out (#6).
+- Three skills belong to each figure: masculinity, chivalry and good father; femininity, sisterhood and good mother (#6).
+- The bench press, pull-up, dip and 10 km tests are as hard for a woman as for a man, from published standards (#3, #6).
+- Spanish joins the languages of the map. Child care, writing and volunteering moved to a better place (#6).
+- The README is in English and Spanish, each with its own pictures (#6).
+
 ## 0.1.0 · First public version
 
 - A map of 154 skills in 14 parts of the body and 290 connections, on an engraving by Vesalius or one by de Lairesse, on old paper or in a dark version (#1).

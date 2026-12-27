@@ -1,0 +1,13 @@
+{
+  "compilerOptions": {
+    "allowJs": true,
+    "noEmit": true,
+    "target": "ES2022",
+    "module": "node16",
+    "moduleResolution": "node16",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "types": [],
+    "paths": { "obsidian": ["./node_modules/obsidian/obsidian.d.ts"] }
+  },
+  "include": ["../obsidian/*.js"]
+}

@@ -2,3 +2,4 @@
 profiles/
 # Built by node build.mjs
 dist/
+node_modules/

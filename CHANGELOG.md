@@ -7,6 +7,12 @@ What changed in Homo Discens, one entry per version, newest first. The commits a
 
 ## Unreleased
 
+## 0.3.1 · Ready for Obsidian's directory
+
+- The repository passes the rules of Obsidian's community directory, and CI runs its linter. The map looks and works the same (#13, #14).
+- GitHub signs the files of each release, which proves they were built from this repository. Their SHA-256 is in the notes instead of a separate file (#13, #14).
+- In Obsidian's list the plugin has its full name, Homo Discens - Human Skill Tree (#14).
+
 ## 0.3.0 · In Obsidian
 
 - The map is also an Obsidian plugin: the same page in its own tab, with your answers in a file of your vault. It can't reach your notes or the internet, and it opens in the language of Obsidian (#11).

@@ -131,14 +131,14 @@ npm run check     # the catalogue, the interview played by invented people, and 
       Your Obsidian vault as a galaxy, a brain or a synoptic chart.
     </td>
     <td width="33%" valign="top">
-      <a href="https://github.com/CrisLottz/wayfinder"><img src="https://raw.githubusercontent.com/CrisLottz/wayfinder/main/docs/brand/wayfinder_social_preview.jpg" alt="Wayfinder"></a><br>
-      <a href="https://github.com/CrisLottz/wayfinder"><b>Wayfinder</b></a><br>
-      A local voice agent that uses your Windows desktop for you.
+      <a href="https://github.com/CrisLottz/obsidian-claude-second-brain"><img src="https://raw.githubusercontent.com/CrisLottz/obsidian-claude-second-brain/main/docs/brand/obsidian-claude-second-brain_social_preview.jpg" alt="Obsidian + Claude Second Brain"></a><br>
+      <a href="https://github.com/CrisLottz/obsidian-claude-second-brain"><b>Obsidian + Claude Second Brain</b></a><br>
+      A ready-made second brain for Obsidian that your AI can read and keep in order.
     </td>
     <td width="33%" valign="top">
-      <a href="https://github.com/CrisLottz/app-walkthrough-skill"><img src="https://raw.githubusercontent.com/CrisLottz/app-walkthrough-skill/main/docs/brand/app-walkthrough-skill_social_preview.jpg" alt="App Walkthrough Skill"></a><br>
-      <a href="https://github.com/CrisLottz/app-walkthrough-skill"><b>App Walkthrough Skill</b></a><br>
-      Your AI agent records a narrated demo video of your web app.
+      <a href="https://github.com/CrisLottz/tiktok-video-skill"><img src="https://raw.githubusercontent.com/CrisLottz/tiktok-video-skill/main/docs/brand/tiktok-video-skill_social_preview.jpg" alt="TikTok Video Skill"></a><br>
+      <a href="https://github.com/CrisLottz/tiktok-video-skill"><b>TikTok Video Skill</b></a><br>
+      Your AI agent turns an explanation into a narrated vertical video.
     </td>
   </tr>
 </table>

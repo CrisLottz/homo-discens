@@ -1,0 +1,4 @@
+# Personal maps: never published
+profiles/
+# Built by node build.mjs
+dist/

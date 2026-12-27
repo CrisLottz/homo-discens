@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/brand/homo-discens_logo_512.png" alt="The Homo Discens logo: a woodcut letter H from an old book, with a man standing in it and branches of arts and crafts growing from his hands" width="140">
+</p>
+
 <h1 align="center">Homo Discens - Human Skill Tree</h1>
 
 <p align="center">
@@ -114,6 +118,7 @@ npm run check     # the catalogue, the interview played by invented people, and 
 - **Male figure:** Andreas Vesalius, *De Humani Corporis Fabrica Epitome*, [Wellcome Collection L0048809](https://commons.wikimedia.org/wiki/File:Vesalius,_%27De_Humani_Corporis_Fabrica_Epitome%27_Wellcome_L0048809.jpg), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Cut out and recoloured.
 - **Female figure:** Gérard de Lairesse for Govert Bidloo, *Ontleding des menschelyken lichaams* (1690), [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bidloo_Ontleding_1690_02.jpg), public domain. Cut out and recoloured.
 - **Icons:** [game-icons.net](https://game-icons.net), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
+- **Logo:** made from the male figure and the icons above, with the same licenses.
 - **Fonts:** IM Fell English, Alegreya, Alegreya Sans, Cormorant and Meddon, [SIL Open Font License](assets/fonts/OFL.txt).
 
 ## More projects

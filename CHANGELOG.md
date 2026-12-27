@@ -7,6 +7,8 @@ What changed in Homo Discens, one entry per version, newest first. The commits a
 
 ## Unreleased
 
+## 0.2.0 · Two languages, an order and two figures
+
 - The map speaks English and Spanish. It opens in the one your browser asks for, English for the rest, and you can change it on the first screen or in Options; what you marked stays (#2, #6).
 - Skills are ordered by how common they are: what nearly everyone does grows next to the body, and specialized skills sit farther out (#6).
 - Three skills belong to each figure: masculinity, chivalry and good father; femininity, sisterhood and good mother (#6).

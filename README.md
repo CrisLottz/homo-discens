@@ -108,6 +108,7 @@ What you answer stays in your browser, or in your vault if you use the Obsidian 
 ```bash
 node build.mjs    # dist/homo-discens.html
 npm run check     # the catalogue, the interview played by invented people, the built page and the plugin
+npm ci --prefix lint && npm run lint    # Obsidian's rules for plugins; only this one downloads packages
 ```
 
 **To add a skill:**

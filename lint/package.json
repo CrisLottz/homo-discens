@@ -1,0 +1,13 @@
+{
+  "name": "homo-discens-lint",
+  "private": true,
+  "description": "Obsidian's linter, apart from the map because the map needs no packages.",
+  "type": "module",
+  "devDependencies": {
+    "eslint": "^9.39.0",
+    "eslint-plugin-obsidianmd": "^0.6.0",
+    "obsidian": "^1.16.0",
+    "typescript": "^5.9.0",
+    "typescript-eslint": "^8.70.1"
+  }
+}

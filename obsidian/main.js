@@ -48,10 +48,10 @@ class MapView extends ItemView {
   async onOpen() {
     this.listen(this.containerEl.win);
     // Moved to its own window, the frame loads again and its messages go to that window.
-    this.register(this.containerEl.onWindowMigrated((win) => { this.listen(win); this.show(); }));
+    this.register(this.containerEl.onWindowMigrated((win) => { this.listen(win); void this.show(); }));
     // The file changed outside the map: a sync, or another program.
     this.registerEvent(this.app.vault.on("modify", async (file) => {
-      if (file.path === this.plugin.path && !this.pending && (await this.app.vault.read(file)) !== this.text) this.show();
+      if (file.path === this.plugin.path && !this.pending && (await this.app.vault.read(file)) !== this.text) void this.show();
     }));
     await this.show();
   }
@@ -125,8 +125,8 @@ class Settings extends PluginSettingTab {
       .addText((text) => text.setPlaceholder(FILE).setValue(this.plugin.path).onChange((value) => { this.typed = value; }));
   }
 
-  async hide() { // once, when the settings close, and not at every key
-    if (this.typed !== undefined) await this.plugin.moveTo(this.typed);
+  hide() { // once, when the settings close, and not at every key
+    if (this.typed !== undefined) void this.plugin.moveTo(this.typed);
     this.typed = undefined;
   }
 }

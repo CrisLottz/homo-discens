@@ -107,7 +107,8 @@ Lo que respondes se queda en tu navegador, o en tu vault si usas el plugin de Ob
 
 ```bash
 node build.mjs    # dist/homo-discens.html
-npm run check     # el catálogo, la entrevista jugada por personas inventadas y la página construida
+npm run check     # el catálogo, la entrevista jugada por personas inventadas, la página construida y el plugin
+npm ci --prefix lint && npm run lint    # las reglas de Obsidian para plugins; solo este descarga paquetes
 ```
 
 **Para añadir una habilidad:**

@@ -30,6 +30,8 @@ jobs:
         run: node scripts/check-page.mjs
       - name: The Obsidian plugin carries that page and can't reach any server
         run: node scripts/check-plugin.mjs
+      - name: Obsidian's linter
+        run: npm ci --prefix lint --ignore-scripts && npm run lint
 
   privacy:
     if: github.repository == 'CrisLottz/homo-discens'

@@ -229,7 +229,7 @@
     const dot = el("circle", { class: "dot" }, g), m = el("g", { class: "med" }, g);
     el("circle", { class: "halo", r: R + 14 }, m); el("circle", { class: "disc", r: R }, m);
     const segs = [0, 1, 2, 3, 4].map((i) => { const step = (Math.PI * 2) / 5; return el("path", { class: "seg", d: arc(R + 6, i * step + 0.07, (i + 1) * step - 0.07) }, m); });
-    if (ICONS[s.id]) el("g", { class: "icon", transform: "translate(-21 -21) scale(.082)" }, m).innerHTML = ICONS[s.id];
+    if (ICONS[s.id]) el("path", { d: ICONS[s.id] }, el("g", { class: "icon", transform: "translate(-21 -21) scale(.082)" }, m));
     else el("text", { class: "icon initial", y: 15 }, m).textContent = s.name[0]; // an own skill gets its initial, like a drop cap
     let d = ""; for (let i = 0; i < 48; i++) { const a = (i / 48) * Math.PI * 2, r0 = R + 11, r1 = R + (i % 4 ? 15 : 20); d += `M${f(r0 * Math.cos(a))} ${f(r0 * Math.sin(a))}L${f(r1 * Math.cos(a))} ${f(r1 * Math.sin(a))}`; }
     const ticks = el("path", { class: "ticks", d }, m), label = el("text", { y: R + 10 }, m);
@@ -403,7 +403,7 @@
   function light(id, ms = 260) { // the active part, at full light
     const glow = $("glow"); if (!(old() ? small.chalk : small.picture)) return; // just changed: sharpen() calls again
     glow.getAnimations().forEach((a) => a.cancel());
-    if (!id) { glow.style.opacity = 0; return; }
+    glow.classList.toggle("on", !!id); if (!id) return;
     const g = glow.getContext("2d"), B = figure().box, k = glow.width / B.w;
     g.globalCompositeOperation = "source-over"; g.clearRect(0, 0, glow.width, glow.height);
     if (old()) { // red chalk, as in Leonardo's studies
@@ -414,7 +414,7 @@
       g.globalCompositeOperation = "source-atop"; g.fillStyle = "rgba(255,205,110,.22)"; g.fillRect(0, 0, glow.width, glow.height);
     }
     if (state.cover) shade(g, B, k);
-    glow.style.opacity = 1; if (ms && !calm.matches) glow.animate([{ opacity: 0 }, { opacity: 1 }], ms);
+    if (ms && !calm.matches) glow.animate([{ opacity: 0 }, { opacity: 1 }], ms);
   }
 
   // ------------------------------------------------------------------ camera

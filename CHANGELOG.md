@@ -7,6 +7,8 @@ What changed in Homo Discens, one entry per version, newest first. The commits a
 
 ## Unreleased
 
+- A logo and a link preview: the woodcut initial of a Renaissance book, on old paper (#8).
+
 ## 0.2.0 · Two languages, an order and two figures
 
 - The map speaks English and Spanish. It opens in the one your browser asks for, English for the rest, and you can change it on the first screen or in Options; what you marked stays (#2, #6).

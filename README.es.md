@@ -128,17 +128,17 @@ npm run check     # el catálogo, la entrevista jugada por personas inventadas y
     <td width="33%" valign="top">
       <a href="https://github.com/CrisLottz/vaultscapes"><img src="https://raw.githubusercontent.com/CrisLottz/vaultscapes/main/docs/brand/vaultscapes_social_preview.jpg" alt="Vaultscapes"></a><br>
       <a href="https://github.com/CrisLottz/vaultscapes"><b>Vaultscapes</b></a><br>
-      Tu vault de Obsidian como una galaxia, un cerebro o una carta sinóptica.
+      Tu vault de Obsidian como una galaxia, un cerebro o un cuadro sinóptico.
     </td>
     <td width="33%" valign="top">
-      <a href="https://github.com/CrisLottz/wayfinder"><img src="https://raw.githubusercontent.com/CrisLottz/wayfinder/main/docs/brand/wayfinder_social_preview.jpg" alt="Wayfinder"></a><br>
-      <a href="https://github.com/CrisLottz/wayfinder"><b>Wayfinder</b></a><br>
-      Un agente de voz local que usa tu escritorio de Windows por ti.
+      <a href="https://github.com/CrisLottz/obsidian-claude-second-brain"><img src="https://raw.githubusercontent.com/CrisLottz/obsidian-claude-second-brain/main/docs/brand/obsidian-claude-second-brain_social_preview.jpg" alt="Obsidian + Claude Second Brain"></a><br>
+      <a href="https://github.com/CrisLottz/obsidian-claude-second-brain"><b>Obsidian + Claude Second Brain</b></a><br>
+      Un segundo cerebro listo para Obsidian, que tu IA puede leer y mantener en orden.
     </td>
     <td width="33%" valign="top">
-      <a href="https://github.com/CrisLottz/app-walkthrough-skill/blob/main/README.es.md"><img src="https://raw.githubusercontent.com/CrisLottz/app-walkthrough-skill/main/docs/brand/app-walkthrough-skill_social_preview.jpg" alt="App Walkthrough Skill"></a><br>
-      <a href="https://github.com/CrisLottz/app-walkthrough-skill/blob/main/README.es.md"><b>App Walkthrough Skill</b></a><br>
-      Tu agente de IA graba un video narrado de tu app web.
+      <a href="https://github.com/CrisLottz/tiktok-video-skill/blob/main/README.es.md"><img src="https://raw.githubusercontent.com/CrisLottz/tiktok-video-skill/main/docs/brand/tiktok-video-skill_social_preview.jpg" alt="TikTok Video Skill"></a><br>
+      <a href="https://github.com/CrisLottz/tiktok-video-skill/blob/main/README.es.md"><b>TikTok Video Skill</b></a><br>
+      Tu agente de IA convierte una explicación en un video vertical narrado.
     </td>
   </tr>
 </table>

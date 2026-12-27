@@ -3,10 +3,13 @@
 What changed in Homo Discens, one entry per version, newest first. The commits and pull requests hold the detail.
 
 - Versions are `MAJOR.MINOR.PATCH`. Before 1.0, a minor version is a group of features and a patch is a fix.
-- Every pull request that changes what the map does adds a line under **Unreleased**, with its number. When a group is merged and tested, Unreleased becomes the next version: `package.json` gets its number, and `main` gets the tag `vX.Y.Z`.
+- Every pull request that changes what the map does adds a line under **Unreleased**, with its number. When a group is merged and tested, Unreleased becomes the next version: `package.json` and `manifest.json` get its number, and `main` gets it as a tag: `X.Y.Z`, because Obsidian looks for the bare number (`vX.Y.Z` until 0.2.0).
 
 ## Unreleased
 
+## 0.3.0 · In Obsidian
+
+- The map is also an Obsidian plugin: the same page in its own tab, with your answers in a file of your vault. It can't reach your notes or the internet, and it opens in the language of Obsidian (#11).
 - A logo and a link preview: the woodcut initial of a Renaissance book, on old paper (#8).
 
 ## 0.2.0 · Two languages, an order and two figures

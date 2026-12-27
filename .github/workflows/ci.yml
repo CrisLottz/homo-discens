@@ -28,6 +28,8 @@ jobs:
         run: node build.mjs
       - name: The page can't reach any server
         run: node scripts/check-page.mjs
+      - name: The Obsidian plugin carries that page and can't reach any server
+        run: node scripts/check-plugin.mjs
 
   privacy:
     if: github.repository == 'CrisLottz/homo-discens'

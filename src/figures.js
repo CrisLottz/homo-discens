@@ -8,8 +8,7 @@
 const WORLD = { w: 3840, h: 1900 };
 const FIGURES = {
   hombre: {
-    name: "Hombre", image: BODY_MAN, box: { x: 1364, y: 44, w: 1021, h: 1793 },
-    credit: "Grabado: Epitome de Andrés Vesalio, Wellcome Collection, CC BY 4.0",
+    image: BODY_MAN, box: { x: 1364, y: 44, w: 1021, h: 1793 },
     anchors: {
       cerebro: [1893, 84], ojos: [1968, 110], oidos: [1866, 156], boca: [1972, 186], hombros: [1696, 372], pulmones: [2052, 432],
       corazon: [1950, 482], estomago: [1968, 690], brazos: [1636, 600], oficios: [1432, 1000], destreza: [2306, 1015],
@@ -28,8 +27,7 @@ const FIGURES = {
     shade: [[1924, 923, 72, 72]],
   },
   mujer: {
-    name: "Mujer", image: BODY_WOMAN, box: { x: 1335, y: 46, w: 958, h: 1802 },
-    credit: "Grabado: Gérard de Lairesse para Govert Bidloo, 1690, dominio público",
+    image: BODY_WOMAN, box: { x: 1335, y: 46, w: 958, h: 1802 },
     anchors: {
       cerebro: [1936, 84], ojos: [1937, 186], oidos: [1853, 182], boca: [1922, 249], hombros: [1752, 380], pulmones: [2058, 440],
       corazon: [1948, 452], estomago: [1985, 690], brazos: [1610, 528], oficios: [1404, 622], destreza: [2236, 975],
@@ -54,11 +52,10 @@ const SPAN = [[1864,2010],[1837,2068],[1835,2071],[1835,2071],[1838,2059],[1694,
 const TAKEN = [[60, 1370, 420, 1870], [470, 1610, 730, 1870], [3580, 1600, 3840, 1700], [3010, 1700, 3840, 1900]];
 // Room a skill needs around its centre: the circle, and under it the name in one or two lines plus its level.
 const EM = 30; // a little over the size of the names, so it also holds on smaller screens
-function footprint(name, [x, y]) {
+function footprint(name, [x, y], em = EM) {
   const words = name.split(" "), cut = words.length > 1 && name.length >= 12;
   const longest = cut ? Math.min(...words.slice(1).map((_, i) => Math.max(words.slice(0, i + 1).join(" ").length, words.slice(i + 1).join(" ").length))) : name.length;
-  const half = Math.max(longest * EM * 0.245, 46), bottom = 44 + (cut ? 2 : 1) * EM + 26;
+  const half = Math.max(longest * em * 0.245, 46), bottom = 44 + (cut ? 2 : 1) * em + 26;
   return { half, bottom, boxes: [[x - 41, y - 41, x + 41, y + 41], [x - half, y + 41, x + half, y + bottom]] };
 }
 const heading = ([x, y]) => [x - 120, y - 74, x + 130, y - 6]; // the name of a region, over the end of its trunk
-if (typeof module !== "undefined") module.exports = { WORLD, FIGURES, SPAN, TAKEN, footprint, heading };

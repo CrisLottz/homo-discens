@@ -51,6 +51,8 @@ header input:not([type]) { width: 9ch; background: none; border: 0; border-botto
 .check input { accent-color: var(--known); width: 17px; height: 17px; margin: 0; }
 .row { background: none; border: 0; text-align: left; padding: 8px 4px; border-top: 1px solid var(--ground-3); }
 .row:hover { color: var(--known); }
+a.row { color: inherit; text-decoration: none; }
+a.row:hover { color: var(--known); }
 .row.small { display: none; }
 #back { position: fixed; left: 20px; bottom: 18px; z-index: 2; }
 
@@ -81,7 +83,7 @@ aside .level { margin: 0 0 14px; font-weight: 700; color: var(--known-text); }
 aside .level.off { color: var(--fg-dim); }
 aside .level.rusty { color: var(--rusty-text); }
 aside .why { margin: 0 0 18px; }
-aside .why.unsure::before { content: "Por confirmar. "; color: var(--known-text); font-weight: 700; }
+aside .why.unsure::before { content: attr(data-note) " "; color: var(--known-text); font-weight: 700; }
 aside h3 { font: 700 17px/1.3 var(--text); margin: 0 0 6px; }
 aside ol { list-style: none; margin: 0 0 18px; padding: 0; }
 aside li + li { border-top: 1px solid var(--ground-3); }
@@ -108,6 +110,7 @@ body:has(aside.open) header > .btn, body:has(aside.open) .tools { visibility: hi
 #panel { z-index: 4; }
 #quiz h2 { font-size: 32px; outline: none; margin-bottom: 10px; }
 #quiz p { margin: 0 0 14px; }
+#quiz .pair { margin-bottom: 12px; }
 .dim { color: var(--fg-dim); }
 .field { width: 100%; background: var(--disc-on); border: 1px solid var(--fg-faint); border-radius: 3px; padding: 9px 11px; color: var(--fg); margin: 0 0 12px; resize: vertical; }
 .field::placeholder { color: var(--fg-dim); opacity: .8; }

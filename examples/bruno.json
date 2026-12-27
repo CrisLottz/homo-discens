@@ -1,5 +1,5 @@
 {
-  "name": "Vera",
+  "name": "Bruno",
   "figure": "hombre",
   "sheet": "papel",
   "cover": true,
@@ -9,6 +9,9 @@
     },
     "escalada": {
       "level": 4
+    },
+    "italiano": {
+      "level": 3
     },
     "cocina": {
       "level": 3
@@ -31,6 +34,15 @@
     "mia-esmaltes": {
       "level": 3
     },
+    "caballerosidad": {
+      "level": 3
+    },
+    "costura": {
+      "level": 3
+    },
+    "ingles": {
+      "level": 2
+    },
     "orientacion": {
       "level": 2
     },
@@ -41,12 +53,6 @@
       "level": 2
     },
     "pintura": {
-      "level": 2
-    },
-    "italiano": {
-      "level": 2
-    },
-    "ingles": {
       "level": 2
     },
     "amistad": {
@@ -94,9 +100,6 @@
     "diario": {
       "level": 2
     },
-    "costura": {
-      "level": 2
-    },
     "calistenia": {
       "level": 2
     },
@@ -110,6 +113,12 @@
       "level": 2
     },
     "correr": {
+      "level": 2
+    },
+    "masculinidad": {
+      "level": 2
+    },
+    "crianza": {
       "level": 2
     },
     "geografia": {
@@ -156,12 +165,15 @@
     },
     "narrar": {
       "level": 1
+    },
+    "buenpadre": {
+      "level": 1
     }
   },
   "own": [
     {
       "id": "mia-esmaltes",
-      "name": "Esmaltes",
+      "name": "Glazes",
       "region": "oficios",
       "links": [
         "alfareria",

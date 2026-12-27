@@ -31,22 +31,26 @@
 </p>
 
 <p align="center">
+  <b>English</b> · <a href="README.es.md">Español</a>
+</p>
+
+<p align="center">
   <a href="https://crislottz.github.io/homo-discens/"><img src="docs/media/demo.webp" alt="Pointing at parts of the engraved body makes their skills grow out of it; then the map shows only what the person knows, and what is within reach"></a>
 </p>
 
-<p align="center"><em>The map of Vera, an invented person. The interface is in Spanish for now.</em></p>
+<p align="center"><em>The map of Bruno, an invented person.</em></p>
 
-A skill tree like the ones in role-playing games, for real life: 154 skills in 14 parts of the body and 290 connections between them, each with its reason. Programming grows out of the brain, languages out of the mouth, pottery out of the palm of the hand.
+A skill tree like the ones in role-playing games, for real life: 158 skills in 14 parts of the body and 304 connections between them, each with its reason. What nearly everyone does grows next to the body, and the more specialized a skill is, the farther out it sits. Programming grows out of the brain, languages out of the mouth, pottery out of the palm of the hand.
 
 ## Use it
 
-- **Online:** open [crislottz.github.io/homo-discens](https://crislottz.github.io/homo-discens/), on a computer or a phone. There is no account and nothing to install.
+- **Online:** open [crislottz.github.io/homo-discens](https://crislottz.github.io/homo-discens/), on a computer or a phone. There is no account and nothing to install. It opens in English or Spanish, whichever your browser asks for, and *Options* changes it.
 - **On your own computer:** download [`homo-discens.html`](https://github.com/CrisLottz/homo-discens/releases/latest/download/homo-discens.html) and open it with your browser. It is one file and works with no internet.
 
 Then:
 
-1. **Answer the questions.** The interview asks 18 to 25, chosen by what you already answered, and sometimes guesses a skill. You can also skip it and fill in the map by hand.
-2. **Add what is missing** in your own words («toco ukelele, hablo ruso»). It joins the map, which grows when there is no room.
+1. **Answer the questions.** The interview asks 19 to 25, chosen by what you already answered, and sometimes guesses a skill. You can also skip it and fill in the map by hand.
+2. **Add what is missing** in your own words (“play the ukulele, speak Russian”). It joins the map, which grows when there is no room.
 3. **Raise your levels with proof.** Each level is something you can show you did, not an opinion. What you learned and dropped can be marked as rusty.
 4. **Look around.** Point at a part of the body and its skills grow out of it; point at a skill to see what it connects to and why.
 5. **Filter it:** what you know, what is within reach (you don't know it yet, but it connects to two or more things you do), what is still to learn, by level, part of the body or name.
@@ -54,15 +58,24 @@ Then:
 
 | Old paper | Dark |
 |---|---|
-| ![Vera's whole map on old paper](docs/media/map-paper.jpg) | ![The same map in the dark version](docs/media/map-dark.jpg) |
+| ![Bruno's whole map on old paper](docs/media/map-paper.jpg) | ![The same map in the dark version](docs/media/map-dark.jpg) |
 
-The figure can be a man or a woman, and *Opciones* can darken its private parts. To see a full map without filling in yours, download [`examples/vera.json`](examples/vera.json) and open it with *Opciones → Abrir datos*. That replaces the map on screen, so save yours first with *Guardar datos*.
+To see a full map without filling in yours, download [`examples/bruno.json`](examples/bruno.json) and open it with *Options → Open data*. That replaces the map on screen, so save yours first with *Save data*.
+
+### Man or woman
+
+*Options* also changes the figure, and can darken its private parts. The figure changes a little of the map too:
+
+- **Three skills belong to each one:** masculinity, chivalry and being a good father; femininity, sisterhood and being a good mother. The rest are the same for both.
+- **Strength and running tests are as hard for both.** Bench press, pull-ups and dips follow the [Strength Level](https://strengthlevel.com/strength-standards) standards, where a woman who presses half her weight is as strong for her sex as a man who presses all of his. The 10 km goes from 60 to 70 minutes, the 16 % between the [average times of men and women](https://marathonhandbook.com/how-long-does-it-take-to-run-10k/).
+
+What you mark on one figure is kept if you switch to the other.
 
 ## Your data
 
 What you answer stays in your browser. There is no server, account, analytics or AI, and the page's own security policy makes the browser refuse any connection; [a check](scripts/check-page.mjs) fails the build if that ever changes.
 
-- **Clearing your browser's data erases the map.** *Guardar datos* saves it as a file, and *Abrir datos* brings it back, also on another device.
+- **Clearing your browser's data erases the map.** *Save data* saves it as a file, and *Open data* brings it back, also on another device.
 - The online map and the downloaded one don't share data. Take it from one to the other with those two buttons.
 - The questions about intimacy come last and can be skipped, and that part stays out of the saved image unless you turn it on.
 
@@ -78,16 +91,21 @@ npm run check     # the catalogue, the interview played by invented people, and 
 
 **To add a skill:**
 
-1. Write one line in `src/skills.js`, with its icon, role and five tests someone can prove they did, and its connections in `LINKS`.
-2. Put it in one topic of `src/questions.js`.
-3. Run `node icons.mjs <icons.json>` (from the npm package `@iconify-json/game-icons`), then `node layout.mjs` to find its place, and build.
+1. Write one line in `src/skills.js`: its id, how specialized it is (1 to 5) and its icon.
+2. Write its name, role, five tests someone can prove they did, and connections in **each** file of `src/lang/`.
+3. Put it in one topic of `src/questions.js`.
+4. Run `node icons.mjs <icons.json>` (from the npm package `@iconify-json/game-icons`), then `node layout.mjs` to find its place, and `npm run check`, which says what is missing.
+
+**To add a language,** copy `src/lang/en.js` with its new code, translate it, and add its button in `src/index.html`. The check compares it with the English one, key by key.
 
 ## How it works
 
-- **The interview** (`src/questions.js`) has 32 topics. Each has a probability of "yes" that moves with your answers through the connections between skills. It asks the topic worth most, guesses a skill when most of its neighbours are known, and stops when the rest is probably a "no". `src/quiz.js` draws it.
-- **Your own skills** are matched with the catalogue first (other names, typing mistakes). The rest goes to the closest free place beside its part of the body, guessed from a few key words.
+- **The interview** (`src/questions.js`) has 34 topics. Each has a probability of "yes" that moves with your answers through the connections between skills. It asks the topic worth most, guesses a skill when most of its neighbours are known, and stops when the rest is probably a "no". `src/quiz.js` draws it.
+- **Your own skills** are matched with the catalogue first (other names, typing mistakes). The rest goes to the closest free place beside its part of the body, guessed from a few key words. English and Spanish names both work, whatever the language of the page.
 - **The map** (`src/app.js`) draws branches and connections on a canvas and skills in SVG. `src/filters.js` holds the filters and `src/figures.js` the engravings.
 - **The old sheet** (`src/sheet.js`) draws the stains, folds, chart frame, Vitruvian circle and square, wind rose and mirror writing. `tools/paper.py` makes the grain of the paper.
+- **The languages** (`src/lang/`) hold every sentence of the page. `src/speak.js` chooses one and writes it into the catalogue.
+- **The order** comes from `layout.mjs`: it gives the places next to the body to common skills and the far ones to specialized ones, keeps connected skills together, and leaves room for the names in every language.
 - `src/icons.js` and `src/layout.js` are written by the tools, not by hand.
 - **A map built in:** a file in `profiles/` gets its own page in `dist/`. Git ignores both folders, so personal maps are never published.
 

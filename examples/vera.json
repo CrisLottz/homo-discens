@@ -1,0 +1,172 @@
+{
+  "name": "Vera",
+  "figure": "hombre",
+  "sheet": "papel",
+  "cover": true,
+  "skills": {
+    "alfareria": {
+      "level": 4
+    },
+    "escalada": {
+      "level": 4
+    },
+    "cocina": {
+      "level": 3
+    },
+    "fotografia": {
+      "level": 3
+    },
+    "dibujo": {
+      "level": 3
+    },
+    "senderismo": {
+      "level": 3
+    },
+    "huerto": {
+      "level": 3
+    },
+    "montana": {
+      "level": 3
+    },
+    "mia-esmaltes": {
+      "level": 3
+    },
+    "orientacion": {
+      "level": 2
+    },
+    "acampar": {
+      "level": 2
+    },
+    "supervivencia": {
+      "level": 2
+    },
+    "pintura": {
+      "level": 2
+    },
+    "italiano": {
+      "level": 2
+    },
+    "ingles": {
+      "level": 2
+    },
+    "amistad": {
+      "level": 2
+    },
+    "vender": {
+      "level": 2
+    },
+    "ensenar": {
+      "level": 2
+    },
+    "yoga": {
+      "level": 2
+    },
+    "meditacion": {
+      "level": 2
+    },
+    "conducir": {
+      "level": 2
+    },
+    "panaderia": {
+      "level": 2
+    },
+    "fermentacion": {
+      "level": 2
+    },
+    "cafe": {
+      "level": 2
+    },
+    "biologia": {
+      "level": 2
+    },
+    "botanica": {
+      "level": 2
+    },
+    "quimica": {
+      "level": 2
+    },
+    "viajar": {
+      "level": 2
+    },
+    "escritura": {
+      "level": 2
+    },
+    "diario": {
+      "level": 2
+    },
+    "costura": {
+      "level": 2
+    },
+    "calistenia": {
+      "level": 2
+    },
+    "arte": {
+      "level": 2
+    },
+    "voluntariado": {
+      "level": 2
+    },
+    "gente": {
+      "level": 2
+    },
+    "correr": {
+      "level": 2
+    },
+    "geografia": {
+      "level": 1
+    },
+    "astronomia": {
+      "level": 1
+    },
+    "guitarra": {
+      "level": 1,
+      "rusty": true
+    },
+    "canto": {
+      "level": 1
+    },
+    "nutricion": {
+      "level": 1
+    },
+    "finanzas": {
+      "level": 1
+    },
+    "emprender": {
+      "level": 1
+    },
+    "surf": {
+      "level": 1,
+      "unsure": true
+    },
+    "ciclismo": {
+      "level": 1
+    },
+    "portugues": {
+      "level": 1,
+      "rusty": true
+    },
+    "reparacion": {
+      "level": 1
+    },
+    "carpinteria": {
+      "level": 1
+    },
+    "consentimiento": {
+      "level": 1
+    },
+    "narrar": {
+      "level": 1
+    }
+  },
+  "own": [
+    {
+      "id": "mia-esmaltes",
+      "name": "Esmaltes",
+      "region": "oficios",
+      "links": [
+        "alfareria",
+        "quimica"
+      ]
+    }
+  ]
+}

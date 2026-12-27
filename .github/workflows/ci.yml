@@ -1,0 +1,46 @@
+# Checks on every PR and on main: the catalogue and the interview, the page builds and can't reach any
+# server, and (on this repo only) a scan for secrets and personal data.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # Actions are pinned to a commit; Dependabot (.github/dependabot.yml) opens a PR for new versions.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - name: Catalogue, free text and interview
+        run: node check.mjs
+      - name: Build
+        run: node build.mjs
+      - name: The page can't reach any server
+        run: node scripts/check-page.mjs
+
+  privacy:
+    if: github.repository == 'CrisLottz/homo-discens'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - name: No secrets or personal data in tracked files
+        run: node scripts/privacy-scan.mjs
+        env:
+          PRIVACY_TERMS: ${{ secrets.PRIVACY_TERMS }} # maintainer-only list; empty on forks

@@ -1,0 +1,13 @@
+{
+  "name": "homo-discens",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Homo Discens - Human Skill Tree: an interactive map of what a human can learn, growing out of a Renaissance engraving.",
+  "license": "MIT",
+  "repository": "github:CrisLottz/homo-discens",
+  "scripts": {
+    "build": "node build.mjs",
+    "check": "node check.mjs && node build.mjs && node scripts/check-page.mjs"
+  },
+  "engines": { "node": ">=20" }
+}

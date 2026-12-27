@@ -1,6 +1,7 @@
 // Packs everything into one HTML file that opens anywhere, with no server and no internet.
 //   node build.mjs            -> dist/homo-discens.html (empty map), and dist/homo-discens-<profile>.html for each file of
 //                                profiles/, a folder Git ignores
+//                             -> dist/obsidian/homo-discens/, the same empty map as an Obsidian plugin
 import { mkdirSync, readFileSync, readdirSync, writeFileSync, existsSync } from "node:fs";
 import { dirname, join, parse } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -46,6 +47,14 @@ function page(profile) {
 mkdirSync(join(root, "dist"), { recursive: true });
 const out = (name, html) => { writeFileSync(join(root, "dist", name), html); console.log(name, Math.round(html.length / 1024) + " KB"); };
 out("homo-discens.html", page());
+
+// The Obsidian plugin carries the page inside its code, because Obsidian installs only main.js, manifest.json and styles.css.
+const SLOT = 'const PAGE = "";', shell = text("obsidian", "main.js");
+if (!shell.includes(SLOT)) throw new Error(`obsidian/main.js has no ${SLOT}`);
+mkdirSync(join(root, "dist", "obsidian", "homo-discens"), { recursive: true });
+out("obsidian/homo-discens/main.js", shell.replace(SLOT, () => `const PAGE = ${JSON.stringify(page())};`));
+out("obsidian/homo-discens/styles.css", text("obsidian", "styles.css"));
+out("obsidian/homo-discens/manifest.json", text("manifest.json")); // Obsidian wants it in the root of the repository
 if (existsSync(join(root, "profiles")))
   for (const file of readdirSync(join(root, "profiles")).filter((n) => n.endsWith(".js")))
     out(`homo-discens-${parse(file).name}.html`, page(text("profiles", file)));

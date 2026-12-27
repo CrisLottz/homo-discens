@@ -1,6 +1,7 @@
-# Publishes a release when a version is tagged (vX.Y.Z): the map as one HTML file that works offline,
-# with its SHA-256. The notes are the version's section of CHANGELOG.md. Nothing is published if the
-# tag and package.json disagree, the changelog has no section for the version or a check fails.
+# Publishes a release when a version is tagged: the map as one HTML file that works offline and the
+# Obsidian plugin, with their SHA-256. The tag is the bare version (0.3.0), because Obsidian downloads
+# main.js, manifest.json and styles.css from the release named like the manifest's version. The notes are
+# the version's section of CHANGELOG.md. Nothing is published if the tag, package.json and manifest.json disagree, the changelog has no section for the version or a check fails.
 #
 # Two jobs: `build` never holds a token that can write, and `publish` builds nothing. A pull request
 # that changes this workflow or the notes script runs `build` alone and keeps the files as a run artifact.
@@ -8,7 +9,7 @@ name: Release
 
 on:
   push:
-    tags: ["v*.*.*"]
+    tags: ["[0-9]+.[0-9]+.[0-9]+"]
   pull_request:
     paths:
       - .github/workflows/release.yml
@@ -34,16 +35,18 @@ jobs:
       - run: node check.mjs
       - run: node build.mjs
       - run: node scripts/check-page.mjs
+      - run: node scripts/check-plugin.mjs
       - name: Check the version and write the notes
         run: |
           # A tag is the version; a pull request checks the one in package.json.
-          if [ "$GITHUB_REF_TYPE" = tag ]; then version="${GITHUB_REF_NAME#v}"; else version=$(node -p "require('./package.json').version"); fi
+          if [ "$GITHUB_REF_TYPE" = tag ]; then version="$GITHUB_REF_NAME"; else version=$(node -p "require('./package.json').version"); fi
           node scripts/release-notes.mjs "$version" release
-      - name: File and SHA-256
+      - name: Files and SHA-256
         run: |
-          cp dist/homo-discens.html release/
+          cp dist/homo-discens.html dist/obsidian/homo-discens/* release/
+          (cd dist/obsidian && zip -r ../../release/homo-discens-obsidian.zip homo-discens)
           cd release
-          sha256sum homo-discens.html > SHA256SUMS.txt
+          sha256sum homo-discens.html homo-discens-obsidian.zip main.js manifest.json styles.css > SHA256SUMS.txt
           cat SHA256SUMS.txt
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -73,9 +76,9 @@ jobs:
         run: |
           {
             cat notes.md
-            printf '\n## Use it\n\nOpen it at https://crislottz.github.io/homo-discens/, or download `homo-discens.html` below and open it with any browser: it works with no internet.\n\nSHA-256:\n\n```\n'
+            printf '\n## Use it\n\nOpen it at https://crislottz.github.io/homo-discens/, or download `homo-discens.html` below and open it with any browser: it works with no internet.\n\nFor Obsidian, unpack `homo-discens-obsidian.zip` into the `.obsidian/plugins/` folder of your vault and turn on Homo Discens in Settings → Community plugins. `main.js`, `manifest.json` and `styles.css` are the same files, loose.\n\nSHA-256:\n\n```\n'
             cat SHA256SUMS.txt
             echo '```'
           } > body.md
-          gh release create "$TAG" homo-discens.html SHA256SUMS.txt --verify-tag \
+          gh release create "$TAG" homo-discens.html homo-discens-obsidian.zip main.js manifest.json styles.css SHA256SUMS.txt --verify-tag \
             --title "$(cat title.txt)" --notes-file body.md --repo "$REPO"

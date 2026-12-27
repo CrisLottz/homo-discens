@@ -16,6 +16,7 @@
   <a href="LICENSE"><img alt="Licencia: MIT" src="https://img.shields.io/github/license/CrisLottz/homo-discens?label=licencia&style=flat-square&color=8C1D33"></a>
   <img alt="Se abre en un navegador" src="https://img.shields.io/badge/se%20abre%20en-un%20navegador-8C1D33?style=flat-square">
   <img alt="Funciona sin conexión" src="https://img.shields.io/badge/funciona-sin%20conexi%C3%B3n-8C1D33?style=flat-square">
+  <img alt="Obsidian 1.7.2 o posterior" src="https://img.shields.io/badge/Obsidian-1.7.2%2B-8C1D33?style=flat-square">
 </p>
 
 <p align="center">
@@ -29,6 +30,7 @@
   <a href="https://crislottz.github.io/homo-discens/?lang=es"><b>Abrir el mapa</b></a> ·
   <a href="https://github.com/CrisLottz/homo-discens/releases/latest/download/homo-discens.html"><b>Descargarlo</b></a> ·
   <a href="#cómo-se-usa">Cómo se usa</a> ·
+  <a href="#en-obsidian">En Obsidian</a> ·
   <a href="#tus-datos">Tus datos</a> ·
   <a href="#participa">Participa</a> ·
   <a href="CHANGELOG.md">Changelog (en inglés)</a>
@@ -50,6 +52,7 @@ Un árbol de habilidades como los de los juegos de rol, pero de la vida real: 15
 
 - **En línea:** abre [crislottz.github.io/homo-discens](https://crislottz.github.io/homo-discens/?lang=es) en una computadora o un teléfono. No hay cuenta ni nada que instalar. Se abre en español o en inglés, según lo que pida tu navegador, y en *Opciones* se cambia.
 - **En tu computadora:** descarga [`homo-discens.html`](https://github.com/CrisLottz/homo-discens/releases/latest/download/homo-discens.html) y ábrelo con tu navegador. Es un solo archivo y funciona sin internet.
+- **En Obsidian:** como plugin, con tu mapa guardado en tu vault. [Cómo se instala](#en-obsidian).
 
 Después:
 
@@ -66,6 +69,20 @@ Después:
 
 Para ver un mapa lleno sin llenar el tuyo, descarga [`examples/bruno.es.json`](examples/bruno.es.json) y ábrelo con *Opciones → Abrir datos*. Eso reemplaza el mapa en pantalla, así que guarda antes el tuyo con *Guardar datos*.
 
+### En Obsidian
+
+El mapa también viene como plugin de [Obsidian](https://obsidian.md). Se abre en su propia pestaña, aparte de tus notas, y tus respuestas se guardan en un archivo de tu vault, así que se sincronizan y se respaldan con todo lo demás.
+
+![El mapa de Bruno abierto en una pestaña de Obsidian, con las habilidades de una mano saliendo de ella](docs/media/es/obsidian.jpg)
+
+1. Descarga [`homo-discens-obsidian.zip`](https://github.com/CrisLottz/homo-discens/releases/latest/download/homo-discens-obsidian.zip) y descomprímelo en la carpeta `.obsidian/plugins/` de tu vault.
+2. En Obsidian, abre los ajustes, entra en *Plugins de la comunidad*, recarga la lista y activa **Homo Discens**.
+3. Haz clic en la personita de la barra izquierda, o usa el comando *Abrir tu mapa*.
+
+- **Tu mapa es `homo-discens.json`,** en la raíz del vault. En los ajustes del plugin se cambian su nombre y su carpeta. Para traer el mapa que hiciste en el navegador, usa *Guardar datos* allá y *Abrir datos* aquí.
+- **No tiene acceso a tus notas ni a internet.** La página corre aislada y el plugin solo lee y escribe ese archivo; las imágenes y archivos que guardes van a tus descargas. [Una comprobación](scripts/check-plugin.mjs) detiene la publicación si el plugin pudiera conectarse a un servidor.
+- **Para actualizarlo,** descarga la versión nueva. Todavía no está en el directorio de plugins de Obsidian y es solo para computadora: no se ha probado en un teléfono.
+
 ### Hombre o mujer
 
 En *Opciones* también se cambia la figura y se puede oscurecer su zona íntima. La figura cambia además un poco el mapa:
@@ -77,10 +94,10 @@ Lo que marcas en una figura se conserva si cambias a la otra.
 
 ## Tus datos
 
-Lo que respondes se queda en tu navegador. No hay servidor, cuenta, estadísticas de uso ni IA, y la política de seguridad de la propia página hace que el navegador rechace cualquier conexión; [una comprobación](scripts/check-page.mjs) detiene la publicación si eso cambia.
+Lo que respondes se queda en tu navegador, o en tu vault si usas el plugin de Obsidian. No hay servidor, cuenta, estadísticas de uso ni IA, y la política de seguridad de la propia página hace que el navegador rechace cualquier conexión; [una comprobación](scripts/check-page.mjs) detiene la publicación si eso cambia.
 
 - **Borrar los datos del navegador borra el mapa.** *Guardar datos* lo guarda en un archivo y *Abrir datos* lo recupera, también en otro dispositivo.
-- El mapa en línea y el descargado no comparten datos. Pásalo de uno a otro con esos dos botones.
+- El mapa en línea, el descargado y el de Obsidian no comparten datos. Pásalo de uno a otro con esos dos botones.
 - Las preguntas sobre intimidad van al final y se pueden saltar, y esa parte no sale en la imagen guardada a menos que lo actives.
 
 ## Participa
@@ -112,6 +129,7 @@ npm run check     # el catálogo, la entrevista jugada por personas inventadas y
 - **El orden** sale de `layout.mjs`: da los sitios junto al cuerpo a las habilidades comunes y los lejanos a las especializadas, mantiene juntas las que se conectan y deja espacio para los nombres en todos los idiomas.
 - `src/icons.js` y `src/layout.js` los escriben las herramientas, no se tocan a mano.
 - **Un mapa incorporado:** un archivo en `profiles/` tiene su propia página en `dist/`. Git ignora las dos carpetas, así que los mapas personales nunca se publican.
+- **El plugin de Obsidian** (`obsidian/`) pone la página terminada en un marco aislado y ocupa el lugar del almacenamiento del navegador, así que la página es la misma del sitio web. `build.mjs` lo escribe en `dist/obsidian/homo-discens/`.
 
 ## Créditos
 

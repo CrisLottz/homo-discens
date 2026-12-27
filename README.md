@@ -16,6 +16,7 @@
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/github/license/CrisLottz/homo-discens?style=flat-square&color=8C1D33"></a>
   <img alt="Opens in a browser" src="https://img.shields.io/badge/opens%20in-a%20browser-8C1D33?style=flat-square">
   <img alt="Works offline" src="https://img.shields.io/badge/works-offline-8C1D33?style=flat-square">
+  <img alt="Obsidian 1.7.2 or later" src="https://img.shields.io/badge/Obsidian-1.7.2%2B-8C1D33?style=flat-square">
 </p>
 
 <p align="center">
@@ -29,6 +30,7 @@
   <a href="https://crislottz.github.io/homo-discens/"><b>Open the map</b></a> ·
   <a href="https://github.com/CrisLottz/homo-discens/releases/latest/download/homo-discens.html"><b>Download it</b></a> ·
   <a href="#use-it">Use it</a> ·
+  <a href="#in-obsidian">In Obsidian</a> ·
   <a href="#your-data">Your data</a> ·
   <a href="#take-part">Take part</a> ·
   <a href="CHANGELOG.md">Changelog</a>
@@ -50,6 +52,7 @@ A skill tree like the ones in role-playing games, for real life: 158 skills in 1
 
 - **Online:** open [crislottz.github.io/homo-discens](https://crislottz.github.io/homo-discens/), on a computer or a phone. There is no account and nothing to install. It opens in English or Spanish, whichever your browser asks for, and *Options* changes it.
 - **On your own computer:** download [`homo-discens.html`](https://github.com/CrisLottz/homo-discens/releases/latest/download/homo-discens.html) and open it with your browser. It is one file and works with no internet.
+- **In Obsidian:** as a plugin, with your map saved in your vault. [How to install it](#in-obsidian).
 
 Then:
 
@@ -66,6 +69,20 @@ Then:
 
 To see a full map without filling in yours, download [`examples/bruno.json`](examples/bruno.json) and open it with *Options → Open data*. That replaces the map on screen, so save yours first with *Save data*.
 
+### In Obsidian
+
+The map also comes as a plugin for [Obsidian](https://obsidian.md). It opens in its own tab, apart from your notes, and your answers are saved in a file of your vault, so they sync and back up with everything else.
+
+![Bruno's map open in a tab of Obsidian, with the skills of one hand growing out of it](docs/media/obsidian.jpg)
+
+1. Download [`homo-discens-obsidian.zip`](https://github.com/CrisLottz/homo-discens/releases/latest/download/homo-discens-obsidian.zip) and unpack it into the `.obsidian/plugins/` folder of your vault.
+2. In Obsidian, open *Settings → Community plugins*, reload the list and turn on **Homo Discens**.
+3. Click the small person in the left bar, or run the command *Open your map*.
+
+- **Your map is `homo-discens.json`,** in the root of the vault. The plugin's settings change its name and folder. To bring the map you made in your browser, use *Save data* there and *Open data* here.
+- **It has no access to your notes or the internet.** The page runs isolated and the plugin reads and writes only that file; pictures and files you save go to your downloads. [A check](scripts/check-plugin.mjs) fails the build if the plugin could connect to a server.
+- **To update,** download the new version. It is not in Obsidian's plugin directory yet, and it is for computers only: it has not been tested on a phone.
+
 ### Man or woman
 
 *Options* also changes the figure, and can darken its private parts. The figure changes a little of the map too:
@@ -77,10 +94,10 @@ What you mark on one figure is kept if you switch to the other.
 
 ## Your data
 
-What you answer stays in your browser. There is no server, account, analytics or AI, and the page's own security policy makes the browser refuse any connection; [a check](scripts/check-page.mjs) fails the build if that ever changes.
+What you answer stays in your browser, or in your vault if you use the Obsidian plugin. There is no server, account, analytics or AI, and the page's own security policy makes the browser refuse any connection; [a check](scripts/check-page.mjs) fails the build if that ever changes.
 
 - **Clearing your browser's data erases the map.** *Save data* saves it as a file, and *Open data* brings it back, also on another device.
-- The online map and the downloaded one don't share data. Take it from one to the other with those two buttons.
+- The online map, the downloaded one and the one in Obsidian don't share data. Take it from one to another with those two buttons.
 - The questions about intimacy come last and can be skipped, and that part stays out of the saved image unless you turn it on.
 
 ## Take part
@@ -90,7 +107,7 @@ What you answer stays in your browser. There is no server, account, analytics or
 
 ```bash
 node build.mjs    # dist/homo-discens.html
-npm run check     # the catalogue, the interview played by invented people, and the built page
+npm run check     # the catalogue, the interview played by invented people, the built page and the plugin
 ```
 
 **To add a skill:**
@@ -112,6 +129,7 @@ npm run check     # the catalogue, the interview played by invented people, and 
 - **The order** comes from `layout.mjs`: it gives the places next to the body to common skills and the far ones to specialized ones, keeps connected skills together, and leaves room for the names in every language.
 - `src/icons.js` and `src/layout.js` are written by the tools, not by hand.
 - **A map built in:** a file in `profiles/` gets its own page in `dist/`. Git ignores both folders, so personal maps are never published.
+- **The Obsidian plugin** (`obsidian/`) puts the finished page in a sandboxed frame and stands in for the browser's storage, so the page is the same one as the website. `build.mjs` writes it to `dist/obsidian/homo-discens/`.
 
 ## Credits
 

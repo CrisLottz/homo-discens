@@ -17,6 +17,7 @@
   <img alt="Opens in a browser" src="https://img.shields.io/badge/opens%20in-a%20browser-8C1D33?style=flat-square">
   <img alt="Works offline" src="https://img.shields.io/badge/works-offline-8C1D33?style=flat-square">
   <img alt="Obsidian 1.7.2 or later" src="https://img.shields.io/badge/Obsidian-1.7.2%2B-8C1D33?style=flat-square">
+  <a href="https://community.obsidian.md/plugins/human-skill-tree"><img alt="Obsidian community: listed" src="https://img.shields.io/badge/Obsidian%20community-listed-8C1D33?style=flat-square"></a>
 </p>
 
 <p align="center">
@@ -75,13 +76,14 @@ The map also comes as a plugin for [Obsidian](https://obsidian.md). It opens in 
 
 ![Bruno's map open in a tab of Obsidian, with the skills of one hand growing out of it](docs/media/obsidian.jpg)
 
-1. Download [`homo-discens-obsidian.zip`](https://github.com/CrisLottz/homo-discens/releases/latest/download/homo-discens-obsidian.zip) and unpack it into the `.obsidian/plugins/` folder of your vault.
-2. In Obsidian, open *Settings → Community plugins*, reload the list and turn on **Human Skill Tree**, the name of the plugin there.
+1. Open [its page in Obsidian's community directory](https://community.obsidian.md/plugins/human-skill-tree) and press **Add to Obsidian**, or search for *Human Skill Tree*, its name there, in *Settings → Community plugins → Browse*.
+2. Install it and enable it.
 3. Click the small person in the left bar, or run the command *Open your map*.
 
 - **Your map is `homo-discens.json`,** in the root of the vault. The plugin's settings change its name and folder. To bring the map you made in your browser, use *Save data* there and *Open data* here.
 - **It has no access to your notes or the internet.** The page runs isolated and the plugin reads and writes only that file; pictures and files you save go to your downloads. [A check](scripts/check-plugin.mjs) fails the build if the plugin could connect to a server.
-- **To update,** download the new version. It is not in Obsidian's plugin directory yet, and it is for computers only: it has not been tested on a phone.
+- **Obsidian tells you when there is a new version.** To install it by hand, unpack [`homo-discens-obsidian.zip`](https://github.com/CrisLottz/homo-discens/releases/latest/download/homo-discens-obsidian.zip) into the `.obsidian/plugins/` folder of your vault.
+- **For computers only:** it has not been tested on a phone.
 
 ### Man or woman
 

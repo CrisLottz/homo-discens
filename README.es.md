@@ -17,6 +17,7 @@
   <img alt="Se abre en un navegador" src="https://img.shields.io/badge/se%20abre%20en-un%20navegador-8C1D33?style=flat-square">
   <img alt="Funciona sin conexión" src="https://img.shields.io/badge/funciona-sin%20conexi%C3%B3n-8C1D33?style=flat-square">
   <img alt="Obsidian 1.7.2 o posterior" src="https://img.shields.io/badge/Obsidian-1.7.2%2B-8C1D33?style=flat-square">
+  <a href="https://community.obsidian.md/plugins/human-skill-tree"><img alt="Comunidad de Obsidian: publicado" src="https://img.shields.io/badge/comunidad%20de%20Obsidian-publicado-8C1D33?style=flat-square"></a>
 </p>
 
 <p align="center">
@@ -75,13 +76,14 @@ El mapa también viene como plugin de [Obsidian](https://obsidian.md). Se abre e
 
 ![El mapa de Bruno abierto en una pestaña de Obsidian, con las habilidades de una mano saliendo de ella](docs/media/es/obsidian.jpg)
 
-1. Descarga [`homo-discens-obsidian.zip`](https://github.com/CrisLottz/homo-discens/releases/latest/download/homo-discens-obsidian.zip) y descomprímelo en la carpeta `.obsidian/plugins/` de tu vault.
-2. En Obsidian, abre los ajustes, entra en *Plugins de la comunidad*, recarga la lista y activa **Human Skill Tree**, que es como se llama ahí el plugin.
+1. Abre [su página en el directorio de la comunidad de Obsidian](https://community.obsidian.md/plugins/human-skill-tree) y pulsa **Add to Obsidian**, o busca *Human Skill Tree*, que es como se llama ahí, en los ajustes, dentro de *Plugins de la comunidad*.
+2. Instálalo y actívalo.
 3. Haz clic en la personita de la barra izquierda, o usa el comando *Abrir tu mapa*.
 
 - **Tu mapa es `homo-discens.json`,** en la raíz del vault. En los ajustes del plugin se cambian su nombre y su carpeta. Para traer el mapa que hiciste en el navegador, usa *Guardar datos* allá y *Abrir datos* aquí.
 - **No tiene acceso a tus notas ni a internet.** La página corre aislada y el plugin solo lee y escribe ese archivo; las imágenes y archivos que guardes van a tus descargas. [Una comprobación](scripts/check-plugin.mjs) detiene la publicación si el plugin pudiera conectarse a un servidor.
-- **Para actualizarlo,** descarga la versión nueva. Todavía no está en el directorio de plugins de Obsidian y es solo para computadora: no se ha probado en un teléfono.
+- **Obsidian te avisa cuando hay una versión nueva.** Para instalarlo a mano, descomprime [`homo-discens-obsidian.zip`](https://github.com/CrisLottz/homo-discens/releases/latest/download/homo-discens-obsidian.zip) en la carpeta `.obsidian/plugins/` de tu vault.
+- **Es solo para computadora:** no se ha probado en un teléfono.
 
 ### Hombre o mujer
 

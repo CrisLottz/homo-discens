@@ -7,6 +7,10 @@ What changed in Homo Discens, one entry per version, newest first. The commits a
 
 ## Unreleased
 
+## 0.3.3 · Human Skill Tree in Obsidian
+
+- In Obsidian's list the plugin is called Human Skill Tree, because its directory doesn't accept the full name. The project, the website and the map are still Homo Discens (#18, #19).
+
 ## 0.3.2 · A new id in Obsidian
 
 - The plugin's id and folder are now `human-skill-tree`, because Obsidian's directory doesn't accept `homo-discens`. If you installed 0.3.0 or 0.3.1 by hand, delete the old folder and turn on the new one: your map stays in `homo-discens.json` (#16, #17).

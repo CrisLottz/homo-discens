@@ -43,8 +43,8 @@ jobs:
           node scripts/release-notes.mjs "$version" release
       - name: Files and SHA-256
         run: |
-          cp dist/homo-discens.html dist/obsidian/homo-discens/* release/
-          (cd dist/obsidian && zip -r ../../release/homo-discens-obsidian.zip homo-discens)
+          cp dist/homo-discens.html dist/obsidian/human-skill-tree/* release/
+          (cd dist/obsidian && zip -r ../../release/homo-discens-obsidian.zip human-skill-tree)
           cd release
           sha256sum homo-discens.html homo-discens-obsidian.zip main.js manifest.json styles.css > SHA256SUMS.txt
           cat SHA256SUMS.txt

@@ -76,7 +76,7 @@ El mapa también viene como plugin de [Obsidian](https://obsidian.md). Se abre e
 ![El mapa de Bruno abierto en una pestaña de Obsidian, con las habilidades de una mano saliendo de ella](docs/media/es/obsidian.jpg)
 
 1. Descarga [`homo-discens-obsidian.zip`](https://github.com/CrisLottz/homo-discens/releases/latest/download/homo-discens-obsidian.zip) y descomprímelo en la carpeta `.obsidian/plugins/` de tu vault.
-2. En Obsidian, abre los ajustes, entra en *Plugins de la comunidad*, recarga la lista y activa **Homo Discens**.
+2. En Obsidian, abre los ajustes, entra en *Plugins de la comunidad*, recarga la lista y activa **Human Skill Tree**, que es como se llama ahí el plugin.
 3. Haz clic en la personita de la barra izquierda, o usa el comando *Abrir tu mapa*.
 
 - **Tu mapa es `homo-discens.json`,** en la raíz del vault. En los ajustes del plugin se cambian su nombre y su carpeta. Para traer el mapa que hiciste en el navegador, usa *Guardar datos* allá y *Abrir datos* aquí.

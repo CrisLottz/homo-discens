@@ -1,6 +1,6 @@
 // Homo Discens in Obsidian: the same page, in its own tab, with the map saved in a file of the vault.
 //
-// "node build.mjs" writes the finished plugin to dist/obsidian/homo-discens/, with the page inside PAGE: it needs no
+// "node build.mjs" writes the finished plugin to dist/obsidian/human-skill-tree/, with the page inside PAGE: it needs no
 // internet and never asks for any.
 //
 // The page runs in a sandboxed frame, so it can't reach the notes, Obsidian or the browser's storage, and POLICY keeps it

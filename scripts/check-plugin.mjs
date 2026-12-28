@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 import vm from "node:vm";
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
-const built = read("dist/obsidian/homo-discens/main.js"), manifest = JSON.parse(read("dist/obsidian/homo-discens/manifest.json")), wrong = [];
+const built = read("dist/obsidian/human-skill-tree/main.js"), manifest = JSON.parse(read("dist/obsidian/human-skill-tree/manifest.json")), wrong = [];
 
 // The plugin runs with an empty stand-in for Obsidian: enough to see that it loads and which page it carries.
 class Empty {}

@@ -130,7 +130,7 @@ npm ci --prefix lint && npm run lint    # Obsidian's rules for plugins; only thi
 - **The order** comes from `layout.mjs`: it gives the places next to the body to common skills and the far ones to specialized ones, keeps connected skills together, and leaves room for the names in every language.
 - `src/icons.js` and `src/layout.js` are written by the tools, not by hand.
 - **A map built in:** a file in `profiles/` gets its own page in `dist/`. Git ignores both folders, so personal maps are never published.
-- **The Obsidian plugin** (`obsidian/`) puts the finished page in a sandboxed frame and stands in for the browser's storage, so the page is the same one as the website. `build.mjs` writes it to `dist/obsidian/homo-discens/`.
+- **The Obsidian plugin** (`obsidian/`) puts the finished page in a sandboxed frame and stands in for the browser's storage, so the page is the same one as the website. `build.mjs` writes it to `dist/obsidian/human-skill-tree/`.
 
 ## Credits
 

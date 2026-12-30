@@ -76,11 +76,11 @@ for (const [id, branch] of Object.entries(BRANCHES)) {
   for (const rule of branch.summit ?? []) for (const [, x] of rule.matchAll(/([\w-]+):\d/g)) expect(ids.has(x) || leaves.has(x), `${id}: unknown skill ${x} in "${rule}"`);
 }
 
-// ---- the ascensions: who reaches each one and who doesn't. `5*` is Master, `5-` is rusty and `*skill` grows on the body
+// ---- the ascensions: who reaches each one and who doesn't. `5*` is Master, `5-` is rusty and `*skill` grows on the body or in another branch
 function ascend(field, people) {
   const idOf = Object.fromEntries(LEAVES.filter((s) => s.field === field).map((s) => [s.key, s.id]));
   for (const [who, reaches, text] of people) {
-    const map = Object.fromEntries([...text.matchAll(/(\*?)([a-z]+) (\d)(\*?)(-?)/g)].map(([, plate, key, n, feat, old]) => { expect(plate ? ids.has(key) : idOf[key], `${field}, ${who}: unknown skill ${key}`); return [plate ? key : idOf[key], { level: Number(n), ...(feat && { feats: [1] }), rusty: !!old }]; }));
+    const map = Object.fromEntries([...text.matchAll(/(\*?)([a-z-]+) (\d)(\*?)(-?)/g)].map(([, plate, key, n, feat, old]) => { expect(plate ? ids.has(key) || leaves.has(key) : idOf[key], `${field}, ${who}: unknown skill ${key}`); return [plate ? key : idOf[key], { level: Number(n), ...(feat && { feats: [1] }), rusty: !!old }]; }));
     const steps = climb(field, (id) => map[id]), lit = steps.every((s) => s.ok);
     expect(lit === reaches, `ascension of ${field}, ${who}: ${lit ? "reached" : "missing " + steps.map((s, i) => (s.ok ? "" : BRANCHES[field].en.summit[i][0])).filter(Boolean).join(", ")}`);
   }
@@ -140,6 +140,24 @@ ascend("demas", [
   ["a good friend and neighbor", false, "conversacion 4 empatia 3 confianza 4 amistades 5 vecinos 4 fiesta 3 *escuchar 4"],
   ["nobody", false, ""],
 ]);
+const care = "signos 5 emergencia 5 anatomia 5 fisiologia 4 diagnostico 5 bioetica 4 *escuchar 4 *gen-noticias 3 *ensenar 3";
+ascend("salud", [
+  ["a surgeon of hearts who also teaches", true, `${care} cardiologia 5* pediatria 5 dolor 3 sepsis 3 cardiaca 5* anestesia 4`],
+  ["a nurse who changed how her hospital looks after the old", true, `${care} geriatria 5* demencias 5 podologia 3 sepsis 3 enfermeria 5* heridas 5`],
+  ["a dentist who treats a whole valley", true, `${care} odontologia 5* oncologia 5 diabetes 3 pediatria 3 publica 5* higiene 5`],
+  ["a midwife who opened a school", true, `${care} parteria 5* sepsis 5 hipertension 3 dolor 3 promotor 5* rural 5`],
+  ["a village doctor who learned from the healers", true, `${care} tropical 5* pediatria 5 diabetes 3 dolor 3 rural 5* tradicional 4`],
+  ["the same surgeon after years without operating", false, `${care} cardiologia 5* pediatria 5 dolor 3 sepsis 3 cardiaca 5*-`],
+  ["a great surgeon who can't give bad news", false, `${care.replace("*gen-noticias 3", "*gen-noticias 1")} cardiologia 5* pediatria 5 dolor 3 sepsis 3 cardiaca 5*`],
+  ["a brilliant specialist of a single organ", false, `${care} cardiologia 5* hipertension 5 neumologia 5 cardiaca 5*`],
+  ["one whose two best parts are neighbours", false, `${care} cardiologia 5* hipertension 5 pediatria 4 dolor 3 sepsis 3 cardiaca 5*`],
+  ["a great paramedic who never studied the sciences", false, `${care.replace("anatomia 5 fisiologia 4", "anatomia 3 fisiologia 2")} traumatologia 5* cardiologia 5 pediatria 3 sepsis 3 ambulancia 5*`],
+  ["a researcher who never took a pulse", false, "anatomia 5 fisiologia 5 farmacologia 5* descubrimiento 5* oncologia 5* infectologia 5"],
+  ["a feat without the five tests", false, `${care} geriatria 4* demencias 5 podologia 3 sepsis 3 enfermeria 5*`],
+  ["someone who sells miracles", false, "herbolaria 5 divulgacion 4 signos 1 *escuchar 4 *ensenar 4"],
+  ["a mother who knows what to do at night", false, "signos 3 emergencia 3 botiquin 4 pediatria 2 paciente 5 *escuchar 4"],
+  ["nobody", false, ""],
+]);
 // ---- the map: common skills next to the body, specialized ones farther out, and no branch from special to common
 for (const r of REGIONS) {
   const own = men.skills.filter((s) => s.region === r.id).map((s) => ({ s, far: Math.hypot(PLACE[s.id][0] - HUBS[r.id][0], PLACE[s.id][1] - HUBS[r.id][1]) }));
@@ -151,10 +169,10 @@ for (const r of REGIONS) {
 for (const [code, cases] of Object.entries({
   en: [["I play the ukulele, I speak Russian", "+Ukulele@oidos +Russian@boca"], ["drive, Sewing and cooking", "conducir costura cocina"], ["guitr, photograpy", "guitarra fotografia"], ["knitting\nI can dance bachata", "+Knitting@destreza +Dance bachata@piernas"], ["GUITAR; guitar", "guitarra"],
     ["play the guitar", "guitarra"], ["I like origami", "+Origami@destreza"], ["  ,, .", ""], ["japanese cooking", "+Japanese cooking@estomago"], ["play chess", "ajedrez"], ["I'm good at math", "matematicas"], ["cocinar", "cocina"], ["biking, hiking", "ciclismo senderismo"], ["salt and pepper", "+Salt and pepper@cerebro"],
-    ["criminal law, divorce lawyer, notary", "ley-penal ley-familia ley-notaria"], ["contracts", "derecho"], ["law; privacy", "ley-derecho ley-datos"], ["python, sql", "programacion datos"], ["pentesting, kubernetes", "com-intrusion com-contenedores"], ["excel; cobol", "com-hojas com-central"], ["help desk, make games", "com-soporte com-juegos"], ["computers", "digital"], ["first aid, blender", "auxilios modelado"], ["welding, graphic design", "soldadura diseno"], ["phone repair", "com-tecnico"], ["paralegal, court reporter", "ley-asistencia ley-estenografia"]],
+    ["criminal law, divorce lawyer, notary", "ley-penal ley-familia ley-notaria"], ["contracts", "derecho"], ["law; privacy", "ley-derecho ley-datos"], ["python, sql", "programacion datos"], ["pentesting, kubernetes", "com-intrusion com-contenedores"], ["excel; cobol", "com-hojas com-central"], ["help desk, make games", "com-soporte com-juegos"], ["computers", "digital"], ["nurse, dentist; acupuncture", "sal-enfermeria sal-odontologia sal-china"], ["blood pressure, midwife", "sal-signos sal-parteria"], ["first aid, blender", "auxilios modelado"], ["welding, graphic design", "soldadura diseno"], ["phone repair", "com-tecnico"], ["paralegal, court reporter", "ley-asistencia ley-estenografia"]],
   es: [["toco ukelele, hablo ruso", "+Ukelele@oidos +Ruso@boca"], ["manejar, Coser y cocinar", "conducir costura cocina"], ["ajedres", "ajedrez"], ["corte y confección", "+Corte y confección@cerebro"],
     ["Sé tejer\nsé bailar bachata", "+Tejer@destreza salsa"], ["GUITARRA; guitarra", "guitarra"], ["toco la guitarra", "guitarra"], ["me gusta el origami", "+Origami@destreza"], ["  ,, .", ""], ["cocina japonesa", "+Cocina japonesa@estomago"], ["jugar ajedrez", "ajedrez"], ["cooking", "cocina"],
-    ["derecho penal, abogada de familia", "ley-penal ley-familia"], ["contratos", "derecho"], ["derecho; notario", "ley-derecho ley-notaria"], ["criminal law", "ley-penal"], ["juez, fiscal", "ley-judicatura ley-fiscalia"], ["programar, bases de datos", "programacion datos"], ["hacking etico", "com-intrusion"], ["soporte tecnico; excel", "com-soporte com-hojas"], ["hacer videojuegos", "com-juegos"], ["usar la computadora", "digital"], ["inteligencia artificial, redes", "ia redes"], ["rcp; soldar", "auxilios soldadura"], ["producir musica, vinos", "produccion cata"]],
+    ["derecho penal, abogada de familia", "ley-penal ley-familia"], ["contratos", "derecho"], ["derecho; notario", "ley-derecho ley-notaria"], ["criminal law", "ley-penal"], ["juez, fiscal", "ley-judicatura ley-fiscalia"], ["programar, bases de datos", "programacion datos"], ["hacking etico", "com-intrusion"], ["soporte tecnico; excel", "com-soporte com-hojas"], ["hacer videojuegos", "com-juegos"], ["enfermera, dentista; acupuntura", "sal-enfermeria sal-odontologia sal-china"], ["tomar la presion, partera", "sal-signos sal-parteria"], ["leer radiografias", "sal-radiologia"], ["usar la computadora", "digital"], ["inteligencia artificial, redes", "ia redes"], ["rcp; soldar", "auxilios soldadura"], ["producir musica, vinos", "produccion cata"]],
 })) {
   d.speak(code, "hombre");
   const pool = [...d.SKILLS, ...LEAVES]; for (const [text, want] of cases) { const got = readSkills(text, pool).map((x) => (x.known ? x.known : `+${x.name}@${x.region}`)).join(" "); expect(got === want, `${code}, text "${text}": ${got} instead of ${want}`); }

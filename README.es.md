@@ -50,7 +50,7 @@
 
 Un árbol de habilidades como los de los juegos de rol, pero de la vida real: 142 habilidades en 14 partes del cuerpo y 263 conexiones entre ellas, cada una con su motivo. Los idiomas salen de la boca, la alfarería de la palma de la mano y el ajedrez del cerebro.
 
-Más allá de la hoja, treinta ramas del saber salen del cuerpo y viajan del papel viejo a un cielo pintado, donde cada una termina en una ascensión. Tres ya están escritas: [Derecho](#las-treinta-ramas), con 104 habilidades, [Computación](#computación), con 139, y [Don de gentes](#don-de-gentes), con 120. Otras ocho ya empezaron, con oficios como la medicina, la interpretación o el modelado 3D.
+Más allá de la hoja, treinta ramas del saber salen del cuerpo y viajan del papel viejo a un cielo pintado, donde cada una termina en una ascensión. Cuatro ya están escritas: [Derecho](#las-treinta-ramas), con 104 habilidades, [Computación](#computación), con 139, [Don de gentes](#don-de-gentes), con 120, y [Salud](#salud), con 144. Otras siete ya empezaron, con oficios como la interpretación, la soldadura o el modelado 3D.
 
 ## Cómo se usa
 
@@ -91,7 +91,7 @@ Van desde Derecho, Salud o Computación hasta Danza, Cocina o Campo. Cada una em
 
 ![El plano abierto: la hoja con el cuerpo en el centro, treinta ramas que salen de ella y un cielo azul con estrellas doradas, un sol y una luna alrededor](docs/media/es/plane.jpg)
 
-**Derecho es la primera:** 104 habilidades en 12 ramas más pequeñas, de la teoría del derecho al trabajo del alguacil, para que quien se dedique a las leyes en cualquier país encuentre su lugar: códigos, precedentes, derecho islámico, judío, canónico, hindú y consuetudinario; jueces, fiscales y defensores públicos, pero también asistentes legales, estenógrafos, intérpretes, notarios y mediadores. Las 27 que faltan muestran sus lugares en blanco y su ascensión, y ocho de ellas ya tienen los oficios que antes estaban en la hoja, cada uno con sus pruebas y sus dos hazañas.
+**Derecho es la primera:** 104 habilidades en 12 ramas más pequeñas, de la teoría del derecho al trabajo del alguacil, para que quien se dedique a las leyes en cualquier país encuentre su lugar: códigos, precedentes, derecho islámico, judío, canónico, hindú y consuetudinario; jueces, fiscales y defensores públicos, pero también asistentes legales, estenógrafos, intérpretes, notarios y mediadores. Las 26 que faltan muestran sus lugares en blanco y su ascensión, y ocho de ellas ya tienen los oficios que antes estaban en la hoja, cada uno con sus pruebas y sus dos hazañas.
 
 ![La rama de Derecho con los nombres de sus habilidades, del papel a la derecha al cielo a la izquierda, donde brilla la Justicia](docs/media/es/law.jpg)
 
@@ -148,7 +148,25 @@ Su mapa es el capítulo de relaciones de la [Clasificación Internacional del Fu
 
 Su ascensión es San Martín, que partió su capa en dos para compartirla con un mendigo. Entre sus ocho condiciones están ser Experto en conversación y en empatía, Master con alguien y Master en algo que haces por otros, y Practicante con cuatro clases de gente o de momentos: el mejor anfitrión de la ciudad no llega si se va cuando duele. También pide saber poner límites, para que quien cuida a otros no se quede sin capa.
 
-Para recorrer una rama llena, abre [`examples/irene.json`](examples/irene.json), [`examples/teo.json`](examples/teo.json) o [`examples/nora.json`](examples/nora.json) con *Opciones → Abrir datos*, después de guardar tu propio mapa.
+### Salud
+
+144 habilidades en 16 ramas más pequeñas, para quien cuida la salud de la gente en cualquier país, y para quien solo quiere cuidarse bien:
+
+| | |
+|---|---|
+| **Lo que sostiene a todos** | Cuidarse · Las ciencias · El juicio |
+| **Qué se trata, o a qué edad** | Los órganos · La cabeza · Los sentidos · Los huesos · Las defensas · Las edades |
+| **Qué haces por ello** | La cabecera · La urgencia · El quirófano · Ver por dentro · Volver a moverse · Los remedios · La salud de todos |
+
+Encuentra su lugar quien opera corazones, y también quien contesta el teléfono de emergencias, prepara el instrumental, fabrica una pierna ortopédica, lee una radiografía, atiende partos, mantiene limpia el agua de un pueblo o cura con la medicina china, la ayurvédica o la de su propia gente. Lo que se trata sigue los capítulos de la [Clasificación Internacional de Enfermedades](https://icd.who.int/), y los oficios, la [clasificación del personal de salud](https://www.who.int/publications/m/item/classifying-health-workers) de la Organización Mundial de la Salud.
+
+<p align="center"><img src="docs/media/es/health.jpg" width="560" alt="La rama de Salud con los nombres de sus habilidades, del papel abajo al cielo arriba, donde brilla el Esqueleto Pensativo"></p>
+
+Su ascensión es el Esqueleto Pensativo, del libro de 1543 del que también salió el cuerpo del mapa. Sus ocho condiciones las puede cumplir una enfermera, un dentista o una partera igual que un médico: Experto en signos vitales, emergencias, anatomía y razonamiento clínico, Master en una parte del cuerpo y en un oficio, y Practicante en cuatro de las seis ramas de lo que se trata. También pide saber escuchar y dar malas noticias.
+
+El mapa dice qué se puede aprender, y no sustituye a un médico. Las medicinas tradicionales tienen su lugar como oficios que millones de personas practican y estudian, y sus pruebas piden saber qué está demostrado y cuándo mandar a alguien al hospital.
+
+Para recorrer una rama llena, abre [`examples/irene.json`](examples/irene.json), [`examples/teo.json`](examples/teo.json), [`examples/nora.json`](examples/nora.json) o [`examples/ciro.json`](examples/ciro.json) con *Opciones → Abrir datos*, después de guardar tu propio mapa.
 
 ### En Obsidian
 

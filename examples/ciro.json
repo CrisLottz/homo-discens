@@ -1,0 +1,398 @@
+{
+  "name": "Ciro",
+  "figure": "hombre",
+  "sheet": "papel",
+  "cover": true,
+  "skills": {
+    "cuidar": {
+      "level": 5
+    },
+    "escuchar": {
+      "level": 5
+    },
+    "ensenar": {
+      "level": 4
+    },
+    "auxilios": {
+      "level": 5
+    },
+    "limites": {
+      "level": 3
+    },
+    "gente": {
+      "level": 4
+    },
+    "voluntariado": {
+      "level": 4
+    },
+    "correr": {
+      "level": 3
+    },
+    "cocina": {
+      "level": 3
+    },
+    "huerto": {
+      "level": 3
+    },
+    "hogar": {
+      "level": 3
+    },
+    "guitarra": {
+      "level": 2
+    },
+    "ajedrez": {
+      "level": 2
+    },
+    "escritura": {
+      "level": 3
+    },
+    "viajar": {
+      "level": 3
+    },
+    "autocontrol": {
+      "level": 4
+    },
+    "humor": {
+      "level": 3
+    },
+    "narrar": {
+      "level": 3
+    },
+    "conducir": {
+      "level": 4
+    },
+    "crianza": {
+      "level": 3
+    },
+    "biologia": {
+      "level": 4
+    },
+    "quimica": {
+      "level": 3
+    },
+    "estadistica": {
+      "level": 2
+    },
+    "psicologia": {
+      "level": 2
+    },
+    "diario": {
+      "level": 2
+    },
+    "cafe": {
+      "level": 3
+    },
+    "gen-noticias": {
+      "level": 5
+    },
+    "gen-consolar": {
+      "level": 4
+    },
+    "gen-empatia": {
+      "level": 5
+    },
+    "gen-preguntar": {
+      "level": 4
+    },
+    "gen-confianza": {
+      "level": 5
+    },
+    "gen-mayores": {
+      "level": 4
+    },
+    "gen-final": {
+      "level": 4
+    },
+    "com-clinica": {
+      "level": 1
+    },
+    "sal-signos": {
+      "level": 5
+    },
+    "sal-emergencia": {
+      "level": 5
+    },
+    "sal-botiquin": {
+      "level": 5
+    },
+    "sal-drogas": {
+      "level": 4
+    },
+    "sal-chequeos": {
+      "level": 5
+    },
+    "sal-analisis": {
+      "level": 5
+    },
+    "sal-paciente": {
+      "level": 4
+    },
+    "sal-anatomia": {
+      "level": 5
+    },
+    "sal-fisiologia": {
+      "level": 4
+    },
+    "sal-patologia": {
+      "level": 4
+    },
+    "sal-farmacologia": {
+      "level": 4
+    },
+    "sal-microbiologia": {
+      "level": 3
+    },
+    "sal-inmunologia": {
+      "level": 2
+    },
+    "sal-genetica": {
+      "level": 1
+    },
+    "sal-toxicologia": {
+      "level": 3
+    },
+    "sal-historial": {
+      "level": 5
+    },
+    "sal-exploracion": {
+      "level": 5
+    },
+    "sal-diagnostico": {
+      "level": 5
+    },
+    "sal-estudios": {
+      "level": 3
+    },
+    "sal-revisiones": {
+      "level": 2
+    },
+    "sal-bioetica": {
+      "level": 4
+    },
+    "sal-errores": {
+      "level": 3
+    },
+    "sal-docencia": {
+      "level": 4
+    },
+    "sal-pasado": {
+      "level": 2
+    },
+    "sal-cardiologia": {
+      "level": 3
+    },
+    "sal-hipertension": {
+      "level": 5
+    },
+    "sal-neumologia": {
+      "level": 3
+    },
+    "sal-gastro": {
+      "level": 3
+    },
+    "sal-nefrologia": {
+      "level": 2
+    },
+    "sal-urologia": {
+      "level": 2
+    },
+    "sal-endocrino": {
+      "level": 2
+    },
+    "sal-diabetes": {
+      "level": 5
+    },
+    "sal-ictus": {
+      "level": 3
+    },
+    "sal-epilepsia": {
+      "level": 2
+    },
+    "sal-demencias": {
+      "level": 3
+    },
+    "sal-psiquiatria": {
+      "level": 3
+    },
+    "sal-adicciones": {
+      "level": 2
+    },
+    "sal-dolor": {
+      "level": 3
+    },
+    "sal-sueno": {
+      "level": 2
+    },
+    "sal-otorrino": {
+      "level": 2
+    },
+    "sal-dermatologia": {
+      "level": 3
+    },
+    "sal-odontologia": {
+      "level": 1
+    },
+    "sal-higiene": {
+      "level": 3
+    },
+    "sal-traumatologia": {
+      "level": 3
+    },
+    "sal-articulares": {
+      "level": 2
+    },
+    "sal-columna": {
+      "level": 2
+    },
+    "sal-reumatologia": {
+      "level": 2
+    },
+    "sal-podologia": {
+      "level": 2
+    },
+    "sal-infectologia": {
+      "level": 4
+    },
+    "sal-tropical": {
+      "level": 5,
+      "feats": [
+        2
+      ]
+    },
+    "sal-antibioticos": {
+      "level": 4
+    },
+    "sal-sepsis": {
+      "level": 3
+    },
+    "sal-oncologia": {
+      "level": 2
+    },
+    "sal-pediatria": {
+      "level": 5
+    },
+    "sal-neonatos": {
+      "level": 3
+    },
+    "sal-adolescencia": {
+      "level": 3
+    },
+    "sal-ginecologia": {
+      "level": 3
+    },
+    "sal-obstetricia": {
+      "level": 4
+    },
+    "sal-parteria": {
+      "level": 4
+    },
+    "sal-geriatria": {
+      "level": 4
+    },
+    "sal-paliativos": {
+      "level": 4
+    },
+    "sal-familiar": {
+      "level": 5
+    },
+    "sal-interna": {
+      "level": 3
+    },
+    "sal-rural": {
+      "level": 5,
+      "feats": [
+        1
+      ]
+    },
+    "sal-enfermeria": {
+      "level": 3
+    },
+    "sal-inyecciones": {
+      "level": 5
+    },
+    "sal-heridas": {
+      "level": 5
+    },
+    "sal-contagios": {
+      "level": 4
+    },
+    "sal-dietista": {
+      "level": 2
+    },
+    "sal-urgencias": {
+      "level": 4
+    },
+    "sal-ambulancia": {
+      "level": 2
+    },
+    "sal-triaje": {
+      "level": 4
+    },
+    "sal-soporte": {
+      "level": 5
+    },
+    "sal-rescate": {
+      "level": 2
+    },
+    "sal-catastrofes": {
+      "level": 3
+    },
+    "sal-sutura": {
+      "level": 5
+    },
+    "sal-cirugia": {
+      "level": 2
+    },
+    "sal-anestesia": {
+      "level": 1
+    },
+    "sal-laboratorio": {
+      "level": 2
+    },
+    "sal-radiologia": {
+      "level": 3
+    },
+    "sal-ecografia": {
+      "level": 4
+    },
+    "sal-electro": {
+      "level": 4
+    },
+    "sal-vacunas": {
+      "level": 2
+    },
+    "sal-vigilancia": {
+      "level": 3
+    },
+    "sal-herbolaria": {
+      "level": 3
+    },
+    "sal-tradicional": {
+      "level": 3
+    },
+    "sal-epidemiologia": {
+      "level": 3
+    },
+    "sal-publica": {
+      "level": 4
+    },
+    "sal-vacunacion": {
+      "level": 5
+    },
+    "sal-agua": {
+      "level": 4
+    },
+    "sal-promotor": {
+      "level": 4
+    },
+    "sal-sistemas": {
+      "level": 2
+    },
+    "sal-divulgacion": {
+      "level": 3
+    },
+    "medicina": {
+      "level": 5
+    }
+  }
+}

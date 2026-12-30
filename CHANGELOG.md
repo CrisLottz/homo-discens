@@ -7,6 +7,11 @@ What changed in Homo Discens, one entry per version, newest first. The commits a
 
 ## Unreleased
 
+## 0.7.0 · Health, and a plane that lays itself out
+
+- The fourth branch is Health: 144 skills in 16 smaller branches and 406 connections, for whoever looks after people's health in any country, from taking a pulse at home to transplants, midwifery, the emergency phone, prosthetics, clean water and traditional medicines. Each skill has two people who did it. Its ascension is the Thinking Skeleton, and its title Archiater. The other 26 are being written (#27, #42).
+- The open plane lays itself out. Each branch takes a part of the ring according to how many skills it has, and its smaller branches look for a clean place, so writing one no longer means moving the others by hand. The names of the thirty branches no longer run into each other in a small window (#41, #42).
+
 ## 0.6.0 · People skills, and people who did it
 
 - The third branch is People skills: 120 skills in 13 smaller branches and 270 connections, for treating people well at home, on the street and at work, from apologizing and grieving with someone to waiting tables, negotiating and sociology. Its ascension is Saint Martin, and its title Paladin. The other 27 are being written (#27, #40).

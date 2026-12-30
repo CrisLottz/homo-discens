@@ -2,40 +2,40 @@
 // for whoever masters the field. This file holds which fields exist and where each one leaves the plate; plane-map.mjs
 // gives them their place, src/fields/ holds the skills of each branch already written and src/plane.js paints it all.
 //
-//   id  x y where it leaves the plate  skill of the body it grows from  room it needs (1 = one of thirty)
+//   id  x y where it leaves the plate  skill of the body it grows from
 // The id is also the name of its picture in assets/ascensions/. They go counterclockwise from the top left corner.
 const FIELDS = `
-leyes -40 -40 derecho 6.4
-computacion -40 250 digital 7
-fisica -40 430 fisica 1
-musica -40 600 composicion 1
-educacion -40 770 ensenar 1
-economia -40 940 inversion 1
-politica -40 1110 liderazgo 1
-negocios -40 1290 emprender 1
-ingenieria -40 1500 mecanica 1
-oficios 560 1940 alfareria 1
-tierra 1060 1940 montana 1
-danza 2520 1940 tango 1
-cuerpo 3080 1940 surf 1
-cocina 3880 1520 cocina 1
-campo 3880 1300 animales 1
-letras 3880 1110 poesia 1
-demas 3880 930 gente 7
-religion 3880 750 autocontrol 1
-escena 3880 570 actuacion 1
-lenguas 3880 380 ingles 1
-diseno 3560 -40 dibujo 1
-artes 3040 -40 pintura 1
-historia 2500 -40 historia 1
-filosofia 2190 -40 filosofia 1
-matematicas 1880 -40 matematicas 1
-psicologia 1570 -40 psicologia 1
-biologia 1260 -40 biologia 1
-salud 950 -40 auxilios 1
-quimica 640 -40 quimica 1
-astronomia 330 -40 astronomia 1
-`.trim().split("\n").map((line) => { const [id, x, y, root, room] = line.split(" "); return { id, exit: [Number(x), Number(y)], root, room: Number(room) }; });
+leyes -40 -40 derecho
+computacion -40 250 digital
+fisica -40 430 fisica
+musica -40 600 composicion
+educacion -40 770 ensenar
+economia -40 940 inversion
+politica -40 1110 liderazgo
+negocios -40 1290 emprender
+ingenieria -40 1500 mecanica
+oficios 560 1940 alfareria
+tierra 1060 1940 montana
+danza 2520 1940 tango
+cuerpo 3080 1940 surf
+cocina 3880 1520 cocina
+campo 3880 1300 animales
+letras 3880 1110 poesia
+demas 3880 930 gente
+religion 3880 750 autocontrol
+escena 3880 570 actuacion
+lenguas 3880 380 ingles
+diseno 3560 -40 dibujo
+artes 3040 -40 pintura
+historia 2500 -40 historia
+filosofia 2190 -40 filosofia
+matematicas 1880 -40 matematicas
+psicologia 1570 -40 psicologia
+biologia 1260 -40 biologia
+salud 950 -40 auxilios
+quimica 640 -40 quimica
+astronomia 330 -40 astronomia
+`.trim().split("\n").map((line) => { const [id, x, y, root] = line.split(" "); return { id, exit: [Number(x), Number(y)], root }; });
 const BRANCHES = {}; // the branches that have skills: src/fields/<id>.js, and <id>.<language>.js with their texts
 // A branch is written when it has a `summit`, the conditions of its ascension. Until then it may already hold trades that
 // left the sheet: `kept` lists the skills that grew on the body and keep the id they had, so nobody loses what they saved

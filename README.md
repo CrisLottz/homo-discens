@@ -50,7 +50,7 @@
 
 A skill tree like the ones in role-playing games, for real life: 142 skills in 14 parts of the body and 263 connections between them, each with its reason. Languages grow out of the mouth, pottery out of the palm of the hand, chess out of the brain.
 
-Beyond the sheet, thirty branches of knowledge leave the body and travel from the old paper to a painted sky, where each one ends in an ascension. Three are written: [Law](#the-thirty-branches), with 104 skills, [Computing](#computing), with 139, and [People skills](#people-skills), with 120. Another eight have begun, with trades such as medicine, interpreting or 3D modeling.
+Beyond the sheet, thirty branches of knowledge leave the body and travel from the old paper to a painted sky, where each one ends in an ascension. Four are written: [Law](#the-thirty-branches), with 104 skills, [Computing](#computing), with 139, [People skills](#people-skills), with 120, and [Health](#health), with 144. Another seven have begun, with trades such as interpreting, welding or 3D modeling.
 
 ## Use it
 
@@ -91,7 +91,7 @@ They go from Law, Health or Computing to Dance, Cooking or the Farm. Each one st
 
 ![The open plane: the sheet with the body at the centre, thirty branches leaving it, and a blue sky with gold stars, a sun and a moon around them](docs/media/plane.jpg)
 
-**Law is the first one:** 104 skills in 12 smaller branches, from legal theory to the bailiff's work, so whoever works with the law anywhere finds a place in it: codes, precedent, Islamic, Jewish, canon, Hindu and customary law; judges, prosecutors and public defenders, but also paralegals, court reporters, interpreters, notaries and mediators. The 27 still being written show their blank places and their ascension, and eight of them already hold the trades that used to be on the sheet, each with its tests and its two feats.
+**Law is the first one:** 104 skills in 12 smaller branches, from legal theory to the bailiff's work, so whoever works with the law anywhere finds a place in it: codes, precedent, Islamic, Jewish, canon, Hindu and customary law; judges, prosecutors and public defenders, but also paralegals, court reporters, interpreters, notaries and mediators. The 26 still being written show their blank places and their ascension, and eight of them already hold the trades that used to be on the sheet, each with its tests and its two feats.
 
 ![The branch of Law with the names of its skills, from the paper on the right to the sky on the left, where Justice shines](docs/media/law.jpg)
 
@@ -148,7 +148,25 @@ Its map is the chapter on relationships of the [International Classification of 
 
 Its ascension is Saint Martin, who cut his cloak in two to share it with a beggar. Among its eight conditions are being an Expert in conversation and empathy, Master with someone and Master of something you do for others, and being Practitioner with four kinds of people or moments: the best host in town doesn't reach it by leaving when it hurts. It also asks for limits, so that whoever cares for others doesn't end up without a cloak.
 
-To look around with a full branch, open [`examples/irene.json`](examples/irene.json), [`examples/teo.json`](examples/teo.json) or [`examples/nora.json`](examples/nora.json) with *Options → Open data*, after saving your own map.
+### Health
+
+144 skills in 16 smaller branches, for whoever looks after people's health in any country, and for whoever only wants to take good care of themselves:
+
+| | |
+|---|---|
+| **What everyone stands on** | Self-care · The sciences · Judgment |
+| **What you treat, or whose age it is** | The organs · The head · The senses · The bones · The defenses · The ages |
+| **What you do about it** | The bedside · The emergency · The operating room · Seeing inside · Moving again · The remedies · Everyone's health |
+
+A heart surgeon finds a place in it, and so do those who answer the emergency phone, clean the instruments, make a prosthetic leg, read an X-ray, deliver babies, keep the water of a town clean or cure with Chinese, Ayurvedic or their people's own medicine. What is treated follows the chapters of the [International Classification of Diseases](https://icd.who.int/), and the trades follow the [classification of health workers](https://www.who.int/publications/m/item/classifying-health-workers) of the World Health Organization.
+
+<p align="center"><img src="docs/media/health.jpg" width="560" alt="The branch of Health with the names of its skills, from the paper at the bottom to the sky at the top, where the Thinking Skeleton shines"></p>
+
+Its ascension is the Thinking Skeleton, from the book of 1543 that also gave the map its body. Its eight conditions can be met by a nurse, a dentist or a midwife as well as by a doctor: Expert in vital signs, emergencies, anatomy and clinical reasoning, Master of one part of the body and of one trade, and Practitioner in four of the six branches of what is treated. It also asks for listening and for knowing how to give bad news.
+
+The map says what can be learned, and doesn't replace a doctor. Traditional medicines have their place as trades that millions of people practice and study, and their tests ask to know what has been proven and when to send someone to a hospital.
+
+To look around with a full branch, open [`examples/irene.json`](examples/irene.json), [`examples/teo.json`](examples/teo.json), [`examples/nora.json`](examples/nora.json) or [`examples/ciro.json`](examples/ciro.json) with *Options → Open data*, after saving your own map.
 
 ### In Obsidian
 

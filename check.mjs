@@ -4,7 +4,7 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { load } from "./load.mjs";
 
-const d = load(), { ALL, ALL_LINKS, REGIONS, TOPICS, LANG, FIGURES, PLACE, HUBS, FIELDS, BRANCHES, LEAVES, LEAF_LINKS, PLANE, oracle, readSkills, climb } = d, figures = Object.keys(FIGURES);
+const d = load(), { ALL, ALL_LINKS, REGIONS, TOPICS, LANG, FIGURES, PLACE, HUBS, FIELDS, BRANCHES, LEAVES, LEAF_LINKS, PLANE, interview, readSkills, climb } = d, figures = Object.keys(FIGURES);
 const ids = new Set(ALL.map((s) => s.id)), byId = Object.fromEntries(ALL.map((s) => [s.id, s])), wrong = [];
 const expect = (ok, what) => { if (!ok) wrong.push(what); };
 
@@ -19,7 +19,7 @@ for (const c of ALL_LINKS) expect(ids.has(c.a) && ids.has(c.b), `bad link: ${c.a
 expect(new Set(pairs).size === pairs.length, "repeated link");
 const inTopics = TOPICS.flatMap((t) => t.skills);
 for (const id of ids) expect(inTopics.filter((x) => x === id).length === 1, `${id}: must be in exactly one topic`);
-for (const id of inTopics) expect(ids.has(id), `topic with unknown skill ${id}`);
+for (const id of inTopics) expect(ids.has(id) || LEAVES.some((s) => s.id === id), `topic with unknown skill ${id}`);
 for (const [name, f] of Object.entries(FIGURES)) for (const r of REGIONS) expect(f.anchors[r.id] && f.zones[r.id], `${name}: no ${r.id}`);
 
 // ---- languages: the same keys, skills, links and topics in each one
@@ -49,10 +49,11 @@ const leaves = new Set(LEAVES.map((s) => s.id)), icons = new Set(LEAVES.map((s) 
 expect(leaves.size === LEAVES.length && ![...leaves].some((id) => ids.has(id)), "repeated id in a branch");
 expect(icons.size === LEAVES.length, "two skills of the branches share an icon");
 for (const [id, branch] of Object.entries(BRANCHES)) {
-  const own = LEAVES.filter((s) => s.field === id).map((s) => s.id.slice(branch.prefix.length)), boughs = Object.keys(branch.boughs), real = (x) => (x.startsWith("*") ? ids.has(x.slice(1)) : own.includes(x)), en = branch.en.links.trim().split("\n").map((l) => l.split(" ").slice(0, 2).join(" "));
+  const own = LEAVES.filter((s) => s.field === id).map((s) => s.key), boughs = Object.keys(branch.boughs), real = (x) => (x.startsWith("*") ? ids.has(x.slice(1)) || LEAVES.some((s) => s.id === x.slice(1) && s.field !== id) : own.includes(x)), en = branch.en.links.trim().split("\n").map((l) => l.split(" ").slice(0, 2).join(" "));
   expect(FIELDS.some((f) => f.id === id), `${id}: not one of the fields`);
   expect(Object.values(branch.kinds).flat().sort().join() === [...boughs].sort().join(), `${id}: each bough must be of one kind`);
-  for (const s of own) { expect(PLANE.fields[id].skills?.[branch.prefix + s], `${id}: ${s} has no place, run plane-map.mjs`); expect(en.some((l) => l.split(" ").includes(s)), `${id}: ${s} connects with nothing`); }
+  for (const s of branch.kept ?? []) expect(own.includes(s), `${id}: ${s} keeps its old id and isn't in any bough`);
+  for (const s of own) { expect(PLANE.fields[id].skills?.[LEAVES.find((x) => x.field === id && x.key === s).id], `${id}: ${s} has no place, run plane-map.mjs`); expect(en.some((l) => l.split(" ").includes(s)), `${id}: ${s} connects with nothing`); }
   expect(new Set(en.map((l) => l.replaceAll("*", "~").split(" ").sort().join(" "))).size === en.length, `${id}: repeated link`);
   for (const l of en) expect(l.split(" ").every(real) && !l.startsWith("*"), `${id}: bad link "${l}"`);
   for (const code of Object.keys(LANG)) {
@@ -68,9 +69,17 @@ for (const [id, branch] of Object.entries(BRANCHES)) {
   for (const rule of branch.summit) for (const [, x] of rule.matchAll(/([\w-]+):\d/g)) expect(ids.has(x) || leaves.has(x), `${id}: unknown skill ${x} in "${rule}"`);
 }
 
-// ---- the ascension of Law: who reaches it and who doesn't. `5*` is Master and `5-` is rusty
+// ---- the ascensions: who reaches each one and who doesn't. `5*` is Master, `5-` is rusty and `*skill` grows on the body
+function ascend(field, people) {
+  const idOf = Object.fromEntries(LEAVES.filter((s) => s.field === field).map((s) => [s.key, s.id]));
+  for (const [who, reaches, text] of people) {
+    const map = Object.fromEntries([...text.matchAll(/(\*?)([a-z]+) (\d)(\*?)(-?)/g)].map(([, plate, key, n, feat, old]) => { expect(plate ? ids.has(key) : idOf[key], `${field}, ${who}: unknown skill ${key}`); return [plate ? key : idOf[key], { level: Number(n), ...(feat && { feats: [1] }), rusty: !!old }]; }));
+    const steps = climb(field, (id) => map[id]), lit = steps.every((s) => s.ok);
+    expect(lit === reaches, `ascension of ${field}, ${who}: ${lit ? "reached" : "missing " + steps.map((s, i) => (s.ok ? "" : BRANCHES[field].en.summit[i][0])).filter(Boolean).join(", ")}`);
+  }
+}
 const base = "derecho 5 argumentacion 5 etica 4 romano 4 redaccion 4 doctrina 3 *escritura 3 *debate 3", wide = "constitucional 3 familia 3 datos 3";
-for (const [who, reaches, text] of [
+ascend("leyes", [
   ["a justice of a supreme court", true, `${base} ${wide} penal 5* humanos 5 judicatura 5* apelaciones 5`],
   ["a professor who also argues before courts", true, `${base} ${wide} ambiental 5* humanos 5 laboral 3 colectivas 5* juicio 4`],
   ["a senior in-house lawyer who writes and teaches", true, `${base} datos 5* societario 5 laboral 3 consumo 3 comercio 3 cumplimiento 5*`],
@@ -81,14 +90,30 @@ for (const [who, reaches, text] of [
   ["an expert in everything, Master of nothing", false, `${base} ${wide} penal 5 humanos 5 juicio 5 apelaciones 5 judicatura 5`],
   ["a feat without the five tests", false, `${base} ${wide} penal 4* humanos 5 juicio 5*`],
   ["one whose two best matters are neighbours", false, `${base} ${wide} penal 5* economico 5 humanos 4 juicio 5*`],
+  ["one with subjects in four boughs", true, `${base} constitucional 3 familia 3 penal 5* humanos 5 judicatura 5* apelaciones 5`],
+  ["one with subjects in only three", false, `${base} constitucional 3 penal 5* humanos 5 judicatura 5* apelaciones 5`],
   ["the best paralegal of the country", false, "derecho 2 asistencia 5* procuracion 5 investigacion 4 redaccion 4 *escritura 3 familia 3"],
   ["a new graduate", false, "derecho 3 argumentacion 3 etica 2 romano 2 constitucional 2 penal 2 obligaciones 2 redaccion 2 *debate 3 *escritura 3"],
   ["nobody", false, ""],
-]) {
-  const map = Object.fromEntries([...text.matchAll(/(\*?)([a-z]+) (\d)(\*?)(-?)/g)].map(([, plate, id, n, feat, old]) => [(plate ? "" : "ley-") + id, { level: Number(n), ...(feat && { feats: [1] }), rusty: !!old }]));
-  const steps = climb("leyes", (id) => map[id]), lit = steps.every((s) => s.ok);
-  expect(lit === reaches, `ascension of Law, ${who}: ${lit ? "reached" : "missing " + steps.map((s, i) => (s.ok ? "" : BRANCHES.leyes.en.summit[i][0])).filter(Boolean).join(", ")}`);
-}
+]);
+const core = "programacion 5 depuracion 5 algoritmos 4 etica 4 documentacion 4 docencia 3 *escritura 3 *ensenar 3";
+ascend("computacion", [
+  ["a kernel maintainer who writes and teaches", true, `${core} operativos 5* embebidos 5* redes 5 protocolos 4 cientifica 3 servidores 3 libre 5* revision 5`],
+  ["a researcher in machine learning", true, `${core} compiladores 4 aprendizaje 5* neuronas 5* cientifica 5 gpu 4 ciencia 4 web 3 investigacion 5*`],
+  ["a security researcher who presents her findings", true, `${core} ensamblador 5 operativos 4 protocolos 5* embebidos 5 criptografia 3 web 3 intrusion 5* inversa 5*`],
+  ["the author of a game engine", true, `${core} arquitectura 4 motorjuego 5* graficos 5 gpu 5 audio 3 escritorio 3 controladores 3 bibliotecas 5*`],
+  ["one who modernizes the mainframe of a bank", true, `${core} concurrencia 4 central 5* banca 5 bases 5 redes 3 servidores 3 legado 5*`],
+  ["the same researcher after years without programming", false, `${core.replace("programacion 5", "programacion 5-")} compiladores 4 aprendizaje 5* neuronas 5* cientifica 5 gpu 4 ciencia 4 web 3 investigacion 5*`],
+  ["a senior developer of a good company", false, `${core} servidores 5 web 4 datos 4 bases 4 sistemas 5 pruebas 4 entrega 4 redes 3 oficina 3`],
+  ["a brilliant programmer who never taught or wrote", false, `${core.replace("documentacion 4 docencia 3", "documentacion 2")} operativos 5* embebidos 5* redes 5 cientifica 3 servidores 3 libre 5*`],
+  ["one who only knows the web", false, `${core} web 5* servidores 5 accesibilidad 5 moviles 4 experiencia 5*`],
+  ["a great system administrator who doesn't program", false, "programacion 2 terminal 5 administracion 5* redes 5 virtualizacion 5 nube 5 respaldos 5* documentacion 4"],
+  ["a Master of a subject without a craft", false, `${core} operativos 5 embebidos 5* redes 5 cientifica 3 servidores 3 libre 5 revision 5`],
+  ["one who never looked underneath", false, `${core} operativos 3 embebidos 5* redes 5 cientifica 3 servidores 3 libre 5*`],
+  ["one whose two best subjects are neighbours", false, `${core} operativos 5 web 5* servidores 5 redes 3 datos 3 juegos 3 libre 5*`],
+  ["a new graduate", false, "programacion 3 algoritmos 3 etica 1 versiones 3 operativos 2 datos 3 web 3 redes 2"],
+  ["nobody", false, ""],
+]);
 
 // ---- the map: common skills next to the body, specialized ones farther out, and no branch from special to common
 for (const r of REGIONS) {
@@ -101,10 +126,10 @@ for (const r of REGIONS) {
 for (const [code, cases] of Object.entries({
   en: [["I play the ukulele, I speak Russian", "+Ukulele@oidos +Russian@boca"], ["drive, Sewing and cooking", "conducir costura cocina"], ["guitr, photograpy", "guitarra fotografia"], ["knitting\nI can dance bachata", "+Knitting@destreza +Dance bachata@piernas"], ["GUITAR; guitar", "guitarra"],
     ["play the guitar", "guitarra"], ["I like origami", "+Origami@destreza"], ["  ,, .", ""], ["japanese cooking", "+Japanese cooking@estomago"], ["play chess", "ajedrez"], ["I'm good at math", "matematicas"], ["cocinar", "cocina"], ["biking, hiking", "ciclismo senderismo"], ["salt and pepper", "+Salt and pepper@cerebro"],
-    ["criminal law, divorce lawyer, notary", "ley-penal ley-familia ley-notaria"], ["contracts", "derecho"], ["law; privacy", "ley-derecho ley-datos"], ["paralegal, court reporter", "ley-asistencia ley-estenografia"]],
+    ["criminal law, divorce lawyer, notary", "ley-penal ley-familia ley-notaria"], ["contracts", "derecho"], ["law; privacy", "ley-derecho ley-datos"], ["python, sql", "programacion datos"], ["pentesting, kubernetes", "com-intrusion com-contenedores"], ["excel; cobol", "com-hojas com-central"], ["help desk, make games", "com-soporte com-juegos"], ["computers", "digital"], ["phone repair", "com-tecnico"], ["paralegal, court reporter", "ley-asistencia ley-estenografia"]],
   es: [["toco ukelele, hablo ruso", "+Ukelele@oidos +Ruso@boca"], ["manejar, Coser y cocinar", "conducir costura cocina"], ["ajedres", "ajedrez"], ["corte y confección", "+Corte y confección@cerebro"],
     ["Sé tejer\nsé bailar bachata", "+Tejer@destreza salsa"], ["GUITARRA; guitarra", "guitarra"], ["toco la guitarra", "guitarra"], ["me gusta el origami", "+Origami@destreza"], ["  ,, .", ""], ["cocina japonesa", "+Cocina japonesa@estomago"], ["jugar ajedrez", "ajedrez"], ["cooking", "cocina"],
-    ["derecho penal, abogada de familia", "ley-penal ley-familia"], ["contratos", "derecho"], ["derecho; notario", "ley-derecho ley-notaria"], ["criminal law", "ley-penal"], ["juez, fiscal", "ley-judicatura ley-fiscalia"]],
+    ["derecho penal, abogada de familia", "ley-penal ley-familia"], ["contratos", "derecho"], ["derecho; notario", "ley-derecho ley-notaria"], ["criminal law", "ley-penal"], ["juez, fiscal", "ley-judicatura ley-fiscalia"], ["programar, bases de datos", "programacion datos"], ["hacking etico", "com-intrusion"], ["soporte tecnico; excel", "com-soporte com-hojas"], ["hacer videojuegos", "com-juegos"], ["usar la computadora", "digital"], ["inteligencia artificial, redes", "ia redes"]],
 })) {
   d.speak(code, "hombre");
   const pool = [...d.SKILLS, ...LEAVES]; for (const [text, want] of cases) { const got = readSkills(text, pool).map((x) => (x.known ? x.known : `+${x.name}@${x.region}`)).join(" "); expect(got === want, `${code}, text "${text}": ${got} instead of ${want}`); }
@@ -123,16 +148,17 @@ for (const [name, saved, tests, level] of [
 expect(d.toggled([1, 2], 4).join() === "1,2,4" && d.toggled([1, 2, 4], 1).join() === "2,4", "marking a test changes others");
 
 // ---- the interview, played by people who answer the truth
+const named = { ...byId, ...Object.fromEntries(LEAVES.map((s) => [s.id, s])) };
 function play({ figure, knows }, more = false) {
-  const { skills, links } = d.of(figure), levels = {}, quiz = { answers: {}, guesses: {} }, o = oracle(skills, links, (id) => levels[id] ?? 0, quiz); const said = []; let hits = 0, tries = 0;
+  const { skills, links } = d.of(figure), levels = {}, quiz = { answers: {}, guesses: {} }, o = interview(skills, links, (id) => levels[id] ?? 0, quiz); const said = []; let hits = 0, tries = 0;
   for (let i = 0; i < 90; i++) {
     const step = o.next(more); if (step.type === "text") break;
-    if (step.type === "guess") { const yes = !!knows[step.id]; tries++; said.push(byId[step.id].name + (yes ? "" : " (no)")); hits += yes; quiz.guesses[step.id] = yes; quiz.lastGuess = Object.keys(quiz.answers).length; if (yes) levels[step.id] = knows[step.id]; continue; }
+    if (step.type === "guess") { const yes = !!knows[step.id]; tries++; said.push(named[step.id].name + (yes ? "" : " (no)")); hits += yes; quiz.guesses[step.id] = yes; quiz.lastGuess = Object.keys(quiz.answers).length; if (yes) levels[step.id] = knows[step.id]; continue; }
     const yes = step.topic.skills.some((id) => knows[id]); quiz.answers[step.topic.id] = yes ? "si" : "no";
     if (yes) for (const id of step.topic.skills) if (knows[id]) levels[id] = knows[id];
   }
-  const all = Object.keys(knows).filter((k) => knows[k]), found = all.filter((k) => levels[k]);
-  return { questions: Object.keys(quiz.answers).length, guesses: `${hits}/${tries} ${said.join(", ")}`, found: `${found.length}/${all.length}`, missed: all.filter((k) => !levels[k]).map((k) => byId[k].name).join(", ") };
+  const all = Object.keys(knows).filter((k) => knows[k] && inTopics.includes(k)), found = all.filter((k) => levels[k]);
+  return { questions: Object.keys(quiz.answers).length, guesses: `${hits}/${tries} ${said.join(", ")}`, found: `${found.length}/${all.length}`, missed: all.filter((k) => !levels[k]).map((k) => named[k].name).join(", ") };
 }
 const person = (figure, t, n = 2) => ({ figure, knows: Object.fromEntries(t.split(" ").filter(Boolean).map((id) => [id, n])) });
 const people = {

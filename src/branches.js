@@ -14,22 +14,24 @@ function makeBranches(app) {
 
   const pages = {
     menu() {
-      return [h("h2", { textContent: T.plane.all }), h("p", { className: "dim", textContent: T.plane.intro }),
-        h("ul", { className: "picks" }, ...FIELDS.map((f) => { const here = !!BRANCHES[f.id]; return h("li", {}, h("button", { className: "pick" + (here && own(f.id).some((s) => known(s.id)) ? " on" : ""), onclick: () => app.visit("field", f.id) }, h("i"), h("b", { textContent: f.name }), h("span", { className: here ? "" : "soon", textContent: here ? T.plane.reached(own(f.id).filter((s) => known(s.id)).length, own(f.id).length) : T.plane.soon }))); }))];
+      const parts = REGIONS.map((r) => [r, FIELDS.filter((f) => skillOf(f.root).region === r.id)]).filter(([, list]) => list.length); // by the part of the body they come out of
+      return [h("h2", { textContent: T.plane.all }), h("p", { className: "dim", textContent: T.plane.intro }), link(T.ui.guide, () => app.visit("guide")),
+        ...parts.flatMap(([r, list]) => [h("h3", { className: "gap", textContent: r.name }), h("ul", { className: "picks tight" }, ...list.map((f) => { const here = !!BRANCHES[f.id], look = (on) => () => app.shine(on ? f.id : null); return h("li", {}, h("button", { className: "pick" + (here && own(f.id).some((s) => known(s.id)) ? " on" : ""), onclick: () => app.visit("field", f.id), onpointerenter: look(true), onpointerleave: look(false), onfocus: look(true), onblur: look(false) }, h("i"), h("b", { textContent: f.name }), h("span", { className: here ? "" : "soon", textContent: here ? T.plane.reached(own(f.id).filter((s) => known(s.id)).length, own(f.id).length) : T.plane.soon }))); }))])];
     },
+    guide() { return [app.part(T.plane.branches, "menu"), h("h2", { textContent: T.ui.guide }), ...T.plane.guide.flatMap(([name, text]) => [h("h3", { className: "gap", textContent: name }), h("p", { textContent: text })])]; },
     field(id) {
-      const f = fieldOf(id), root = app.skillOf(f.root), from = [h("h3", { textContent: T.plane.grows }), h("ul", { className: "picks" }, row(f.root))];
+      const f = fieldOf(id), root = skillOf(f.root), part = app.regionName(root.region), from = [h("h3", { className: "gap", textContent: T.plane.grows }), h("ul", { className: "picks" }, row(f.root, part))];
       if (!BRANCHES[id]) return [app.part(T.plane.branches, "menu"), h("h2", { textContent: f.name }), h("p", { className: "level off", textContent: T.plane.soon }), h("p", { textContent: T.plane.blank }), ...from, h("h3", { className: "gap", textContent: `${T.plane.leads}: ${f.ascension}` }), ...engraving(f, false)];
       const lit = ascent(id).lit;
-      return [app.part(T.plane.branches, "menu"), h("h2", { textContent: f.name }), h("p", { className: "level", textContent: count(id) }),
+      return [app.part(T.plane.branches, "menu"), h("h2", { textContent: f.name }), h("p", { className: "dim", textContent: `${T.plane.grows}: ${part}, ${T.low(root.name)}` }), h("p", { className: "level", textContent: count(id) }),
         h("button", { className: "btn climb" + (lit ? " lit" : ""), onclick: () => app.visit("climb", id) }, stars(1, "stars"), h("span", { textContent: T.plane.steps(f.ascension, done(id), steps(id).length) })),
         ...Object.entries(BRANCHES[id].boughs).flatMap(([b]) => { const [name, motto] = BRANCHES[id][TONGUE].boughs[b], all = own(id).filter((s) => s.bough === b); return [h("h3", { className: "gap", textContent: name }), h("p", { className: "dim motto", textContent: motto }), h("ul", { className: "picks tight" }, ...all.map((s) => row(s.id)))]; }),
-        root && h("h3", { className: "gap", textContent: T.plane.grows }), root && h("ul", { className: "picks" }, row(f.root)), link(T.plane.saveBranch, () => app.image(id), "btn")];
+        ...from, link(T.plane.saveBranch, () => app.image(id), "btn")];
     },
     climb(id) {
       const f = fieldOf(id), lit = ascent(id).lit, texts = BRANCHES[id][TONGUE].summit;
       const need = steps(id).map((s, i) => { const [name, text] = texts[i], b = BRANCHES[id][TONGUE].boughs;
-        const now = s.parts ? s.parts.map((p) => T.plane.has(skillOf(p.id).name, Math.min(p.has, p.need), p.need)).join(". ") : s.boughs ? T.plane.reached(s.count, s.of) + (s.count ? `: ${T.list(s.boughs.map((x) => b[x][0]))}` : "") : s.best ? skillOf(s.best).name : "";
+        const now = s.parts ? s.parts.map((p) => T.plane.has(skillOf(p.id).name, Math.min(p.has, p.need), p.need)).join(". ") : s.boughs ? T.plane.reached(Math.min(s.count, s.of), s.of) + (s.count ? `: ${T.list(s.boughs.map((x) => b[x][0]))}` : "") : s.best ? skillOf(s.best).name : "";
         const li = h("li", { className: s.ok ? "yes" : "" }, h("i", { textContent: "✓" }), h("b", { textContent: name }), h("span", { textContent: text }), now && h("em", { textContent: now })); return li; });
       return [app.part(f.name, "field", id), h("h2", { textContent: f.ascension }), h("p", { className: "level" + (lit ? "" : " off"), textContent: lit ? T.plane.lit(forFigure(BRANCHES[id][TONGUE].title, app.figure())) : T.plane.off(done(id), need.length) }),
         ...engraving(f, lit), h("p", { textContent: T.plane.rule(need.length) }), h("ul", { className: "need" }, ...need)];

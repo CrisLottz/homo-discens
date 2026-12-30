@@ -2,13 +2,14 @@
 // Nothing here touches the page, so it also runs in Node (see check.mjs). There is no AI and nothing leaves the browser.
 //
 // Each topic: id, how likely a person is to say yes (a guess, 0-1, only used to order the questions), skills.
-// Every skill belongs to exactly one topic. The questions themselves are in src/lang/.
+// Every skill of the body belongs to exactly one topic. A topic can also ask about skills of a branch, such as Programming:
+// they left the body when their branch was written, and people still know them. The questions themselves are in src/lang/.
 const TOPICS = `
 idiomas .5 espanol ingles frances italiano portugues aleman mandarin japones senas interpretacion
 cocina .55 cocina parrilla nutricion panaderia reposteria
 gente .6 gente amistad escuchar pareja
 fuerza .4 pesas calistenia boxeo jiujitsu esgrima
-computo .4 programacion datos ia sistemas nube redes seguridad reparacion mecanografia
+computo .5 digital programacion datos ia sistemas nube redes seguridad reparacion mecanografia
 instrumento .35 canto guitarra piano bateria bajo violin viento
 sociedad .4 psicologia filosofia historia economia geografia derecho
 aire .45 viajar senderismo acampar orientacion supervivencia montana pesca
@@ -48,6 +49,11 @@ intimidad .5 seduccion consentimiento hablarsexo placer saludsexual fertilidad s
 // knowing one makes its neighbours more likely and a "no" makes them less likely. The next question is the one worth
 // most: likely to find something, and hard to predict. It stops when what is left is probably a "no". When most of
 // the neighbours of a skill are known, it stops asking and guesses.
+const interviewed = () => LEAVES.filter((s) => TOPICS.some((t) => t.skills.includes(s.id))); // the skills of the branches it asks about
+function interview(skills, links, levelOf, quiz) { // the skills of the body and those, with every connection between them
+  const all = [...skills, ...interviewed()], here = new Set(all.map((s) => s.id));
+  return oracle(all, [...links, ...LEAF_LINKS.filter((c) => here.has(c.a) && here.has(c.b))], levelOf, quiz);
+}
 const LIMIT = 24, LEAST = 10, WORTH = 0.77; // most and fewest questions in the first round, and when one is worth asking
 function oracle(skills, links, levelOf, quiz) {
   const here = new Set(skills.map((s) => s.id)), topics = TOPICS.map((t) => ({ ...t, skills: t.skills.filter((id) => here.has(id)) })); // without the skills of the other figure
@@ -89,7 +95,7 @@ const mineFirst = () => [TONGUE, ...Object.keys(LANG).filter((c) => c !== TONGUE
 const ALSO = {}; // other ways to say each skill, by language: ALSO.en.cocina = ["cook"]
 const also = (code) => (ALSO[code] ??= Object.fromEntries(LANG[code].also.replaceAll("\n", "|").split("|").map((t) => t.split(":")).filter((t) => t.length === 2).map(([id, names]) => [id.trim(), names.split(",").map(plain)])));
 let NAMES = null;
-const names = () => (NAMES ??= Object.keys(LANG).flatMap((code) => ALL.flatMap(({ id }) => { const [name] = texts(code).skills[id]; return [...["hombre", "mujer"].map((f) => plain(forFigure(name, f))), ...(also(code)[id] ?? [])].map((n) => [id, n, code]); }).concat(LEAVES.flatMap(({ id, field }) => { const own = id.slice(BRANCHES[field].prefix.length), t = fieldTexts(field, code); return [...["hombre", "mujer"].map((f) => forFigure(t.skills[own].name, f)), ...(t.also[own] ?? [])].map((n) => [id, plain(n), code]); }))));
+const names = () => (NAMES ??= Object.keys(LANG).flatMap((code) => ALL.flatMap(({ id }) => { const [name] = texts(code).skills[id]; return [...["hombre", "mujer"].map((f) => plain(forFigure(name, f))), ...(also(code)[id] ?? [])].map((n) => [id, n, code]); }).concat(LEAVES.flatMap(({ id, key: own, field }) => { const t = fieldTexts(field, code); return [...["hombre", "mujer"].map((f) => forFigure(t.skills[own].name, f)), ...(t.also[own] ?? [])].map((n) => [id, plain(n), code]); }))));
 
 function near1(a, b) { // the same word with a typing mistake or two
   if (a === b) return true;

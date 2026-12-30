@@ -5,8 +5,8 @@
 //   id  x y where it leaves the plate  skill of the body it grows from  room it needs (1 = one of thirty)
 // The id is also the name of its picture in assets/ascensions/. They go counterclockwise from the top left corner.
 const FIELDS = `
-leyes -40 -40 derecho 4
-computacion -40 250 programacion 1
+leyes -40 -40 derecho 5
+computacion -40 250 digital 6
 fisica -40 430 fisica 1
 musica -40 600 composicion 1
 educacion -40 770 ensenar 1
@@ -45,8 +45,8 @@ const LEAVES = [], LEAF_LINKS = [];
 function growBranches() { // once, when every branch file has been read
   for (const f of FIELDS) {
     const b = BRANCHES[f.id]; if (!b) continue;
-    const kindOf = Object.fromEntries(Object.entries(b.kinds).flatMap(([kind, boughs]) => boughs.map((id) => [id, kind]))), full = (id) => (id.startsWith("*") ? id.slice(1) : b.prefix + id);
-    for (const [bough, block] of Object.entries(b.boughs)) for (const line of block.trim().split("\n")) { const [id, icon] = line.trim().split(" "); LEAVES.push({ id: b.prefix + id, icon, field: f.id, bough, kind: kindOf[bough] }); }
+    const kindOf = Object.fromEntries(Object.entries(b.kinds).flatMap(([kind, boughs]) => boughs.map((id) => [id, kind]))), full = (id) => (id.startsWith("*") ? id.slice(1) : b.kept?.includes(id) ? id : b.prefix + id);
+    for (const [bough, block] of Object.entries(b.boughs)) for (const line of block.trim().split("\n")) { const [id, icon] = line.trim().split(" "); LEAVES.push({ id: full(id), key: id, icon, field: f.id, bough, kind: kindOf[bough] }); }
     for (const line of b.en.links.trim().split("\n")) { const [a, c] = line.split(" "); LEAF_LINKS.push({ a: full(a), b: full(c), key: `${a} ${c}`, field: f.id }); }
   }
 }
@@ -61,7 +61,7 @@ function fieldTexts(field, code) {
 function speakFields(code, figure) { // writes the texts of a language into the fields and their skills
   const say = (text) => forFigure(text, figure);
   for (const f of FIELDS) { const [name, ascension, by, why] = LANG[code].fields[f.id]; Object.assign(f, { name, ascension, by, why }); }
-  for (const s of LEAVES) { const t = fieldTexts(s.field, code), own = t.skills[s.id.slice(BRANCHES[s.field].prefix.length)]; Object.assign(s, { name: say(own.name), role: say(own.role), tests: own.tests.map(say), feats: own.feats.map(say), also: t.also[s.id.slice(BRANCHES[s.field].prefix.length)] ?? [] }); }
+  for (const s of LEAVES) { const t = fieldTexts(s.field, code), own = t.skills[s.key]; Object.assign(s, { name: say(own.name), role: say(own.role), tests: own.tests.map(say), feats: own.feats.map(say), also: t.also[s.key] ?? [] }); }
   for (const c of LEAF_LINKS) c.why = fieldTexts(c.field, code).links[c.key];
 }
 

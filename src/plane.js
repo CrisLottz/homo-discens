@@ -13,15 +13,15 @@ function makePlane(app) {
   function tube(pts, w0, w1, seed) { // a branch as in an engraving: two uneven contours and short hatching on the shaded side
     const rnd = random(seed), a = [], b = [], hatch = [], n = pts.length - 1; let drift = 0;
     pts.forEach((p, i) => {
-      const q = pts[Math.min(n, i + 1)], o = pts[Math.max(0, i - 1)]; let nx = -(q[1] - o[1]), ny = q[0] - o[0]; const l = Math.hypot(nx, ny) || 1; nx /= l; ny /= l; if (ny < 0) { nx = -nx; ny = -ny; }
+      const q = pts[Math.min(n, i + 1)], o = pts[Math.max(0, i - 1)]; let nx = -(q[1] - o[1]), ny = q[0] - o[0]; const l = Math.hypot(nx, ny) || 1; nx /= l; ny /= l; const below = ny < 0 ? -1 : 1; // the shaded side changes where a branch turns back, and its contours don't
       drift = drift * 0.8 + (rnd() - 0.5) * 2; const w = (w0 + ((w1 - w0) * i) / n) / 2 + drift * 0.5;
       a.push([p[0] - nx * w, p[1] - ny * w]); b.push([p[0] + nx * w, p[1] + ny * w]);
-      if (i && i < n) { const d = w * (0.8 + rnd() * 0.6); hatch[i] = [p[0] + nx * (w - d) + 3, p[1] + ny * (w - d)]; }
+      if (i && i < n) { const d = w * (0.8 + rnd() * 0.6); hatch[i] = [p[0] + nx * w * below, p[1] + ny * w * below, p[0] + nx * (w - d) * below + 3, p[1] + ny * (w - d) * below]; }
     });
     const run = (path, list, go) => list.forEach((p, i) => (i || !go ? path.lineTo(...p) : path.moveTo(...p)));
     const parts = []; for (let i = 0; i < n; i += 24) { // in stretches, so only the ones on screen are drawn
       const j = Math.min(n, i + 24), up = a.slice(i, j + 1), low = b.slice(i, j + 1), bed = new Path2D(), ink = new Path2D(), all = [...up, ...low]; run(bed, up, true); run(bed, [...low].reverse(), false); bed.closePath(); run(ink, up, true); run(ink, low, true);
-      for (let q = i; q < j; q++) if (hatch[q]) { ink.moveTo(...b[q]); ink.lineTo(...hatch[q]); } parts.push({ bed, ink, box: [Math.min(...all.map((q) => q[0])), Math.min(...all.map((q) => q[1])), Math.max(...all.map((q) => q[0])), Math.max(...all.map((q) => q[1]))] });
+      for (let q = i; q < j; q++) if (hatch[q]) { ink.moveTo(...hatch[q].slice(0, 2)); ink.lineTo(...hatch[q].slice(2)); } parts.push({ bed, ink, box: [Math.min(...all.map((q) => q[0])), Math.min(...all.map((q) => q[1])), Math.max(...all.map((q) => q[0])), Math.max(...all.map((q) => q[1]))] });
     }
     const middle = new Path2D(); run(middle, pts, true); return { parts, middle, w: (w0 + w1) / 2 };
   }
@@ -111,7 +111,7 @@ function makePlane(app) {
     ctx.globalAlpha = 1;
   }
   function caption(n) { // the name goes under the medal; seen from afar it looks for a side with room, or waits
-    if (k < 0.125) return; const id = n.s.id, E = R * grow() + 7 * (grow() - 1), on = app.known(id), rusty = app.rusted(id), master = app.master(id), mine = look.hover === id || look.chosen === id, why = look.near?.get(id), rows = twoRows(n.s.name), size = Math.min(80, Math.max(25, 11.6 / k)); let dx = 0, dy = 0;
+    if (k < 0.105) return; const id = n.s.id, E = R * grow() + 7 * (grow() - 1), on = app.known(id), rusty = app.rusted(id), master = app.master(id), mine = look.hover === id || look.chosen === id, why = look.near?.get(id), rows = twoRows(n.s.name), size = Math.min(90, Math.max(25, 11.6 / k)); let dx = 0, dy = 0;
     if (app.dim(id) && !mine) return; if (look.chosen && look.near && !why && !mine) return;
     if (k < 0.42 && !mine && !why) {
       const half = Math.max(...rows.map((t) => t.length)) * size * 0.25, tall = rows.length * size + 8, at = (a, b) => [n.x - half + a * (half + E + 14), n.y + b, n.x + half + a * (half + E + 14), n.y + b + tall], free = (b) => !labels.some((o) => o[4] !== n && b[2] > o[0] && b[0] < o[2] && b[3] > o[1] && b[1] < o[3]);
@@ -132,6 +132,13 @@ function makePlane(app) {
     const line = (a) => (dark ? `rgba(232,220,192,${a * 0.6})` : `rgba(74,42,16,${a})`); ctx.lineWidth = Math.max(1.4, 0.7 / k);
     if (!dark) for (let i = 0; i < 32; i++) { const a = (i / 32) * TAU - TAU / 4, c = Math.cos(a), s = Math.sin(a); ctx.strokeStyle = line(i % 4 ? 0.09 : 0.17); ctx.beginPath(); ctx.moveTo(236 + c * 160, 1712 + s * 160); ctx.lineTo(236 + c * 23000, 1712 + s * 23000); ctx.stroke(); }
     for (const [f, a] of [[0.46, 0.16], [0.47, 0.1]]) { ctx.strokeStyle = line(a); ctx.beginPath(); ctx.ellipse(O[0], O[1], RX * f, RY * f, 0, 0, TAU); ctx.stroke(); }
+  }
+  function veins() { // from afar, a line from each part of the body to the branch that leaves it, like the Zodiac Man of the old almanacs
+    const c = app.old() ? PAPER_INK : BLACK_INK, ray = look.ray ?? look.trail ?? look.field, r = Math.max(15, 1.7 / k); ctx.lineJoin = "round";
+    for (const mine of [false, true]) for (const { f, vein, from } of app.veins()) if ((f.id === ray) === mine) {
+      ctx.globalAlpha = mine ? 1 : ray ? 0.3 : 0.6; ctx.strokeStyle = ctx.fillStyle = mine ? c.active : app.known(f.root) ? c.known : c.faint; ctx.lineWidth = Math.max(mine ? 13 : 6, (mine ? 2 : 0.8) / k); ctx.stroke(vein); ctx.beginPath(); ctx.arc(...from, mine ? r * 1.7 : r, 0, TAU); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
   }
   function ascension(f, box) { // an engraving framed on the vault: pale and cold until it lights up
     const [x, y, w, h] = f.box, a = f.lit; if (!seen([x - 700, y - 700, x + w + 700, y + h + 700], box)) return;
@@ -158,7 +165,7 @@ function makePlane(app) {
 
     // the great branches, with the twigs behind them
     for (const f of shown) {
-      const up = f.lit > 0.5, knows = app.level(f.root) >= 3 || f.leaves.some((n) => app.known(n.s.id)), red = look.trail === f.id, name = red ? "active" : up ? "up" : knows ? "known" : "faint";
+      const up = f.lit > 0.5, knows = app.level(f.root) >= 3 || f.leaves.some((n) => app.known(n.s.id)), red = (look.ray ?? look.trail) === f.id, name = red ? "active" : up ? "up" : knows ? "known" : "faint";
       ctx.lineCap = "round";
       for (const dark of [false, true]) { // on the paper and on the sky
         const c = app.old() ? (dark ? SKY_INK : PAPER_INK) : dark ? NIGHT_INK : BLACK_INK;
@@ -169,7 +176,7 @@ function makePlane(app) {
       for (const b of f.boughs) { const own = f.leaves.filter((n) => n.s.bough === b.id), best = own.some((n) => app.master(n.s.id) && !app.rusted(n.s.id)), on = own.some((n) => app.known(n.s.id)); branch(b.tube, b.line, red ? "active" : best ? "up" : on ? "known" : "faint", best ? "bedUp" : on ? "bedOn" : "bed", box); }
       branch(f.tube, f.line, name, up ? "bedUp" : knows ? "bedOn" : "bed", box);
     }
-    if (plate && k < far && seen(FRAME, box)) ctx.drawImage(pick(plate.pictures, plate.w * k * dpr), plate.x, plate.y, plate.w, plate.h);
+    if (plate && k < far && seen(FRAME, box)) { ctx.drawImage(pick(plate.pictures, plate.w * k * dpr), plate.x, plate.y, plate.w, plate.h); veins(); }
     else if (app.wider() && grain && app.old()) { const g = app.wider(); ctx.save(); ctx.beginPath(); ctx.rect(FRAME[0] - g, FRAME[1], g, FRAME[3] - FRAME[1]); ctx.rect(FRAME[2], FRAME[1], g, FRAME[3] - FRAME[1]); ctx.clip(); ground([FRAME[0] - g, FRAME[1], FRAME[2] + g, FRAME[3]]); ctx.restore(); } // the sheet grew over the start of the branches
     for (const f of shown) ascension(f, box);
 

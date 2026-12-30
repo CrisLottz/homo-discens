@@ -266,6 +266,7 @@ body:has(aside.open) header > .btn, body:has(aside.open) .tools { visibility: hi
 .ask text { font-size: 19px; font-weight: 700; fill: var(--ground); stroke: none; }
 .plate { font: italic 500 58px var(--title); fill: var(--fg); text-anchor: end; }
 .plate2 { font: 400 27px var(--text); fill: var(--fg-dim); text-anchor: end; }
+.plate2.key { font-size: 23px; font-style: italic; }
 .credit { font: 400 20px var(--text); fill: var(--fg-dim); text-anchor: end; }
 
 @media (max-width: 760px) {

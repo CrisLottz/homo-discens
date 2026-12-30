@@ -48,9 +48,9 @@
 
 <p align="center"><em>The map of Irene, an invented jurist.</em></p>
 
-A skill tree like the ones in role-playing games, for real life: 158 skills in 14 parts of the body and 304 connections between them, each with its reason. What nearly everyone does grows next to the body, and the more specialized a skill is, the farther out it sits. Programming grows out of the brain, languages out of the mouth, pottery out of the palm of the hand.
+A skill tree like the ones in role-playing games, for real life: 152 skills in 14 parts of the body and 286 connections between them, each with its reason. Languages grow out of the mouth, pottery out of the palm of the hand, chess out of the brain.
 
-Beyond the sheet, thirty branches of knowledge leave the body and travel from the old paper to a painted sky, where each one ends in an ascension. The first one is written: [Law](#the-thirty-branches), with 104 skills.
+Beyond the sheet, thirty branches of knowledge leave the body and travel from the old paper to a painted sky, where each one ends in an ascension. Two are written: [Law](#the-thirty-branches), with 104 skills, and [Computing](#computing), with 139.
 
 ## Use it
 
@@ -74,13 +74,24 @@ Then:
 
 To see a full map without filling in yours, download [`examples/bruno.json`](examples/bruno.json) and open it with *Options → Open data*. That replaces the map on screen, so save yours first with *Save data*.
 
+### How to read the map
+
+- **The part of the body** is the one that puts in the most: what you understand comes out of the brain, what you carry out of the shoulders, what you feed others out of the stomach.
+- **Near or far** says how many people do it, not how much it is worth. What nearly everyone has done grows next to the body, and what takes years or a teacher sits farther out.
+- **Inside the frame** is what anyone can learn in life, whatever their job: cooking, paperwork, using a computer.
+- **Outside the frame** are the trades and sciences, in thirty branches. Point at a sign and the part of the body it comes from lights up, with the whole way to it.
+
+The idea is older than the web. Renaissance scholars called the human being a little world, and the [Zodiac Man](https://en.wikipedia.org/wiki/Zodiac_Man) of their almanacs tied each part of the body to a sign of the sky.
+
+![Teo's map, with the way to Computing lit in red: from the brain, through Digital life, to the sign outside the frame](docs/media/way.jpg)
+
 ### The thirty branches
 
-The body holds what anyone can learn. The branches are for those who make it their profession, from Law, Medicine or Computing to Dance, Cooking or the Farm. Each one starts at a skill of the body, opens into smaller branches and ends in an engraving of the 15th to 19th century.
+They go from Law, Health or Computing to Dance, Cooking or the Farm. Each one starts at a skill of the body, opens into smaller branches and ends in an engraving of the 15th to 19th century.
 
 ![The open plane: the sheet with the body at the centre, thirty branches leaving it, and a blue sky with gold stars, a sun and a moon around them](docs/media/plane.jpg)
 
-**Law is the first one:** 104 skills in 12 smaller branches, from legal theory to the bailiff's work, so whoever works with the law anywhere finds a place in it: codes, precedent, Islamic, Jewish, canon, Hindu and customary law; judges, prosecutors and public defenders, but also paralegals, court reporters, interpreters, notaries and mediators. The other 29 show their place and their ascension while they are being written.
+**Law is the first one:** 104 skills in 12 smaller branches, from legal theory to the bailiff's work, so whoever works with the law anywhere finds a place in it: codes, precedent, Islamic, Jewish, canon, Hindu and customary law; judges, prosecutors and public defenders, but also paralegals, court reporters, interpreters, notaries and mediators. The 28 still being written show their place and their ascension.
 
 ![The branch of Law with the names of its skills, from the paper on the right to the sky on the left, where Justice shines](docs/media/law.jpg)
 
@@ -96,20 +107,36 @@ The body holds what anyone can learn. The branches are for those who make it the
 | A subject | Master in what a case is about, such as Criminal law or Patents |
 | A craft | Master in what you do with it, such as Oral trial, Notary or The bench |
 | A second subject | Another at Expert, from a different branch |
-| The breadth | Practitioner in five of the seven branches of subjects |
+| The breadth | Practitioner in four of the seven branches of subjects |
 | The voice | Legal writing at Advanced, and Teaching, Writing and Debate at Practitioner |
 
 A great trial lawyer who never taught, or one who only knows criminal law, doesn't reach it. A skill marked as rusty stops counting until it is practised again, so an ascension can also go out.
 
 ![Justice lit up: the engraving on a golden glow, and beside it the conditions that were met](docs/media/justice.jpg)
 
-To look around with a full branch, open [`examples/irene.json`](examples/irene.json) with *Options → Open data*, after saving your own map.
+### Computing
+
+139 skills in 14 smaller branches, for whoever works with computers anywhere, with or without a degree:
+
+| | |
+|---|---|
+| **What everyone stands on** | Foundations · The machine |
+| **What the program is about** | Screens · Data · Intelligence · Things · Networks · Calculation · Worlds · The organization |
+| **What you do with it** | The workshop · The watch · The wall · People |
+
+A kernel developer finds a place in it, and so do those who repair phones, lay fiber, keep a bank's COBOL alive, label data, moderate a forum, look after a spreadsheet or teach the first program. The trades were checked against the lists of several countries, such as [ESCO](https://esco.ec.europa.eu/) in Europe, [SFIA](https://sfia-online.org/), and Japan's, Germany's and India's.
+
+![The branch of Computing with the names of its skills, from the paper on the right to the sky on the left, where the Book Wheel shines](docs/media/computing.jpg)
+
+Its ascension is the Book Wheel, drawn in 1588 to jump from one book to another without getting up: the hyperlink, four centuries early. It also asks for eight conditions, among them being a Master of one subject and one craft, Expert in programming and debugging, Advanced in something of the machine underneath, and Practitioner in four of the eight branches of subjects.
+
+To look around with a full branch, open [`examples/irene.json`](examples/irene.json) or [`examples/teo.json`](examples/teo.json) with *Options → Open data*, after saving your own map.
 
 ### In Obsidian
 
 The map also comes as a plugin for [Obsidian](https://obsidian.md). It opens in its own tab, apart from your notes, and your answers are saved in a file of your vault, so they sync and back up with everything else.
 
-![Bruno's map open in a tab of Obsidian, with the skills of one hand growing out of it](docs/media/obsidian.jpg)
+![Teo's map open in a tab of Obsidian, with the thirty branches around the body and Computing lit](docs/media/obsidian.jpg)
 
 1. Open [its page in Obsidian's community directory](https://community.obsidian.md/plugins/human-skill-tree) and press **Add to Obsidian**, or search for *Human Skill Tree*, its name there, in *Settings → Community plugins → Browse*.
 2. Install it and enable it.
@@ -157,7 +184,7 @@ npm ci --prefix lint && npm run lint    # Obsidian's rules for plugins; only thi
 
 **To write a branch,** follow Law:
 
-1. `src/fields/leyes.js` holds its smaller branches, the id and icon of each skill, and the conditions of its ascension. `leyes.en.js` and `leyes.es.js` hold the names, roles, tests, feats and connections, and explain their format.
+1. `src/fields/leyes.js` holds its smaller branches, the id and icon of each skill, and the conditions of its ascension. A trade that is on the body today moves to its branch with the id it had (`kept`, in `computacion.js`), so nobody loses what they saved. `leyes.en.js` and `leyes.es.js` hold the names, roles, tests, feats and connections, and explain their format.
 2. Run `node icons.mjs <icons.json>` and `node plane-map.mjs`, which places the skills without names touching.
 3. Add to `check.mjs` who should reach the ascension and who shouldn't, and run `npm run check`.
 

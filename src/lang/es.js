@@ -14,7 +14,7 @@ LANG.es = {
   views: { todo: ["Todo"], se: ["Lo que sé"], alcance: ["A mi alcance", "Aún no las sabes, pero se conectan con dos o más que sí."], falta: ["Por aprender"], oxidadas: ["Oxidadas"], dudas: ["Por confirmar"], mias: ["Añadidas por mí"] },
   topics: {
     idiomas: "¿Hablas otro idioma además del tuyo?", cocina: "¿Cocinas?", gente: "¿Se te da bien la gente?", fuerza: "¿Entrenas fuerza o algún deporte de combate?",
-    computo: "¿Haces cosas con una computadora que otros no saben hacer?", instrumento: "¿Cantas o tocas algún instrumento?", sociedad: "¿Te gusta entender por qué la gente y los países son como son?",
+    computo: "¿Te las arreglas bien con la computadora?", instrumento: "¿Cantas o tocas algún instrumento?", sociedad: "¿Te gusta entender por qué la gente y los países son como son?",
     aire: "¿Te gusta viajar o dormir lejos de la ciudad?", negocio: "¿Has vendido algo o montado un negocio?", dinero: "¿Llevas las cuentas de tu dinero?", cargo: "¿Otras personas han dependido de tu trabajo?",
     imagen: "¿Dibujas, pintas o diseñas?", camara: "¿Ves cine con atención, o haces fotos y videos?", publico: "¿Te atreves a hablar frente a un grupo?", manos: "¿Arreglas las cosas en lugar de llamar a alguien?",
     cuidado: "¿Cuidas de una casa, de un enfermo o de un animal?", hijos: "¿Tienes hijos, o cuidas a algún niño?", juegos: "¿Hay algún juego que te tomes en serio?", aguante: "¿Corres, nadas o pedaleas?",
@@ -43,16 +43,26 @@ LANG.es = {
     rusty: "Oxidada", unsure: "Por confirmar.", rustyLevel: (level) => `${level}, oxidada`, ofFive: (n) => `${n} de 5`, mark: "Marca lo que ya hiciste", again: "Ya la practico otra vez", dropped: "Hace tiempo que no la practico", still: "Todavía la practico",
     linkedTo: "Se conecta con", linkWith: "Conectar con otra habilidad", remove: "Quitar del mapa", byYou: "lo conectaste tú",
     ownTests: ["Lo hiciste una vez, de principio a fin", "Lo haces sin ayuda", "Lo haces a menudo y se nota", "Te buscan o te pagan por hacerlo", "Otros aprenden de ti"],
-    notes: [["Todos nacemos iguales,", "lo que aprendes", "se dibuja en ti."], ["Ninguna habilidad", "crece sola."]],
+    guide: "Cómo leer el mapa", notes: [["Todos nacemos iguales,", "lo que aprendes", "se dibuja en ti."], ["Ninguna habilidad", "crece sola."]],
   },
   plane: {
-    open: "Plano abierto", where: "Dónde mirar", branches: "Ramas", mini: "Mapa pequeño del plano", sign: (field) => `Rama: ${field}`, all: "Las treinta ramas", intro: "Cada una sale del cuerpo, da sus habilidades y termina en una ascensión.",
+    open: "Plano abierto", where: "Dónde mirar", branches: "Ramas", mini: "Mapa pequeño del plano", sign: (field) => `Rama: ${field}`, all: "Las treinta ramas", intro: "Cada una sale de una parte del cuerpo, da sus habilidades y termina en una ascensión.",
     soon: "Por escribir", count: (n, all) => `${n} de ${all} habilidades`, masters: (n) => `${n} en Master`, about: (ascension, n, all) => `${ascension}. ${n} de ${all}`,
     master: "Master", rare: "Una hazaña que tiene más o menos una de cada cien personas del oficio. Basta una de las dos.", when: "¿Cuándo y dónde?", wait: (n) => `La hazaña ya cuenta. Las estrellas llegan con las cinco pruebas: te ${n === 1 ? "falta 1" : `faltan ${n}`}.`,
     leads: "Adónde lleva", steps: (ascension, n, all) => `${ascension}: ${n} de ${all} condiciones`, ascension: (field) => `Ascensión de ${field}`, lit: (title) => `Encendida. Título: ${title}`, off: (n, all) => `${n} de ${all} condiciones`,
     rule: (n) => `Se enciende cuando las ${n} se cumplen a la vez. Una habilidad oxidada no cuenta hasta que la vuelvas a practicar.`, has: (name, n, need) => `${name}: ${n} de ${need}`, reached: (n, all) => `${n} de ${all}`,
     whole: "Ver toda la rama", saveBranch: "Guardar imagen de la rama", blank: "Esta rama todavía se está escribiendo: sus lugares están en blanco, a la espera de sus habilidades.", grows: "Crece desde", goesOn: (field) => `Sigue en una rama: ${field}`, inside: "En las ramas",
     rises: (ascension) => `${ascension}: ascensión encendida`, falls: (ascension) => `${ascension}: ascensión apagada`, mastered: (name) => `${name}: Master`, follow: (field) => `Seguir con ${field}`,
+    key: "Cerca del cuerpo, lo que casi todos hacen; lejos, lo que pide años o un maestro.",
+    ranks: ["Casi todos lo hemos hecho: crece pegada al cuerpo.", "Es común: crece cerca del cuerpo.", "Es una afición o una materia: crece a medio camino.", "Pide años o un maestro: crece lejos del cuerpo.", "Es un oficio o una rareza: de lo más lejano del cuerpo."],
+    guide: [
+      ["El cuerpo", "Todo empieza en la parte del cuerpo que más pone: lo que entiendes sale del cerebro, lo que cargas sale de los hombros y lo que das de comer sale del estómago."],
+      ["Cerca o lejos", "En cada parte, lo que casi todos hemos hecho crece pegado al cuerpo, y lo que pide años o un maestro queda más lejos. La distancia no dice cuánto vale algo, sino cuánta gente lo hace."],
+      ["Dentro del marco", "En la hoja está lo que cualquiera puede aprender en la vida, trabaje en lo que trabaje: cocinar, llevar sus cuentas, hacer un trámite, usar una computadora."],
+      ["Fuera del marco", "Los oficios y las ciencias siguen fuera, en treinta ramas. Una línea une cada una con la parte del cuerpo de la que sale. Se escriben una por una, y mientras tanto algunos oficios esperan en la orilla de la hoja."],
+      ["El cielo", "Cada rama termina en una ascensión: un grabado que solo se enciende para quien llega a la maestría."],
+      ["Por qué así", "Los sabios del Renacimiento llamaban al ser humano un mundo pequeño, hecho a la medida del grande. En sus almanaques, el Hombre Zodiaco unía con líneas cada parte del cuerpo a un signo del cielo. Aquí la línea la une a lo que puede llegar a saber."],
+    ],
   },
   sieve: {
     branches: "Ramas", search: "Buscar una habilidad", closeIt: "Cerrar los filtros", see: "Ver", from: "Desde el nivel", parts: "Partes del cuerpo", links: "Conexiones", all: "Todas", mine: "Entre lo que sé", none: "Ninguna",
@@ -77,9 +87,7 @@ LANG.es = {
 
   // ---- leer lo que alguien escribe
   also: `
-programacion: programar, codear, desarrollo web, desarrollo de software, hacer paginas web, hacer apps, python, javascript, java
-datos: sql, bases de datos, analisis de datos | ia: inteligencia artificial, prompts, chatgpt | nube: servidores, linux, aws, azure
-seguridad: hacking, hackear, seguridad informatica | reparacion: reparar computadoras, armar computadoras, arreglar computadoras | mecanografia: escribir rapido, teclear
+digital: usar la computadora, computadora, computacion, informatica, internet, celular, word, correo electronico, ofimatica | reparacion: reparar computadoras, armar computadoras, arreglar computadoras | mecanografia: escribir rapido, teclear
 senas: lenguaje de senas, senas | interpretacion: traducir, traduccion | oratoria: hablar en publico, exponer | narrar: cuentacuentos, contar cuentos
 humor: contar chistes, comedia, stand up | actuacion: actuar, teatro | canto: cantar, karaoke | viento: saxofon, saxo, flauta, trompeta, clarinete, trombon
 bateria: percusion | bajo: bajo electrico | dj: mezclar musica, pinchar | produccion: producir musica, grabar musica | composicion: componer, componer canciones
@@ -94,7 +102,7 @@ modelado: blender, modelar en 3d | caligrafia: lettering | estilo: moda, vestirm
 costura: coser | carpinteria: madera, muebles, hacer muebles | electricidad: instalaciones electricas | electronica: arduino, circuitos | mecanica: arreglar carros, mecanica automotriz | fontaneria: plomeria
 soldadura: soldar | alfareria: ceramica, barro | cerrajeria: abrir cerraduras | impresion3d: impresora 3d, imprimir en 3d
 finanzas: ahorrar, presupuesto, ahorro | inversion: invertir, bolsa, acciones | vender: ventas | emprender: negocios, mi negocio | liderazgo: liderar, dirigir equipos | negociar: negociacion
-ensenar: dar clases, docencia, tutorias | proyectos: gestion de proyectos, scrum | hogar: limpiar, ordenar la casa, lavar | crianza: cuidar a ninos, criar hijos, ninera | cuidar: enfermeria, cuidar ancianos
+ensenar: dar clases, docencia, tutorias | proyectos: gestion de proyectos | hogar: limpiar, ordenar la casa, lavar | crianza: cuidar a ninos, criar hijos, ninera | cuidar: enfermeria, cuidar ancianos
 animales: perros, adiestrar perros, mascotas, gatos | escritura: escribir, escribir cuentos | poesia: escribir poemas, poemas | diario: escribir un diario, journaling | voluntariado: ayudar a otros
 escuchar: dar consejos | gente: hacer amigos, socializar, hablar con la gente | autocontrol: disciplina, paciencia | medicina: primeros auxilios, rcp | psicologia: terapia
 matematicas: mates, algebra, calculo | derecho: contratos, tramites, papeleo, tramites legales | biologia: evolucion | paleontologia: dinosaurios | astronomia: estrellas, telescopio | videojuegos: jugar videojuegos, gaming, juegos de video
@@ -116,6 +124,7 @@ magia: trucos de magia, cartas | cubo: rubik, cubo rubik | modelismo: maquetas, 
 memoria | Memoria | Mnemonista | Recuerdas los nombres de un grupo nuevo; Usas un palacio mental para una lista de 20; Memorizas una baraja completa; Compites en memoria; Bates un récord
 historia | Historia | Historiador | Ordenas en el tiempo diez hechos clave; Explicas las causas de una guerra o revolución; Contrastas fuentes que se contradicen; Investigas en archivos; Escribes la obra de referencia de un tema
 geografia | Geografía | Geógrafo | Ubicas 50 países; Ubicas casi todos y sus capitales; Explicas un país por su relieve, clima y vecinos; Haces mapas o análisis territorial; Enseñas o investigas geografía
+digital | Vida digital | Internauta | Reconoces un mensaje falso antes de hacer clic; Guardas copias de tus fotos y documentos, y ya recuperaste algo de ellas; Haces una hoja de cálculo que saca las cuentas por ti; Le resuelves los problemas de la computadora a tu familia o a tu oficina; Enseñas a otros a usarla, y dejan de llamarte
 psicologia | Psicología | Psicólogo | Explicas tres sesgos y los reconoces en ti; Lees a sus autores principales; Interpretas un test o un estudio con sus límites; Ejerces con formación clínica o investigas; Tu trabajo cambia cómo se trata algo
 matematicas | Matemáticas | Matemático | Resuelves porcentajes y proporciones sin calculadora; Manejas álgebra y funciones con soltura; Aplicas cálculo a un problema tuyo; Escribes demostraciones correctas; Publicas un resultado nuevo
 economia | Economía | Economista | Explicas inflación, interés y oferta; Lees una noticia económica con criterio; Comparas modelos de país con datos; Analizas mercados o políticas como trabajo; Tus ideas influyen en una política
@@ -129,14 +138,7 @@ astronomia | Astronomía | Astrónomo | Reconoces cinco constelaciones; Localiza
 estadistica | Estadística | Estadístico | Distingues media, mediana y correlación; Detectas un gráfico engañoso; Analizas datos propios con una prueba adecuada; Diseñas experimentos o modelos que guían decisiones; Desarrollas métodos nuevos
 fisica | Física | Físico | Explicas las leyes de Newton con ejemplos; Resuelves problemas de energía y electricidad; Entiendes la relatividad y la cuántica con sus fórmulas; Trabajas o investigas en física; Publicas un descubrimiento
 quimica | Química | Químico | Lees la tabla periódica; Balanceas una reacción y prevés qué sale; Haces síntesis sencillas con seguridad; Trabajas en un laboratorio; Creas un compuesto o proceso nuevo
-ia | Agentes de IA | Artífice | Usas un modelo a diario y sabes cuándo se equivoca; Automatizas una tarea tuya con un agente; Publicas un agente que funciona fuera de tu PC; Lo mides con pruebas y otras personas dependen de él; Creas técnicas que otros adoptan
-programacion | Programación | Ingeniero | Escribes un script que te resuelve algo real; Haces una aplicación pequeña completa, con sus datos; Mantienes una aplicación que usan otras personas; Diseñas y operas sistemas en producción para una empresa; Otros ingenieros aprenden de tu trabajo, con más de diez años de oficio
-datos | Datos y SQL | Analista | Consultas una tabla con filtros y sumas; Diseñas una base de datos sin duplicados; Construyes reportes que una empresa usa a diario; Mueves y limpias datos de varios sistemas sin perder nada; Diseñas la plataforma de datos de una organización grande
 paleontologia | Paleontología | Naturalista | Ordenas las eras y sabes qué vivía en cada una; Explicas las cinco grandes extinciones; Lees artículos del tema y comparas hipótesis; Trabajas en una excavación o una colección; Describes una especie
-redes | Redes | Ingeniero de redes | Explicas qué es una IP y arreglas tu Wi-Fi; Diseñas una red local y calculas sus subredes; Montas esa red con equipos reales, VLAN y firewall; Administras la red de varias sedes; Diseñas redes de operador o centros de datos
-seguridad | Ciberseguridad | Centinela | Usas gestor de contraseñas y doble factor en todo; Auditas una web y encuentras fallos comunes; Corriges vulnerabilidades reales en producción; Haces una prueba de intrusión autorizada, con informe; Descubres fallos nuevos y los publicas con su CVE
-nube | Nube | Administrador | Levantas un servidor y entras por SSH; Publicas una aplicación con dominio y HTTPS; Administras accesos, respaldos y parches de una empresa; Diseñas infraestructura automatizada que aguanta fallos; Respondes por plataformas con millones de usuarios
-sistemas | Diseño de sistemas | Arquitecto | Dibujas las partes de una aplicación y cómo se hablan; Explicas por qué eliges una base de datos o una cola; Diseñas un sistema que otros construyen; Tu diseño aguanta fallos y mucho tráfico; Defines la arquitectura de una empresa grande
 
 cine | Cine | Cinéfilo | Eliges películas por quien las dirige; Reconoces el plano, el montaje y la fotografía; Has visto más de 200 y defiendes tus notas con argumentos; Publicas crítica o diriges un corto; Vives de hacer o estudiar cine
 estilo | Vestir bien | Dandi | Conoces tus medidas y compras tu talla; Combinas corte y color según tu cuerpo; Tienes un estilo propio que los demás reconocen; Encargas ropa a medida y asesoras a otros; Diseñas ropa que otros visten
@@ -290,29 +292,11 @@ navegar | Navegar a vela | Marinero | Ayudas en una maniobra; Llevas el timón y
 
   // ---- conexiones: «a b lo que pasa de una a otra»
   links: `
-programacion datos guardar información
-programacion ia construir agentes
-programacion sistemas del código al plano
-programacion seguridad código sin huecos
-programacion matematicas lógica
-programacion electronica darle órdenes al metal
-programacion mecanografia velocidad al teclado
-programacion diseno interfaces
-programacion ingles la documentación
-programacion videojuegos saber cómo están hechos
-datos estadistica encontrar el patrón
-datos ia de qué aprende un modelo
-datos finanzas hojas de cálculo
-datos economia medir un país
-ia psicologia cómo piensa una mente
-sistemas nube dónde vive el sistema
-sistemas proyectos planear antes de construir
-nube redes todo es una red
-nube seguridad quién entra
-redes seguridad cerrar puertas
-redes reparacion diagnóstico
-redes electricidad cableado
-seguridad cerrajeria pensar como intruso
+digital mecanografia escribir sin mirar
+digital reparacion primero reiniciar, luego abrir
+digital finanzas las cuentas en una hoja
+digital derecho trámites en línea
+digital videojuegos perderle el miedo a la máquina
 matematicas estadistica probabilidad
 matematicas fisica el idioma de la física
 matematicas ajedrez cálculo de jugadas

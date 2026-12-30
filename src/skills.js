@@ -1,6 +1,10 @@
 // The catalogue: which skills exist, where they grow and with which icon. It holds nothing about any person.
 // What a person reads (names, tests, reasons) is in src/lang/, one file per language.
 //
+// This is the sheet: what anyone can learn in life, whatever their job. Trades and sciences go on outside the frame, in
+// the branches of src/fields/. Some trades are still here because their branch isn't written; when it is, they move with
+// the id they have (`kept`, in computacion.js). A skill grows out of the part of the body that puts in the most.
+//
 // Each line of a part of the body is a skill:
 //   id  how specialized it is  icon (game-icons.net)  [who it belongs to]
 // Specialized: 1 = nearly everyone has done it, 2 = common, 3 = a hobby or a subject, 4 = takes years or a teacher,
@@ -14,6 +18,7 @@ const CATALOGUE = {
 memoria 1 brainstorm
 historia 1 ancient-columns
 geografia 1 globe
+digital 1 computing
 psicologia 2 inner-self
 matematicas 2 abacus
 economia 2 chart
@@ -27,14 +32,7 @@ astronomia 3 ringed-planet
 estadistica 3 histogram
 fisica 3 atom
 quimica 3 round-bottom-flask
-ia 3 artificial-intelligence
-programacion 3 laptop
-datos 4 database
-paleontologia 4 ammonite-fossil
-redes 4 mesh-network
-seguridad 4 cog-lock
-nube 5 server-rack
-sistemas 5 organigram`,
+paleontologia 4 ammonite-fossil`,
 
   ojos: `
 cine 1 film-projector

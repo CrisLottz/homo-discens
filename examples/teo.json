@@ -1,0 +1,221 @@
+{
+  "name": "Teo",
+  "figure": "hombre",
+  "sheet": "papel",
+  "cover": true,
+  "skills": {
+    "digital": {
+      "level": 5
+    },
+    "ingles": {
+      "level": 4
+    },
+    "escritura": {
+      "level": 3
+    },
+    "ensenar": {
+      "level": 3
+    },
+    "matematicas": {
+      "level": 3
+    },
+    "electronica": {
+      "level": 3
+    },
+    "mecanografia": {
+      "level": 3
+    },
+    "reparacion": {
+      "level": 4
+    },
+    "ajedrez": {
+      "level": 2
+    },
+    "videojuegos": {
+      "level": 3
+    },
+    "cafe": {
+      "level": 2
+    },
+    "ciclismo": {
+      "level": 2
+    },
+    "guitarra": {
+      "level": 2
+    },
+    "cocina": {
+      "level": 2
+    },
+    "amistad": {
+      "level": 3
+    },
+    "escuchar": {
+      "level": 2
+    },
+    "viajar": {
+      "level": 2
+    },
+    "oratoria": {
+      "level": 3
+    },
+    "cerrajeria": {
+      "level": 2
+    },
+    "autocontrol": {
+      "level": 2
+    },
+    "conducir": {
+      "level": 2
+    },
+    "programacion": {
+      "level": 5
+    },
+    "redes": {
+      "level": 4
+    },
+    "seguridad": {
+      "level": 5
+    },
+    "datos": {
+      "level": 2
+    },
+    "ia": {
+      "level": 2
+    },
+    "sistemas": {
+      "level": 3
+    },
+    "nube": {
+      "level": 2
+    },
+    "com-algoritmos": {
+      "level": 4
+    },
+    "com-etica": {
+      "level": 4
+    },
+    "com-terminal": {
+      "level": 5
+    },
+    "com-versiones": {
+      "level": 4
+    },
+    "com-depuracion": {
+      "level": 5
+    },
+    "com-operativos": {
+      "level": 4
+    },
+    "com-ensamblador": {
+      "level": 4
+    },
+    "com-arquitectura": {
+      "level": 3
+    },
+    "com-compiladores": {
+      "level": 2
+    },
+    "com-concurrencia": {
+      "level": 3
+    },
+    "com-web": {
+      "level": 3
+    },
+    "com-servidores": {
+      "level": 3
+    },
+    "com-protocolos": {
+      "level": 5,
+      "feats": [
+        1
+      ],
+      "when": "2024"
+    },
+    "com-inalambricas": {
+      "level": 3
+    },
+    "com-internet": {
+      "level": 3
+    },
+    "com-embebidos": {
+      "level": 5
+    },
+    "com-iot": {
+      "level": 3
+    },
+    "com-controladores": {
+      "level": 3
+    },
+    "com-cajeros": {
+      "level": 2
+    },
+    "com-criptografia": {
+      "level": 3
+    },
+    "com-emulacion": {
+      "level": 2
+    },
+    "com-documentacion": {
+      "level": 4
+    },
+    "com-revision": {
+      "level": 3
+    },
+    "com-herramientas": {
+      "level": 3
+    },
+    "com-legado": {
+      "level": 2
+    },
+    "com-administracion": {
+      "level": 3
+    },
+    "com-contenedores": {
+      "level": 2
+    },
+    "com-soporte": {
+      "level": 3,
+      "rusty": true
+    },
+    "com-intrusion": {
+      "level": 5,
+      "feats": [
+        2
+      ],
+      "when": "2023"
+    },
+    "com-inversa": {
+      "level": 5
+    },
+    "com-malware": {
+      "level": 4
+    },
+    "com-aplicaciones": {
+      "level": 4
+    },
+    "com-incidentes": {
+      "level": 3
+    },
+    "com-humana": {
+      "level": 3
+    },
+    "com-amenazas": {
+      "level": 2
+    },
+    "com-docencia": {
+      "level": 3
+    },
+    "com-comunidad": {
+      "level": 4
+    },
+    "com-libre": {
+      "level": 4
+    },
+    "com-investigacion": {
+      "level": 2
+    },
+    "com-consultoria": {
+      "level": 3
+    }
+  }
+}

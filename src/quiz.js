@@ -2,7 +2,7 @@
 // The questions and the engine that chooses them are in questions.js; `app` is what app.js lends to it.
 function makeQuiz(app) {
   const { h, box, skillOf, regionOf, levelOf } = app, state = () => app.state(), quiz = () => state().quiz;
-  const brain = () => oracle(SKILLS, CONNECTIONS, levelOf, quiz());
+  const brain = () => interview(SKILLS, CONNECTIONS, levelOf, quiz()), linked = () => [...CONNECTIONS, ...LEAF_LINKS];
   const count = () => app.everything().filter((s) => levelOf(s.id)).length;
   let step = null, past = [], more = false, open = null, typed = "";
 
@@ -65,7 +65,7 @@ function makeQuiz(app) {
       return [h("h2", { textContent: step.rusty ? T.quiz.whatBefore : T.quiz.what }), h("p", { className: "dim", textContent: T.quiz.openEach }), rows(ids, step.rusty), h("div", { className: "answers stay" }, forward(ids, ahead))];
     },
     guess() {
-      const s = skillOf(step.id), about = CONNECTIONS.filter((c) => (c.a === s.id && levelOf(c.b)) || (c.b === s.id && levelOf(c.a))).map((c) => T.low(skillOf(c.a === s.id ? c.b : c.a).name)).slice(0, 3);
+      const s = skillOf(step.id), about = linked().filter((c) => (c.a === s.id && levelOf(c.b)) || (c.b === s.id && levelOf(c.a))).map((c) => T.low(skillOf(c.a === s.id ? c.b : c.a).name)).slice(0, 3);
       const told = (yes) => () => { const before = copy(); quiz().guesses[s.id] = yes; quiz().lastGuess = Object.keys(quiz().answers).length; app.save(); past.push({ step, was: before }); step = yes ? { type: "right", id: s.id } : brain().next(more); open = s.id; draw(true); };
       app.show(s.region ?? null);
       return [h("p", { className: "part", textContent: T.quiz.guessing }), h("h2", { textContent: T.quiz.guess(T.low(s.name)) }), h("p", { className: "dim", textContent: T.quiz.because(T.list(about)) }),

@@ -7,6 +7,8 @@ What changed in Homo Discens, one entry per version, newest first. The commits a
 
 ## Unreleased
 
+## 0.4.0 · An open plane, Law and Computing
+
 - The map is an open plane: thirty branches of knowledge leave the sheet and travel from the old paper to a painted sky with gold stars, and each one ends in an ascension, an engraving of the 15th to 19th century. Signs around the sheet follow a branch, *Open plane* shows everything and a small map says where you are (#23, #26).
 - The first branch is Law: 104 skills in 12 smaller branches, each with its icon, five tests and 220 connections, for whoever works with the law in any country. Search, filters and the interview know them, and a branch can be saved as an image (#23, #26).
 - The second branch is Computing: 139 skills in 14 smaller branches and 316 connections, for whoever works with computers in any country, from kernels and chips to phone repair, fiber, spreadsheets and moderation. The other 28 are being written (#27, #35).

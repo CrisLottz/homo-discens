@@ -23,6 +23,7 @@ function speak(code, figure) { // writes the texts of a language into the catalo
   const { skills, links } = texts(code), say = (text) => forFigure(text, figure);
   for (const s of ALL) { const [name, role, tests] = skills[s.id]; Object.assign(s, { name: say(name), role: say(role), tests: tests.map(say) }); }
   for (const c of ALL_LINKS) c.why = links[`${c.a} ${c.b}`];
+  speakFields(code, figure);
   for (const r of REGIONS) [r.name, r.motto] = T.regions[r.id];
   for (const f in FIGURES) [FIGURES[f].name, FIGURES[f].credit] = T.figures[f];
   LEVELS.splice(0, LEVELS.length, ...T.levels);

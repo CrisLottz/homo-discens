@@ -6,7 +6,7 @@
 // 10 km the 16 % between average times: https://marathonhandbook.com/how-long-does-it-take-to-run-10k/
 LANG.en = {
   name: "English",
-  levels: ["Untouched", "Beginner", "Apprentice", "Practitioner", "Advanced", "Master"],
+  levels: ["Untouched", "Beginner", "Apprentice", "Practitioner", "Advanced", "Expert"],
   regions: {
     cerebro: ["Brain", "What you understand"], ojos: ["Eyes", "What you see and make others see"], oidos: ["Ears", "What you make sound"], boca: ["Mouth", "What you say"],
     hombros: ["Shoulders", "What you carry"], pulmones: ["Lungs", "What you endure"], corazon: ["Heart", "What you feel"], estomago: ["Stomach", "What you eat and feed others"],
@@ -50,8 +50,17 @@ LANG.en = {
     ownTests: ["You did it once, from start to finish", "You do it without help", "You do it often and it shows", "People seek you out or pay you for it", "Others learn from you"],
     notes: [["We are all born equal;", "what you learn", "is drawn on you."], ["No skill grows", "on its own."]],
   },
+  plane: {
+    open: "Open plane", where: "Where to look", branches: "Branches", mini: "Small map of the plane", sign: (field) => `Branch: ${field}`, all: "The thirty branches", intro: "Each one leaves the body, grows its skills and ends in an ascension.",
+    soon: "Being written", count: (n, all) => `${n} of ${all} skills`, masters: (n) => `${n} ${n === 1 ? "Master" : "Masters"}`, about: (ascension, n, all) => `${ascension}. ${n} of ${all}`,
+    master: "Master", rare: "A feat that about one in a hundred people of the trade have. One of the two is enough.", when: "When and where?", wait: (n) => `The feat already counts. The stars come with the five tests: ${n} to go.`,
+    leads: "It leads to", steps: (ascension, n, all) => `${ascension}: ${n} of ${all} conditions`, ascension: (field) => `Ascension of ${field}`, lit: (title) => `Lit. Title: ${title}`, off: (n, all) => `${n} of ${all} conditions`,
+    rule: (n) => `It lights up when all ${n} are true at the same time. A rusty skill doesn't count until you practice it again.`, has: (name, n, need) => `${name}: ${n} of ${need}`, reached: (n, all) => `${n} of ${all}`,
+    whole: "See the whole branch", saveBranch: "Save image of the branch", blank: "This branch is still being written: its places are blank, waiting for their skills.", grows: "It grows from", goesOn: (field) => `It goes on in a branch: ${field}`, inside: "In the branches",
+    rises: (ascension) => `${ascension} lights up`, falls: (ascension) => `${ascension} goes out`, mastered: (name) => `${name}: Master`, follow: (field) => `Go on with ${field}`,
+  },
   sieve: {
-    search: "Search for a skill", closeIt: "Close the filters", see: "Show", from: "From level", parts: "Parts of the body", links: "Connections", all: "All", mine: "Between what I know", none: "None",
+    branches: "Branches", search: "Search for a skill", closeIt: "Close the filters", see: "Show", from: "From level", parts: "Parts of the body", links: "Connections", all: "All", mine: "Between what I know", none: "None",
     found: (n) => (n === 1 ? "1 skill" : `${n} skills`), empty: "None matches all of that. Remove a filter.", clear: "Remove the filters",
   },
   quiz: {
@@ -108,7 +117,7 @@ buenpadre: fatherhood, being a father, being a dad, dad | buenamadre: motherhood
   small: ["of", "the", "and", "in", "to", "a", "with", "for"],
   joints: ["and"],
 
-  // ---- the skills: id | name | role | five tests, from beginner to master, separated by ";". A test is something you can show you did.
+  // ---- the skills: id | name | role | five tests, from beginner to expert, separated by ";". A test is something you can show you did.
   skills: `
 memoria | Memory | Mnemonist | You remember the names of a new group; You use a memory palace for a list of 20; You memorize a whole deck of cards; You compete in memory sports; You break a record
 historia | History | Historian | You put ten key events in order; You explain the causes of a war or a revolution; You weigh sources that contradict each other; You do research in archives; You write the reference work on a subject

@@ -19,6 +19,7 @@
 <body>
 <!-- data-t, data-t-label and data-t-hint name a text of src/lang/ (the "ui" part); app.js writes it. -->
 <main id="stage">
+  <canvas id="plane"></canvas>
   <canvas id="sheet"></canvas>
   <canvas id="body" class="flesh"></canvas>
   <canvas id="glow" class="flesh"></canvas>
@@ -51,7 +52,13 @@
   </details>
   <button class="btn main" id="png" data-t="image"></button>
 </header>
-<button id="back" class="btn" data-t="back" hidden></button>
+<nav id="where" data-t-label="where">
+  <canvas id="mini" width="396" height="270" role="img" data-t-label="mini"></canvas>
+  <button id="back" class="btn" data-t="back" hidden></button>
+  <button id="open" class="btn" data-t="open"></button>
+  <button id="branches" class="btn" data-t="branches"></button>
+</nav>
+<p id="say" role="status"></p>
 <aside id="sieve" data-t-label="filters"></aside>
 <aside id="quiz" data-t-label="questions"></aside>
 <aside id="panel" aria-live="polite"></aside>

@@ -89,7 +89,7 @@ const mineFirst = () => [TONGUE, ...Object.keys(LANG).filter((c) => c !== TONGUE
 const ALSO = {}; // other ways to say each skill, by language: ALSO.en.cocina = ["cook"]
 const also = (code) => (ALSO[code] ??= Object.fromEntries(LANG[code].also.replaceAll("\n", "|").split("|").map((t) => t.split(":")).filter((t) => t.length === 2).map(([id, names]) => [id.trim(), names.split(",").map(plain)])));
 let NAMES = null;
-const names = () => (NAMES ??= Object.keys(LANG).flatMap((code) => ALL.flatMap(({ id }) => { const [name] = texts(code).skills[id]; return [...["hombre", "mujer"].map((f) => plain(forFigure(name, f))), ...(also(code)[id] ?? [])].map((n) => [id, n, code]); })));
+const names = () => (NAMES ??= Object.keys(LANG).flatMap((code) => ALL.flatMap(({ id }) => { const [name] = texts(code).skills[id]; return [...["hombre", "mujer"].map((f) => plain(forFigure(name, f))), ...(also(code)[id] ?? [])].map((n) => [id, n, code]); }).concat(LEAVES.flatMap(({ id, field }) => { const own = id.slice(BRANCHES[field].prefix.length), t = fieldTexts(field, code); return [...["hombre", "mujer"].map((f) => forFigure(t.skills[own].name, f)), ...(t.also[own] ?? [])].map((n) => [id, plain(n), code]); }))));
 
 function near1(a, b) { // the same word with a typing mistake or two
   if (a === b) return true;

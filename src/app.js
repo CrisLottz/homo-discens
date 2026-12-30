@@ -2,7 +2,9 @@
 //
 // Four layers share one camera (cam): two canvases with the engraving (dim body, light of the active part),
 // a canvas with every line (branches and connections) and an SVG with the nodes, which carry clicks and keyboard.
+// Behind them all, plane.js paints the open plane with the same camera: the branches that leave the body.
 (() => {
+  growBranches();
   const NS = "http://www.w3.org/2000/svg", R = 33; // node radius
   const $ = (id) => document.getElementById(id);
   const BUILTIN = SKILLS.map((s) => s.id); // what both figures share; adopt() adds the skills of the figure in use and the person's own
@@ -12,6 +14,8 @@
   const kin = Object.fromEntries(SKILLS.map((s) => [s.id, []])); // connections of each skill: [other, connection]
   const tie = (c) => { kin[c.a].push([c.b, c]); kin[c.b].push([c.a, c]); };
   CONNECTIONS.forEach(tie); const BUILTIN_LINKS = CONNECTIONS.length;
+  const LEAF = Object.fromEntries(LEAVES.map((s) => [s.id, s])), skillOf = (id) => byId[id] ?? LEAF[id], ties = {}; // the skills of the branches, and what connects with them: [other, connection]
+  for (const c of LEAF_LINKS) { (ties[c.a] ??= []).push([c.b, c]); (ties[c.b] ??= []).push([c.a, c]); }
   const calm = matchMedia("(prefers-reduced-motion: reduce)"), touch = matchMedia("(hover: none)");
   const at = (id) => PLACE[id]; // [x, y, parent, depth]
   const stage = $("stage");
@@ -44,16 +48,16 @@
     }
     for (const t of TOPICS) if (["si", "antes", "no"].includes(data.quiz?.answers?.[t.id])) out.quiz.answers[t.id] = data.quiz.answers[t.id];
     for (const { id } of ALL) if (typeof data.quiz?.guesses?.[id] === "boolean") out.quiz.guesses[id] = data.quiz.guesses[id];
-    for (const id of [...ALL.map((s) => s.id), ...out.own.map((o) => o.id)]) // the skills of the other figure too, so changing it loses nothing
-      {
-      const s = data.skills?.[id];
-      if (s) out.skills[id] = { ...scored(passedTests(s)), rusty: !!s.rusty, unsure: !!s.unsure, why: String(s.why ?? "").slice(0, 400) };
+    for (const id of [...ALL.map((s) => s.id), ...out.own.map((o) => o.id), ...LEAVES.map((s) => s.id)]) { // the skills of the other figure too, so changing it loses nothing
+      const s = data.skills?.[id], feats = LEAF[id] ? doneFeats(s) : [];
+      if (s) out.skills[id] = { ...scored(passedTests(s)), rusty: !!s.rusty, unsure: !!s.unsure, why: String(s.why ?? "").slice(0, 400), ...(feats.length && { feats, when: String(s.when ?? "").slice(0, 120) }) };
     }
     return out;
   }
   const get = (id) => state.skills[id] ?? { level: 0 };
   const known = (id) => get(id).level > 0;
   const rusted = (id) => known(id) && !!get(id).rusty;
+  const master = (id) => isMaster(get(id)); // the five tests and a feat: only the skills of the branches have feats
   const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* not available */ } };
   const figure = () => FIGURES[state.figure];
   const old = () => state.sheet === "papel"; // sepia on old paper, or bone on black
@@ -64,22 +68,22 @@
   // `pass` holds the skills that match; `carry` adds the ones their branches grow through, so the tree stays in one piece.
   // It is not saved: opening the map always shows everything.
   const filter = NO_FILTER(), sieve = { on: false, pass: new Set(), carry: new Set() };
-  const reach = (id) => kin[id].filter(([o]) => known(o)).length;
+  const reach = (id) => (kin[id] ?? ties[id]).filter(([o]) => known(o)).length, everything = () => [...SKILLS, ...LEAVES];
   function matches() {
-    const { view, level, parts: some, text } = filter, q = plain(text), named = (s) => [s.name, s.role, ...(also(TONGUE)[s.id] ?? [])].some((n) => plain(n).includes(q));
+    const { view, level, parts: some, text } = filter, q = plain(text), named = (s) => [s.name, s.role, ...(s.also ?? also(TONGUE)[s.id] ?? [])].some((n) => plain(n).includes(q));
     const by = { todo: () => true, se: (id) => get(id).level >= level, falta: (id) => !known(id), alcance: (id) => !known(id) && reach(id) > 1, oxidadas: (id) => rusted(id) && get(id).level >= level, dudas: (id) => !!get(id).unsure, mias: isOwn }[view];
-    const found = SKILLS.filter((s) => by(s.id) && (!some.length || some.includes(s.region)) && (!q || named(s)));
+    const found = everything().filter((s) => by(s.id) && (!some.length || some.includes(s.region ?? s.field)) && (!q || named(s)));
     return found.sort((a, b) => (view === "alcance" ? reach(b.id) - reach(a.id) : get(b.id).level - get(a.id).level));
   }
   function sift() { // applies the filter to the nodes; the lines read `sieve` when they are painted
     sieve.on = filter.view !== "todo" || filter.parts.length > 0 || !!plain(filter.text);
     sieve.pass = new Set(sieve.on ? matches().map((s) => s.id) : []); sieve.carry = new Set();
-    for (let id of sieve.pass) for (; id && !sieve.carry.has(id); id = at(id)[2]) sieve.carry.add(id);
+    for (let id of sieve.pass) for (; byId[id] && !sieve.carry.has(id); id = at(id)[2]) sieve.carry.add(id);
     for (const s of SKILLS) { const g = parts[s.id].g, off = sieve.on && !sieve.pass.has(s.id); g.classList.toggle("off", off); g.classList.toggle("hit", sieve.on && !off); if (!sieve.on) g.classList.remove("bare"); g.setAttribute("tabindex", s.region === region && !off ? 0 : -1); }
     for (const r of REGIONS) heads[r.id].classList.toggle("none", sieve.on && !members[r.id].some((s) => sieve.pass.has(s.id)));
     for (const b of document.querySelectorAll("[data-view]")) b.setAttribute("aria-pressed", b.dataset.view === filter.view);
-    $("seen").hidden = !sieve.on; $("seen").textContent = T.ui.seen(sieve.pass.size, SKILLS.length) + " ×"; $("seen").setAttribute("aria-label", T.ui.seenLong(sieve.pass.size, SKILLS.length));
-    sifted++; $("views").hidden = !SKILLS.some((s) => known(s.id));
+    $("seen").hidden = !sieve.on; $("seen").textContent = T.ui.seen(sieve.pass.size, everything().length) + " ×"; $("seen").setAttribute("aria-label", T.ui.seenLong(sieve.pass.size, everything().length));
+    sifted++; stale = true; $("views").hidden = !everything().some((s) => known(s.id));
     $("filters").classList.toggle("active", sieve.on || filter.links !== "todas");
   }
   // With a filter on, every match shows its name at once, far apart or not. As on a printed map, names get a little
@@ -92,7 +96,7 @@
     const font = getComputedStyle(svg).getPropertyValue("--text"), hits = SKILLS.filter((s) => sieve.pass.has(s.id)).sort((a, b) => get(b.id).level - get(a.id).level);
     const wide = (text, css) => { ruler.font = `${css} ${font}`; return ruler.measureText(text).width / 2; };
     const discs = hits.map((s) => { const [x, y] = at(s.id); return [x - R - 8, y - R - 8, x + R + 8, y + R + 8]; }), titles = REGIONS.map((r) => heading(HUBS[r.id]));
-    const names = (k) => hits.map((s) => { const [x, y] = at(s.id), rows = twoLines(s.name), half = Math.max(...rows.map((t) => wide(t, "700 27px"))) * k + 2; return [x - half, y + R + 12, x + half, y + R + 12 + 27 * k * rows.length]; });
+    const names = (k) => hits.map((s) => { const [x, y] = at(s.id), rows = twoRows(s.name), half = Math.max(...rows.map((t) => wide(t, "700 27px"))) * k + 2; return [x - half, y + R + 12, x + half, y + R + 12 + 27 * k * rows.length]; });
     let k = ls, boxes = names(k);
     if (boxes.some((a, i) => boxes.some((b, j) => j !== i && (meet(a, b) || meet(a, discs[j]))))) boxes = names((k = Math.min(ls, 1.02)));
     const levels = [];
@@ -106,11 +110,6 @@
   const heading2 = () => (state.name ? (T.ui.title[filter.view] ?? T.ui.title[""])(state.name) : T.ui.anyone); // the title of the plate says what is on it
 
   // ------------------------------------------------------------------ lines
-  function random(seed) { // small deterministic generator: the drawing is identical every time
-    let a = [...seed].reduce((v, c) => Math.imul(v ^ c.charCodeAt(0), 16777619), 2166136261);
-    return () => { a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t ^= t + Math.imul(t ^ (t >>> 7), 61 | t); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
-  }
-
   // A branch drawn like a vessel in an engraving: two uneven contours and short hatching on the shaded side.
   function vessel(p, q, w0, w1, seed) {
     const rnd = random(seed), dx = q[0] - p[0], dy = q[1] - p[1], sway = (rnd() - 0.5) * 60;
@@ -139,7 +138,8 @@
     return { bed, ink };
   }
 
-  let trunks = {}, twigs = {}, threads = [];
+  let trunks = {}, twigs = {}, threads = [], exits = [];
+  const way = (f) => [f.exit[0] + (f.exit[0] < 0 ? -wider : f.exit[0] > WORLD.w ? wider : 0), f.exit[1]]; // where a branch leaves the plate
   function shape() { // everything that depends on the figure
     const { anchors } = figure();
     trunks = Object.fromEntries(REGIONS.map((r) => [r.id, vessel(anchors[r.id], HUBS[r.id], 24, 17, r.id)]));
@@ -151,6 +151,10 @@
       if (ra === rb) path.quadraticCurveTo((p[0] + q[0]) / 2 + (q[1] - p[1]) * 0.22, (p[1] + q[1]) / 2 - (q[0] - p[0]) * 0.22, q[0], q[1]);
       else { const u = anchors[ra], v = anchors[rb]; path.bezierCurveTo(u[0], u[1], v[0], v[1], q[0], q[1]); }
       return { a, b, ra, rb, path };
+    });
+    exits = FIELDS.map((f) => { // inside the plate a branch is only a thread, from the skill it grows from to its sign
+      const [x, y] = at(f.root), [ex, ey] = way(f), [sx, sy] = PLANE.fields[f.id].side, path = new Path2D(); path.moveTo(x, y);
+      path.bezierCurveTo(x + (ex - x) * 0.3, y + (ey - y) * 0.1, ex - sx * 260, ey - sy * 260, ex, ey); return { f, path };
     });
     svgRoots();
   }
@@ -169,7 +173,7 @@
 
   // look = { region, grow (0-1), skill, time }: what is active when the lines are painted.
   function paintLines(ctx, view, look) {
-    const { region, grow = 1, skill, time = 0, hide } = look, thin = (px) => Math.max(px * 1.5, px / view.k * 0.8);
+    const { region, grow = 1, skill, time = 0, hide, open } = look, thin = (px) => Math.max(px * 1.5, px / view.k * 0.8);
     ctx.setTransform(view.k * view.dpr, 0, 0, view.k * view.dpr, view.x * view.dpr, view.y * view.dpr);
     ctx.lineCap = "round";
     for (const t of threads) {
@@ -181,6 +185,7 @@
       ctx.strokeStyle = live ? GOLD : BONE; ctx.lineWidth = thin(live ? 1 : 0.8);
       ctx.stroke(t.path);
     }
+    if (open) { ctx.setLineDash([22, 13]); for (const { f, path } of exits) { const on = trail === f.id, live = known(f.root); ctx.globalAlpha = on ? 0.95 : skill || region ? 0.12 : live ? 0.55 : 0.28; ctx.strokeStyle = on ? ACTIVE : live ? GOLD : FAINT; ctx.lineWidth = thin(on ? 3 : 2); ctx.stroke(path); } ctx.setLineDash([]); }
     const branch = (v, color, on, part, rest = web.on, ghost = false) => { // ghost: filtered out, only a trace of it
       if (part <= 0) return;
       const { bed, ink } = part < 1 ? trace(v, part) : v.whole;
@@ -205,11 +210,6 @@
   // ------------------------------------------------------------------ nodes
   const svg = $("map"), view = el("g", {}, svg);
   const roots = el("g", {}, view), parts = {}, heads = {};
-  const twoLines = (name) => { // long names break where both halves are closest in length
-    const words = name.split(" "); if (name.length < 12 || words.length < 2) return [name];
-    const cuts = words.slice(1).map((_, i) => [words.slice(0, i + 1).join(" "), words.slice(i + 1).join(" ")]);
-    return cuts.sort((x, y) => Math.max(x[0].length, x[1].length) - Math.max(y[0].length, y[1].length))[0];
-  };
   const arc = (r, a0, a1) => { const c = (a) => f(r * Math.sin(a)) + " " + f(-r * Math.cos(a)); return `M${c(a0)}A${r} ${r} 0 0 1 ${c(a1)}`; };
   function svgRoots() { roots.replaceChildren(...REGIONS.map((r) => { const [cx, cy] = figure().anchors[r.id]; return el("circle", { class: "root", cx, cy, r: 7, "data-root": r.id }); })); }
 
@@ -219,9 +219,21 @@
       const title = el("text", { class: "title", y: -24 }, g); el("tspan", {}, title).textContent = r.name; el("tspan", { class: "count", dx: 12 }, title); heads[r.id] = g;
     }
     for (const id of BUILTIN) parts[id] = drawNode(byId[id]);
+    signs();
     const { w, h: hh } = WORLD, right = w - 60;
     el("text", { class: "plate", x: right, y: hh - 128, id: "plate" }, view); el("text", { class: "plate2", x: right, y: hh - 88, id: "plate2" }, view);
     el("text", { class: "credit", x: right, y: hh - 54, id: "credit" }, view); el("text", { class: "credit", x: right, y: hh - 28, id: "credit2" }, view).textContent = T.ui.icons;
+  }
+  // Around the frame, a sign for each branch where it leaves the plate. They keep their size on screen.
+  function signs() {
+    view.querySelectorAll(".sign").forEach((n) => n.remove());
+    const font = `${old() ? "italic 17px 'IM Fell English'" : "italic 500 18px Cormorant"}`; let up = 0; ruler.font = font;
+    for (const f of FIELDS) {
+      const [x, y] = way(f), [sx, sy] = PLANE.fields[f.id].side, w = Math.ceil(ruler.measureText(f.name).width) + 20, hh = 26, corner = sx && sy, g = el("g", { class: "sign", transform: `translate(${x} ${y})`, tabindex: 0, role: "button", "data-field": f.id, "aria-label": T.plane.sign(f.name) }, view);
+      const bx = corner ? -w + 14 : sx ? (sx < 0 ? -w - 9 : 9) : -w / 2, by = corner ? -hh - 9 : sx ? -hh / 2 : sy > 0 ? 9 : -hh - 9 - (up++ % 2 ? hh + 5 : 0), tab = el("g", { class: "tab" }, g);
+      el("rect", { x: bx, y: by, width: w, height: hh, rx: 2 }, tab); el("text", { x: bx + w / 2, y: by + 18 }, tab).textContent = f.name;
+      g.classList.toggle("ripe", !!BRANCHES[f.id]);
+    }
   }
   function drawNode(s) {
     const [x, y, , depth] = at(s.id), g = el("g", { class: "node", transform: `translate(${x} ${y})`, tabindex: -1, role: "button", "data-id": s.id }, view);
@@ -233,7 +245,7 @@
     else el("text", { class: "icon initial", y: 15 }, m).textContent = s.name[0]; // an own skill gets its initial, like a drop cap
     let d = ""; for (let i = 0; i < 48; i++) { const a = (i / 48) * Math.PI * 2, r0 = R + 11, r1 = R + (i % 4 ? 15 : 20); d += `M${f(r0 * Math.cos(a))} ${f(r0 * Math.sin(a))}L${f(r1 * Math.cos(a))} ${f(r1 * Math.sin(a))}`; }
     const ticks = el("path", { class: "ticks", d }, m), label = el("text", { y: R + 10 }, m);
-    twoLines(s.name).forEach((t) => (el("tspan", { class: "name", x: 0, dy: "1em" }, label).textContent = t));
+    twoRows(s.name).forEach((t) => (el("tspan", { class: "name", x: 0, dy: "1em" }, label).textContent = t));
     const sub = el("tspan", { class: "sub", x: 0, dy: "1.1em" }, label);
     const ask = el("g", { class: "ask", transform: `translate(${R - 4} ${-R + 2})` }, m); el("circle", { r: 13 }, ask); el("text", { y: 7 }, ask).textContent = "?";
     return { g, dot, segs, ticks, sub, ask };
@@ -278,10 +290,10 @@
     }
     for (const o of state.own) for (const b of new Set(o.links)) if (byId[b] && b !== o.id && !kin[o.id].some(([x]) => x === b)) link({ a: o.id, b, why: T.ui.byYou });
     const over = Math.max(0, ...state.own.map((o) => { const x = at(o.id)[0], { half } = footprint(o.name, at(o.id)); return Math.max(half + 12 - x, x + half + 12 - WORLD.w); }));
-    if (Math.ceil(over) !== wider) { wider = Math.ceil(over); SHEET.x = -40 - wider; SHEET.w = 3920 + 2 * wider; sheet(); if ($("back").hidden) { cancelAnimationFrame(flight); cam = home(); } }
+    if (Math.ceil(over) !== wider) { wider = Math.ceil(over); SHEET.x = -40 - wider; SHEET.w = 3920 + 2 * wider; sheet(); signs(); if ($("back").hidden) { cancelAnimationFrame(flight); cam = home(); } }
   }
   let ready = false; // the typefaces of the sheet
-  function sheet() { if (!ready) return; const c = $("sheet"); c.width = SHEET.w; c.height = SHEET.h; const x = c.getContext("2d"); x.translate(-SHEET.x, -SHEET.y); drawSheet(x); }
+  function sheet() { if (!ready) return; const c = $("sheet"); c.width = SHEET.w; c.height = SHEET.h; const x = c.getContext("2d"); x.translate(-SHEET.x, -SHEET.y); drawSheet(x); shot = false; }
   function addOwn(name, where) {
     const clean = name.trim().slice(0, 28), base = "mia-" + (clean.normalize("NFD").replace(/[^\w]+/g, "-").replace(/_/g, "-").toLowerCase().replace(/^-+|-+$/g, "").slice(0, 32) || "x"); let id = base;
     const same = state.own.find((o) => o.name.toLowerCase() === clean.toLowerCase()); if (same) return same.id;
@@ -313,17 +325,29 @@
     for (const b of document.querySelectorAll("[data-figure]")) b.setAttribute("aria-pressed", b.dataset.figure === state.figure);
     for (const b of document.querySelectorAll("[data-sheet]")) b.setAttribute("aria-pressed", b.dataset.sheet === state.sheet);
     $("cover").checked = state.cover; $("pelvis").checked = state.pelvis;
-    subs(); filters?.draw(); lightBody(); if (filters) place(); repaint();
+    survey(); subs(); filters?.draw(); lightBody(); if (filters) place(); repaint();
   }
+  // How far each written branch is from its ascension. It is worked out here once, and not at every frame.
+  const ascents = {}, ascent = (id) => ascents[id] ?? { steps: [], lit: false };
+  function survey(quiet) {
+    stale = true;
+    for (const f of FIELDS) if (BRANCHES[f.id]) {
+      const steps = climb(f.id, get), lit = steps.every((s) => s.ok), was = ascents[f.id]?.lit; ascents[f.id] = { steps, lit };
+      if (quiet || was === undefined || was === lit) continue;
+      if (lit) plane.rise(f.id); hint((lit ? T.plane.rises : T.plane.falls)(f.ascension));
+    }
+  }
+  let hush = 0; function hint(text) { const s = $("say"); s.textContent = text; s.classList.add("on"); clearTimeout(hush); hush = setTimeout(() => s.classList.remove("on"), 3200); }
 
   function summary(hide) {
     const all = SKILLS.filter((s) => s.region !== hide), links = CONNECTIONS.filter((c) => byId[c.a].region !== hide && byId[c.b].region !== hide);
     return [title(hide), T.ui.skills(all.filter((s) => known(s.id)).length, all.length), T.ui.links(links.filter((c) => known(c.a) && known(c.b)).length, links.length)].filter(Boolean).join(". ");
   }
-  // The class: the role of the best skill in the two regions whose three best skills add up to most levels.
+  // The class: the role of the best skill in the two parts of the body, or branches, whose three best skills add up to most levels.
   function title(hide) {
-    const fresh = (s) => (rusted(s.id) ? 0 : get(s.id).level);
-    const roles = REGIONS.filter((r) => r.id !== hide).map((r) => { const own = members[r.id].filter((s) => s.role).sort((a, b) => fresh(b) - fresh(a)); return { sum: own.slice(0, 3).reduce((t, s) => t + fresh(s), 0), role: T.role(own[0].role, state.figure) }; })
+    const fresh = (s) => (rusted(s.id) ? 0 : get(s.id).level + (master(s.id) ? 1 : 0)), best = (list) => { const own = list.filter((s) => s.role).sort((a, b) => fresh(b) - fresh(a)); return { sum: own.slice(0, 3).reduce((t, s) => t + fresh(s), 0), top: own[0] }; };
+    const far = FIELDS.filter((f) => BRANCHES[f.id]).map((f) => { const { sum, top } = best(LEAVES.filter((s) => s.field === f.id)); return ascent(f.id).lit ? { sum: 99, role: forFigure(BRANCHES[f.id][TONGUE].title, state.figure) } : { sum, role: top.role }; }); // an ascension gives its own title
+    const roles = REGIONS.filter((r) => r.id !== hide).map((r) => { const { sum, top } = best(members[r.id]); return { sum, role: T.role(top.role, state.figure) }; }).concat(far)
       .filter((r) => r.sum).sort((a, b) => b.sum - a.sum).slice(0, 2).map((r) => r.role);
     return roles.length ? T.roles(roles[0], roles[1] && T.low(roles[1])) : "";
   }
@@ -382,7 +406,7 @@
     }
     if (state.cover) shade(c, B, k);
     whole = done; picture = img;
-    sharp = 0; place();
+    sharp = 0; shot = false; place(); repaint();
   }
   // The engraving is far bigger than the screen, and shrinking it on the fly makes its hatching flicker.
   // So the canvases on screen hold a copy close to the size in use, redone when the zoom needs a bigger one.
@@ -419,44 +443,69 @@
 
   // ------------------------------------------------------------------ camera
   let cam = { x: 0, y: 0, k: 1 }, flight = 0, dirty = false, size = { w: 0, h: 0 };
-  const narrow = () => size.w < 760, lines = $("lines"), pen = lines.getContext("2d");
+  const narrow = () => size.w < 760, lines = $("lines"), pen = lines.getContext("2d"), ground = $("plane").getContext("2d");
   function seat() { // puts the engraving in its place, whatever the size of the copy
     const B = figure().box, body = $("body");
     for (const c of [body, $("glow")]) c.style.transform = `translate(${cam.x + B.x * cam.k}px, ${cam.y + B.y * cam.k}px) scale(${(B.w * cam.k) / (body.width || 1)})`;
   }
   const TILE = 1400; // the grain of the paper repeats every 1400 units
+  let stale = true, shot = false; // the open plane is painted again only when the camera or what is known changes
+  const tab = () => 1 / Math.min(0.62, Math.max(0.17, cam.k)); // the signs keep their size on screen
   function place() {
+    stale = true;
+    const P = page(), off = cam.k < plane.far() || cam.x + (P.x + P.w + 420) * cam.k < 0 || cam.x + (P.x - 420) * cam.k > size.w || cam.y + (P.y + P.h + 320) * cam.k < 0 || cam.y + (P.y - 320) * cam.k > size.h;
+    stage.classList.toggle("far", off); $("mini").classList.toggle("off", cam.k < 0.085 || outside?.kind === "field" || filters?.isOpen() === true); document.body.classList.toggle("night", old() && plane.night((size.w / 2 - cam.x) / cam.k, (30 - cam.y) / cam.k));
+    if (off) return; // the plate is out of sight, or so small that the plane paints it
     soon(); seat();
     view.setAttribute("transform", `translate(${cam.x} ${cam.y}) scale(${cam.k})`);
-    if (old()) {
-      $("sheet").style.transform = `translate(${cam.x + SHEET.x * cam.k}px, ${cam.y + SHEET.y * cam.k}px) scale(${cam.k})`;
-      stage.style.backgroundSize = `${TILE * cam.k}px`; stage.style.backgroundPosition = `${cam.x}px ${cam.y}px`;
-    }
-    stage.style.setProperty("--ls", tidy(Math.min(1.24, Math.max(0.7, 0.5 / cam.k))));
+    if (old()) $("sheet").style.transform = `translate(${cam.x + SHEET.x * cam.k}px, ${cam.y + SHEET.y * cam.k}px) scale(${cam.k})`;
+    stage.style.setProperty("--ls", tidy(Math.min(1.24, Math.max(0.7, 0.5 / cam.k)))); stage.style.setProperty("--tab", tab().toFixed(3));
     svg.classList.toggle("near", cam.k > 0.82); svg.classList.toggle("wide", !narrow());
+  }
+  function snapshot() { // the plate as one picture, for when it is seen from far away
+    if (!whole || (old() && !ready)) return; shot = true;
+    const s = 0.5, P = page(), F = old() ? SHEET : { x: P.x - 40, y: P.y - 40, w: P.w + 80, h: P.h + 80 }, [c, x] = canvas(F.w * s, F.h * s), B = figure().box;
+    if (old()) x.drawImage($("sheet"), 0, 0, c.width, c.height); else { x.fillStyle = INK; x.fillRect(0, 0, c.width, c.height); x.strokeStyle = FAINT; x.lineWidth = 4; x.strokeRect(2, 2, c.width - 4, c.height - 4); }
+    x.drawImage(whole, (B.x - F.x) * s, (B.y - F.y) * s, B.w * s, B.h * s); paintLines(x, { x: -F.x * s, y: -F.y * s, k: s, dpr: 1 }, {});
+    for (const k of SKILLS) { const [px, py] = at(k.id), v = get(k.id).level; x.globalAlpha = lost(k.id) ? 0.2 : 1; x.beginPath(); x.arc(px, py, v ? 15 + v * 3 : 12, 0, TAU); x.fillStyle = v ? tone(k.id) : INK; x.fill(); if (!v) { x.strokeStyle = FAINT; x.lineWidth = 5; x.stroke(); } }
+    x.globalAlpha = 1; plane.setPlate({ picture: c, x: F.x, y: F.y, w: F.w, h: F.h });
   }
   const apply = () => { place(); repaint(); };
   // One loop paints the lines: only when something changed, or while a connection pulses or a branch grows.
   function repaint() { if (!dirty) { dirty = true; requestAnimationFrame(frame); } }
   let grown = 0;
+  const fill = (c, dpr) => { const w = Math.round(size.w * dpr), hh = Math.round(size.h * dpr); if (c.width !== w || c.height !== hh) { c.width = w; c.height = hh; c.style.width = size.w + "px"; c.style.height = size.h + "px"; } };
+  const sight = () => { const id = outside?.kind === "leaf" ? outside.id : null, over = id ?? glance; return { hover: glance, chosen: id, near: over ? new Map(ties[over].map(([o, c]) => [o, c.why])) : null, field: aimed ?? (outside && outside.kind !== "leaf" ? outside.id : null), trail }; };
   function frame(now) {
     dirty = false;
-    const grow = region ? (calm.matches ? 1 : Math.min(1, (now - grown) / 620)) : 1, asked = hover ?? selected, dpr = Math.min(2, devicePixelRatio || 1);
-    if (lines.width !== Math.round(size.w * dpr) || lines.height !== Math.round(size.h * dpr)) { lines.width = Math.round(size.w * dpr); lines.height = Math.round(size.h * dpr); lines.style.width = size.w + "px"; lines.style.height = size.h + "px"; }
-    pen.setTransform(1, 0, 0, 1, 0, 0); pen.clearRect(0, 0, lines.width, lines.height);
-    paintLines(pen, { ...cam, dpr }, { region, grow: 1 - (1 - grow) ** 2, skill: asked, time: now });
-    if (grow < 1 || (asked && !calm.matches)) repaint();
+    const grow = region ? (calm.matches ? 1 : Math.min(1, (now - grown) / 620)) : 1, asked = hover ?? selected, dpr = Math.min(2, devicePixelRatio || 1), moving = plane.busy(now), off = stage.classList.contains("far");
+    if (stale || moving) { stale = false; if (!shot && cam.k < plane.far()) snapshot(); fill($("plane"), dpr); plane.paint(ground, cam, size.w, size.h, dpr, sight(), now); if (!$("back").hidden && !narrow()) plane.small($("mini"), cam, size.w, size.h, trail); }
+    fill(lines, dpr); pen.setTransform(1, 0, 0, 1, 0, 0);
+    if (!off) { pen.clearRect(0, 0, lines.width, lines.height); paintLines(pen, { ...cam, dpr }, { region, grow: 1 - (1 - grow) ** 2, skill: asked, time: now, open: true }); }
+    if (grow < 1 || moving || (asked && !off && !calm.matches)) repaint();
   }
   function fly(to, ms = 520) {
     cancelAnimationFrame(flight);
-    if (calm.matches || !ms) { cam = to; return apply(); }
-    const from = { ...cam }, t0 = performance.now();
-    const step = (now) => { const t = Math.min(1, Math.max(0, (now - t0) / ms)), e = 1 - (1 - t) ** 3; for (const k in cam) cam[k] = from[k] + (to[k] - from[k]) * e; apply(); if (t < 1) flight = requestAnimationFrame(step); };
-    flight = requestAnimationFrame(step);
+    if (calm.matches || !ms) { cam = to; apply(); return Promise.resolve(true); }
+    const from = { ...cam }, t0 = performance.now(), mid = (c) => [(size.w / 2 - c.x) / c.k, (size.h / 2 - c.y) / c.k], a = mid(from), b = mid(to), gap = apart(a, b), low = Math.min(from.k, to.k), far = gap * low > size.w * 1.2 || Math.max(from.k, to.k) / low > 2.4;
+    if (far) ms = Math.max(ms, 1100); const top = Math.min(low, Math.max(0.06, Math.min(size.w, size.h) / (gap * 1.4 + 1))), dip = Math.log(top / low), la = Math.log(from.k), lb = Math.log(to.k); // a long trip rises a little, so the eye knows where it goes
+    return new Promise((done) => {
+      const step = (now) => {
+        const t = Math.min(1, Math.max(0, (now - t0) / ms));
+        if (far) { const e = t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2, k = Math.exp(la + (lb - la) * e + dip * Math.sin(Math.PI * e)); cam = { k, x: size.w / 2 - (a[0] + (b[0] - a[0]) * e) * k, y: size.h / 2 - (a[1] + (b[1] - a[1]) * e) * k }; if (t === 1) cam = { ...to }; }
+        else { const e = 1 - (1 - t) ** 3; for (const k in cam) cam[k] = from[k] + (to[k] - from[k]) * e; }
+        apply(); if (t < 1) flight = requestAnimationFrame(step); else done(true);
+      };
+      flight = requestAnimationFrame(step);
+    });
   }
   const room = () => { const open = !!document.querySelector("aside.open"); return { w: size.w - (open && !narrow() ? 390 : 0), h: size.h * (open && narrow() ? 0.42 : 1) }; };
   function fit(x, y, w, hh, most = 1.15, least = 0) { const r = room(), k = Math.min(most, Math.max(least, Math.min(r.w / w, r.h / hh))); return { k, x: r.w / 2 - (x + w / 2) * k, y: r.h / 2 - (y + hh / 2) * k }; }
-  const home = () => (narrow() ? fit(1300, -90, 1140, WORLD.h + 90) : fit(page().x, page().y, page().w, page().h));
+  function below([x0, y0, x1, y1], most) { const r = room(), top = narrow() ? 50 : 70, k = Math.min(most, r.w / (x1 - x0), (r.h - top) / (y1 - y0)); return { k, x: r.w / 2 - ((x0 + x1) / 2) * k, y: top + (r.h - top) / 2 - ((y0 + y1) / 2) * k }; } // the header stays off it
+  const home = () => { // with nothing open, there is room around the plate for the signs of the branches
+    if (narrow()) return fit(1300, -90, 1140, WORLD.h + 90); const P = page(); if (document.querySelector("aside.open")) return fit(P.x, P.y, P.w, P.h);
+    const top = 136, low = 46, k = Math.min((size.w - 250) / P.w, (size.h - top - low) / P.h); return { k, x: size.w / 2 - (P.x + P.w / 2) * k, y: top + (size.h - top - low) / 2 - (P.y + P.h / 2) * k };
+  };
   function goRegion(id) {
     const pts = [...members[id].map((s) => at(s.id)), HUBS[id], figure().anchors[id]], xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]), x = Math.min(...xs) - 120, y = Math.min(...ys) - 110;
     away(true);
@@ -466,11 +515,54 @@
     fly({ k, x: r.w * (hx < WORLD.w / 2 ? 0.8 : 0.2) - hx * k, y: r.h / 2 - (y + hh / 2) * k });
   }
   const away = (on) => { $("back").hidden = !on; document.body.classList.toggle("away", on); };
-  $("back").onclick = () => { close(); activate(null); away(false); fly(home()); };
+  $("back").onclick = () => { close(); activate(null); away(false); trail = null; fly(home()); };
+  const sky = () => { return below([plane.WHOLE[0] - 700, plane.WHOLE[1], plane.WHOLE[2] + 700, plane.WHOLE[3] + 330], 1); }, least = () => Math.min(home().k, sky().k) * 0.8;
   function zoom(factor, px, py) {
     cancelAnimationFrame(flight);
-    const k = Math.min(3, Math.max(home().k * 0.8, cam.k * factor)), r = k / cam.k;
-    cam = { k, x: px - (px - cam.x) * r, y: py - (py - cam.y) * r }; away(k > home().k * 1.05); apply();
+    const k = Math.min(3, Math.max(least(), cam.k * factor)), r = k / cam.k;
+    cam = { k, x: px - (px - cam.x) * r, y: py - (py - cam.y) * r }; away(Math.abs(k / home().k - 1) > 0.05 || !$("back").hidden); apply();
+  }
+
+  // ------------------------------------------------------------------ the open plane
+  // What the panel shows of the branches: { kind: "menu" | "field" | "climb" | "leaf", id }, or null.
+  let outside = null, glance = null, aimed = null, trail = null; // glance and aimed: the skill and the ascension under the mouse
+  const plane = makePlane({ repaint: () => { stale = true; repaint(); }, old, known, rusted, master, levelText: (id) => levelText(id), testsOf: (id) => passedTests(get(id)), level: (id) => get(id).level, dim: (id) => sieve.on && !sieve.pass.has(id), risen: (id) => ascent(id).lit, about: (id) => branches.about(id), wider: () => wider, calm: () => calm.matches });
+  const branches = makeBranches({ h, get, known, rusted, master, skillOf, ties, ascent, levelText: (id) => levelText(id), regionName: (id) => regionOf[id].name, figure: () => state.figure, reason: (v) => reason(v), select: (id) => select(id), visit, close, mark, image: branchImage,
+    when: (id, text) => { state.skills[id].when = text; persist(); }, part: (text, kind, id) => h("button", { className: "part", textContent: text, onclick: () => visit(kind, id, false) }) });
+  const showing = (key) => branches.draw($("panel"), outside, key);
+  function aim(kind, id) { // where the camera goes for each page of the panel
+    if (kind === "menu") return sky(); const f = plane.field(id); if (kind === "field") return below(f.view, 0.6);
+    if (kind === "climb") { const [x, y, w, hh] = f.box; return below([x - 700, y - 250, x + w + 700, y + hh + 330], 0.6); }
+    const n = plane.leafAt(id), r = room(), k = cam.k > 0.42 && cam.k < 1.4 ? cam.k : 0.62; return { k, x: r.w / 2 - n.x * k, y: r.h / 2 - n.y * k };
+  }
+  function visit(kind, id, move = true) {
+    const inside = $("panel").contains(document.activeElement) || document.activeElement?.closest?.(".sign, #where"); if (selected) close(); quiz.close(true); filters.close(true); ask(null); clearTimeout(timer); activate(null);
+    if (kind !== "menu" && BRANCHES[id] && sieve.on && !LEAVES.some((l) => l.field === id && sieve.pass.has(l.id))) { free(); change(); } // a filter that would leave the whole branch blank ends here
+    outside = { kind, id }; $("panel").classList.add("open"); showing(); $("panel").scrollTop = 0; if (inside) $("panel").querySelector(".close").focus({ preventScroll: true });
+    trail = null; away(true); if (move) fly(aim(kind, id), 700); else apply();
+  }
+  function follow(id) { // from the frame of the plate to the ascension, along the branch
+    if (selected || outside) close(); ask(null); activate(null); trail = id; away(true); if (calm.matches) return visit("field", id);
+    const [ex, ey] = plane.along(id, 0), k0 = Math.max(0.3, Math.min(0.5, cam.k)), mine = ++trip;
+    fly({ k: k0, x: size.w / 2 - ex * k0, y: size.h / 2 - ey * k0 }, 500).then(() => {
+      if (mine !== trip) return; const t0 = performance.now(), ms = 1500 + plane.field(id).total * 0.22;
+      const go = (now) => { const t = Math.min(1, (now - t0) / ms), [x, y] = plane.along(id, t * t * (3 - 2 * t)); cam = { k: k0, x: size.w / 2 - x * k0, y: size.h / 2 - y * k0 }; apply(); if (t < 1) flight = requestAnimationFrame(go); else visit("field", id); };
+      flight = requestAnimationFrame(go);
+    });
+  }
+  let trip = 0; // a click, a drag or the wheel ends the trip under way
+  function mark(id, what, key) { // a test, a feat or its rust. The stars appear first and then, if it was the last thing missing, the ascension
+    const { tests: _, ...v } = get(id), was = master(id), tests = what.tests ?? passedTests(get(id)), feats = what.feats ?? doneFeats(v), next = { ...v, ...scored(tests), unsure: false, rusty: tests.length > 0 && (what.rusty ?? !!v.rusty), why: v.why ?? "" };
+    if (feats.length) Object.assign(next, { feats, when: v.when ?? "" }); else { delete next.feats; delete next.when; } if (tests.length || feats.length) state.skills[id] = next; else delete state.skills[id];
+    persist(); if (!was && master(id)) { plane.pop(id); hint(T.plane.mastered(skillOf(id).name)); } sift(); survey(); $("plate2").textContent = summary(); filters?.draw(); if (outside) showing(key); repaint();
+  }
+  $("open").onclick = () => { trip++; close(); activate(null); trail = null; away(true); fly(sky(), 1300); };
+  $("branches").onclick = () => { trip++; visit("menu"); };
+  const jump = (e) => { const b = $("mini").getBoundingClientRect(), [x, y] = plane.spotOn((e.clientX - b.left) / b.width, (e.clientY - b.top) / b.height); trip++; cancelAnimationFrame(flight); cam = { k: cam.k, x: size.w / 2 - x * cam.k, y: size.h / 2 - y * cam.k }; apply(); };
+  $("mini").onpointerdown = (e) => { $("mini").setPointerCapture(e.pointerId); jump(e); }; $("mini").onpointermove = (e) => { if (e.buttons) jump(e); };
+  async function branchImage(id) { // a whole branch with its names, whatever is on screen
+    const [x0, y0, x1, y1] = plane.field(id).view, k = 0.42, [c, x] = canvas((x1 - x0) * k, (y1 - y0) * k); plane.paint(x, { k, x: -x0 * k, y: -y0 * k }, c.width, c.height, 1, {}); stale = true; repaint();
+    download(await new Promise((ok) => c.toBlob(ok, "image/jpeg", 0.9)), `homo-discens-${slug()}-${id}.jpg`);
   }
 
   // ------------------------------------------------------------------ what is active
@@ -511,7 +603,9 @@
   }
   // Moving from the body to the skills crosses other parts, so a new part waits a moment before taking over.
   function point(e) {
-    const p = world(e), u = under(p), shown = u.skill && (has(u.skill, "show") || (has(u.skill, "hit") && !region));
+    const p = world(e), out = e.target.closest?.(".sign") ? {} : plane.under(...p, cam.k), was = glance + "/" + aimed; glance = out?.leaf ?? null; aimed = out?.field ?? null; if (glance + "/" + aimed !== was) { stale = true; repaint(); }
+    if (out) { stage.classList.toggle("over", !!(out.leaf || out.field || out.body)); ask(null); candidate = undefined; clearTimeout(timer); if (region && !selected) timer = setTimeout(() => activate(null), 500); return; }
+    const u = under(p), shown = u.skill && (has(u.skill, "show") || (has(u.skill, "hit") && !region));
     stage.classList.toggle("over", !!u.region);
     ask(shown ? u.skill : null);
     let next = shown ? region ?? u.region : u.region, wait = region ? 230 : 40;
@@ -527,8 +621,8 @@
   // ------------------------------------------------------------------ mouse, fingers and keyboard
   const fingers = new Map(); let moved = 0;
   addEventListener("pointerdown", (e) => { if (!e.target.closest("details")) document.querySelector("details[open]")?.removeAttribute("open"); });
-  stage.addEventListener("wheel", (e) => { e.preventDefault(); zoom(Math.exp(-e.deltaY * 0.0014), e.clientX, e.clientY); }, { passive: false });
-  stage.addEventListener("pointerdown", (e) => { fingers.set(e.pointerId, [e.clientX, e.clientY]); if (fingers.size === 1) moved = 0; cancelAnimationFrame(flight); });
+  stage.addEventListener("wheel", (e) => { e.preventDefault(); trip++; zoom(Math.exp(-e.deltaY * 0.0014), e.clientX, e.clientY); }, { passive: false });
+  stage.addEventListener("pointerdown", (e) => { fingers.set(e.pointerId, [e.clientX, e.clientY]); if (fingers.size === 1) moved = 0; cancelAnimationFrame(flight); trip++; });
   stage.addEventListener("pointermove", (e) => { stopIntro(); if (!fingers.size && e.pointerType === "mouse") point(e); });
   stage.addEventListener("pointerleave", (e) => { if (e.pointerType !== "mouse" || fingers.size) return; ask(null); candidate = undefined; clearTimeout(timer); if (quiz.isOpen()) timer = setTimeout(() => activate(topic), 200); /* back to the question */ else if (!selected && $("back").hidden) timer = setTimeout(() => activate(null), 500); });
   addEventListener("pointermove", (e) => {
@@ -544,7 +638,10 @@
   stage.addEventListener("click", (e) => {
     if (moved > 6) return;
     stopIntro(); clearTimeout(timer); candidate = undefined;
-    const u = under(world(e));
+    const sign = e.target.closest?.(".sign"); if (sign) return follow(sign.dataset.field);
+    const p = world(e), out = plane.under(...p, cam.k);
+    if (out) return out.leaf ? visit("leaf", out.leaf, cam.k < 0.42 || narrow()) : out.field ? visit(BRANCHES[out.field] ? "climb" : "field", out.field, cam.k < 0.12) : out.body ? $("back").click() : close();
+    const u = under(p);
     if (u.skill && (has(u.skill, "show") || has(u.skill, "hit") || svg.classList.contains("near"))) return select(u.skill);
     close(); if (!u.region) return $("back").click();
     activate(u.region); goRegion(u.region);
@@ -552,25 +649,33 @@
   svg.addEventListener("focusin", (e) => {
     if (!e.target.matches(":focus-visible")) return;
     const g = e.target.closest("[data-region]"), n = e.target.closest("[data-id]"); stopIntro();
+    if (e.target.closest(".sign")) return ask(null);
     if (g) { ask(null); activate(g.dataset.region); } else if (n) ask(n.dataset.id);
   });
   svg.addEventListener("keydown", (e) => {
     if (e.key !== "Enter" && e.key !== " ") return;
-    const g = e.target.closest("[data-region]"), n = e.target.closest("[data-id]"); e.preventDefault();
+    const g = e.target.closest("[data-region]"), n = e.target.closest("[data-id]"), sign = e.target.closest(".sign"); e.preventDefault(); if (sign) return visit("field", sign.dataset.field);
     if (n) { select(n.dataset.id); $("panel").querySelector("button").focus(); } else if (g) { activate(g.dataset.region); goRegion(g.dataset.region); const first = members[region].find((s) => !gone(s.id)); if (first) parts[first.id].g.focus({ preventScroll: true }); }
   });
-  addEventListener("keydown", (e) => { if (e.key !== "Escape") return; if (selected) { const n = parts[selected].g; close(); n.focus({ preventScroll: true }); } else if (quiz.isOpen()) quiz.close(); else if (filters.isOpen()) filters.close(); else $("back").click(); });
+  addEventListener("keydown", (e) => {
+    const go = { ArrowLeft: [1, 0], ArrowRight: [-1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key]; if (e.target.closest?.("input, textarea, select, aside") || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (go) { trip++; cancelAnimationFrame(flight); cam = { ...cam, x: cam.x + go[0] * 90, y: cam.y + go[1] * 90 }; away(true); apply(); e.preventDefault(); } else if (e.key === "+" || e.key === "-") { trip++; zoom(e.key === "+" ? 1.25 : 0.8, room().w / 2, size.h / 2); }
+  });
+  addEventListener("keydown", (e) => { if (e.key !== "Escape") return; trip++; if (outside) close(); else if (selected) { const n = parts[selected].g; close(); n.focus({ preventScroll: true }); } else if (quiz.isOpen()) quiz.close(); else if (filters.isOpen()) filters.close(); else $("back").click(); });
 
   // ------------------------------------------------------------------ panel
   function select(id) {
+    if (LEAF[id]) return visit("leaf", id); const jumped = !!outside; if (outside) close();
     if (selected) parts[selected].g.classList.remove("sel");
     selected = id; hover = null; parts[id].g.classList.add("sel"); activate(byId[id].region); relate(id);
     panel(); $("panel").classList.add("open"); repaint();
     const [x, y] = at(id), r = room(), sx = x * cam.k + cam.x, sy = y * cam.k + cam.y, k = narrow() ? Math.max(cam.k, 0.55) : cam.k; // move only if the panel covers it
-    if (narrow()) fly({ k, x: r.w / 2 - x * k, y: r.h / 2 - y * k });
+    if (jumped && !narrow()) { away(true); fly({ k: 0.62, x: r.w / 2 - x * 0.62, y: r.h / 2 - y * 0.62 }, 700); }
+    else if (narrow()) fly({ k, x: r.w / 2 - x * k, y: r.h / 2 - y * k });
     else if (sx > r.w - 110 || sx < 80 || sy < 90 || sy > r.h - 90) { away(true); fly({ k, x: cam.x + Math.min(0, r.w - 160 - sx) + Math.max(0, 130 - sx), y: cam.y + Math.max(0, 130 - sy) + Math.min(0, r.h - 130 - sy) }); }
   }
   function close() {
+    if (outside) { outside = null; stale = true; $("panel").classList.remove("open"); repaint(); }
     if (!selected) return;
     parts[selected].g.classList.remove("sel"); selected = null; $("panel").classList.remove("open"); relate(null); repaint();
   }
@@ -592,7 +697,7 @@
       v.why && reason(v),
       h("h3", { textContent: T.ui.mark }), h("ol", {}, ...tests),
       v.level > 0 && h("button", { className: "btn", textContent: rusty ? T.ui.again : T.ui.dropped, onclick: () => { state.skills[s.id] = { ...v, rusty: !rusty }; persist(); refresh(); panel(); } }),
-      (links.length > 0 || isOwn(s.id)) && h("h3", { className: "gap", textContent: T.ui.linkedTo }), h("ul", { className: "kin-list" }, ...links), ...(isOwn(s.id) ? ownTools(s) : [])].filter(Boolean));
+      (links.length > 0 || isOwn(s.id)) && h("h3", { className: "gap", textContent: T.ui.linkedTo }), h("ul", { className: "kin-list" }, ...links), ...branches.inPlate(s.id), ...(isOwn(s.id) ? ownTools(s) : [])].filter(Boolean));
   }
   const reason = (v) => { const n = h("p", { className: "why" + (v.unsure ? " unsure" : ""), textContent: v.why }); n.dataset.note = T.ui.unsure; return n; };
   function ownTools(s) { // an own skill can be connected by hand and removed
@@ -602,6 +707,7 @@
     return [field, names, h("button", { className: "link", textContent: T.ui.remove, onclick: () => { close(); state.own = state.own.filter((o) => o !== mine); delete state.skills[s.id]; rebuild(); } })];
   }
   function setTests(id, tests, rusty = !!get(id).rusty) {
+    if (LEAF[id]) return mark(id, { tests, rusty });
     const { tests: _, ...v } = get(id), up = tests.length > v.level;
     state.skills[id] = { ...v, ...scored(tests), unsure: false, rusty: tests.length > 0 && rusty };
     persist(); refresh(); if (selected) panel();
@@ -635,6 +741,7 @@
     const ls = tidy(0.94), copy = svg.cloneNode(true); place(); // place() puts back what is on screen
     for (const [k, v] of Object.entries({ xmlns: NS, viewBox: `${x} ${y} ${w} ${hh}`, width: c.width, height: c.height, class: "near wide print", "data-theme": state.sheet })) copy.setAttribute(k, v);
     copy.style.setProperty("--ls", ls); copy.firstChild.removeAttribute("transform");
+    copy.querySelectorAll(".sign").forEach((n) => n.remove());
     copy.querySelectorAll(".sel, .kin, .show, .live").forEach((n) => n.classList.remove("sel", "kin", "show", "live"));
     for (const n of copy.querySelectorAll("[data-id]")) { const t = n.querySelector(".sub"); t.textContent = note(n.dataset.id); t.classList.remove("why"); }
     copy.querySelector("#credit2").textContent += `. ${T.ui.yours} crislottz.github.io/homo-discens`;
@@ -652,16 +759,16 @@
   // Changing either writes every text again; what the person marked stays as it is.
   function label() { // the texts that are in index.html
     document.documentElement.lang = TONGUE;
-    for (const n of document.querySelectorAll("[data-t]")) n.textContent = T.ui[n.dataset.t];
-    for (const n of document.querySelectorAll("[data-t-label]")) n.setAttribute("aria-label", T.ui[n.dataset.tLabel]);
+    for (const n of document.querySelectorAll("[data-t]")) n.textContent = T.ui[n.dataset.t] ?? T.plane[n.dataset.t];
+    for (const n of document.querySelectorAll("[data-t-label]")) n.setAttribute("aria-label", T.ui[n.dataset.tLabel] ?? T.plane[n.dataset.tLabel]);
     for (const n of document.querySelectorAll("[data-t-hint]")) n.placeholder = T.ui[n.dataset.tHint];
     for (const n of document.querySelectorAll("[data-figure]")) n.textContent = FIGURES[n.dataset.figure].name;
     for (const n of document.querySelectorAll("[data-tongue]")) n.setAttribute("aria-pressed", n.dataset.tongue === TONGUE);
     $("views").replaceChildren(...VIEWS.slice(0, 4).map((id) => { const [name, help = ""] = T.views[id], b = h("button", { textContent: name, title: help, onclick: () => { filter.view = id; if (!["se", "oxidadas"].includes(id)) filter.level = 1; change(); filters.draw(); } }); b.dataset.view = id; return b; }));
   }
   function redo() {
-    const was = region; close(); activate(null); speak(TONGUE, state.figure);
-    view.replaceChildren(roots); draw(); label(); sheet(); rebuild(); filters.write(); quiz.write(); if (was) activate(was);
+    const was = region, page = outside; close(); activate(null); speak(TONGUE, state.figure);
+    view.replaceChildren(roots); draw(); label(); sheet(); rebuild(); filters.write(); quiz.write(); if (page) visit(page.kind, page.id, false); else if (was) activate(was);
   }
   function figureTo(name) { if (name === state.figure) return; state.figure = name; redo(); }
   function tongueTo(code) {
@@ -673,10 +780,10 @@
   // ------------------------------------------------------------------ start
   for (const b of document.querySelectorAll("[data-figure]")) b.onclick = () => figureTo(b.dataset.figure);
   for (const b of document.querySelectorAll("[data-tongue]")) b.onclick = () => tongueTo(b.dataset.tongue);
-  for (const b of document.querySelectorAll("[data-sheet]")) b.onclick = () => { state.sheet = b.dataset.sheet; persist(); dress(); if ($("back").hidden) cam = home(); apply(); refresh(); };
+  for (const b of document.querySelectorAll("[data-sheet]")) b.onclick = () => { state.sheet = b.dataset.sheet; persist(); dress(); signs(); shot = false; if ($("back").hidden) cam = home(); apply(); refresh(); };
   $("pelvis").onchange = (e) => { state.pelvis = e.target.checked; persist(); };
   $("cover").onchange = (e) => { state.cover = e.target.checked; persist(); lightBody(); };
-  const measure = () => { size = { w: innerWidth, h: innerHeight }; };
+  const measure = () => { size = { w: innerWidth, h: innerHeight }; plane.far(Math.min(0.24, fit(page().x, page().y, page().w, page().h).k * 0.7)); };
   addEventListener("resize", () => { measure(); if ($("back").hidden && !selected) cam = home(); apply(); });
 
   // Opening: the light goes down the body once, so it is clear that every part answers.
@@ -684,7 +791,7 @@
   function stopIntro() { if (intro) { clearInterval(intro); intro = 0; if (!region) light(null); } }
   // While the interview is open the body stays in full height and the camera leans to the side of the part in question.
   function show(id) {
-    stopIntro(); clearTimeout(timer); topic = id; activate(id); if (!quiz.isOpen()) return;
+    if (LEAF[id]) id = null; stopIntro(); clearTimeout(timer); topic = id; activate(id); if (!quiz.isOpen()) return;
     const r = room(), P = page(), whole = home(); let to = whole;
     if (id && narrow()) { const k = 0.3, a = figure().anchors[id], b = HUBS[id]; to = { k, x: r.w / 2 - ((a[0] + b[0]) / 2) * k, y: r.h / 2 + 24 - ((a[1] + b[1]) / 2) * k }; }
     else if (id) { const k = Math.max(whole.k, r.h / P.h); to = { k, x: HUBS[id][0] < WORLD.w / 2 ? -P.x * k : r.w - (P.x + P.w) * k, y: r.h / 2 - (P.y + P.h / 2) * k }; }
@@ -694,24 +801,25 @@
   let filters = null;
   const change = () => { sift(); $("plate").textContent = heading2(); subs(); apply(); };
   const quiz = makeQuiz({
-    h, box: $("quiz"), byId, regionOf, rusted, levelText, title, addOwn, rebuild, select, save: persist, state: () => state, levelOf: (id) => get(id).level, testsOf: (id) => passedTests(get(id)),
-    set: (id, tests, rusty) => { show(byId[id].region); setTests(id, tests, rusty); }, show, image: () => $("png").click(),
+    h, box: $("quiz"), skillOf, regionOf, everything, visit, rusted, levelText, title, addOwn, rebuild, select, save: persist, state: () => state, levelOf: (id) => get(id).level, testsOf: (id) => passedTests(get(id)),
+    set: (id, tests, rusty) => { show(skillOf(id).region ?? null); setTests(id, tests, rusty); }, show, image: () => $("png").click(),
     mainRegion: (ids) => { const n = {}; for (const id of ids) n[byId[id].region] = (n[byId[id].region] ?? 0) + 1; return Object.keys(n).sort((a, b) => n[b] - n[a])[0]; },
     rename: (v) => { $("name").value = v; state.name = v.trim(); persist(); refresh(); }, figure: figureTo, tongue: tongueTo,
     whole: () => { goal = {}; topic = null; close(); activate(null); away(false); fly(home()); },
   });
   const whole2 = () => { close(); activate(null); away(false); fly(home()); };
-  filters = makeFilters({ h, box: $("sieve"), filter: () => filter, change, matches, levelText, reach, rusted, known, select, whole: whole2, hasOwn: () => state.own.length > 0 });
+  filters = makeFilters({ h, box: $("sieve"), filter: () => filter, change, matches, everything, look: (id) => { away(true); fly(aim("field", id), 700); }, levelText: (id) => branches.status(id), reach, rusted, known, select, whole: whole2, hasOwn: () => state.own.length > 0 });
   const free = () => Object.assign(filter, NO_FILTER());
   const shut = () => document.querySelector("details[open]")?.removeAttribute("open");
   $("ask").onclick = $("ask2").onclick = () => { shut(); filters.close(); free(); change(); quiz.start(); }; // the interview needs the whole map
   $("filters").onclick = $("filters2").onclick = () => { shut(); quiz.close(); filters.open(); };
   $("seen").onclick = () => { free(); change(); filters.draw(); };
   dress(); measure(); label(); draw(); adopt(); shape(); cam = home(); apply(); refresh();
-  if (!SKILLS.some((s) => known(s.id)) && !state.own.length) quiz.start(); // an empty map starts with the questions
+  if (!everything().some((s) => known(s.id)) && !state.own.length) quiz.start(); // an empty map starts with the questions
   Promise.all(["34px 'IM Fell English'", "20px Meddon"].map((x) => document.fonts.load(x))).finally(() => { // the sheet is drawn once, when its two typefaces are ready
-    ready = true; sheet();
+    ready = true; sheet(); signs(); stale = true; repaint();
   });
+  Promise.all(["30px 'IM Fell English'", "italic 30px 'IM Fell English'", "30px Alegreya", "700 30px Alegreya", "italic 30px Alegreya", "italic 500 30px Cormorant", "30px 'Alegreya Sans'", "700 30px 'Alegreya Sans'"].map((x) => document.fonts.load(x))).then(plane.prepare).then(place, () => {}); // without the plane the body still works
   if (!calm.matches && !touch.matches) setTimeout(() => {
     const order = ["cerebro", "ojos", "oidos", "boca", "hombros", "pulmones", "corazon", "brazos", "estomago", "oficios", "destreza", "pelvis", "piernas", "pies"]; let i = 0;
     if (!region) intro = setInterval(() => { if (region || i === order.length) return stopIntro(); light(order[i++], 90); }, 130);

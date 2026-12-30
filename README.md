@@ -50,7 +50,7 @@
 
 A skill tree like the ones in role-playing games, for real life: 142 skills in 14 parts of the body and 263 connections between them, each with its reason. Languages grow out of the mouth, pottery out of the palm of the hand, chess out of the brain.
 
-Beyond the sheet, thirty branches of knowledge leave the body and travel from the old paper to a painted sky, where each one ends in an ascension. Four are written: [Law](#the-thirty-branches), with 104 skills, [Computing](#computing), with 139, [People skills](#people-skills), with 120, and [Health](#health), with 144. Another seven have begun, with trades such as interpreting, welding or 3D modeling.
+Beyond the sheet, thirty branches of knowledge leave the body and travel from the old paper to a painted sky, where each one ends in an ascension. Five are written: [Law](#the-thirty-branches), with 104 skills, [Computing](#computing), with 139, [People skills](#people-skills), with 120, [Health](#health), with 144, and [the Body](#the-body), with 170. Another seven have begun, with trades such as interpreting, welding or 3D modeling.
 
 ## Use it
 
@@ -91,7 +91,7 @@ They go from Law, Health or Computing to Dance, Cooking or the Farm. Each one st
 
 ![The open plane: the sheet with the body at the centre, thirty branches leaving it, and a blue sky with gold stars, a sun and a moon around them](docs/media/plane.jpg)
 
-**Law is the first one:** 104 skills in 12 smaller branches, from legal theory to the bailiff's work, so whoever works with the law anywhere finds a place in it: codes, precedent, Islamic, Jewish, canon, Hindu and customary law; judges, prosecutors and public defenders, but also paralegals, court reporters, interpreters, notaries and mediators. The 26 still being written show their blank places and their ascension, and eight of them already hold the trades that used to be on the sheet, each with its tests and its two feats.
+**Law is the first one:** 104 skills in 12 smaller branches, from legal theory to the bailiff's work, so whoever works with the law anywhere finds a place in it: codes, precedent, Islamic, Jewish, canon, Hindu and customary law; judges, prosecutors and public defenders, but also paralegals, court reporters, interpreters, notaries and mediators. The 25 still being written show their blank places and their ascension, and seven of them already hold the trades that used to be on the sheet, each with its tests and its two feats.
 
 ![The branch of Law with the names of its skills, from the paper on the right to the sky on the left, where Justice shines](docs/media/law.jpg)
 
@@ -166,7 +166,23 @@ Its ascension is the Thinking Skeleton, from the book of 1543 that also gave the
 
 The map says what can be learned, and doesn't replace a doctor. Traditional medicines have their place as trades that millions of people practice and study, and their tests ask to know what has been proven and when to send someone to a hospital.
 
-To look around with a full branch, open [`examples/irene.json`](examples/irene.json), [`examples/teo.json`](examples/teo.json), [`examples/nora.json`](examples/nora.json) or [`examples/ciro.json`](examples/ciro.json) with *Options → Open data*, after saving your own map.
+### The Body
+
+170 skills in 16 smaller branches, for whoever moves, competes, teaches or works in sport, and for whoever only wants to walk every day without pain:
+
+| | |
+|---|---|
+| **What everyone stands on** | Moving · Training · Nerve |
+| **What your body does** | Strength · Athletics · Acrobatics · Combat · The team · Aim · The water · The snow · The heights · The wheels · The wild |
+| **What you do for others with it** | The bench · The stadium |
+
+A sprinter finds a place in it, and so do those who play goalball without seeing, wrestle in the style of their people, throw darts on Fridays, light a fire in the rain, design a shoe, look after the grass of a field or give gym class to people of ninety. Its sports come from the [Paralympic Games](https://www.paralympic.org/sports), the [federations the Olympic Committee recognizes](https://www.olympics.com/ioc/recognised-international-federations) and the traditional games of many peoples; its trades, from group 342 of the [International Standard Classification of Occupations](https://ilostat.ilo.org/methods/concepts-and-definitions/classification-occupation/). Dance has a branch of its own.
+
+<p align="center"><img src="docs/media/body.jpg" width="560" alt="The branch of the Body with the names of its skills, from the paper at the top to the sky at the bottom, where the Farnese Hercules shines"></p>
+
+Its ascension is the Farnese Hercules, resting on his club after his labours. Nobody has to be a champion to reach it: a mountain guide, the teacher of a village school or a wheelchair racer can. Among its eight conditions are being an Expert in consistency, planning and grit, Master of one sport and of one trade of sport, and Practitioner in four of the eleven branches of what a body does. It also asks for rest and for fair play: one who wins by cheating doesn't get there.
+
+To look around with a full branch, open [`examples/irene.json`](examples/irene.json), [`examples/teo.json`](examples/teo.json), [`examples/nora.json`](examples/nora.json), [`examples/ciro.json`](examples/ciro.json) or [`examples/vera.json`](examples/vera.json) with *Options → Open data*, after saving your own map.
 
 ### In Obsidian
 

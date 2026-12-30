@@ -1,0 +1,183 @@
+{
+  "name": "Vera",
+  "figure": "mujer",
+  "sheet": "papel",
+  "cover": true,
+  "skills": {
+    "ensenar": {
+      "level": 4
+    },
+    "auxilios": {
+      "level": 3
+    },
+    "natacion": {
+      "level": 4
+    },
+    "ciclismo": {
+      "level": 3
+    },
+    "baloncesto": {
+      "level": 4
+    },
+    "pesas": {
+      "level": 4
+    },
+    "escuchar": {
+      "level": 3
+    },
+    "gente": {
+      "level": 4
+    },
+    "oratoria": {
+      "level": 3
+    },
+    "cocina": {
+      "level": 3
+    },
+    "conducir": {
+      "level": 4
+    },
+    "viajar": {
+      "level": 4
+    },
+    "autocontrol": {
+      "level": 5
+    },
+    "digital": {
+      "level": 3
+    },
+    "ajedrez": {
+      "level": 2
+    },
+    "guitarra": {
+      "level": 2
+    },
+    "meditacion": {
+      "level": 3
+    },
+    "voluntariado": {
+      "level": 4
+    },
+    "liderazgo": {
+      "level": 4
+    },
+    "cue-constancia": {
+      "level": 5
+    },
+    "cue-descanso": {
+      "level": 4
+    },
+    "cue-movilidad": {
+      "level": 4
+    },
+    "cue-respirar": {
+      "level": 4
+    },
+    "cue-equilibrio": {
+      "level": 3
+    },
+    "cue-plan": {
+      "level": 5
+    },
+    "cue-resistencia": {
+      "level": 5
+    },
+    "cue-lesiones": {
+      "level": 4
+    },
+    "cue-comer": {
+      "level": 3
+    },
+    "cue-medir": {
+      "level": 5
+    },
+    "cue-biomecanica": {
+      "level": 3
+    },
+    "cue-esfuerzo": {
+      "level": 3
+    },
+    "cue-aguante": {
+      "level": 5
+    },
+    "cue-limpio": {
+      "level": 5
+    },
+    "cue-equipo": {
+      "level": 4
+    },
+    "cue-nervios": {
+      "level": 4
+    },
+    "cue-perder": {
+      "level": 5
+    },
+    "cue-miedo": {
+      "level": 3
+    },
+    "cue-concentracion": {
+      "level": 4
+    },
+    "cue-tactica": {
+      "level": 3
+    },
+    "cue-sillaveloz": {
+      "level": 5,
+      "feats": [
+        1
+      ]
+    },
+    "cue-silla": {
+      "level": 5
+    },
+    "cue-estilos": {
+      "level": 3
+    },
+    "cue-petanca": {
+      "level": 3
+    },
+    "cue-banca": {
+      "level": 3
+    },
+    "cue-maraton": {
+      "level": 4
+    },
+    "cue-abiertas": {
+      "level": 2
+    },
+    "cue-tiro": {
+      "level": 2
+    },
+    "cue-pingpong": {
+      "level": 3
+    },
+    "cue-ciegos": {
+      "level": 1
+    },
+    "cue-club": {
+      "level": 5,
+      "feats": [
+        2
+      ],
+      "when": "A club for anyone who arrives on wheels, on foot or with a dog. It began with four chairs in a parking lot."
+    },
+    "cue-adaptado": {
+      "level": 4
+    },
+    "cue-entrenador": {
+      "level": 3
+    },
+    "cue-torneos": {
+      "level": 4
+    },
+    "cue-material": {
+      "level": 3
+    },
+    "cue-atleta": {
+      "level": 3
+    },
+    "cue-direccion": {
+      "level": 2
+    }
+  }
+}

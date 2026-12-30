@@ -94,7 +94,7 @@ humor: contar chistes, comedia, stand up | actuacion: actuar, teatro | canto: ca
 bateria: percusion | bajo: bajo electrico | composicion: componer, componer canciones
 cocina: cocinar | parrilla: asar carne, asados, barbacoa, bbq | reposteria: pasteles, postres, hacer pasteles | panaderia: hacer pan, pan | cocteleria: cocteles, tragos, preparar tragos
 cafe: barista | huerto: jardineria, sembrar, cultivar, plantas | fermentacion: hacer cerveza, cerveza artesanal
-pesas: gimnasio, gym, levantar pesas, ir al gimnasio, crossfit | boxeo: boxear, box | jiujitsu: jiu jitsu, judo, lucha | arco: arqueria | beisbol: baseball | futbol: soccer
+pesas: gimnasio, gym, levantar pesas, ir al gimnasio | boxeo: boxear, box | escalada: escalar, escalar en roca | jiujitsu: jiu jitsu | arco: arqueria | beisbol: baseball | futbol: soccer
 baloncesto: basquet, basket, basquetbol | correr: trotar, running, atletismo | natacion: nadar | ciclismo: andar en bicicleta, bicicleta, bici | yoga: pilates | meditacion: meditar, mindfulness
 salsa: bailar salsa, bachata, merengue, bailar bachata | tango: bailar tango | urbano: hip hop, breakdance, bailar reggaeton | conducir: manejar, manejar carro, conducir carro | moto: manejar moto, motos
 patinaje: patinar, skate, skateboard | surf: surfear | senderismo: caminar en la montana, trekking, hacer senderismo | montana: alpinismo | pesca: pescar | viajar: viajar, viajes

@@ -7,6 +7,12 @@ What changed in Homo Discens, one entry per version, newest first. The commits a
 
 ## Unreleased
 
+## 0.8.0 · The Body
+
+- The fifth branch is the Body: 170 skills in 16 smaller branches and 497 connections, for whoever moves, competes, teaches or works in sport in any country, from walking and falling safely to weightlifting, wrestling of many peoples, wheelchair racing, caving, refereeing and looking after a field. Each skill has two people who did it. Its ascension is the Farnese Hercules, and its title Heraclid. The other 25 are being written (#27, #44).
+- The note of a feat has room for two or three sentences. Before, it was cut at 120 characters (#43, #44).
+- When you add what is missing in your own words, *judo*, *wrestling*, *powerlifting* and *crossfit* now go to their own skill of the Body, and *rock climbing* to climbing (#44).
+
 ## 0.7.0 · Health, and a plane that lays itself out
 
 - The fourth branch is Health: 144 skills in 16 smaller branches and 406 connections, for whoever looks after people's health in any country, from taking a pulse at home to transplants, midwifery, the emergency phone, prosthetics, clean water and traditional medicines. Each skill has two people who did it. Its ascension is the Thinking Skeleton, and its title Archiater. The other 26 are being written (#27, #42).

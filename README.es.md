@@ -50,7 +50,7 @@
 
 Un árbol de habilidades como los de los juegos de rol, pero de la vida real: 142 habilidades en 14 partes del cuerpo y 263 conexiones entre ellas, cada una con su motivo. Los idiomas salen de la boca, la alfarería de la palma de la mano y el ajedrez del cerebro.
 
-Más allá de la hoja, treinta ramas del saber salen del cuerpo y viajan del papel viejo a un cielo pintado, donde cada una termina en una ascensión. Cuatro ya están escritas: [Derecho](#las-treinta-ramas), con 104 habilidades, [Computación](#computación), con 139, [Don de gentes](#don-de-gentes), con 120, y [Salud](#salud), con 144. Otras siete ya empezaron, con oficios como la interpretación, la soldadura o el modelado 3D.
+Más allá de la hoja, treinta ramas del saber salen del cuerpo y viajan del papel viejo a un cielo pintado, donde cada una termina en una ascensión. Cinco ya están escritas: [Derecho](#las-treinta-ramas), con 104 habilidades, [Computación](#computación), con 139, [Don de gentes](#don-de-gentes), con 120, [Salud](#salud), con 144, y [Cuerpo](#cuerpo), con 170. Otras siete ya empezaron, con oficios como la interpretación, la soldadura o el modelado 3D.
 
 ## Cómo se usa
 
@@ -91,7 +91,7 @@ Van desde Derecho, Salud o Computación hasta Danza, Cocina o Campo. Cada una em
 
 ![El plano abierto: la hoja con el cuerpo en el centro, treinta ramas que salen de ella y un cielo azul con estrellas doradas, un sol y una luna alrededor](docs/media/es/plane.jpg)
 
-**Derecho es la primera:** 104 habilidades en 12 ramas más pequeñas, de la teoría del derecho al trabajo del alguacil, para que quien se dedique a las leyes en cualquier país encuentre su lugar: códigos, precedentes, derecho islámico, judío, canónico, hindú y consuetudinario; jueces, fiscales y defensores públicos, pero también asistentes legales, estenógrafos, intérpretes, notarios y mediadores. Las 26 que faltan muestran sus lugares en blanco y su ascensión, y ocho de ellas ya tienen los oficios que antes estaban en la hoja, cada uno con sus pruebas y sus dos hazañas.
+**Derecho es la primera:** 104 habilidades en 12 ramas más pequeñas, de la teoría del derecho al trabajo del alguacil, para que quien se dedique a las leyes en cualquier país encuentre su lugar: códigos, precedentes, derecho islámico, judío, canónico, hindú y consuetudinario; jueces, fiscales y defensores públicos, pero también asistentes legales, estenógrafos, intérpretes, notarios y mediadores. Las 25 que faltan muestran sus lugares en blanco y su ascensión, y siete de ellas ya tienen los oficios que antes estaban en la hoja, cada uno con sus pruebas y sus dos hazañas.
 
 ![La rama de Derecho con los nombres de sus habilidades, del papel a la derecha al cielo a la izquierda, donde brilla la Justicia](docs/media/es/law.jpg)
 
@@ -166,7 +166,23 @@ Su ascensión es el Esqueleto Pensativo, del libro de 1543 del que también sali
 
 El mapa dice qué se puede aprender, y no sustituye a un médico. Las medicinas tradicionales tienen su lugar como oficios que millones de personas practican y estudian, y sus pruebas piden saber qué está demostrado y cuándo mandar a alguien al hospital.
 
-Para recorrer una rama llena, abre [`examples/irene.json`](examples/irene.json), [`examples/teo.json`](examples/teo.json), [`examples/nora.json`](examples/nora.json) o [`examples/ciro.json`](examples/ciro.json) con *Opciones → Abrir datos*, después de guardar tu propio mapa.
+### Cuerpo
+
+170 habilidades en 16 ramas más pequeñas, para quien se mueve, compite, enseña o trabaja en el deporte, y para quien solo quiere caminar todos los días sin que le duela nada:
+
+| | |
+|---|---|
+| **Lo que sostiene a todos** | Moverse · El entreno · El temple |
+| **Qué hace tu cuerpo** | La fuerza · El atletismo · La acrobacia · El combate · El equipo · La puntería · El agua · La nieve · La altura · Las ruedas · La intemperie |
+| **Qué haces con ello por otros** | El banquillo · El estadio |
+
+Encuentra su lugar quien corre los cien metros, y también quien juega goalball sin ver, lucha al estilo de su pueblo, lanza dardos los viernes, enciende un fuego bajo la lluvia, diseña una zapatilla, cuida el césped de una cancha o da clase de gimnasia a gente de noventa años. Sus deportes salen de los [Juegos Paralímpicos](https://www.paralympic.org/sports), de las [federaciones que reconoce el Comité Olímpico](https://www.olympics.com/ioc/recognised-international-federations) y de los juegos tradicionales de muchos pueblos; sus oficios, del grupo 342 de la [Clasificación Internacional Uniforme de Ocupaciones](https://ilostat.ilo.org/methods/concepts-and-definitions/classification-occupation/). La danza tiene su propia rama.
+
+<p align="center"><img src="docs/media/es/body.jpg" width="560" alt="La rama del Cuerpo con los nombres de sus habilidades, del papel arriba al cielo abajo, donde brilla el Hércules Farnesio"></p>
+
+Su ascensión es el Hércules Farnesio, que descansa sobre su maza después de sus trabajos. Nadie tiene que ser campeón para llegar: puede una guía de montaña, el profesor de una escuela de pueblo o una corredora en silla de ruedas. Entre sus ocho condiciones están ser Experto en constancia, en planificar y en aguante, Master en un deporte y en un oficio del deporte, y Practicante en cuatro de las once ramas de lo que hace un cuerpo. También pide descanso y juego limpio: quien gana haciendo trampa no llega.
+
+Para recorrer una rama llena, abre [`examples/irene.json`](examples/irene.json), [`examples/teo.json`](examples/teo.json), [`examples/nora.json`](examples/nora.json), [`examples/ciro.json`](examples/ciro.json) o [`examples/vera.json`](examples/vera.json) con *Opciones → Abrir datos*, después de guardar tu propio mapa.
 
 ### En Obsidian
 

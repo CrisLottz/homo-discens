@@ -99,7 +99,7 @@ humor: jokes, telling jokes, comedy, stand up, standup | actuacion: theater, the
 bateria: percussion, drumming | bajo: bass guitar | composicion: compose, write songs, songwriting, writing songs
 cocina: cook | parrilla: grill, bbq, barbecue | reposteria: cakes, desserts, bake cakes, baking cakes | panaderia: bread, bake bread, bake, baking | cocteleria: cocktail, mixology, bartending, mix drinks
 cafe: barista | huerto: gardening, garden, grow plants, plants | fermentacion: brewing, brew beer, homebrewing, make beer
-pesas: gym, lift weights, weightlifting, lifting, powerlifting, crossfit, go to the gym | boxeo: box | jiujitsu: jiu jitsu, bjj, judo, wrestling | arco: shoot a bow | futbol: football
+pesas: gym, lift weights, weightlifting, lifting, go to the gym | boxeo: box | escalada: rock climbing, climb | jiujitsu: jiu jitsu, bjj | arco: shoot a bow | futbol: football
 correr: run, jogging, jog | natacion: swim | ciclismo: bike, biking, bicycle, ride a bike, riding a bike | yoga: pilates | meditacion: meditate, mindfulness
 salsa: salsa dancing, bachata, merengue | urbano: hip hop, breakdance, breakdancing, breaking | conducir: drive, drive a car | moto: motorcycle, motorcycles, motorbike, ride a motorcycle
 patinaje: skate, skateboarding, skateboard, ice skating, roller skating | surf: surf | senderismo: hike, trekking | montana: alpinism | pesca: fish | viajar: travel, traveling, travelling

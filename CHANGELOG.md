@@ -7,7 +7,12 @@ What changed in Homo Discens, one entry per version, newest first. The commits a
 
 ## Unreleased
 
-- People who did it: each skill of a branch names two real people known for a feat in it, from Ada Lovelace to Thurgood Marshall, and so do Justice and the Book Wheel. Each name opens its article on Wikipedia, in the language of the page when there is one (#39).
+## 0.6.0 · People skills, and people who did it
+
+- The third branch is People skills: 120 skills in 13 smaller branches and 270 connections, for treating people well at home, on the street and at work, from apologizing and grieving with someone to waiting tables, negotiating and sociology. Its ascension is Saint Martin, and its title Paladin. The other 27 are being written (#27, #40).
+- The body skill *People skills* is now *Getting along*, and the new branch grows from it. It keeps its tests and everything you had marked (#40).
+- The open plane is a little larger, so that three written branches fit without touching (#40).
+- People who did it: each skill of a branch names two real people known for a feat in it, from Ada Lovelace to Thurgood Marshall, and so does each ascension of a written branch. Each name opens its article on Wikipedia, in the language of the page when there is one (#39).
 - In Obsidian the links of the map open in your browser. Before, they did nothing. The plugin only opens Wikipedia and this repository (#38, #39).
 
 ## 0.5.0 · No trades left on the sheet

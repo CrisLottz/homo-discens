@@ -58,6 +58,7 @@ for (const [id, branch] of Object.entries(BRANCHES)) {
   for (const s of own) { expect(PLANE.fields[id].skills?.[LEAVES.find((x) => x.field === id && x.key === s).id], `${id}: ${s} has no place, run plane-map.mjs`); expect(en.some((l) => l.split(" ").includes(s)), `${id}: ${s} connects with nothing`); }
   expect(new Set(en.map((l) => l.replaceAll("*", "~").split(" ").sort().join(" "))).size === en.length, `${id}: repeated link`);
   for (const l of en) expect(l.split(" ").every(real) && !l.startsWith("*"), `${id}: bad link "${l}"`);
+  for (const l of en) for (const x of l.split(" ")) expect(!byId[x.slice(1)]?.only || !x.startsWith("*"), `${id}: "${l}" reaches a skill that only one of the figures has`);
   for (const code of Object.keys(LANG)) {
     const say = (what) => `${id}, ${code}: ${what}`, mine = branch[code]; if (!mine) { expect(false, say("not translated")); continue; }
     const { skills, links, also, people } = d.fieldTexts(id, code), names = Object.values(skills).map((s) => s.name);
@@ -121,6 +122,24 @@ ascend("computacion", [
   ["nobody", false, ""],
 ]);
 
+const open = "conversacion 5 empatia 5 confianza 4 consolar 4 *escuchar 4 *limites 3 *voluntariado 3";
+ascend("demas", [
+  ["a nurse of the dying who trains volunteers", true, `${open} final 5* padres 5 vecinos 3 ceremonia 3 voluntarios 5* duelo 4`],
+  ["a peacemaker in a divided city", true, `${open} distinto 5* vecinos 5 duelo 3 mesa 3 dialogo 5* conflictos 5`],
+  ["an innkeeper whose table is always set", true, `${open} hospitalidad 5* mesa 5 vecinos 3 amistades 3 hotel 5*`],
+  ["a social worker who knows every street", true, `${open} sinhogar 5* recienllegados 5 barrio 3 amistades 3 social 5*`],
+  ["the same nurse, years after she stopped going", false, `${open} final 5*- padres 5 vecinos 3 ceremonia 3 voluntarios 5*`],
+  ["the best host in town, who leaves when it hurts", false, `${open} fiesta 5* hielo 5 vecinos 3 eventos 5* mesa 5`],
+  ["a carer who can't say no", false, `${open.replace("*limites 3", "*limites 1")} final 5* padres 5 vecinos 3 ceremonia 3 mayores 5*`],
+  ["a brilliant talker who doesn't listen", false, `${open.replace("*escuchar 4", "*escuchar 2")} fiesta 5* amistades 5 vecinos 3 hielo 3 presentar 5*`],
+  ["one who gave a fortune and talks to nobody", false, "conversacion 1 donar 5* ong 5* fondos 5 *voluntariado 3"],
+  ["a sociologist who knows people from her books", false, `${open} sociologia 5* encuestas 5* campo 5 amistades 3 vecinos 3`],
+  ["one who shines twice at the same moment", false, `${open} final 5* duelo 5 padres 4 vecinos 3 ceremonia 3 voluntarios 5*`],
+  ["a feat without the five tests", false, `${open} final 4* padres 5 vecinos 3 ceremonia 3 voluntarios 5*`],
+  ["someone who has never apologized, forgiven or comforted", false, `${open.replace("consolar 4", "consolar 1")} distinto 5* vecinos 5 duelo 3 mesa 3 dialogo 5*`],
+  ["a good friend and neighbor", false, "conversacion 4 empatia 3 confianza 4 amistades 5 vecinos 4 fiesta 3 *escuchar 4"],
+  ["nobody", false, ""],
+]);
 // ---- the map: common skills next to the body, specialized ones farther out, and no branch from special to common
 for (const r of REGIONS) {
   const own = men.skills.filter((s) => s.region === r.id).map((s) => ({ s, far: Math.hypot(PLACE[s.id][0] - HUBS[r.id][0], PLACE[s.id][1] - HUBS[r.id][1]) }));

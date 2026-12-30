@@ -11,7 +11,7 @@ import { writeFileSync } from "node:fs";
 import { load } from "./load.mjs";
 
 const { FIELDS, BRANCHES, written: isWritten, LEAVES, LANG, fieldTexts, forFigure, random, apart, curve, pointAt, nearest, twoRows } = load();
-const O = [1920, 950], RX = 9800, RY = 6700, PLATE = [-40, -40, 3880, 1940], START = (136 / 180) * Math.PI, TAU = Math.PI * 2;
+const O = [1920, 950], RX = 10800, RY = 7400, PLATE = [-40, -40, 3880, 1940], START = (136 / 180) * Math.PI, TAU = Math.PI * 2;
 const line = curve, dist = apart;
 
 // ---- 1. the ring
@@ -21,7 +21,7 @@ const whole = steps[3600], angleAt = (s) => { s = ((s % whole) + whole) % whole;
 let along = steps[Math.round((START / TAU) * 3600)] - (FIELDS[0].room / 2 / rooms) * whole;
 const seats = FIELDS.map((f, i) => { const share = (f.room / rooms) * whole, big = isWritten(f.id), c = ring(angleAt(along + share / 2), big ? 1.16 : [0.98, 1.09][i % 2]), w = big ? 860 : 680; along += share; return { c, w, hh: Math.round(w / 0.72) }; });
 for (let t = 0; t < 400; t++) for (const p of seats) for (const q of seats) { // room for each figure, its name and its light
-  if (p === q) continue; const dx = q.c[0] - p.c[0], dy = q.c[1] - p.c[1], ox = (p.w + q.w) / 2 + 380 - Math.abs(dx), oy = (p.hh + q.hh) / 2 + 380 - Math.abs(dy); if (ox <= 0 || oy <= 0) continue;
+  if (p === q) continue; const dx = q.c[0] - p.c[0], dy = q.c[1] - p.c[1], ox = (p.w + q.w) / 2 + 380 - Math.abs(dx), oy = (p.hh + q.hh) / 2 + 620 - Math.abs(dy); if (ox <= 0 || oy <= 0) continue;
   const k = ox < oy ? 0 : 1, m = Math.min(ox, oy) * 0.12 * Math.sign(k ? dy : dx); q.c[k] += m; p.c[k] -= m;
 }
 
@@ -45,8 +45,9 @@ const SIZE = 27, R = 33;
 const widest = (s) => Math.max(...Object.keys(LANG).map((code) => { const own = fieldTexts(s.field, code).skills[s.key].name; return Math.max(...["hombre", "mujer"].flatMap((g) => twoRows(forFigure(own, g))).map((t) => t.length)); }));
 const box = (n) => [n.x - n.half, n.y - R - 24, n.x + n.half, n.y + R + 14 + SIZE * 3.1]; // the medal with its stars, two lines of name and the level
 const PLAN = { // where each bough leaves the trunk, where it ends along it, and how far to its left (+) or right (-)
-  leyes: { trunk: ["tronco", 760, 2150], tip: ["institucion", 5150, 7050], boughs: { tradiciones: [1500, 2700, 1380], estado: [1350, 2650, -1800], delito: [2350, 3350, 1480], personas: [2250, 3650, -1840], naciones: [3080, 4080, 1500], empresa: [3150, 4600, -1840], ideas: [3850, 5250, 1780], trabajo: [4080, 5330, -1700], juicio: [4680, 6280, 1960], despacho: [4960, 6330, -1740] } },
-  computacion: { trunk: ["tronco", 960, 2150], tip: ["gente", 6750, 8800], boughs: { maquina: [1800, 3050, 1280], pantalla: [2150, 3400, -1360], redes: [2700, 4000, 1650], datos: [2950, 4250, -1560], cosas: [3520, 4820, 1680], inteligencia: [3780, 5130, -1660], calculo: [4300, 5600, 1700], empresa: [4620, 5980, -1720], mundos: [5080, 6430, 1760], taller: [5450, 6800, -1780], muralla: [5900, 7300, 1960], guardia: [6280, 7680, -1960] } },
+  leyes: { trunk: ["tronco", 760, 2150], tip: ["institucion", 5250, 7500], boughs: { tradiciones: [1560, 2760, 1300], estado: [1350, 2650, -1800], delito: [2350, 3350, 1480], personas: [2250, 3650, -1840], naciones: [3080, 4080, 1500], empresa: [3150, 4600, -1840], ideas: [3850, 5250, 1780], trabajo: [4080, 5330, -1700], juicio: [4680, 6280, 1960], despacho: [4960, 6330, -1740] } },
+  computacion: { trunk: ["tronco", 960, 2150], tip: ["gente", 6850, 9300], boughs: { maquina: [1800, 3050, 1280], pantalla: [2150, 3400, -1360], redes: [2700, 4000, 1650], datos: [2950, 4250, -1560], cosas: [3520, 4820, 1680], inteligencia: [3780, 5130, -1660], calculo: [4300, 5600, 1700], empresa: [4620, 5980, -1720], mundos: [5080, 6430, 1760], taller: [5450, 6800, -1780], muralla: [5900, 7300, 1960], guardia: [6280, 7680, -1960] } },
+  demas: { trunk: ["tronco", 900, 2200], tip: ["causa", 7150, 9150], boughs: { tuyos: [1500, 2800, -1500], palabra: [2050, 3200, 1250], extranos: [2700, 3950, -1600], lado: [2950, 4200, 1600], ocasiones: [3700, 5000, -1650], dolor: [3800, 5100, 1680], paz: [4700, 6000, -1700], grupo: [4680, 5980, 1720], cuidado: [5700, 7000, -1700], servicio: [5560, 6860, 1760], estudio: [6440, 7780, 1880] } },
 };
 for (const f of FIELDS) {
   if (!isWritten(f.id)) continue;

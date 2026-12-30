@@ -50,7 +50,7 @@
 
 A skill tree like the ones in role-playing games, for real life: 142 skills in 14 parts of the body and 263 connections between them, each with its reason. Languages grow out of the mouth, pottery out of the palm of the hand, chess out of the brain.
 
-Beyond the sheet, thirty branches of knowledge leave the body and travel from the old paper to a painted sky, where each one ends in an ascension. Two are written: [Law](#the-thirty-branches), with 104 skills, and [Computing](#computing), with 139. Another eight have begun, with trades such as medicine, interpreting or 3D modeling.
+Beyond the sheet, thirty branches of knowledge leave the body and travel from the old paper to a painted sky, where each one ends in an ascension. Three are written: [Law](#the-thirty-branches), with 104 skills, [Computing](#computing), with 139, and [People skills](#people-skills), with 120. Another eight have begun, with trades such as medicine, interpreting or 3D modeling.
 
 ## Use it
 
@@ -91,7 +91,7 @@ They go from Law, Health or Computing to Dance, Cooking or the Farm. Each one st
 
 ![The open plane: the sheet with the body at the centre, thirty branches leaving it, and a blue sky with gold stars, a sun and a moon around them](docs/media/plane.jpg)
 
-**Law is the first one:** 104 skills in 12 smaller branches, from legal theory to the bailiff's work, so whoever works with the law anywhere finds a place in it: codes, precedent, Islamic, Jewish, canon, Hindu and customary law; judges, prosecutors and public defenders, but also paralegals, court reporters, interpreters, notaries and mediators. The 28 still being written show their blank places and their ascension, and eight of them already hold the trades that used to be on the sheet, each with its tests and its two feats.
+**Law is the first one:** 104 skills in 12 smaller branches, from legal theory to the bailiff's work, so whoever works with the law anywhere finds a place in it: codes, precedent, Islamic, Jewish, canon, Hindu and customary law; judges, prosecutors and public defenders, but also paralegals, court reporters, interpreters, notaries and mediators. The 27 still being written show their blank places and their ascension, and eight of them already hold the trades that used to be on the sheet, each with its tests and its two feats.
 
 ![The branch of Law with the names of its skills, from the paper on the right to the sky on the left, where Justice shines](docs/media/law.jpg)
 
@@ -132,7 +132,23 @@ A kernel developer finds a place in it, and so do those who repair phones, lay f
 
 Its ascension is the Book Wheel, drawn in 1588 to jump from one book to another without getting up: the hyperlink, four centuries early. It also asks for eight conditions, among them being a Master of one subject and one craft, Expert in programming and debugging, Advanced in something of the machine underneath, and Practitioner in four of the eight branches of subjects.
 
-To look around with a full branch, open [`examples/irene.json`](examples/irene.json) or [`examples/teo.json`](examples/teo.json) with *Options → Open data*, after saving your own map.
+### People skills
+
+120 skills in 13 smaller branches, for treating people well at home, on the street and at work. More than half of them are nobody's trade: a good friend, someone who apologizes or someone who visits prisoners can reach Master too.
+
+| | |
+|---|---|
+| **How you treat anyone** | Manners · The word |
+| **Who is in front of you, or what moment you share** | Your own · The ones next to you · Strangers · When it hurts · Occasions |
+| **What you do with it** | Leading a group · Making peace · Service · Care · Understanding people · A cause |
+
+Its map is the chapter on relationships of the [International Classification of Functioning](https://www.who.int/standards/classifications/international-classification-of-functioning-disability-and-health) of the World Health Organization, from strangers to family, plus the trades that live from people: waiters, tour guides, social workers, event producers, negotiators, sociologists.
+
+![The branch of People skills with the names of its skills, from the paper on the left to the sky on the right, where Saint Martin shines](docs/media/people.jpg)
+
+Its ascension is Saint Martin, who cut his cloak in two to share it with a beggar. Among its eight conditions are being an Expert in conversation and empathy, Master with someone and Master of something you do for others, and being Practitioner with four kinds of people or moments: the best host in town doesn't reach it by leaving when it hurts. It also asks for limits, so that whoever cares for others doesn't end up without a cloak.
+
+To look around with a full branch, open [`examples/irene.json`](examples/irene.json), [`examples/teo.json`](examples/teo.json) or [`examples/nora.json`](examples/nora.json) with *Options → Open data*, after saving your own map.
 
 ### In Obsidian
 
@@ -231,7 +247,7 @@ npm ci --prefix lint && npm run lint    # Obsidian's rules for plugins; only thi
 | Cooking | The Cook's Dress | Nicolas de Larmessin, 1695 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Habit_de_cuisinier.jpg) |
 | The Farm | The Little Farmer | Nandet, after Loutherbourg, 18th century | [Wellcome Collection, bkm47z38](https://wellcomecollection.org/works/bkm47z38) |
 | Letters | Erasmus Writing | Albrecht Dürer, 1526 | [Cleveland Museum of Art, 1939.564](https://clevelandart.org/art/1939.564) |
-| Others | Saint Martin | Martin Schongauer, about 1487 | [Cleveland Museum of Art, 1924.509](https://clevelandart.org/art/1924.509) |
+| People skills | Saint Martin | Martin Schongauer, about 1487 | [Cleveland Museum of Art, 1924.509](https://clevelandart.org/art/1924.509) |
 | Religion | Saint Michael | Martin Schongauer, about 1475 | [Cleveland Museum of Art, 1952.99](https://clevelandart.org/art/1952.99) |
 | The Stage | The Actor in the Square | English engraving, about 1700 | [Wellcome Collection, ykr39jcm](https://wellcomecollection.org/works/ykr39jcm) |
 | Languages | The Tower of Babel | Coenraet Decker, for Athanasius Kircher, 1679 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Turris_Babel_by_Athanasius_Kircher.jpg) |

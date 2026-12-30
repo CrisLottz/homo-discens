@@ -2,7 +2,7 @@
 // app.js keeps the filter and applies it to the map; this file only draws the controls.
 const VIEWS = ["todo", "se", "alcance", "falta", "oxidadas", "dudas", "mias"]; // everything, known, within reach, to learn, rusty, to confirm, own
 const NO_FILTER = () => ({ view: "todo", level: 1, parts: [], text: "", links: "todas" });
-function makeFilters({ h, box, filter, change, matches, levelText, reach, rusted, known, select, whole, hasOwn }) {
+function makeFilters({ h, box, filter, change, matches, levelText, reach, rusted, known, select, whole, hasOwn, everything, look }) {
   const choice = (text, on, act, title = "") => { const b = h("button", { textContent: text, onclick: act, title }); b.setAttribute("aria-pressed", on); return b; };
   const group = (name, kind, ...kids) => { const g = h("div", { className: kind }, ...kids); g.setAttribute("role", "group"); g.setAttribute("aria-label", name); return g; };
   const set = (what) => { Object.assign(filter(), what); change(); draw(); };
@@ -24,6 +24,7 @@ function makeFilters({ h, box, filter, change, matches, levelText, reach, rusted
       help && h("p", { className: "dim", textContent: help }),
       ["se", "oxidadas"].includes(f.view) && h("h3", { textContent: T.sieve.from }), ["se", "oxidadas"].includes(f.view) && group(T.sieve.from, "chips", ...LEVELS.slice(1).map((n, i) => key(choice(n, f.level === i + 1, () => set({ level: i + 1 })), "l" + i))),
       h("h3", { textContent: T.sieve.parts }), group(T.sieve.parts, "chips", ...REGIONS.map((r) => key(choice(r.name, f.parts.includes(r.id), () => set({ parts: f.parts.includes(r.id) ? f.parts.filter((p) => p !== r.id) : [...f.parts, r.id] })), "p" + r.id))),
+      h("h3", { textContent: T.sieve.branches }), group(T.sieve.branches, "chips", ...FIELDS.filter((x) => BRANCHES[x.id]).map((x) => key(choice(x.name, f.parts.includes(x.id), () => { const on = !f.parts.includes(x.id); set({ parts: on ? [...f.parts, x.id] : f.parts.filter((p) => p !== x.id) }); if (on) look(x.id); }), "b" + x.id))),
       h("h3", { textContent: T.sieve.links }), group(T.sieve.links, "chips", ...[["todas", T.sieve.all], ["mias", T.sieve.mine], ["ninguna", T.sieve.none]].map(([id, n]) => key(choice(n, f.links === id, () => set({ links: id })), "c" + id))),
     ].filter(Boolean));
     if (kept) controls.querySelector(`[data-key="${kept}"]`)?.focus();
@@ -31,11 +32,11 @@ function makeFilters({ h, box, filter, change, matches, levelText, reach, rusted
     results.replaceChildren(...[
       h("h3", { textContent: T.sieve.found(found.length) }), !found.length && h("p", { className: "dim", textContent: T.sieve.empty }),
       h("button", { className: "link", textContent: T.sieve.clear, onclick: () => { Object.assign(filter(), NO_FILTER()); change(); draw(); search.focus(); } }),
-      found.length < SKILLS.length && h("ul", { className: "picks" }, ...found.map(row)),
+      found.length < everything().length && h("ul", { className: "picks" }, ...found.map(row)),
     ].filter(Boolean));
   }
   function open() { whole(); box.classList.add("open"); draw(); whole(); if (!matchMedia("(hover: none)").matches) search.focus({ preventScroll: true }); }
-  function close() { if (box.classList.contains("open")) { box.classList.remove("open"); whole(); } }
+  function close(stay) { if (box.classList.contains("open")) { box.classList.remove("open"); if (stay !== true) whole(); } } // stay: the camera is going somewhere else
   write();
   return { open, close, write, draw: () => box.classList.contains("open") && draw(), isOpen: () => box.classList.contains("open") };
 }

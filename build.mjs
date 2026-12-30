@@ -5,7 +5,7 @@
 import { mkdirSync, readFileSync, readdirSync, writeFileSync, existsSync } from "node:fs";
 import { dirname, join, parse } from "node:path";
 import { fileURLToPath } from "node:url";
-import { languages } from "./load.mjs";
+import { fields, languages, load } from "./load.mjs";
 
 const root = dirname(fileURLToPath(import.meta.url));
 const text = (...p) => readFileSync(join(root, ...p), "utf8");
@@ -29,13 +29,16 @@ const faces = FONTS.map(([family, weight, style, file]) =>
 const NOTICE = `<!--
 Homo Discens ${JSON.parse(text("package.json")).version} - https://github.com/CrisLottz/homo-discens - code: MIT License, (c) 2026 CrisLottz
 Male figure: Vesalius, Epitome, Wellcome Collection, CC BY 4.0 (cut out and recoloured). Female figure: Bidloo and de Lairesse, 1690, public domain.
+Engravings of the ascensions: public domain or CC0, 15th to 19th century; the author and the source of each one are in the page and in the README.
 Icons: game-icons.net, CC BY 3.0. Fonts: Cormorant, Alegreya, Alegreya Sans, IM Fell English and Meddon, SIL Open Font License 1.1 (assets/fonts/OFL.txt).
 -->`;
 
+const ASCENSIONS = Object.fromEntries(load().FIELDS.map((f) => [f.id, data("image/webp", "assets", "ascensions", `${f.id}.webp`)]));
+
 function page(profile) {
   const script = [
-    `const BODY_MAN = "${data("image/webp", "assets", "body-man.webp")}", BODY_WOMAN = "${data("image/webp", "assets", "body-woman.webp")}", PAPER = "${data("image/webp", "assets", "paper.webp")}";`,
-    text("src", "speak.js"), ...languages.map((n) => text("src", n)), text("src", "figures.js"), text("src", "sheet.js"), text("src", "icons.js"), text("src", "skills.js"), text("src", "layout.js"), text("src", "questions.js"), profile ?? "", text("src", "quiz.js"), text("src", "filters.js"), text("src", "app.js"),
+    `const BODY_MAN = "${data("image/webp", "assets", "body-man.webp")}", BODY_WOMAN = "${data("image/webp", "assets", "body-woman.webp")}", PAPER = "${data("image/webp", "assets", "paper.webp")}", ASCENSIONS = ${JSON.stringify(ASCENSIONS)};`,
+    ...["curves.js", "speak.js", ...languages, ...fields, "figures.js", "sheet.js", "icons.js", "skills.js", "layout.js", "plane-map.js", "sky.js", "plane.js", "branches.js", "questions.js"].map((n) => text("src", n)), profile ?? "", ...["quiz.js", "filters.js", "app.js"].map((n) => text("src", n)),
   ].join("\n").replaceAll("</script", "<\\/script");
   // Replacement functions, so "$" inside the code is never read as a pattern.
   return text("src", "index.html")

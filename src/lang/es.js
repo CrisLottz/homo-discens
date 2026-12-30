@@ -1,7 +1,7 @@
 // Español. Las mismas claves que en.js, que es donde se explica el formato.
 LANG.es = {
   name: "Español",
-  levels: ["Sin tocar", "Iniciado", "Aprendiz", "Practicante", "Avanzado", "Maestro"],
+  levels: ["Sin tocar", "Iniciado", "Aprendiz", "Practicante", "Avanzado", "Experto"],
   regions: {
     cerebro: ["Cerebro", "Lo que entiendes"], ojos: ["Ojos", "Lo que ves y haces ver"], oidos: ["Oídos", "Lo que haces sonar"], boca: ["Boca", "Lo que dices"],
     hombros: ["Hombros", "Lo que cargas"], pulmones: ["Pulmones", "Lo que aguantas"], corazon: ["Corazón", "Lo que sientes"], estomago: ["Estómago", "Lo que comes y das de comer"],
@@ -45,8 +45,17 @@ LANG.es = {
     ownTests: ["Lo hiciste una vez, de principio a fin", "Lo haces sin ayuda", "Lo haces a menudo y se nota", "Te buscan o te pagan por hacerlo", "Otros aprenden de ti"],
     notes: [["Todos nacemos iguales,", "lo que aprendes", "se dibuja en ti."], ["Ninguna habilidad", "crece sola."]],
   },
+  plane: {
+    open: "Plano abierto", where: "Dónde mirar", branches: "Ramas", mini: "Mapa pequeño del plano", sign: (field) => `Rama: ${field}`, all: "Las treinta ramas", intro: "Cada una sale del cuerpo, da sus habilidades y termina en una ascensión.",
+    soon: "Por escribir", count: (n, all) => `${n} de ${all} habilidades`, masters: (n) => `${n} en Master`, about: (ascension, n, all) => `${ascension}. ${n} de ${all}`,
+    master: "Master", rare: "Una hazaña que tiene más o menos una de cada cien personas del oficio. Basta una de las dos.", when: "¿Cuándo y dónde?", wait: (n) => `La hazaña ya cuenta. Las estrellas llegan con las cinco pruebas: te ${n === 1 ? "falta 1" : `faltan ${n}`}.`,
+    leads: "Adónde lleva", steps: (ascension, n, all) => `${ascension}: ${n} de ${all} condiciones`, ascension: (field) => `Ascensión de ${field}`, lit: (title) => `Encendida. Título: ${title}`, off: (n, all) => `${n} de ${all} condiciones`,
+    rule: (n) => `Se enciende cuando las ${n} se cumplen a la vez. Una habilidad oxidada no cuenta hasta que la vuelvas a practicar.`, has: (name, n, need) => `${name}: ${n} de ${need}`, reached: (n, all) => `${n} de ${all}`,
+    whole: "Ver toda la rama", saveBranch: "Guardar imagen de la rama", blank: "Esta rama todavía se está escribiendo: sus lugares están en blanco, a la espera de sus habilidades.", grows: "Crece desde", goesOn: (field) => `Sigue en una rama: ${field}`, inside: "En las ramas",
+    rises: (ascension) => `${ascension}: ascensión encendida`, falls: (ascension) => `${ascension}: ascensión apagada`, mastered: (name) => `${name}: Master`, follow: (field) => `Seguir con ${field}`,
+  },
   sieve: {
-    search: "Buscar una habilidad", closeIt: "Cerrar los filtros", see: "Ver", from: "Desde el nivel", parts: "Partes del cuerpo", links: "Conexiones", all: "Todas", mine: "Entre lo que sé", none: "Ninguna",
+    branches: "Ramas", search: "Buscar una habilidad", closeIt: "Cerrar los filtros", see: "Ver", from: "Desde el nivel", parts: "Partes del cuerpo", links: "Conexiones", all: "Todas", mine: "Entre lo que sé", none: "Ninguna",
     found: (n) => (n === 1 ? "1 habilidad" : `${n} habilidades`), empty: "Ninguna cumple todo eso. Quita algún filtro.", clear: "Quitar los filtros",
   },
   quiz: {

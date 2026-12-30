@@ -37,7 +37,7 @@ gusto .35 estilo interiores arte
 bebida .3 cafe cocteleria cata fermentacion
 taller .25 costura electronica impresion3d modelismo alfareria
 riesgo .2 surf patinaje escalada buceo apnea
-ayuda .25 medicina voluntariado
+ayuda .3 auxilios voluntariado medicina
 intimidad .5 seduccion consentimiento hablarsexo placer saludsexual fertilidad suelopelvico parto
 `.trim().split("\n").map((line) => {
   const [id, base, ...skills] = line.split(" ");

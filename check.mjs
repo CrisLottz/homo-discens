@@ -4,7 +4,7 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { load } from "./load.mjs";
 
-const d = load(), { ALL, ALL_LINKS, REGIONS, TOPICS, LANG, FIGURES, PLACE, HUBS, FIELDS, BRANCHES, LEAVES, LEAF_LINKS, PLANE, interview, readSkills, climb } = d, figures = Object.keys(FIGURES);
+const d = load(), { ALL, ALL_LINKS, REGIONS, TOPICS, LANG, FIGURES, PLACE, HUBS, FIELDS, BRANCHES, written, LEAVES, LEAF_LINKS, PLANE, interview, readSkills, climb } = d, figures = Object.keys(FIGURES);
 const ids = new Set(ALL.map((s) => s.id)), byId = Object.fromEntries(ALL.map((s) => [s.id, s])), wrong = [];
 const expect = (ok, what) => { if (!ok) wrong.push(what); };
 
@@ -17,6 +17,7 @@ expect(men.skills.length === women.skills.length && men.links.length === women.l
 const pairs = ALL_LINKS.map((c) => [c.a, c.b].sort().join(" "));
 for (const c of ALL_LINKS) expect(ids.has(c.a) && ids.has(c.b), `bad link: ${c.a} ${c.b}`);
 expect(new Set(pairs).size === pairs.length, "repeated link");
+for (const id of ids) expect(ALL_LINKS.some((c) => c.a === id || c.b === id), `${id}: connects with nothing on the sheet`);
 const inTopics = TOPICS.flatMap((t) => t.skills);
 for (const id of ids) expect(inTopics.filter((x) => x === id).length === 1, `${id}: must be in exactly one topic`);
 for (const id of inTopics) expect(ids.has(id) || LEAVES.some((s) => s.id === id), `topic with unknown skill ${id}`);
@@ -48,10 +49,11 @@ for (const f of FIELDS) {
 const leaves = new Set(LEAVES.map((s) => s.id)), icons = new Set(LEAVES.map((s) => s.icon));
 expect(leaves.size === LEAVES.length && ![...leaves].some((id) => ids.has(id)), "repeated id in a branch");
 expect(icons.size === LEAVES.length, "two skills of the branches share an icon");
+const across = LEAF_LINKS.map((c) => [c.a, c.b].sort().join(" ")); for (const l of across.filter((l, i) => across.indexOf(l) !== i)) expect(false, `${l}: the same connection in two branches`);
 for (const [id, branch] of Object.entries(BRANCHES)) {
   const own = LEAVES.filter((s) => s.field === id).map((s) => s.key), boughs = Object.keys(branch.boughs), real = (x) => (x.startsWith("*") ? ids.has(x.slice(1)) || LEAVES.some((s) => s.id === x.slice(1) && s.field !== id) : own.includes(x)), en = branch.en.links.trim().split("\n").map((l) => l.split(" ").slice(0, 2).join(" "));
   expect(FIELDS.some((f) => f.id === id), `${id}: not one of the fields`);
-  expect(Object.values(branch.kinds).flat().sort().join() === [...boughs].sort().join(), `${id}: each bough must be of one kind`);
+  if (written(id)) expect(Object.values(branch.kinds).flat().sort().join() === [...boughs].sort().join(), `${id}: each bough must be of one kind`);
   for (const s of branch.kept ?? []) expect(own.includes(s), `${id}: ${s} keeps its old id and isn't in any bough`);
   for (const s of own) { expect(PLANE.fields[id].skills?.[LEAVES.find((x) => x.field === id && x.key === s).id], `${id}: ${s} has no place, run plane-map.mjs`); expect(en.some((l) => l.split(" ").includes(s)), `${id}: ${s} connects with nothing`); }
   expect(new Set(en.map((l) => l.replaceAll("*", "~").split(" ").sort().join(" "))).size === en.length, `${id}: repeated link`);
@@ -63,10 +65,10 @@ for (const [id, branch] of Object.entries(BRANCHES)) {
     for (const s of own) { const t = skills[s] ?? {}; expect(t.name && t.role && t.tests?.length === 5 && t.tests.every(Boolean) && t.feats?.length === 2 && t.feats.every(Boolean), say(`${s} needs a name, a role, five tests and two feats`)); expect(d.forFigure(t.name ?? "", "hombre").length <= 34, say(`the name of ${s} is too long for the map`)); }
     expect(Object.keys(links).sort().join() === [...en].sort().join() && Object.values(links).every(Boolean), say("not the same connections"));
     expect(Object.keys(also).every((s) => own.includes(s)), say("other names for a skill that isn't there"));
-    expect(boughs.every((b) => mine.boughs[b]?.length === 2) && mine.title && mine.summit.length === branch.summit.length && mine.summit.every((s) => s.length === 2), say("boughs, title or conditions missing"));
-    for (const f of figures) for (const text of [mine.title, ...Object.values(skills).flatMap((s) => [s.name, s.role, ...s.tests, ...s.feats])]) expect(!/[{}]/.test(d.forFigure(text, f)), say(`a brace is left in "${text}"`));
+    if (written(id)) expect(boughs.every((b) => mine.boughs[b]?.length === 2) && mine.title && mine.summit.length === branch.summit.length && mine.summit.every((s) => s.length === 2), say("boughs, title or conditions missing"));
+    for (const f of figures) for (const text of [mine.title ?? "", ...Object.values(skills).flatMap((s) => [s.name, s.role, ...s.tests, ...s.feats])]) expect(!/[{}]/.test(d.forFigure(text, f)), say(`a brace is left in "${text}"`));
   }
-  for (const rule of branch.summit) for (const [, x] of rule.matchAll(/([\w-]+):\d/g)) expect(ids.has(x) || leaves.has(x), `${id}: unknown skill ${x} in "${rule}"`);
+  for (const rule of branch.summit ?? []) for (const [, x] of rule.matchAll(/([\w-]+):\d/g)) expect(ids.has(x) || leaves.has(x), `${id}: unknown skill ${x} in "${rule}"`);
 }
 
 // ---- the ascensions: who reaches each one and who doesn't. `5*` is Master, `5-` is rusty and `*skill` grows on the body
@@ -126,10 +128,10 @@ for (const r of REGIONS) {
 for (const [code, cases] of Object.entries({
   en: [["I play the ukulele, I speak Russian", "+Ukulele@oidos +Russian@boca"], ["drive, Sewing and cooking", "conducir costura cocina"], ["guitr, photograpy", "guitarra fotografia"], ["knitting\nI can dance bachata", "+Knitting@destreza +Dance bachata@piernas"], ["GUITAR; guitar", "guitarra"],
     ["play the guitar", "guitarra"], ["I like origami", "+Origami@destreza"], ["  ,, .", ""], ["japanese cooking", "+Japanese cooking@estomago"], ["play chess", "ajedrez"], ["I'm good at math", "matematicas"], ["cocinar", "cocina"], ["biking, hiking", "ciclismo senderismo"], ["salt and pepper", "+Salt and pepper@cerebro"],
-    ["criminal law, divorce lawyer, notary", "ley-penal ley-familia ley-notaria"], ["contracts", "derecho"], ["law; privacy", "ley-derecho ley-datos"], ["python, sql", "programacion datos"], ["pentesting, kubernetes", "com-intrusion com-contenedores"], ["excel; cobol", "com-hojas com-central"], ["help desk, make games", "com-soporte com-juegos"], ["computers", "digital"], ["phone repair", "com-tecnico"], ["paralegal, court reporter", "ley-asistencia ley-estenografia"]],
+    ["criminal law, divorce lawyer, notary", "ley-penal ley-familia ley-notaria"], ["contracts", "derecho"], ["law; privacy", "ley-derecho ley-datos"], ["python, sql", "programacion datos"], ["pentesting, kubernetes", "com-intrusion com-contenedores"], ["excel; cobol", "com-hojas com-central"], ["help desk, make games", "com-soporte com-juegos"], ["computers", "digital"], ["first aid, blender", "auxilios modelado"], ["welding, graphic design", "soldadura diseno"], ["phone repair", "com-tecnico"], ["paralegal, court reporter", "ley-asistencia ley-estenografia"]],
   es: [["toco ukelele, hablo ruso", "+Ukelele@oidos +Ruso@boca"], ["manejar, Coser y cocinar", "conducir costura cocina"], ["ajedres", "ajedrez"], ["corte y confección", "+Corte y confección@cerebro"],
     ["Sé tejer\nsé bailar bachata", "+Tejer@destreza salsa"], ["GUITARRA; guitarra", "guitarra"], ["toco la guitarra", "guitarra"], ["me gusta el origami", "+Origami@destreza"], ["  ,, .", ""], ["cocina japonesa", "+Cocina japonesa@estomago"], ["jugar ajedrez", "ajedrez"], ["cooking", "cocina"],
-    ["derecho penal, abogada de familia", "ley-penal ley-familia"], ["contratos", "derecho"], ["derecho; notario", "ley-derecho ley-notaria"], ["criminal law", "ley-penal"], ["juez, fiscal", "ley-judicatura ley-fiscalia"], ["programar, bases de datos", "programacion datos"], ["hacking etico", "com-intrusion"], ["soporte tecnico; excel", "com-soporte com-hojas"], ["hacer videojuegos", "com-juegos"], ["usar la computadora", "digital"], ["inteligencia artificial, redes", "ia redes"]],
+    ["derecho penal, abogada de familia", "ley-penal ley-familia"], ["contratos", "derecho"], ["derecho; notario", "ley-derecho ley-notaria"], ["criminal law", "ley-penal"], ["juez, fiscal", "ley-judicatura ley-fiscalia"], ["programar, bases de datos", "programacion datos"], ["hacking etico", "com-intrusion"], ["soporte tecnico; excel", "com-soporte com-hojas"], ["hacer videojuegos", "com-juegos"], ["usar la computadora", "digital"], ["inteligencia artificial, redes", "ia redes"], ["rcp; soldar", "auxilios soldadura"], ["producir musica, vinos", "produccion cata"]],
 })) {
   d.speak(code, "hombre");
   const pool = [...d.SKILLS, ...LEAVES]; for (const [text, want] of cases) { const got = readSkills(text, pool).map((x) => (x.known ? x.known : `+${x.name}@${x.region}`)).join(" "); expect(got === want, `${code}, text "${text}": ${got} instead of ${want}`); }
@@ -174,5 +176,5 @@ if (existsSync(new URL("profiles", import.meta.url))) for (const f of readdirSyn
 }
 console.table(Object.fromEntries(Object.entries(people).map(([n, k]) => [n, play(k)])));
 for (const [n, k] of Object.entries(people)) { const r = play(k, true); expect(r.missed === "", `${n}: asking everything still misses ${r.missed}`); }
-console.log(wrong.length ? "WRONG:\n" + wrong.join("\n") : `ok: ${men.skills.length} skills and ${men.links.length} connections on each figure, ${TOPICS.length} topics, ${Object.keys(LANG).length} languages, ${Object.keys(BRANCHES).length} of ${FIELDS.length} branches with ${LEAVES.length} skills and ${LEAF_LINKS.length} connections`);
+console.log(wrong.length ? "WRONG:\n" + wrong.join("\n") : `ok: ${men.skills.length} skills and ${men.links.length} connections on each figure, ${TOPICS.length} topics, ${Object.keys(LANG).length} languages, ${FIELDS.filter((f) => written(f.id)).length} of ${FIELDS.length} branches written and ${Object.keys(BRANCHES).filter((id) => !written(id)).length} begun, with ${LEAVES.length} skills and ${LEAF_LINKS.length} connections`);
 process.exitCode = wrong.length ? 1 : 0;

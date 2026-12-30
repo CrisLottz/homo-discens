@@ -5,11 +5,12 @@
 // 2. A trunk goes from the frame of the plate to each ascension.
 // 3. A written branch: its foundations on the trunk, the boughs of what a case is about and of what you do with it at both
 //    sides, and the last bough around the end of the trunk. Names never touch, in any language.
-// 4. A field that isn't written yet gets blank places, so the plane shows how much is still to be named.
+// 4. A field that isn't written yet gets blank places, so the plane shows how much is still to be named. The skills it
+//    already has take the first ones, next to the frame they came out of.
 import { writeFileSync } from "node:fs";
 import { load } from "./load.mjs";
 
-const { FIELDS, BRANCHES, LEAVES, LANG, fieldTexts, forFigure, random, apart, curve, pointAt, nearest, twoRows } = load();
+const { FIELDS, BRANCHES, written: isWritten, LEAVES, LANG, fieldTexts, forFigure, random, apart, curve, pointAt, nearest, twoRows } = load();
 const O = [1920, 950], RX = 9800, RY = 6700, PLATE = [-40, -40, 3880, 1940], START = (136 / 180) * Math.PI, TAU = Math.PI * 2;
 const line = curve, dist = apart;
 
@@ -18,7 +19,7 @@ const ring = (a, f = 1) => [O[0] + RX * f * Math.cos(a), O[1] - RY * f * Math.si
 const steps = []; { let sum = 0, last = ring(0); for (let i = 0; i <= 3600; i++) { const p = ring((i / 3600) * TAU); sum += dist(p, last); last = p; steps.push(sum); } }
 const whole = steps[3600], angleAt = (s) => { s = ((s % whole) + whole) % whole; return (steps.findIndex((v) => v >= s) / 3600) * TAU; }, rooms = FIELDS.reduce((t, f) => t + f.room, 0);
 let along = steps[Math.round((START / TAU) * 3600)] - (FIELDS[0].room / 2 / rooms) * whole;
-const seats = FIELDS.map((f, i) => { const share = (f.room / rooms) * whole, big = !!BRANCHES[f.id], c = ring(angleAt(along + share / 2), big ? 1.16 : [0.98, 1.09][i % 2]), w = big ? 860 : 680; along += share; return { c, w, hh: Math.round(w / 0.72) }; });
+const seats = FIELDS.map((f, i) => { const share = (f.room / rooms) * whole, big = isWritten(f.id), c = ring(angleAt(along + share / 2), big ? 1.16 : [0.98, 1.09][i % 2]), w = big ? 860 : 680; along += share; return { c, w, hh: Math.round(w / 0.72) }; });
 for (let t = 0; t < 400; t++) for (const p of seats) for (const q of seats) { // room for each figure, its name and its light
   if (p === q) continue; const dx = q.c[0] - p.c[0], dy = q.c[1] - p.c[1], ox = (p.w + q.w) / 2 + 380 - Math.abs(dx), oy = (p.hh + q.hh) / 2 + 380 - Math.abs(dy); if (ox <= 0 || oy <= 0) continue;
   const k = ox < oy ? 0 : 1, m = Math.min(ox, oy) * 0.12 * Math.sign(k ? dy : dx); q.c[k] += m; p.c[k] -= m;
@@ -29,7 +30,7 @@ const out = {};
 FIELDS.forEach((f, i) => {
   const { c: [cx, cy], w, hh } = seats[i], [ex, ey] = f.exit, corner = ex < 0 && ey < 0, side = corner ? [-0.82, -0.57] : ex < 0 ? [-1, 0] : ex > 3840 ? [1, 0] : ey < 0 ? [0, -1] : [0, 1];
   const v = [O[0] - cx, O[1] - cy], cut = Math.min(Math.abs((w / 2 + 26) / v[0]), Math.abs((hh / 2 + 26) / v[1])), end = [cx + v[0] * cut, cy + v[1] * cut], L = dist(f.exit, end), l = Math.hypot(...v);
-  const way = BRANCHES[f.id] ? 0.4 : side[0] ? 0.26 * (0.3 + (0.7 * (1560 - ey)) / 1130) : side[1] > 0 && end[0] > ex ? 0.12 : 0.3, trunk = line([f.exit, [ex + side[0] * L * way, ey + side[1] * L * way], // the ones still to be written turn sooner, so they leave room for the others, and the lowest one first, so none crosses the next
+  const way = isWritten(f.id) ? 0.4 : side[0] ? 0.26 * (0.3 + (0.7 * (1560 - ey)) / 1130) : side[1] > 0 && end[0] > ex ? 0.12 : 0.3, trunk = line([f.exit, [ex + side[0] * L * way, ey + side[1] * L * way], // the ones still to be written turn sooner, so they leave room for the others, and the lowest one first, so none crosses the next
     [end[0] + (v[0] / l) * L * 0.33, end[1] + (v[1] / l) * L * 0.33], end]);
   out[f.id] = { box: [cx - w / 2, cy - hh / 2, w, hh], side, trunk, total: trunk.len.at(-1), above: cy < O[1] && Math.abs(end[1] - (cy + hh / 2)) < 60 };
 });
@@ -48,7 +49,7 @@ const PLAN = { // where each bough leaves the trunk, where it ends along it, and
   computacion: { trunk: ["tronco", 960, 2150], tip: ["gente", 6750, 8800], boughs: { maquina: [1800, 3050, 1280], pantalla: [2150, 3400, -1360], redes: [2700, 4000, 1650], datos: [2950, 4250, -1560], cosas: [3520, 4820, 1680], inteligencia: [3780, 5130, -1660], calculo: [4300, 5600, 1700], empresa: [4620, 5980, -1720], mundos: [5080, 6430, 1760], taller: [5450, 6800, -1780], muralla: [5900, 7300, 1960], guardia: [6280, 7680, -1960] } },
 };
 for (const f of FIELDS) {
-  const branch = BRANCHES[f.id]; if (!branch) continue;
+  if (!isWritten(f.id)) continue;
   const me = out[f.id], plan = PLAN[f.id], { trunk } = me, nodes = [], own = (bough) => LEAVES.filter((s) => s.field === f.id && s.bough === bough);
   const seat = (l, bough, from, to, off) => own(bough).forEach((s, i, all) => { const at = from + ((to - from) * i) / Math.max(1, all.length - 1), p = pointAt(l, at), side = i % 2 ? 1 : -1; nodes.push({ id: s.id, bough, x: p.x - p.ty * off * side, y: p.y + p.tx * off * side, half: Math.max(R + 12, widest(s) * 6.9), l, at }); });
   const [first, a0, a1] = plan.trunk, [last, z0, z1] = plan.tip; seat(trunk, first, a0, a1, 190);
@@ -79,8 +80,8 @@ for (const f of FIELDS) {
 // The name of each bough: beside it, on a clean place. Every branch has its skills in place by now, so no name lands on a neighbour.
 const taken = Object.values(out).flatMap((m) => m.nodes ?? []).map(box), lines = Object.values(out).flatMap((m) => [m.trunk, ...Object.values(m.boughs ?? {})]);
 for (const f of FIELDS) {
-  const branch = BRANCHES[f.id]; if (!branch) continue;
-  const me = out[f.id], { trunk, nodes } = me, { trunk: [first, a0, a1], tip: [, z0, z1] } = PLAN[f.id]; me.names = {};
+  if (!isWritten(f.id)) continue;
+  const branch = BRANCHES[f.id], me = out[f.id], { trunk, nodes } = me, { trunk: [first, a0, a1], tip: [, z0, z1] } = PLAN[f.id]; me.names = {};
   const wide = (id) => Math.max(...Object.keys(LANG).map((code) => branch[code].boughs[id][0].length)) * 38 + 40, touch = (a, b) => Math.min(a[2], b[2]) > Math.max(a[0], b[0]) && Math.min(a[3], b[3]) > Math.max(a[1], b[1]);
   for (const id of Object.keys(branch.boughs)) {
     const rib = me.boughs[id], goal = rib ? pointAt(rib, 1e9) : pointAt(trunk, id === first ? (a0 + a1) / 2 : (z0 + z1) / 2), aim = rib ? [goal.x + goal.tx * 150, goal.y + goal.ty * 150] : [goal.x, goal.y], w = wide(id) / 2; let best = null;
@@ -117,13 +118,18 @@ for (const f of FIELDS) {
     if (Object.values(out).some(({ box: [x, y, w, hh] }) => p[0] > x - 160 && p[0] < x + w + 160 && p[1] > y - 260 && p[1] < y + hh + 260)) continue;
     if (written.some((n) => dist([n.x, n.y], p) < 470) || ribs.some((l) => nearest(l, p)[0] < 380)) continue;
     const near = FIELDS.map((f, i) => [...nearest(out[f.id].trunk, p), i]).sort((a, b) => a[0] - b[0]);
-    if (BRANCHES[FIELDS[near[0][2]].id] || near[0][0] < 120 || near[0][0] > 700 || near[1][0] - near[0][0] < 170) continue;
+    if (isWritten(FIELDS[near[0][2]].id) || near[0][0] < 120 || near[0][0] > 700 || near[1][0] - near[0][0] < 170) continue;
     spots[near[0][2]].push({ p, d: near[0][0], s: near[0][1] });
   }
   FIELDS.forEach((f, i) => {
-    const placed = [];
+    const placed = [], { trunk } = out[f.id], stemOf = (s, off) => Math.max(60, s - off * 0.75 - 60), within = (b, [x, y], by) => x > b[0] - by && x < b[2] + by && y > b[1] - by && y < b[3] + by;
+    if (!isWritten(f.id)) for (const s of LEAVES.filter((l) => l.field === f.id)) { // the blank place closest to the frame where its name fits
+      const half = Math.max(R + 12, widest(s) * 6.9), fits = ({ p, d, s: along }) => { const b = box({ x: p[0], y: p[1], half }); return along > 520 && d > 190 && d < 460 && !FIELDS.some((g) => out[g.id].trunk.pts.some((q) => within(b, q, 40))) && !(out[f.id].nodes ?? []).some((n) => dist([n.x, n.y], p) < 560); };
+      const spot = spots[i].filter(fits).sort((a, b) => a.s - b.s)[0]; if (!spot) throw new Error(`${f.id}: no place for ${s.id}`);
+      const n = { id: s.id, x: spot.p[0], y: spot.p[1], half, stem: stemOf(spot.s, spot.d) }; (out[f.id].nodes ??= []).push(n); spots[i] = spots[i].filter((x) => !within(box(n), x.p, 45));
+    }
     for (const { p, d: off, s } of spots[i].filter((x) => x.s > 520).sort((a, b) => a.d - b.d)) {
-      const { trunk } = out[f.id], t = pointAt(trunk, s), side = Math.sign((p[0] - t.x) * -t.ty + (p[1] - t.y) * t.tx), stem = Math.max(60, s - off * 0.75 - 60), root = pointAt(trunk, stem); let up = -1, cost = dist([root.x, root.y], p);
+      const t = pointAt(trunk, s), side = Math.sign((p[0] - t.x) * -t.ty + (p[1] - t.y) * t.tx), stem = stemOf(s, off), root = pointAt(trunk, stem); let up = -1, cost = dist([root.x, root.y], p);
       placed.forEach((m, k) => { if (m.side !== side || m.off > off - 90 || m.s > s + 70) return; const c = dist(m.p, p) * 0.92; if (c < cost) { cost = c; up = k; } });
       placed.push({ p, off, s, side, up, stem });
     }
@@ -134,8 +140,9 @@ for (const f of FIELDS) {
 const n = Math.round, pair = (p) => `${n(p[0])},${n(p[1])}`, four = (l) => `[${l.c.map((p) => `[${pair(p)}]`).join(",")}]`;
 const rows = FIELDS.map((f) => {
   const m = out[f.id], parts = [`box: [${m.box.map(n).join(",")}]`, `trunk: ${four(m.trunk)}`, `side: [${m.side.join(",")}]`, `above: ${m.above}`];
-  if (m.boughs) parts.push(`boughs: { ${Object.entries(m.boughs).map(([id, l]) => `${id}: ${four(l)}`).join(", ")} }`, `names: { ${Object.entries(m.names).map(([id, p]) => `${id}: [${pair(p)}]`).join(", ")} }`, `skills: {\n${m.nodes.map((s) => `   ${JSON.stringify(s.id)}: [${n(s.x)},${n(s.y)},${n(s.stem)}]`).join(",\n")}\n  }`);
-  else parts.push(`blanks: [${m.blanks.map((b) => `[${pair(b.p)},${b.up},${n(b.stem)}]`).join(",")}]`);
+  if (m.boughs) parts.push(`boughs: { ${Object.entries(m.boughs).map(([id, l]) => `${id}: ${four(l)}`).join(", ")} }`, `names: { ${Object.entries(m.names).map(([id, p]) => `${id}: [${pair(p)}]`).join(", ")} }`);
+  if (m.nodes) parts.push(`skills: {\n${m.nodes.map((s) => `   ${JSON.stringify(s.id)}: [${n(s.x)},${n(s.y)},${n(s.stem)}]`).join(",\n")}\n  }`);
+  if (m.blanks?.length) parts.push(`blanks: [${m.blanks.map((b) => `[${pair(b.p)},${b.up},${n(b.stem)}]`).join(",")}]`);
   return `  ${f.id}: { ${parts.join(", ")} }`;
 });
 writeFileSync(new URL("src/plane-map.js", import.meta.url), `// Written by plane-map.mjs. The place of every field on the open plane, in the units of the body's plate.

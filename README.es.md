@@ -48,9 +48,9 @@
 
 <p align="center"><em>El mapa de Irene, una jurista inventada.</em></p>
 
-Un árbol de habilidades como los de los juegos de rol, pero de la vida real: 152 habilidades en 14 partes del cuerpo y 286 conexiones entre ellas, cada una con su motivo. Los idiomas salen de la boca, la alfarería de la palma de la mano y el ajedrez del cerebro.
+Un árbol de habilidades como los de los juegos de rol, pero de la vida real: 142 habilidades en 14 partes del cuerpo y 263 conexiones entre ellas, cada una con su motivo. Los idiomas salen de la boca, la alfarería de la palma de la mano y el ajedrez del cerebro.
 
-Más allá de la hoja, treinta ramas del saber salen del cuerpo y viajan del papel viejo a un cielo pintado, donde cada una termina en una ascensión. Dos ya están escritas: [Derecho](#las-treinta-ramas), con 104 habilidades, y [Computación](#computación), con 139.
+Más allá de la hoja, treinta ramas del saber salen del cuerpo y viajan del papel viejo a un cielo pintado, donde cada una termina en una ascensión. Dos ya están escritas: [Derecho](#las-treinta-ramas), con 104 habilidades, y [Computación](#computación), con 139. Otras ocho ya empezaron, con oficios como la medicina, la interpretación o el modelado 3D.
 
 ## Cómo se usa
 
@@ -91,7 +91,7 @@ Van desde Derecho, Salud o Computación hasta Danza, Cocina o Campo. Cada una em
 
 ![El plano abierto: la hoja con el cuerpo en el centro, treinta ramas que salen de ella y un cielo azul con estrellas doradas, un sol y una luna alrededor](docs/media/es/plane.jpg)
 
-**Derecho es la primera:** 104 habilidades en 12 ramas más pequeñas, de la teoría del derecho al trabajo del alguacil, para que quien se dedique a las leyes en cualquier país encuentre su lugar: códigos, precedentes, derecho islámico, judío, canónico, hindú y consuetudinario; jueces, fiscales y defensores públicos, pero también asistentes legales, estenógrafos, intérpretes, notarios y mediadores. Las 28 que faltan muestran su sitio y su ascensión mientras se escriben.
+**Derecho es la primera:** 104 habilidades en 12 ramas más pequeñas, de la teoría del derecho al trabajo del alguacil, para que quien se dedique a las leyes en cualquier país encuentre su lugar: códigos, precedentes, derecho islámico, judío, canónico, hindú y consuetudinario; jueces, fiscales y defensores públicos, pero también asistentes legales, estenógrafos, intérpretes, notarios y mediadores. Las 28 que faltan muestran sus lugares en blanco y su ascensión, y ocho de ellas ya tienen los oficios que antes estaban en la hoja, cada uno con sus pruebas y sus dos hazañas.
 
 ![La rama de Derecho con los nombres de sus habilidades, del papel a la derecha al cielo a la izquierda, donde brilla la Justicia](docs/media/es/law.jpg)
 
@@ -184,7 +184,7 @@ npm ci --prefix lint && npm run lint    # las reglas de Obsidian para plugins; s
 
 **Para escribir una rama,** sigue la de Derecho:
 
-1. `src/fields/leyes.js` tiene sus ramas pequeñas, el id y el icono de cada habilidad y las condiciones de su ascensión. Un oficio que hoy está en el cuerpo pasa a su rama con el id que tenía (`kept`, en `computacion.js`), para que nadie pierda lo que guardó. `leyes.en.js` y `leyes.es.js` tienen los nombres, papeles, pruebas, hazañas y conexiones, y explican su formato.
+1. `src/fields/leyes.js` tiene sus ramas pequeñas, el id y el icono de cada habilidad y las condiciones de su ascensión. Un oficio que crecía en el cuerpo conserva el id que tenía (`kept`, en `computacion.js`), para que nadie pierda lo que guardó. Una rama puede empezar con pocas habilidades y sin condiciones, como `musica.js`: la página la muestra por escribir hasta que tenga un `summit`. `leyes.en.js` y `leyes.es.js` tienen los nombres, papeles, pruebas, hazañas y conexiones, y explican su formato.
 2. Ejecuta `node icons.mjs <icons.json>` y `node plane-map.mjs`, que coloca las habilidades sin que los nombres se toquen.
 3. Añade a `check.mjs` quién debería llegar a la ascensión y quién no, y ejecuta `npm run check`.
 

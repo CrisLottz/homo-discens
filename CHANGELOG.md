@@ -7,6 +7,12 @@ What changed in Homo Discens, one entry per version, newest first. The commits a
 
 ## Unreleased
 
+## 0.5.0 · No trades left on the sheet
+
+- The trades that were still on the sheet moved to their branches, even though those branches aren't written yet: interpreting, visual design, 3D modeling, animation, music production, live mixing, wine tasting, medicine, welding, locksmithing and electronics. Everything you had marked goes with them, and each one now has two feats, so it can reach Master (#33, #37).
+- A branch that is being written shows the skills it already has among its blank places, in its panel, in the search, in the filters and in the interview. Its ascension waits until the branch is written (#27, #37).
+- First aid is new, for anyone, in the place Medicine left. The sheet has 142 skills on each figure and 263 connections (#7, #10, #37).
+
 ## 0.4.0 · An open plane, Law and Computing
 
 - The map is an open plane: thirty branches of knowledge leave the sheet and travel from the old paper to a painted sky with gold stars, and each one ends in an ascension, an engraving of the 15th to 19th century. Signs around the sheet follow a branch, *Open plane* shows everything and a small map says where you are (#23, #26).

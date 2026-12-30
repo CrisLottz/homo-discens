@@ -16,7 +16,7 @@ LANG.es.fields = {
   cocina: ["Cocina", "El Traje del Cocinero", "Nicolas de Larmessin, 1695", "Vestido de cocina: un pastel por sombrero, una bandeja de comida y ollas por todo el cuerpo."],
   campo: ["Campo", "El Pequeño Granjero", "Nandet, según Loutherbourg, siglo XVIII. Wellcome Collection", "Un muchacho descansa entre su vaca, sus cabras y sus ovejas."],
   letras: ["Letras", "Erasmo Escribiendo", "Alberto Durero, 1526. Cleveland Museum of Art", "El escritor de pie, con la pluma en la mano y rodeado de libros."],
-  demas: ["Los demás", "San Martín", "Martin Schongauer, hacia 1487. Cleveland Museum of Art", "Corta su capa con la espada para darle la mitad a un mendigo."],
+  demas: ["Don de gentes", "San Martín", "Martin Schongauer, hacia 1487. Cleveland Museum of Art", "Corta su capa con la espada para darle la mitad a un mendigo."],
   religion: ["Religión", "San Miguel", "Martin Schongauer, hacia 1475. Cleveland Museum of Art", "El arcángel vence al demonio casi sin esfuerzo."],
   escena: ["Escena", "El Actor en la Plaza", "Grabado inglés, hacia 1700. Wellcome Collection", "Joe Haynes, cómico de Londres, hace su número en un tablado con la plaza llena."],
   lenguas: ["Lenguas", "La Torre de Babel", "Coenraet Decker, para Athanasius Kircher, 1679", "La torre donde, según el mito, nacieron todas las lenguas."],

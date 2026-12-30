@@ -16,7 +16,7 @@ LANG.en.fields = {
   cocina: ["Cooking", "The Cook's Dress", "Nicolas de Larmessin, 1695", "Dressed in a kitchen: a pie for a hat, a tray of food and pots all over the body."],
   campo: ["The Farm", "The Little Farmer", "Nandet, after Loutherbourg, 18th century. Wellcome Collection", "A boy rests among his cow, his goats and his sheep."],
   letras: ["Letters", "Erasmus Writing", "Albrecht Dürer, 1526. Cleveland Museum of Art", "The writer on his feet, pen in hand and surrounded by books."],
-  demas: ["Others", "Saint Martin", "Martin Schongauer, about 1487. Cleveland Museum of Art", "He cuts his cloak with his sword to give half of it to a beggar."],
+  demas: ["People skills", "Saint Martin", "Martin Schongauer, about 1487. Cleveland Museum of Art", "He cuts his cloak with his sword to give half of it to a beggar."],
   religion: ["Religion", "Saint Michael", "Martin Schongauer, about 1475. Cleveland Museum of Art", "The archangel defeats the demon almost without effort."],
   escena: ["The Stage", "The Actor in the Square", "English engraving, about 1700. Wellcome Collection", "Joe Haynes, a London comedian, does his act on a platform before a full square."],
   lenguas: ["Languages", "The Tower of Babel", "Coenraet Decker, for Athanasius Kircher, 1679", "The tower where, according to the myth, all languages were born."],

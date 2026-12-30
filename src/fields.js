@@ -5,8 +5,8 @@
 //   id  x y where it leaves the plate  skill of the body it grows from  room it needs (1 = one of thirty)
 // The id is also the name of its picture in assets/ascensions/. They go counterclockwise from the top left corner.
 const FIELDS = `
-leyes -40 -40 derecho 5
-computacion -40 250 digital 6
+leyes -40 -40 derecho 6.4
+computacion -40 250 digital 7
 fisica -40 430 fisica 1
 musica -40 600 composicion 1
 educacion -40 770 ensenar 1
@@ -21,7 +21,7 @@ cuerpo 3080 1940 surf 1
 cocina 3880 1520 cocina 1
 campo 3880 1300 animales 1
 letras 3880 1110 poesia 1
-demas 3880 930 cuidar 1
+demas 3880 930 gente 7
 religion 3880 750 autocontrol 1
 escena 3880 570 actuacion 1
 lenguas 3880 380 ingles 1

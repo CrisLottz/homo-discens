@@ -50,7 +50,7 @@
 
 Un árbol de habilidades como los de los juegos de rol, pero de la vida real: 142 habilidades en 14 partes del cuerpo y 263 conexiones entre ellas, cada una con su motivo. Los idiomas salen de la boca, la alfarería de la palma de la mano y el ajedrez del cerebro.
 
-Más allá de la hoja, treinta ramas del saber salen del cuerpo y viajan del papel viejo a un cielo pintado, donde cada una termina en una ascensión. Dos ya están escritas: [Derecho](#las-treinta-ramas), con 104 habilidades, y [Computación](#computación), con 139. Otras ocho ya empezaron, con oficios como la medicina, la interpretación o el modelado 3D.
+Más allá de la hoja, treinta ramas del saber salen del cuerpo y viajan del papel viejo a un cielo pintado, donde cada una termina en una ascensión. Tres ya están escritas: [Derecho](#las-treinta-ramas), con 104 habilidades, [Computación](#computación), con 139, y [Don de gentes](#don-de-gentes), con 120. Otras ocho ya empezaron, con oficios como la medicina, la interpretación o el modelado 3D.
 
 ## Cómo se usa
 
@@ -91,7 +91,7 @@ Van desde Derecho, Salud o Computación hasta Danza, Cocina o Campo. Cada una em
 
 ![El plano abierto: la hoja con el cuerpo en el centro, treinta ramas que salen de ella y un cielo azul con estrellas doradas, un sol y una luna alrededor](docs/media/es/plane.jpg)
 
-**Derecho es la primera:** 104 habilidades en 12 ramas más pequeñas, de la teoría del derecho al trabajo del alguacil, para que quien se dedique a las leyes en cualquier país encuentre su lugar: códigos, precedentes, derecho islámico, judío, canónico, hindú y consuetudinario; jueces, fiscales y defensores públicos, pero también asistentes legales, estenógrafos, intérpretes, notarios y mediadores. Las 28 que faltan muestran sus lugares en blanco y su ascensión, y ocho de ellas ya tienen los oficios que antes estaban en la hoja, cada uno con sus pruebas y sus dos hazañas.
+**Derecho es la primera:** 104 habilidades en 12 ramas más pequeñas, de la teoría del derecho al trabajo del alguacil, para que quien se dedique a las leyes en cualquier país encuentre su lugar: códigos, precedentes, derecho islámico, judío, canónico, hindú y consuetudinario; jueces, fiscales y defensores públicos, pero también asistentes legales, estenógrafos, intérpretes, notarios y mediadores. Las 27 que faltan muestran sus lugares en blanco y su ascensión, y ocho de ellas ya tienen los oficios que antes estaban en la hoja, cada uno con sus pruebas y sus dos hazañas.
 
 ![La rama de Derecho con los nombres de sus habilidades, del papel a la derecha al cielo a la izquierda, donde brilla la Justicia](docs/media/es/law.jpg)
 
@@ -132,7 +132,23 @@ Encuentra su lugar quien programa el núcleo de un sistema, y también quien rep
 
 Su ascensión es la Rueda de Libros, dibujada en 1588 para saltar de un libro a otro sin levantarse: el hipervínculo, cuatro siglos antes. También pide ocho condiciones, entre ellas ser Master en una materia y en un oficio, Experto en programación y en depuración, Avanzado en algo de la máquina que hay debajo, y Practicante en cuatro de las ocho ramas de materias.
 
-Para recorrer una rama llena, abre [`examples/irene.json`](examples/irene.json) o [`examples/teo.json`](examples/teo.json) con *Opciones → Abrir datos*, después de guardar tu propio mapa.
+### Don de gentes
+
+120 habilidades en 13 ramas más pequeñas, para tratar bien a la gente en casa, en la calle y en el trabajo. Más de la mitad no son oficio de nadie: también llega a Master un buen amigo, quien sabe pedir perdón o quien visita a los presos.
+
+| | |
+|---|---|
+| **Cómo tratas a cualquiera** | El trato · La palabra |
+| **Con quién estás, o qué momento comparten** | Los tuyos · Los de al lado · Los desconocidos · Cuando duele · Las ocasiones |
+| **Qué haces con ello** | Llevar un grupo · Hacer las paces · Atender · Cuidar · Entender a la gente · Una causa |
+
+Su mapa es el capítulo de relaciones de la [Clasificación Internacional del Funcionamiento](https://www.who.int/standards/classifications/international-classification-of-functioning-disability-and-health) de la Organización Mundial de la Salud, de los extraños a la familia, más los oficios que viven de la gente: meseros, guías, trabajadores sociales, productores de eventos, negociadores, sociólogos.
+
+![La rama de Don de gentes con los nombres de sus habilidades, del papel a la izquierda al cielo a la derecha, donde brilla San Martín](docs/media/es/people.jpg)
+
+Su ascensión es San Martín, que partió su capa en dos para compartirla con un mendigo. Entre sus ocho condiciones están ser Experto en conversación y en empatía, Master con alguien y Master en algo que haces por otros, y Practicante con cuatro clases de gente o de momentos: el mejor anfitrión de la ciudad no llega si se va cuando duele. También pide saber poner límites, para que quien cuida a otros no se quede sin capa.
+
+Para recorrer una rama llena, abre [`examples/irene.json`](examples/irene.json), [`examples/teo.json`](examples/teo.json) o [`examples/nora.json`](examples/nora.json) con *Opciones → Abrir datos*, después de guardar tu propio mapa.
 
 ### En Obsidian
 
@@ -231,7 +247,7 @@ npm ci --prefix lint && npm run lint    # las reglas de Obsidian para plugins; s
 | Cocina | El Traje del Cocinero | Nicolas de Larmessin, 1695 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Habit_de_cuisinier.jpg) |
 | Campo | El Pequeño Granjero | Nandet, según Loutherbourg, siglo XVIII | [Wellcome Collection, bkm47z38](https://wellcomecollection.org/works/bkm47z38) |
 | Letras | Erasmo Escribiendo | Alberto Durero, 1526 | [Cleveland Museum of Art, 1939.564](https://clevelandart.org/art/1939.564) |
-| Los demás | San Martín | Martin Schongauer, hacia 1487 | [Cleveland Museum of Art, 1924.509](https://clevelandart.org/art/1924.509) |
+| Don de gentes | San Martín | Martin Schongauer, hacia 1487 | [Cleveland Museum of Art, 1924.509](https://clevelandart.org/art/1924.509) |
 | Religión | San Miguel | Martin Schongauer, hacia 1475 | [Cleveland Museum of Art, 1952.99](https://clevelandart.org/art/1952.99) |
 | Escena | El Actor en la Plaza | Grabado inglés, hacia 1700 | [Wellcome Collection, ykr39jcm](https://wellcomecollection.org/works/ykr39jcm) |
 | Lenguas | La Torre de Babel | Coenraet Decker, para Athanasius Kircher, 1679 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Turris_Babel_by_Athanasius_Kircher.jpg) |

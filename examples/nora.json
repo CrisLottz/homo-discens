@@ -1,0 +1,248 @@
+{
+  "name": "Nora",
+  "figure": "mujer",
+  "sheet": "papel",
+  "cover": true,
+  "skills": {
+    "gente": {
+      "level": 5
+    },
+    "escuchar": {
+      "level": 5
+    },
+    "limites": {
+      "level": 4
+    },
+    "voluntariado": {
+      "level": 4
+    },
+    "amistad": {
+      "level": 5
+    },
+    "cuidar": {
+      "level": 4
+    },
+    "narrar": {
+      "level": 3
+    },
+    "humor": {
+      "level": 3
+    },
+    "cocina": {
+      "level": 4
+    },
+    "hogar": {
+      "level": 4
+    },
+    "auxilios": {
+      "level": 3
+    },
+    "viajar": {
+      "level": 3
+    },
+    "crianza": {
+      "level": 3
+    },
+    "autocontrol": {
+      "level": 3
+    },
+    "cafe": {
+      "level": 2
+    },
+    "diario": {
+      "level": 3
+    },
+    "negociar": {
+      "level": 2
+    },
+    "huerto": {
+      "level": 2
+    },
+    "caligrafia": {
+      "level": 2
+    },
+    "salsa": {
+      "level": 2
+    },
+    "canto": {
+      "level": 2
+    },
+    "psicologia": {
+      "level": 2
+    },
+    "gen-conversacion": {
+      "level": 5
+    },
+    "gen-empatia": {
+      "level": 5
+    },
+    "gen-preguntar": {
+      "level": 5
+    },
+    "gen-lenguaje": {
+      "level": 4
+    },
+    "gen-confianza": {
+      "level": 4
+    },
+    "gen-franqueza": {
+      "level": 3
+    },
+    "gen-nombres": {
+      "level": 4
+    },
+    "gen-cortesia": {
+      "level": 5
+    },
+    "gen-agradecer": {
+      "level": 4
+    },
+    "gen-disculpa": {
+      "level": 3
+    },
+    "gen-perdonar": {
+      "level": 2
+    },
+    "gen-pedir": {
+      "level": 3
+    },
+    "gen-elogiar": {
+      "level": 4
+    },
+    "gen-noticias": {
+      "level": 4
+    },
+    "gen-consolar": {
+      "level": 5,
+      "feats": [
+        1
+      ]
+    },
+    "gen-despedida": {
+      "level": 3
+    },
+    "gen-hijo": {
+      "level": 3
+    },
+    "gen-hermanos": {
+      "level": 3
+    },
+    "gen-padres": {
+      "level": 5
+    },
+    "gen-abuelos": {
+      "level": 2
+    },
+    "gen-amistades": {
+      "level": 4
+    },
+    "gen-vecinos": {
+      "level": 4
+    },
+    "gen-companeros": {
+      "level": 3
+    },
+    "gen-cargo": {
+      "level": 3
+    },
+    "gen-barrio": {
+      "level": 2
+    },
+    "gen-dificil": {
+      "level": 3
+    },
+    "gen-hielo": {
+      "level": 4
+    },
+    "gen-culturas": {
+      "level": 3
+    },
+    "gen-ninos": {
+      "level": 3
+    },
+    "gen-distinto": {
+      "level": 2
+    },
+    "gen-hospitalidad": {
+      "level": 4
+    },
+    "gen-duelo": {
+      "level": 5
+    },
+    "gen-final": {
+      "level": 5,
+      "feats": [
+        1
+      ]
+    },
+    "gen-crisis": {
+      "level": 3
+    },
+    "gen-soledad": {
+      "level": 4
+    },
+    "gen-hambre": {
+      "level": 2
+    },
+    "gen-fiesta": {
+      "level": 2
+    },
+    "gen-mesa": {
+      "level": 4
+    },
+    "gen-regalo": {
+      "level": 3
+    },
+    "gen-ceremonia": {
+      "level": 3
+    },
+    "gen-cartas": {
+      "level": 3
+    },
+    "gen-brindis": {
+      "level": 2
+    },
+    "gen-facilitar": {
+      "level": 3
+    },
+    "gen-entrevistar": {
+      "level": 2
+    },
+    "gen-equipo": {
+      "level": 3
+    },
+    "gen-voluntarios": {
+      "level": 5,
+      "feats": [
+        2
+      ]
+    },
+    "gen-eventos": {
+      "level": 2
+    },
+    "gen-calmar": {
+      "level": 4
+    },
+    "gen-conflictos": {
+      "level": 3
+    },
+    "gen-mayores": {
+      "level": 4
+    },
+    "gen-social": {
+      "level": 2
+    },
+    "gen-pares": {
+      "level": 3
+    },
+    "gen-donar": {
+      "level": 2
+    },
+    "gen-sangre": {
+      "level": 3
+    },
+    "gen-fondos": {
+      "level": 2
+    }
+  }
+}

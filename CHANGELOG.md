@@ -7,6 +7,11 @@ What changed in Homo Discens, one entry per version, newest first. The commits a
 
 ## Unreleased
 
+- The map is an open plane: thirty branches of knowledge leave the sheet and travel from the old paper to a painted sky with gold stars, and each one ends in an ascension, an engraving of the 15th to 19th century. Signs around the sheet follow a branch, *Open plane* shows everything and a small map says where you are (#23, #26).
+- The first branch is Law: 104 skills in 12 smaller branches, each with its icon, five tests and 220 connections, for whoever works with the law in any country. Search, filters and the interview know them, and a branch can be saved as an image. The other 29 are being written (#23, #26).
+- Master: above the five tests, each skill of a branch has two feats that about one in a hundred people of the trade have. One is enough for three stars and a golden glow, and a note can say when and where. The skills of the body don't have feats yet (#25, #26).
+- An ascension lights up when all its conditions are met at once and gives a title: Justice asks for eight. A rusty skill doesn't count (#23, #26).
+- Level 5 is called Expert, because Master is now the one above it (#25, #26).
 - The level of a skill is how many of its five tests you have passed, in any order. Marking one no longer marks the ones before it, so a test you skipped stays visible. Maps saved before keep their levels (#15, #22).
 - Law is now Legal paperwork, what anyone can do without being a lawyer: contracts, procedures and claims. Its first three tests are the same, so maps saved before keep their levels; the last two no longer ask for a law degree. Law as a profession will get skills of its own (#23, #24).
 

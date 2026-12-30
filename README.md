@@ -31,6 +31,7 @@
   <a href="https://crislottz.github.io/homo-discens/"><b>Open the map</b></a> ·
   <a href="https://github.com/CrisLottz/homo-discens/releases/latest/download/homo-discens.html"><b>Download it</b></a> ·
   <a href="#use-it">Use it</a> ·
+  <a href="#the-thirty-branches">Branches</a> ·
   <a href="#in-obsidian">In Obsidian</a> ·
   <a href="#your-data">Your data</a> ·
   <a href="#take-part">Take part</a> ·
@@ -42,12 +43,14 @@
 </p>
 
 <p align="center">
-  <a href="https://crislottz.github.io/homo-discens/"><img src="docs/media/demo.webp" alt="Pointing at parts of the engraved body makes their skills grow out of it; then the map shows only what the person knows, and what is within reach"></a>
+  <a href="https://crislottz.github.io/homo-discens/"><img src="docs/media/demo.webp" alt="Pointing at the mouth of the engraved body makes its skills grow out of it. Then the camera follows the branch of Law from the edge of the sheet to a painted night sky, a feat turns a skill golden with three stars, the engraving of Justice lights up, and the whole plane is seen with its thirty branches"></a>
 </p>
 
-<p align="center"><em>The map of Bruno, an invented person.</em></p>
+<p align="center"><em>The map of Irene, an invented jurist.</em></p>
 
 A skill tree like the ones in role-playing games, for real life: 158 skills in 14 parts of the body and 304 connections between them, each with its reason. What nearly everyone does grows next to the body, and the more specialized a skill is, the farther out it sits. Programming grows out of the brain, languages out of the mouth, pottery out of the palm of the hand.
+
+Beyond the sheet, thirty branches of knowledge leave the body and travel from the old paper to a painted sky, where each one ends in an ascension. The first one is written: [Law](#the-thirty-branches), with 104 skills.
 
 ## Use it
 
@@ -63,12 +66,44 @@ Then:
 4. **Look around.** Point at a part of the body and its skills grow out of it; point at a skill to see what it connects to and why.
 5. **Filter it:** what you know, what is within reach (you don't know it yet, but it connects to two or more things you do), what is still to learn, by level, part of the body or name.
 6. **Save it as an image** to share it.
+7. **Follow a branch.** The signs around the sheet are the branches: click one to travel along it. *Open plane* shows them all at once.
 
 | Old paper | Dark |
 |---|---|
 | ![Bruno's whole map on old paper](docs/media/map-paper.jpg) | ![The same map in the dark version](docs/media/map-dark.jpg) |
 
 To see a full map without filling in yours, download [`examples/bruno.json`](examples/bruno.json) and open it with *Options → Open data*. That replaces the map on screen, so save yours first with *Save data*.
+
+### The thirty branches
+
+The body holds what anyone can learn. The branches are for those who make it their profession, from Law, Medicine or Computing to Dance, Cooking or the Farm. Each one starts at a skill of the body, opens into smaller branches and ends in an engraving of the 15th to 19th century.
+
+![The open plane: the sheet with the body at the centre, thirty branches leaving it, and a blue sky with gold stars, a sun and a moon around them](docs/media/plane.jpg)
+
+**Law is the first one:** 104 skills in 12 smaller branches, from legal theory to the bailiff's work, so whoever works with the law anywhere finds a place in it: codes, precedent, Islamic, Jewish, canon, Hindu and customary law; judges, prosecutors and public defenders, but also paralegals, court reporters, interpreters, notaries and mediators. The other 29 show their place and their ascension while they are being written.
+
+![The branch of Law with the names of its skills, from the paper on the right to the sky on the left, where Justice shines](docs/media/law.jpg)
+
+**Master.** Passing the five tests makes you an expert. Above that, each skill of a branch has two feats that roughly one in a hundred people of the trade have, such as freeing an innocent person who had already been convicted. One of the two is enough: the skill gets three stars and a golden glow. The skills of the body don't have feats yet.
+
+**The ascension.** The engraving at the end of a branch lights up when all its conditions are met at once, and gives a title that goes on your map. Justice has eight:
+
+| Condition | What it takes |
+|---|---|
+| The trunk | Law at Expert |
+| The reasons | Legal reasoning at Expert and Legal ethics at Advanced |
+| A tradition | One legal tradition at Advanced |
+| A subject | Master in what a case is about, such as Criminal law or Patents |
+| A craft | Master in what you do with it, such as Oral trial, Notary or The bench |
+| A second subject | Another at Expert, from a different branch |
+| The breadth | Practitioner in five of the seven branches of subjects |
+| The voice | Legal writing at Advanced, and Teaching, Writing and Debate at Practitioner |
+
+A great trial lawyer who never taught, or one who only knows criminal law, doesn't reach it. A skill marked as rusty stops counting until it is practised again, so an ascension can also go out.
+
+![Justice lit up: the engraving on a golden glow, and beside it the conditions that were met](docs/media/justice.jpg)
+
+To look around with a full branch, open [`examples/irene.json`](examples/irene.json) with *Options → Open data*, after saving your own map.
 
 ### In Obsidian
 
@@ -120,6 +155,12 @@ npm ci --prefix lint && npm run lint    # Obsidian's rules for plugins; only thi
 3. Put it in one topic of `src/questions.js`.
 4. Run `node icons.mjs <icons.json>` (from the npm package `@iconify-json/game-icons`), then `node layout.mjs` to find its place, and `npm run check`, which says what is missing.
 
+**To write a branch,** follow Law:
+
+1. `src/fields/leyes.js` holds its smaller branches, the id and icon of each skill, and the conditions of its ascension. `leyes.en.js` and `leyes.es.js` hold the names, roles, tests, feats and connections, and explain their format.
+2. Run `node icons.mjs <icons.json>` and `node plane-map.mjs`, which places the skills without names touching.
+3. Add to `check.mjs` who should reach the ascension and who shouldn't, and run `npm run check`.
+
 **To add a language,** copy `src/lang/en.js` with its new code, translate it, and add its button in `src/index.html`. The check compares it with the English one, key by key.
 
 ## How it works
@@ -128,9 +169,10 @@ npm ci --prefix lint && npm run lint    # Obsidian's rules for plugins; only thi
 - **Your own skills** are matched with the catalogue first (other names, typing mistakes). The rest goes to the closest free place beside its part of the body, guessed from a few key words. English and Spanish names both work, whatever the language of the page.
 - **The map** (`src/app.js`) draws branches and connections on a canvas and skills in SVG. `src/filters.js` holds the filters and `src/figures.js` the engravings.
 - **The old sheet** (`src/sheet.js`) draws the stains, folds, chart frame, Vitruvian circle and square, wind rose and mirror writing. `tools/paper.py` makes the grain of the paper.
-- **The languages** (`src/lang/`) hold every sentence of the page. `src/speak.js` chooses one and writes it into the catalogue.
+- **The open plane** (`src/plane.js`) draws the branches, medals and engravings on one canvas under the sheet, only what is on screen. `src/sky.js` paints the paper turning into sky, `src/branches.js` writes the panels, and `src/fields.js` reads the branches and decides when an ascension lights up.
+- **The languages** (`src/lang/`, and `src/fields/` for the branches) hold every sentence of the page. `src/speak.js` chooses one and writes it into the catalogue.
 - **The order** comes from `layout.mjs`: it gives the places next to the body to common skills and the far ones to specialized ones, keeps connected skills together, and leaves room for the names in every language.
-- `src/icons.js` and `src/layout.js` are written by the tools, not by hand.
+- `src/icons.js`, `src/layout.js` and `src/plane-map.js` are written by the tools, not by hand.
 - **A map built in:** a file in `profiles/` gets its own page in `dist/`. Git ignores both folders, so personal maps are never published.
 - **The Obsidian plugin** (`obsidian/`) puts the finished page in a sandboxed frame and stands in for the browser's storage, so the page is the same one as the website. `build.mjs` writes it to `dist/obsidian/human-skill-tree/`.
 
@@ -138,6 +180,45 @@ npm ci --prefix lint && npm run lint    # Obsidian's rules for plugins; only thi
 
 - **Male figure:** Andreas Vesalius, *De Humani Corporis Fabrica Epitome*, [Wellcome Collection L0048809](https://commons.wikimedia.org/wiki/File:Vesalius,_%27De_Humani_Corporis_Fabrica_Epitome%27_Wellcome_L0048809.jpg), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Cut out and recoloured.
 - **Female figure:** Gérard de Lairesse for Govert Bidloo, *Ontleding des menschelyken lichaams* (1690), [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bidloo_Ontleding_1690_02.jpg), public domain. Cut out and recoloured.
+- **Engravings of the ascensions:** from the 15th to the 19th century, all in the public domain or CC0. The page recolours them.
+
+  <details><summary>The thirty engravings, with author and source</summary>
+
+| Branch | Ascension | Author | Source |
+|---|---|---|---|
+| Law | Justice | Master of the Tarocchi, about 1465 | [Cleveland Museum of Art, 1924.432.37](https://clevelandart.org/art/1924.432.37) |
+| Computing | The Book Wheel | Agostino Ramelli, 1588 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Le_diverse_et_artificiose_machine_del_Capitano_Agostino_Ramelli_Figure_CLXXXVIII.jpg) |
+| Physics | Archimedes | Remondini | [Wellcome Collection, whsuvgfz](https://wellcomecollection.org/works/whsuvgfz) |
+| Music | The Lute and the Harp | Israhel van Meckenem, about 1500 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Israhel_van_Meckenem,_The_Lute_Player_and_the_Harpist,_c._1495-1503,_NGA_41996.jpg) |
+| Teaching | Oratory | Crispijn de Passe, after Maarten de Vos, about 1600 | [Wellcome Collection, pqjtyt2e](https://wellcomecollection.org/works/pqjtyt2e) |
+| Economics | The Gold Weigher | Rembrandt, 1639 | [Cleveland Museum of Art, 1941.656](https://clevelandart.org/art/1941.656) |
+| Politics | Leviathan | Abraham Bosse, for the book by Thomas Hobbes, 1651 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Leviathan_frontispiece_cropped_British_Library.jpg) |
+| Business | The Merchant | Jacob de Gheyn II, about 1589 | [Cleveland Museum of Art, 2024.145.4](https://clevelandart.org/art/2024.145.4) |
+| Engineering | The Engineer Fontana | Natale Bonifacio, 1589 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Domenico_Fontana_da_Mili_Diocese_di_Como_Architetto_..._%28BM_1896,1230.45%29.jpg) |
+| Trades | The Forge | Jost Amman, 1568 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Fotothek_df_tg_0002151_St%C3%A4ndebuch_%5E_Handwerk_%5E_Schmied.jpg) |
+| The Earth | The Underground World | Theodor Matham, for Athanasius Kircher, 1664 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Theodor_matham-frontispicio_de_Athanasii_Kircheri_e_soc._Jesu_Mundus_subterraneus.jpg) |
+| Dance | The Bacchante | Jean Dolivar, after Jean Berain, 17th century | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Habit_de_Baccantes_-_estampe_-_btv1b8406234d.jpg) |
+| The Body | The Farnese Hercules | Hendrick Goltzius, 1592 | [Cleveland Museum of Art, 2022.137](https://clevelandart.org/art/2022.137) |
+| Cooking | The Cook's Dress | Nicolas de Larmessin, 1695 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Habit_de_cuisinier.jpg) |
+| The Farm | The Little Farmer | Nandet, after Loutherbourg, 18th century | [Wellcome Collection, bkm47z38](https://wellcomecollection.org/works/bkm47z38) |
+| Letters | Erasmus Writing | Albrecht Dürer, 1526 | [Cleveland Museum of Art, 1939.564](https://clevelandart.org/art/1939.564) |
+| Others | Saint Martin | Martin Schongauer, about 1487 | [Cleveland Museum of Art, 1924.509](https://clevelandart.org/art/1924.509) |
+| Religion | Saint Michael | Martin Schongauer, about 1475 | [Cleveland Museum of Art, 1952.99](https://clevelandart.org/art/1952.99) |
+| The Stage | The Actor in the Square | English engraving, about 1700 | [Wellcome Collection, ykr39jcm](https://wellcomecollection.org/works/ykr39jcm) |
+| Languages | The Tower of Babel | Coenraet Decker, for Athanasius Kircher, 1679 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Turris_Babel_by_Athanasius_Kircher.jpg) |
+| Design | Geometry | Master of the Tarocchi, about 1465 | [Cleveland Museum of Art, 1924.432.24](https://clevelandart.org/art/1924.432.24) |
+| Visual arts | The Painter's Dress | Nicolas de Larmessin, 1695 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Habit_de_peintre.jpg) |
+| History | The Nuremberg Chronicle | Workshop of Michael Wolgemut, 1493 | [Cleveland Museum of Art, 1942.540](https://clevelandart.org/art/1942.540) |
+| Philosophy | Diogenes | Ugo da Carpi, about 1525 | [Cleveland Museum of Art, 1923.1052](https://clevelandart.org/art/1923.1052) |
+| Mathematics | The Polyhedron | Jost Amman, after Wenzel Jamnitzer, 1568 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Perspectiva_Corporum_Regularium_MET_MM22928.jpg) |
+| Psychology | Melancholy | Albrecht Dürer, 1514 | [Cleveland Museum of Art, 1926.211](https://clevelandart.org/art/1926.211) |
+| Biology | The Animals of the World | John Pass, after Marillier, 1796 | [Wellcome Collection, xb3p9ter](https://wellcomecollection.org/works/xb3p9ter) |
+| Health | The Thinking Skeleton | Andreas Vesalius, 1543 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Vesalius_164frc.png) |
+| Chemistry | The Elixir of Life | Hablot Knight Browne, 1865 | [Wellcome Collection, g2d92jk9](https://wellcomecollection.org/works/g2d92jk9) |
+| Astronomy | The Rain of Stars | Adolf Vollmy, 19th century | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Leonids-1833.jpg) |
+
+  </details>
+
 - **Icons:** [game-icons.net](https://game-icons.net), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
 - **Logo:** made from the male figure and the icons above, with the same licenses.
 - **Fonts:** IM Fell English, Alegreya, Alegreya Sans, Cormorant and Meddon, [SIL Open Font License](assets/fonts/OFL.txt).

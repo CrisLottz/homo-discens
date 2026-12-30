@@ -75,7 +75,7 @@ body:has(aside.open) #mini { right: 424px; }
 #stage.drag { cursor: grabbing; }
 #stage.over { cursor: pointer; }
 #stage > * { position: absolute; left: 0; top: 0; }
-#stage.far > :not(#plane, #edge) { visibility: hidden; }
+#stage.far > :not(#plane, #edge), #stage.far #map * { visibility: hidden !important; }
 .flesh { transform-origin: 0 0; pointer-events: none; }
 #body { transition: opacity .35s; }
 #stage.focus #body { opacity: .5; }
@@ -147,8 +147,8 @@ aside .motto { margin: -4px 0 4px; }
 .pick .soon { color: var(--fg-dim); }
 .climb:not(.lit) .stars svg { fill: none; stroke: var(--fg-faint); }
 .climb.lit { background: linear-gradient(135deg, #f7dd92, #e9bf5c); border-color: #b07a1c; color: #2c1a07; }
-.print { display: block; width: 100%; height: auto; border: 6px solid #8d8258; outline: 1px solid #2a1a06; filter: grayscale(1) contrast(.8) sepia(1) hue-rotate(183deg) saturate(1.25) brightness(.78); }
-.print.lit { border-color: #d9a53a; filter: sepia(.45); }
+.engraving { display: block; width: 100%; height: auto; border: 6px solid #8d8258; outline: 1px solid #2a1a06; filter: grayscale(1) contrast(.8) sepia(1) hue-rotate(183deg) saturate(1.25) brightness(.78); }
+.engraving.lit { border-color: #d9a53a; filter: sepia(.45); }
 aside .by { margin: 6px 0 10px; font-size: 16px; }
 .need { list-style: none; margin: 0 0 18px; padding: 0; }
 .need li { display: grid; grid-template-columns: 22px 1fr; gap: 0 12px; padding: 10px 0; }

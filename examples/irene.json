@@ -1,0 +1,169 @@
+{
+  "name": "Irene",
+  "figure": "mujer",
+  "sheet": "papel",
+  "cover": true,
+  "skills": {
+    "derecho": {
+      "level": 4
+    },
+    "escritura": {
+      "level": 3
+    },
+    "debate": {
+      "level": 4
+    },
+    "oratoria": {
+      "level": 4
+    },
+    "ingles": {
+      "level": 3
+    },
+    "liderazgo": {
+      "level": 2
+    },
+    "negociar": {
+      "level": 3
+    },
+    "ensenar": {
+      "level": 3
+    },
+    "escuchar": {
+      "level": 3
+    },
+    "psicologia": {
+      "level": 2
+    },
+    "filosofia": {
+      "level": 2
+    },
+    "historia": {
+      "level": 3
+    },
+    "economia": {
+      "level": 2
+    },
+    "correr": {
+      "level": 2
+    },
+    "cocina": {
+      "level": 2
+    },
+    "viajar": {
+      "level": 2
+    },
+    "conducir": {
+      "level": 2
+    },
+    "amistad": {
+      "level": 3
+    },
+    "piano": {
+      "level": 2
+    },
+    "ley-derecho": {
+      "level": 5
+    },
+    "ley-teoria": {
+      "level": 2
+    },
+    "ley-argumentacion": {
+      "level": 5
+    },
+    "ley-etica": {
+      "level": 4
+    },
+    "ley-doctrina": {
+      "level": 3
+    },
+    "ley-comparado": {
+      "level": 2
+    },
+    "ley-romano": {
+      "level": 4
+    },
+    "ley-constitucional": {
+      "level": 3
+    },
+    "ley-humanos": {
+      "level": 5
+    },
+    "ley-administrativo": {
+      "level": 2
+    },
+    "ley-penal": {
+      "level": 5,
+      "feats": [
+        2
+      ]
+    },
+    "ley-economico": {
+      "level": 5
+    },
+    "ley-victimas": {
+      "level": 3
+    },
+    "ley-penitenciario": {
+      "level": 2
+    },
+    "ley-atrocidades": {
+      "level": 2
+    },
+    "ley-familia": {
+      "level": 3
+    },
+    "ley-danos": {
+      "level": 2
+    },
+    "ley-datos": {
+      "level": 3
+    },
+    "ley-medios": {
+      "level": 1
+    },
+    "ley-laboral": {
+      "level": 1
+    },
+    "ley-obligaciones": {
+      "level": 3
+    },
+    "ley-juicio": {
+      "level": 5,
+      "feats": [
+        2
+      ]
+    },
+    "ley-interrogar": {
+      "level": 5
+    },
+    "ley-investigacion": {
+      "level": 4
+    },
+    "ley-redaccion": {
+      "level": 4
+    },
+    "ley-procesal": {
+      "level": 3
+    },
+    "ley-pericial": {
+      "level": 3
+    },
+    "ley-apelaciones": {
+      "level": 3
+    },
+    "ley-defensa": {
+      "level": 4
+    },
+    "ley-ayuda": {
+      "level": 3
+    },
+    "ley-asistencia": {
+      "level": 2,
+      "rusty": true
+    },
+    "ley-procuracion": {
+      "level": 2,
+      "rusty": true
+    }
+  }
+}

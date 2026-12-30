@@ -11,16 +11,19 @@ function makePlane(app) {
 
   // ------------------------------------------------------------------ drawings made once
   function tube(pts, w0, w1, seed) { // a branch as in an engraving: two uneven contours and short hatching on the shaded side
-    const rnd = random(seed), a = [], b = [], bed = new Path2D(), ink = new Path2D(), n = pts.length - 1; let drift = 0;
+    const rnd = random(seed), a = [], b = [], hatch = [], n = pts.length - 1; let drift = 0;
     pts.forEach((p, i) => {
       const q = pts[Math.min(n, i + 1)], o = pts[Math.max(0, i - 1)]; let nx = -(q[1] - o[1]), ny = q[0] - o[0]; const l = Math.hypot(nx, ny) || 1; nx /= l; ny /= l; if (ny < 0) { nx = -nx; ny = -ny; }
       drift = drift * 0.8 + (rnd() - 0.5) * 2; const w = (w0 + ((w1 - w0) * i) / n) / 2 + drift * 0.5;
       a.push([p[0] - nx * w, p[1] - ny * w]); b.push([p[0] + nx * w, p[1] + ny * w]);
-      if (i && i < n) { const d = w * (0.8 + rnd() * 0.6); ink.moveTo(...b[i]); ink.lineTo(p[0] + nx * (w - d) + 3, p[1] + ny * (w - d)); }
+      if (i && i < n) { const d = w * (0.8 + rnd() * 0.6); hatch[i] = [p[0] + nx * (w - d) + 3, p[1] + ny * (w - d)]; }
     });
     const run = (path, list, go) => list.forEach((p, i) => (i || !go ? path.lineTo(...p) : path.moveTo(...p)));
-    run(bed, a, true); run(bed, [...b].reverse(), false); bed.closePath(); run(ink, a, true); run(ink, b, true);
-    const middle = new Path2D(); run(middle, pts, true); return { bed, ink, middle, w: (w0 + w1) / 2 };
+    const parts = []; for (let i = 0; i < n; i += 24) { // in stretches, so only the ones on screen are drawn
+      const j = Math.min(n, i + 24), up = a.slice(i, j + 1), low = b.slice(i, j + 1), bed = new Path2D(), ink = new Path2D(), all = [...up, ...low]; run(bed, up, true); run(bed, [...low].reverse(), false); bed.closePath(); run(ink, up, true); run(ink, low, true);
+      for (let q = i; q < j; q++) if (hatch[q]) { ink.moveTo(...b[q]); ink.lineTo(...hatch[q]); } parts.push({ bed, ink, box: [Math.min(...all.map((q) => q[0])), Math.min(...all.map((q) => q[1])), Math.max(...all.map((q) => q[0])), Math.max(...all.map((q) => q[1]))] });
+    }
+    const middle = new Path2D(); run(middle, pts, true); return { parts, middle, w: (w0 + w1) / 2 };
   }
   const even = (line, gap) => { const all = line.len.at(-1), n = Math.max(6, Math.round(all / gap)); return Array.from({ length: n + 1 }, (_, i) => { const p = pointAt(line, (all * i) / n); return [p.x, p.y]; }); };
   function twig(from, stem, q) { // from its bough, or from the place it hangs from
@@ -65,7 +68,7 @@ function makePlane(app) {
   const GLOW = spot([[0, "rgba(255,206,84,.95)"], [0.3, "rgba(255,190,60,.7)"], [0.62, "rgba(250,170,40,.24)"], [1, "rgba(250,170,40,0)"]]), HALO = spot([[0, "rgba(255,222,130,.95)"], [0.45, "rgba(255,205,96,.62)"], [1, "rgba(255,190,70,0)"]]);
   let grain = null, aged = null, ready = false, plate = null;
   async function prepare() { // the paper first; the sky and the engravings when the page already answers
-    grain = await picture(PAPER); app.repaint();
+    { const p = await picture(PAPER), c = document.createElement("canvas"); c.width = c.height = p.naturalWidth; const x = c.getContext("2d"); x.drawImage(p, 0, 0); grain = { size: p.naturalWidth, tiles: x.createPattern(c, "repeat") }; } app.repaint(); // made once: from a picture it costs 25 ms a frame
     const [c, x] = sheetOf(1500, 1000), rnd = random("viejo"), blot = (px, py, r, col, a) => { const g = x.createRadialGradient(px, py, 0, px, py, r); g.addColorStop(0, `rgba(${col},${a})`); g.addColorStop(1, `rgba(${col},0)`); x.fillStyle = g; x.fillRect(px - r, py - r, r * 2, r * 2); };
     for (let i = 0; i < 90; i++) blot(rnd() * 1500, rnd() * 1000, 60 + rnd() * 170, rnd() < 0.55 ? "128,80,30" : "255,241,206", 0.05 + rnd() * 0.12);
     for (let i = 0; i < 160; i++) blot(rnd() * 1500, rnd() * 1000, 1 + rnd() * 3.4, "112,58,18", 0.14 + rnd() * 0.3);
@@ -74,6 +77,7 @@ function makePlane(app) {
     await Promise.all(fields.map(async (f) => { f.art = await picture(ASCENSIONS[f.id]); }));
     const dots = [...fields.flatMap((f) => f.blanks).map((n) => [n.x, n.y]), ...fields.flatMap((f) => Object.values(f.names)).flatMap(([x, y]) => [-420, -210, 0, 210, 420].map((a) => [x + a, y - 40])), ...leaves.flatMap((n) => [[n.x, n.y], ...[-190, 0, 190].flatMap((a) => [[n.x + a, n.y + 70], [n.x + a, n.y + 190]])])]; // no star behind a name
     sky.prepare({ dots, lines: fields.flatMap((f) => [...f.line.pts, ...f.boughs.flatMap((b) => b.line.pts)]), boxes: fields.map((f) => f.box), names: [...leaves.map((n) => [n.x, n.y]), ...fields.flatMap((f) => Object.values(f.names))] });
+    for (const n of [...leaves, ...fields.flatMap((f) => f.blanks)]) n.dark = sky.night(n.x, n.y);
     ready = true; for (const f of fields) f.lit = app.risen(f.id) ? 1 : 0; still = null; app.repaint();
   }
 
@@ -116,15 +120,14 @@ function makePlane(app) {
     rows.forEach((t, i) => say(t, n.x + dx, n.y + dy + E + 9 + (i + 1) * size, text(size, true), on || mine ? "fg" : "nameOff"));
     const under = why || (master ? (rusty ? T.ui.rustyLevel(T.ui.master) : T.ui.master) : on ? app.levelText(id) : ""); if (under && (k > 0.36 || master || why)) say(under, n.x + dx, n.y + dy + E + 7 + (rows.length + 1) * size, (why ? "italic " : "") + text(size * 0.84), why ? "fg" : rusty ? "rustyText" : "knownText");
   }
-  function branch(t, line, name, bed, alpha = 1) { // from afar one stroke is enough
-    ctx.globalAlpha = alpha;
+  function branch(t, line, name, bed, box) { // from afar one stroke is enough
     if (k < 0.16) { ctx.lineCap = "round"; ctx.lineWidth = Math.max(t.w, 1.6 / k); ctx.strokeStyle = fade(line, name); ctx.stroke(t.middle); }
-    else { ctx.fillStyle = (app.old() ? PAPER_INK : BLACK_INK)[bed]; ctx.fill(t.bed); ctx.strokeStyle = app.old() ? PAPER_INK[name] : BLACK_INK[name]; ctx.lineWidth = Math.max(1.8, 0.9 / k); ctx.stroke(t.ink); }
+    else { ctx.fillStyle = (app.old() ? PAPER_INK : BLACK_INK)[bed]; const near = t.parts.filter((p) => seen(p.box, box)); for (const p of near) ctx.fill(p.bed); ctx.strokeStyle = app.old() ? PAPER_INK[name] : BLACK_INK[name]; ctx.lineWidth = Math.max(1.8, 0.9 / k); for (const p of near) ctx.stroke(p.ink); }
     ctx.globalAlpha = 1;
   }
   function ground(box) { // the grain of the paper, its age and the drawing of the chart around the body
     const [x0, y0, x1, y1] = box, dark = !app.old(); ctx.fillStyle = (dark ? BLACK_INK : PAPER_INK).ground; ctx.fillRect(x0, y0, x1 - x0, y1 - y0);
-    if (!dark && grain) { let tile = 1400; while (tile * k < 420) tile *= 2; const p = ctx.createPattern(grain, "repeat"), s = tile / grain.naturalWidth; p.setTransform(new DOMMatrix([s, 0, 0, s, 0, 0])); ctx.fillStyle = p; ctx.fillRect(x0, y0, x1 - x0, y1 - y0); }
+    if (!dark && grain) { let tile = 1400; while (tile * k < 420) tile *= 2; const s = tile / grain.size; grain.tiles.setTransform(new DOMMatrix([s, 0, 0, s, 0, 0])); ctx.fillStyle = grain.tiles; ctx.fillRect(x0, y0, x1 - x0, y1 - y0); }
     if (!dark && aged) ctx.drawImage(aged, O[0] - 17500, O[1] - 12000, 35000, 24000);
     const line = (a) => (dark ? `rgba(232,220,192,${a * 0.6})` : `rgba(74,42,16,${a})`); ctx.lineWidth = Math.max(1.4, 0.7 / k);
     if (!dark) for (let i = 0; i < 32; i++) { const a = (i / 32) * TAU - TAU / 4, c = Math.cos(a), s = Math.sin(a); ctx.strokeStyle = line(i % 4 ? 0.09 : 0.17); ctx.beginPath(); ctx.moveTo(236 + c * 160, 1712 + s * 160); ctx.lineTo(236 + c * 23000, 1712 + s * 23000); ctx.stroke(); }
@@ -151,7 +154,7 @@ function makePlane(app) {
     ctx.setTransform(k * dpr, 0, 0, k * dpr, cam.x * dpr, cam.y * dpr); ctx.imageSmoothingQuality = "high"; ctx.textAlign = "center"; ctx.textBaseline = "alphabetic"; ctx.globalAlpha = 1; ctx.setLineDash([]);
     const box = [-cam.x / k, -cam.y / k, (w - cam.x) / k, (h - cam.y) / k], [x0, y0, x1, y1] = box, few = w < 760;
     ground(box); if (ready) { sky.wear(!app.old()); sky.paint(ctx, k, box); }
-    const shown = fields.filter((f) => seen(f.view, box) || seen(FRAME, box));
+    const shown = fields.filter((f) => seen(f.view, box) || seen(FRAME, box)), close = (n) => n.x > x0 - 700 && n.x < x1 + 700 && n.y > y0 - 700 && n.y < y1 + 700; // a stem is shorter than that
 
     // the great branches, with the twigs behind them
     for (const f of shown) {
@@ -159,12 +162,12 @@ function makePlane(app) {
       ctx.lineCap = "round";
       for (const dark of [false, true]) { // on the paper and on the sky
         const c = app.old() ? (dark ? SKY_INK : PAPER_INK) : dark ? NIGHT_INK : BLACK_INK;
-        ctx.beginPath(); ctx.strokeStyle = dark && app.old() ? "#8f9cc0" : c.faint; ctx.globalAlpha = 0.5; ctx.lineWidth = Math.max(5, 0.7 / k); for (const n of f.blanks) if (sky.night(n.x, n.y) === dark) ctx.stroke(n.twig);
-        for (const on of [false, true]) { ctx.strokeStyle = on ? c.known : dark && app.old() ? "#8f9cc0" : c.faint; ctx.globalAlpha = on ? 0.95 : 0.7; ctx.lineWidth = Math.max(on ? 10 : 6.5, (on ? 1.2 : 0.8) / k); for (const n of f.leaves) if (app.known(n.s.id) === on && sky.night(n.x, n.y) === dark) ctx.stroke(n.twig); }
+        ctx.beginPath(); ctx.strokeStyle = dark && app.old() ? "#8f9cc0" : c.faint; ctx.globalAlpha = 0.5; ctx.lineWidth = Math.max(5, 0.7 / k); for (const n of f.blanks) if (close(n) && n.dark === dark) ctx.stroke(n.twig);
+        for (const on of [false, true]) { ctx.strokeStyle = on ? c.known : dark && app.old() ? "#8f9cc0" : c.faint; ctx.globalAlpha = on ? 0.95 : 0.7; ctx.lineWidth = Math.max(on ? 10 : 6.5, (on ? 1.2 : 0.8) / k); for (const n of f.leaves) if (close(n) && app.known(n.s.id) === on && n.dark === dark) ctx.stroke(n.twig); }
       }
       ctx.globalAlpha = 1;
-      for (const b of f.boughs) { const own = f.leaves.filter((n) => n.s.bough === b.id), best = own.some((n) => app.master(n.s.id) && !app.rusted(n.s.id)), on = own.some((n) => app.known(n.s.id)); branch(b.tube, b.line, red ? "active" : best ? "up" : on ? "known" : "faint", best ? "bedUp" : on ? "bedOn" : "bed"); }
-      branch(f.tube, f.line, name, up ? "bedUp" : knows ? "bedOn" : "bed");
+      for (const b of f.boughs) { const own = f.leaves.filter((n) => n.s.bough === b.id), best = own.some((n) => app.master(n.s.id) && !app.rusted(n.s.id)), on = own.some((n) => app.known(n.s.id)); branch(b.tube, b.line, red ? "active" : best ? "up" : on ? "known" : "faint", best ? "bedUp" : on ? "bedOn" : "bed", box); }
+      branch(f.tube, f.line, name, up ? "bedUp" : knows ? "bedOn" : "bed", box);
     }
     if (plate && k < far && seen(FRAME, box)) ctx.drawImage(pick(plate.pictures, plate.w * k * dpr), plate.x, plate.y, plate.w, plate.h);
     else if (app.wider() && grain && app.old()) { const g = app.wider(); ctx.save(); ctx.beginPath(); ctx.rect(FRAME[0] - g, FRAME[1], g, FRAME[3] - FRAME[1]); ctx.rect(FRAME[2], FRAME[1], g, FRAME[3] - FRAME[1]); ctx.clip(); ground([FRAME[0] - g, FRAME[1], FRAME[2] + g, FRAME[3]]); ctx.restore(); } // the sheet grew over the start of the branches
@@ -172,7 +175,7 @@ function makePlane(app) {
 
     // the skills: the blank places first, then the connections of the chosen one and the medals
     const pad = 130 / Math.max(k, 0.2), inside = (n) => n.x > x0 - pad && n.x < x1 + pad && n.y > y0 - pad && n.y < y1 + pad;
-    for (const dark of [false, true]) { ctx.beginPath(); for (const f of shown) for (const n of f.blanks) if (inside(n) && sky.night(n.x, n.y) === dark) { const r = Math.max(15, 1.2 / k); ctx.moveTo(n.x + r, n.y); ctx.arc(n.x, n.y, r, 0, TAU); } const c = inkAt(dark ? O[0] + RX : O[0], O[1]); ctx.fillStyle = dark ? (app.old() ? "#4c65a6" : "#2a3558") : c.ground; ctx.fill(); ctx.strokeStyle = dark && app.old() ? "#a9b6d4" : c.faint; ctx.lineWidth = Math.max(2.4, 0.6 / k); ctx.stroke(); }
+    for (const dark of [false, true]) { ctx.beginPath(); for (const f of shown) for (const n of f.blanks) if (inside(n) && n.dark === dark) { const r = Math.max(15, 1.2 / k); ctx.moveTo(n.x + r, n.y); ctx.arc(n.x, n.y, r, 0, TAU); } const c = inkAt(dark ? O[0] + RX : O[0], O[1]); ctx.fillStyle = dark ? (app.old() ? "#4c65a6" : "#2a3558") : c.ground; ctx.fill(); ctx.strokeStyle = dark && app.old() ? "#a9b6d4" : c.faint; ctx.lineWidth = Math.max(2.4, 0.6 / k); ctx.stroke(); }
     const near = leaves.filter(inside), arc = (a, b) => { ctx.moveTo(a.x, a.y); ctx.quadraticCurveTo((a.x + b.x) / 2 + (b.y - a.y) * 0.18, (a.y + b.y) / 2 - (b.x - a.x) * 0.18, b.x, b.y); };
     if (k > 0.1) { // between what the person knows, a thread; from the chosen skill, a stronger one
       ctx.lineWidth = Math.max(2, 0.8 / k); ctx.strokeStyle = (app.old() ? SKY_INK : BLACK_INK).known; ctx.globalAlpha = look.chosen ? 0.1 : 0.4; ctx.beginPath(); for (const c of LEAF_LINKS) if (leafOf[c.a] && leafOf[c.b] && app.known(c.a) && app.known(c.b)) arc(leafOf[c.a], leafOf[c.b]); ctx.stroke(); ctx.globalAlpha = 1;

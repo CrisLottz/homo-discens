@@ -31,6 +31,7 @@
   <a href="https://crislottz.github.io/homo-discens/?lang=es"><b>Abrir el mapa</b></a> ·
   <a href="https://github.com/CrisLottz/homo-discens/releases/latest/download/homo-discens.html"><b>Descargarlo</b></a> ·
   <a href="#cómo-se-usa">Cómo se usa</a> ·
+  <a href="#las-treinta-ramas">Ramas</a> ·
   <a href="#en-obsidian">En Obsidian</a> ·
   <a href="#tus-datos">Tus datos</a> ·
   <a href="#participa">Participa</a> ·
@@ -42,12 +43,14 @@
 </p>
 
 <p align="center">
-  <a href="https://crislottz.github.io/homo-discens/?lang=es"><img src="docs/media/es/demo.webp" alt="Al señalar partes del cuerpo grabado, sus habilidades crecen de él; después el mapa muestra solo lo que la persona sabe y lo que tiene a su alcance"></a>
+  <a href="https://crislottz.github.io/homo-discens/?lang=es"><img src="docs/media/es/demo.webp" alt="Al señalar la boca del cuerpo grabado, sus habilidades crecen de ella. Después la cámara sigue la rama de Derecho desde el borde de la hoja hasta un cielo pintado, una hazaña vuelve dorada una habilidad con tres estrellas, el grabado de la Justicia se enciende y se ve el plano entero con sus treinta ramas"></a>
 </p>
 
-<p align="center"><em>El mapa de Bruno, una persona inventada.</em></p>
+<p align="center"><em>El mapa de Irene, una jurista inventada.</em></p>
 
 Un árbol de habilidades como los de los juegos de rol, pero de la vida real: 158 habilidades en 14 partes del cuerpo y 304 conexiones entre ellas, cada una con su motivo. La programación sale del cerebro, los idiomas de la boca y la alfarería de la palma de la mano. Lo que hace casi todo el mundo crece junto al cuerpo, y cuanto más especializada es una habilidad, más lejos queda.
+
+Más allá de la hoja, treinta ramas del saber salen del cuerpo y viajan del papel viejo a un cielo pintado, donde cada una termina en una ascensión. La primera ya está escrita: [Derecho](#las-treinta-ramas), con 104 habilidades.
 
 ## Cómo se usa
 
@@ -63,12 +66,44 @@ Después:
 4. **Explora.** Señala una parte del cuerpo y sus habilidades crecen de ella; señala una habilidad para ver con qué se conecta y por qué.
 5. **Fíltralo:** lo que sabes, lo que tienes a tu alcance (aún no lo sabes, pero se conecta con dos o más cosas que sí), lo que te falta, por nivel, parte del cuerpo o nombre.
 6. **Guárdalo como imagen** para compartirlo.
+7. **Sigue una rama.** Los letreros alrededor de la hoja son las ramas: haz clic en uno para recorrerla. *Plano abierto* las muestra todas a la vez.
 
 | Papel viejo | Oscuro |
 |---|---|
 | ![El mapa completo de Bruno en papel viejo](docs/media/es/map-paper.jpg) | ![El mismo mapa en la versión oscura](docs/media/es/map-dark.jpg) |
 
 Para ver un mapa lleno sin llenar el tuyo, descarga [`examples/bruno.es.json`](examples/bruno.es.json) y ábrelo con *Opciones → Abrir datos*. Eso reemplaza el mapa en pantalla, así que guarda antes el tuyo con *Guardar datos*.
+
+### Las treinta ramas
+
+El cuerpo reúne lo que cualquiera puede aprender. Las ramas son para quien lo vuelve su profesión, desde Derecho, Salud o Computación hasta Danza, Cocina o Campo. Cada una empieza en una habilidad del cuerpo, se abre en ramas más pequeñas y termina en un grabado de los siglos XV a XIX.
+
+![El plano abierto: la hoja con el cuerpo en el centro, treinta ramas que salen de ella y un cielo azul con estrellas doradas, un sol y una luna alrededor](docs/media/es/plane.jpg)
+
+**Derecho es la primera:** 104 habilidades en 12 ramas más pequeñas, de la teoría del derecho al trabajo del alguacil, para que quien se dedique a las leyes en cualquier país encuentre su lugar: códigos, precedentes, derecho islámico, judío, canónico, hindú y consuetudinario; jueces, fiscales y defensores públicos, pero también asistentes legales, estenógrafos, intérpretes, notarios y mediadores. Las otras 29 muestran su sitio y su ascensión mientras se escriben.
+
+![La rama de Derecho con los nombres de sus habilidades, del papel a la derecha al cielo a la izquierda, donde brilla la Justicia](docs/media/es/law.jpg)
+
+**Master.** Pasar las cinco pruebas te hace experto. Por encima, cada habilidad de una rama tiene dos hazañas que tiene más o menos una de cada cien personas del oficio, como liberar a una persona inocente que ya estaba condenada. Basta una de las dos: la habilidad gana tres estrellas y un brillo dorado. Las habilidades del cuerpo todavía no tienen hazañas.
+
+**La ascensión.** El grabado del final de una rama se enciende cuando se cumplen todas sus condiciones a la vez, y da un título que aparece en tu mapa. La Justicia tiene ocho:
+
+| Condición | Qué pide |
+|---|---|
+| El tronco | Derecho en Experto |
+| Las razones | Argumentación jurídica en Experto y Ética profesional en Avanzado |
+| Una tradición | Una tradición jurídica en Avanzado |
+| Una materia | Master en lo que trata un caso, como Derecho penal o Patentes |
+| Un oficio | Master en lo que haces con él, como Juicio oral, Notaría o Judicatura |
+| Una segunda materia | Otra en Experto, de una rama distinta |
+| La amplitud | Practicante en cinco de las siete ramas de materias |
+| La voz | Redacción jurídica en Avanzado, y Doctrina y docencia, Escritura y Debate en Practicante |
+
+Un gran litigante que nunca enseñó, o alguien que solo sabe de derecho penal, no llega. Una habilidad marcada como oxidada deja de contar hasta que se vuelve a practicar, así que una ascensión también se puede apagar.
+
+![La Justicia encendida: el grabado sobre un brillo dorado y, al lado, las condiciones cumplidas](docs/media/es/justice.jpg)
+
+Para recorrer una rama llena, abre [`examples/irene.json`](examples/irene.json) con *Opciones → Abrir datos*, después de guardar tu propio mapa.
 
 ### En Obsidian
 
@@ -120,6 +155,12 @@ npm ci --prefix lint && npm run lint    # las reglas de Obsidian para plugins; s
 3. Ponla en un tema de `src/questions.js`.
 4. Ejecuta `node icons.mjs <icons.json>` (del paquete npm `@iconify-json/game-icons`), luego `node layout.mjs` para buscarle sitio, y `npm run check`, que dice lo que falta.
 
+**Para escribir una rama,** sigue la de Derecho:
+
+1. `src/fields/leyes.js` tiene sus ramas pequeñas, el id y el icono de cada habilidad y las condiciones de su ascensión. `leyes.en.js` y `leyes.es.js` tienen los nombres, papeles, pruebas, hazañas y conexiones, y explican su formato.
+2. Ejecuta `node icons.mjs <icons.json>` y `node plane-map.mjs`, que coloca las habilidades sin que los nombres se toquen.
+3. Añade a `check.mjs` quién debería llegar a la ascensión y quién no, y ejecuta `npm run check`.
+
 **Para añadir un idioma,** copia `src/lang/en.js` con su código nuevo, tradúcelo y añade su botón en `src/index.html`. La comprobación lo compara con el inglés, clave por clave.
 
 ## Cómo funciona
@@ -128,9 +169,10 @@ npm ci --prefix lint && npm run lint    # las reglas de Obsidian para plugins; s
 - **Tus propias habilidades** se comparan primero con el catálogo (otros nombres, errores al teclear). Lo demás va al sitio libre más cercano junto a su parte del cuerpo, que se deduce de unas pocas palabras clave. Valen los nombres en español y en inglés, sea cual sea el idioma de la página.
 - **El mapa** (`src/app.js`) dibuja ramas y conexiones en un canvas y las habilidades en SVG. `src/filters.js` tiene los filtros y `src/figures.js` los grabados.
 - **La hoja vieja** (`src/sheet.js`) dibuja las manchas, los dobleces, el marco de carta náutica, el círculo y el cuadrado de Vitruvio, la rosa de los vientos y la escritura en espejo. `tools/paper.py` hace el grano del papel.
-- **Los idiomas** (`src/lang/`) tienen todas las frases de la página. `src/speak.js` elige uno y lo escribe en el catálogo.
+- **El plano abierto** (`src/plane.js`) dibuja las ramas, las medallas y los grabados en un canvas debajo de la hoja, solo lo que está en pantalla. `src/sky.js` pinta el papel que se vuelve cielo, `src/branches.js` escribe los paneles y `src/fields.js` lee las ramas y decide cuándo se enciende una ascensión.
+- **Los idiomas** (`src/lang/`, y `src/fields/` para las ramas) tienen todas las frases de la página. `src/speak.js` elige uno y lo escribe en el catálogo.
 - **El orden** sale de `layout.mjs`: da los sitios junto al cuerpo a las habilidades comunes y los lejanos a las especializadas, mantiene juntas las que se conectan y deja espacio para los nombres en todos los idiomas.
-- `src/icons.js` y `src/layout.js` los escriben las herramientas, no se tocan a mano.
+- `src/icons.js`, `src/layout.js` y `src/plane-map.js` los escriben las herramientas, no se tocan a mano.
 - **Un mapa incorporado:** un archivo en `profiles/` tiene su propia página en `dist/`. Git ignora las dos carpetas, así que los mapas personales nunca se publican.
 - **El plugin de Obsidian** (`obsidian/`) pone la página terminada en un marco aislado y ocupa el lugar del almacenamiento del navegador, así que la página es la misma del sitio web. `build.mjs` lo escribe en `dist/obsidian/human-skill-tree/`.
 
@@ -138,6 +180,45 @@ npm ci --prefix lint && npm run lint    # las reglas de Obsidian para plugins; s
 
 - **Figura masculina:** Andrés Vesalio, *De Humani Corporis Fabrica Epitome*, [Wellcome Collection L0048809](https://commons.wikimedia.org/wiki/File:Vesalius,_%27De_Humani_Corporis_Fabrica_Epitome%27_Wellcome_L0048809.jpg), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Recortada y recoloreada.
 - **Figura femenina:** Gérard de Lairesse para Govert Bidloo, *Ontleding des menschelyken lichaams* (1690), [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bidloo_Ontleding_1690_02.jpg), dominio público. Recortada y recoloreada.
+- **Grabados de las ascensiones:** de los siglos XV a XIX, todos de dominio público o CC0. La página los recolorea.
+
+  <details><summary>Los treinta grabados, con autor y fuente</summary>
+
+| Rama | Ascensión | Autor | Fuente |
+|---|---|---|---|
+| Derecho | La Justicia | Maestro del Tarocchi, hacia 1465 | [Cleveland Museum of Art, 1924.432.37](https://clevelandart.org/art/1924.432.37) |
+| Computación | La Rueda de Libros | Agostino Ramelli, 1588 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Le_diverse_et_artificiose_machine_del_Capitano_Agostino_Ramelli_Figure_CLXXXVIII.jpg) |
+| Física | Arquímedes | Remondini | [Wellcome Collection, whsuvgfz](https://wellcomecollection.org/works/whsuvgfz) |
+| Música | El Laúd y el Arpa | Israhel van Meckenem, hacia 1500 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Israhel_van_Meckenem,_The_Lute_Player_and_the_Harpist,_c._1495-1503,_NGA_41996.jpg) |
+| Educación | La Oratoria | Crispijn de Passe, según Maarten de Vos, hacia 1600 | [Wellcome Collection, pqjtyt2e](https://wellcomecollection.org/works/pqjtyt2e) |
+| Economía | El Pesador de Oro | Rembrandt, 1639 | [Cleveland Museum of Art, 1941.656](https://clevelandart.org/art/1941.656) |
+| Política | El Leviatán | Abraham Bosse, para el libro de Thomas Hobbes, 1651 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Leviathan_frontispiece_cropped_British_Library.jpg) |
+| Negocios | El Mercader | Jacob de Gheyn II, hacia 1589 | [Cleveland Museum of Art, 2024.145.4](https://clevelandart.org/art/2024.145.4) |
+| Ingeniería | El Ingeniero Fontana | Natale Bonifacio, 1589 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Domenico_Fontana_da_Mili_Diocese_di_Como_Architetto_..._%28BM_1896,1230.45%29.jpg) |
+| Oficios | La Fragua | Jost Amman, 1568 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Fotothek_df_tg_0002151_St%C3%A4ndebuch_%5E_Handwerk_%5E_Schmied.jpg) |
+| La Tierra | El Mundo Subterráneo | Theodor Matham, para Athanasius Kircher, 1664 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Theodor_matham-frontispicio_de_Athanasii_Kircheri_e_soc._Jesu_Mundus_subterraneus.jpg) |
+| Danza | La Bacante | Jean Dolivar, según Jean Berain, siglo XVII | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Habit_de_Baccantes_-_estampe_-_btv1b8406234d.jpg) |
+| Cuerpo | El Hércules Farnesio | Hendrick Goltzius, 1592 | [Cleveland Museum of Art, 2022.137](https://clevelandart.org/art/2022.137) |
+| Cocina | El Traje del Cocinero | Nicolas de Larmessin, 1695 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Habit_de_cuisinier.jpg) |
+| Campo | El Pequeño Granjero | Nandet, según Loutherbourg, siglo XVIII | [Wellcome Collection, bkm47z38](https://wellcomecollection.org/works/bkm47z38) |
+| Letras | Erasmo Escribiendo | Alberto Durero, 1526 | [Cleveland Museum of Art, 1939.564](https://clevelandart.org/art/1939.564) |
+| Los demás | San Martín | Martin Schongauer, hacia 1487 | [Cleveland Museum of Art, 1924.509](https://clevelandart.org/art/1924.509) |
+| Religión | San Miguel | Martin Schongauer, hacia 1475 | [Cleveland Museum of Art, 1952.99](https://clevelandart.org/art/1952.99) |
+| Escena | El Actor en la Plaza | Grabado inglés, hacia 1700 | [Wellcome Collection, ykr39jcm](https://wellcomecollection.org/works/ykr39jcm) |
+| Lenguas | La Torre de Babel | Coenraet Decker, para Athanasius Kircher, 1679 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Turris_Babel_by_Athanasius_Kircher.jpg) |
+| Diseño | La Geometría | Maestro del Tarocchi, hacia 1465 | [Cleveland Museum of Art, 1924.432.24](https://clevelandart.org/art/1924.432.24) |
+| Artes visuales | El Traje del Pintor | Nicolas de Larmessin, 1695 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Habit_de_peintre.jpg) |
+| Historia | La Crónica de Núremberg | Taller de Michael Wolgemut, 1493 | [Cleveland Museum of Art, 1942.540](https://clevelandart.org/art/1942.540) |
+| Filosofía | Diógenes | Ugo da Carpi, hacia 1525 | [Cleveland Museum of Art, 1923.1052](https://clevelandart.org/art/1923.1052) |
+| Matemáticas | El Poliedro | Jost Amman, según Wenzel Jamnitzer, 1568 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Perspectiva_Corporum_Regularium_MET_MM22928.jpg) |
+| Psicología | La Melancolía | Alberto Durero, 1514 | [Cleveland Museum of Art, 1926.211](https://clevelandart.org/art/1926.211) |
+| Biología | Los Animales del Mundo | John Pass, según Marillier, 1796 | [Wellcome Collection, xb3p9ter](https://wellcomecollection.org/works/xb3p9ter) |
+| Salud | El Esqueleto Pensativo | Andrés Vesalio, 1543 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Vesalius_164frc.png) |
+| Química | El Elixir de la Vida | Hablot Knight Browne, 1865 | [Wellcome Collection, g2d92jk9](https://wellcomecollection.org/works/g2d92jk9) |
+| Astronomía | La Lluvia de Estrellas | Adolf Vollmy, siglo XIX | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Leonids-1833.jpg) |
+
+  </details>
+
 - **Iconos:** [game-icons.net](https://game-icons.net), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
 - **Logo:** hecho con la figura masculina y los iconos de arriba, con sus mismas licencias.
 - **Tipografías:** IM Fell English, Alegreya, Alegreya Sans, Cormorant y Meddon, [SIL Open Font License](assets/fonts/OFL.txt).

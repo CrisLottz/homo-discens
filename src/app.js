@@ -537,6 +537,7 @@
   }
   function visit(kind, id, move = true) {
     const inside = $("panel").contains(document.activeElement) || document.activeElement?.closest?.(".sign, #where"); if (selected) close(); quiz.close(true); filters.close(true); ask(null); clearTimeout(timer); activate(null);
+    if (kind !== "menu" && BRANCHES[id] && sieve.on && !LEAVES.some((l) => l.field === id && sieve.pass.has(l.id))) { free(); change(); } // a filter that would leave the whole branch blank ends here
     outside = { kind, id }; $("panel").classList.add("open"); showing(); $("panel").scrollTop = 0; if (inside) $("panel").querySelector(".close").focus({ preventScroll: true });
     trail = null; away(true); if (move) fly(aim(kind, id), 700); else apply();
   }

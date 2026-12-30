@@ -50,7 +50,7 @@ function makeBranches(app) {
         h("h3", { className: "gap", textContent: T.ui.linkedTo }), h("ul", { className: "kin-list" }, ...links)];
     },
   };
-  const engraving = (f, lit) => { const img = h("img", { src: ASCENSIONS[f.id], alt: f.ascension, className: "print" + (lit ? " lit" : ""), width: 480, height: 667 }); return [img, h("p", { className: "dim by", textContent: f.by }), h("p", { textContent: f.why })]; };
+  const engraving = (f, lit) => { const img = h("img", { src: ASCENSIONS[f.id], alt: f.ascension, className: "engraving" + (lit ? " lit" : ""), width: 480, height: 667 }); return [img, h("p", { className: "dim by", textContent: f.by }), h("p", { textContent: f.why })]; };
 
   function draw(box, { kind, id }, key) {
     const x = h("button", { className: "close", textContent: "×", onclick: app.close }); x.setAttribute("aria-label", T.ui.close);

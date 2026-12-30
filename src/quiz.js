@@ -16,19 +16,19 @@ function makeQuiz(app) {
   function start() { past = []; more = false; step = { type: "hello" }; box.classList.add("open"); app.whole(); draw(true); }
   function close() { if (!box.classList.contains("open")) return; box.classList.remove("open"); app.whole(); }
 
-  // The skills of a question, each with its five proofs. Choosing the highest one you have done sets the level.
+  // The skills of a question, each with its five proofs. The level is how many are marked.
   function rows(ids, rusty) {
     const list = h("ul", { className: "picks" });
     const fill = () => list.replaceChildren(...ids.map((id) => {
-      const s = byId[id], level = levelOf(id), here = open === id;
+      const s = byId[id], level = levelOf(id), done = app.testsOf(id), here = open === id;
       const head = h("button", { className: "pick" + (level ? " on" : "") + (app.rusted(id) ? " rusty" : ""), onclick: () => { open = here ? null : id; app.show(s.region); fill(); list.querySelector(`[data-pick="${id}"]`).focus(); } }, h("i"), h("b", { textContent: s.name }), h("span", { textContent: level ? app.levelText(id) : "" }));
       head.dataset.pick = id; head.setAttribute("aria-expanded", here);
       if (!here) return h("li", {}, head);
       const tests = s.tests.map((t, i) => {
-        const b = h("button", { className: "test", onclick: () => { const now = i + 1 === level ? i : i + 1; app.set(id, now, now > 0 && (level ? app.rusted(id) : rusty)); fill(); list.querySelectorAll(".test")[i]?.focus(); foot(); } }, h("i", { textContent: "✓" }), h("span", { textContent: t }));
-        b.setAttribute("role", "checkbox"); b.setAttribute("aria-checked", i < level); return h("li", {}, b);
+        const b = h("button", { className: "test", onclick: () => { app.set(id, toggled(done, i + 1), level ? app.rusted(id) : rusty); fill(); list.querySelectorAll(".test")[i]?.focus(); foot(); } }, h("i", { textContent: "✓" }), h("span", { textContent: t }));
+        b.setAttribute("role", "checkbox"); b.setAttribute("aria-checked", done.includes(i + 1)); return h("li", {}, b);
       });
-      const idle = level > 0 && link(app.rusted(id) ? T.ui.still : T.ui.dropped, () => { app.set(id, level, !app.rusted(id)); fill(); });
+      const idle = level > 0 && link(app.rusted(id) ? T.ui.still : T.ui.dropped, () => { app.set(id, done, !app.rusted(id)); fill(); });
       return h("li", {}, head, h("ol", {}, ...tests), idle);
     }));
     fill(); return list;

@@ -56,6 +56,17 @@ for (const [code, cases] of Object.entries({
 }
 d.speak("en", "hombre");
 
+// ---- the level counts the tests passed, in any order
+for (const [name, saved, tests, level] of [
+  ["a map from before", { level: 3 }, "1 2 3", 3], ["a skipped test", { level: 3, tests: [1, 2, 4] }, "1 2 4", 3], ["the list wins over the number", { level: 5, tests: [4] }, "4", 1],
+  ["no gap", { level: 1, tests: [2, 1] }, "1 2", 2], ["damaged", { level: "x", tests: [0, 2, 2, 9, "3"] }, "2", 1], ["out of range", { level: 12 }, "1 2 3 4 5", 5], ["empty", undefined, "", 0],
+]) {
+  const got = d.passedTests(saved), out = d.scored(got);
+  expect(got.join(" ") === tests && out.level === level, `tests, ${name}: ${got.join(" ")} at level ${out.level}`);
+  expect(d.passedTests(out).join(" ") === tests && !!out.tests === got.some((n, i) => n !== i + 1), `tests, ${name}: saving it changes it`);
+}
+expect(d.toggled([1, 2], 4).join() === "1,2,4" && d.toggled([1, 2, 4], 1).join() === "2,4", "marking a test changes others");
+
 // ---- the interview, played by people who answer the truth
 function play({ figure, knows }, more = false) {
   const { skills, links } = d.of(figure), levels = {}, quiz = { answers: {}, guesses: {} }, o = oracle(skills, links, (id) => levels[id] ?? 0, quiz); const said = []; let hits = 0, tries = 0;

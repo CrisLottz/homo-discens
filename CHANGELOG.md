@@ -7,6 +7,8 @@ What changed in Homo Discens, one entry per version, newest first. The commits a
 
 ## Unreleased
 
+- The level of a skill is how many of its five tests you have passed, in any order. Marking one no longer marks the ones before it, so a test you skipped stays visible. Maps saved before keep their levels (#15, #22).
+
 ## 0.3.3 · Human Skill Tree in Obsidian
 
 - In Obsidian's list the plugin is called Human Skill Tree, because its directory doesn't accept the full name. The project, the website and the map are still Homo Discens (#18, #19).

@@ -47,7 +47,7 @@
     for (const id of [...ALL.map((s) => s.id), ...out.own.map((o) => o.id)]) // the skills of the other figure too, so changing it loses nothing
       {
       const s = data.skills?.[id];
-      if (s) out.skills[id] = { level: Math.min(5, Math.max(0, Math.round(Number(s.level) || 0))), rusty: !!s.rusty, unsure: !!s.unsure, why: String(s.why ?? "").slice(0, 400) };
+      if (s) out.skills[id] = { ...scored(passedTests(s)), rusty: !!s.rusty, unsure: !!s.unsure, why: String(s.why ?? "").slice(0, 400) };
     }
     return out;
   }
@@ -575,12 +575,12 @@
     parts[selected].g.classList.remove("sel"); selected = null; $("panel").classList.remove("open"); relate(null); repaint();
   }
   function panel() {
-    const s = byId[selected], v = get(s.id), rusty = rusted(s.id), p = $("panel");
+    const s = byId[selected], v = get(s.id), done = passedTests(v), next = TESTS.find((n) => !done.includes(n)), rusty = rusted(s.id), p = $("panel");
     p.classList.toggle("rusty-on", rusty);
     const tests = s.tests.map((t, i) => {
-      const b = h("button", { className: "test" + (i === v.level ? " next" : "") }, h("i", { textContent: "✓" }), h("span", { textContent: t }));
-      b.setAttribute("role", "checkbox"); b.setAttribute("aria-checked", i < v.level);
-      b.onclick = () => { setLevel(s.id, i + 1 === v.level ? i : i + 1); p.querySelectorAll(".test")[i].focus(); };
+      const b = h("button", { className: "test" + (i + 1 === next ? " next" : "") }, h("i", { textContent: "✓" }), h("span", { textContent: t }));
+      b.setAttribute("role", "checkbox"); b.setAttribute("aria-checked", done.includes(i + 1));
+      b.onclick = () => { setTests(s.id, toggled(done, i + 1)); p.querySelectorAll(".test")[i].focus(); };
       return h("li", {}, b);
     });
     const links = [...kin[s.id]].sort((a, b) => get(b[0]).level - get(a[0]).level).map(([o, { why }]) =>
@@ -601,9 +601,9 @@
     field.onchange = () => { const o = findSkill(field.value, SKILLS); if (!o || o === s.id) return void (field.value = ""); mine.links.push(o); rebuild(); select(s.id); };
     return [field, names, h("button", { className: "link", textContent: T.ui.remove, onclick: () => { close(); state.own = state.own.filter((o) => o !== mine); delete state.skills[s.id]; rebuild(); } })];
   }
-  function setLevel(id, level, rusty = !!get(id).rusty) {
-    const v = get(id), up = level > v.level;
-    state.skills[id] = { ...v, level, unsure: false, rusty: level > 0 && rusty };
+  function setTests(id, tests, rusty = !!get(id).rusty) {
+    const { tests: _, ...v } = get(id), up = tests.length > v.level;
+    state.skills[id] = { ...v, ...scored(tests), unsure: false, rusty: tests.length > 0 && rusty };
     persist(); refresh(); if (selected) panel();
     if (up && !calm.matches) parts[id].g.querySelector(".halo").animate([{ stroke: GOLD, transform: "scale(.9)", opacity: 1 }, { stroke: GOLD, transform: "scale(2)", opacity: 0 }], { duration: 650, easing: "ease-out" });
   }
@@ -694,8 +694,8 @@
   let filters = null;
   const change = () => { sift(); $("plate").textContent = heading2(); subs(); apply(); };
   const quiz = makeQuiz({
-    h, box: $("quiz"), byId, regionOf, rusted, levelText, title, addOwn, rebuild, select, save: persist, state: () => state, levelOf: (id) => get(id).level,
-    set: (id, level, rusty) => { show(byId[id].region); setLevel(id, level, rusty); }, show, image: () => $("png").click(),
+    h, box: $("quiz"), byId, regionOf, rusted, levelText, title, addOwn, rebuild, select, save: persist, state: () => state, levelOf: (id) => get(id).level, testsOf: (id) => passedTests(get(id)),
+    set: (id, tests, rusty) => { show(byId[id].region); setTests(id, tests, rusty); }, show, image: () => $("png").click(),
     mainRegion: (ids) => { const n = {}; for (const id of ids) n[byId[id].region] = (n[byId[id].region] ?? 0) + 1; return Object.keys(n).sort((a, b) => n[b] - n[a])[0]; },
     rename: (v) => { $("name").value = v; state.name = v.trim(); persist(); refresh(); }, figure: figureTo, tongue: tongueTo,
     whole: () => { goal = {}; topic = null; close(); activate(null); away(false); fly(home()); },

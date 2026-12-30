@@ -48,9 +48,9 @@
 
 <p align="center"><em>El mapa de Irene, una jurista inventada.</em></p>
 
-Un árbol de habilidades como los de los juegos de rol, pero de la vida real: 158 habilidades en 14 partes del cuerpo y 304 conexiones entre ellas, cada una con su motivo. La programación sale del cerebro, los idiomas de la boca y la alfarería de la palma de la mano. Lo que hace casi todo el mundo crece junto al cuerpo, y cuanto más especializada es una habilidad, más lejos queda.
+Un árbol de habilidades como los de los juegos de rol, pero de la vida real: 152 habilidades en 14 partes del cuerpo y 286 conexiones entre ellas, cada una con su motivo. Los idiomas salen de la boca, la alfarería de la palma de la mano y el ajedrez del cerebro.
 
-Más allá de la hoja, treinta ramas del saber salen del cuerpo y viajan del papel viejo a un cielo pintado, donde cada una termina en una ascensión. La primera ya está escrita: [Derecho](#las-treinta-ramas), con 104 habilidades.
+Más allá de la hoja, treinta ramas del saber salen del cuerpo y viajan del papel viejo a un cielo pintado, donde cada una termina en una ascensión. Dos ya están escritas: [Derecho](#las-treinta-ramas), con 104 habilidades, y [Computación](#computación), con 139.
 
 ## Cómo se usa
 
@@ -74,13 +74,24 @@ Después:
 
 Para ver un mapa lleno sin llenar el tuyo, descarga [`examples/bruno.es.json`](examples/bruno.es.json) y ábrelo con *Opciones → Abrir datos*. Eso reemplaza el mapa en pantalla, así que guarda antes el tuyo con *Guardar datos*.
 
+### Cómo leer el mapa
+
+- **La parte del cuerpo** es la que más pone: lo que entiendes sale del cerebro, lo que cargas sale de los hombros y lo que das de comer sale del estómago.
+- **Cerca o lejos** dice cuánta gente lo hace, no cuánto vale. Lo que casi todos hemos hecho crece pegado al cuerpo, y lo que pide años o un maestro queda más lejos.
+- **Dentro del marco** está lo que cualquiera puede aprender en la vida, trabaje en lo que trabaje: cocinar, hacer un trámite, usar una computadora.
+- **Fuera del marco** están los oficios y las ciencias, en treinta ramas. Señala un letrero y se enciende la parte del cuerpo de la que sale, con todo el camino.
+
+La idea es más vieja que la web. Los sabios del Renacimiento llamaban al ser humano un mundo pequeño, y el [Hombre Zodiaco](https://en.wikipedia.org/wiki/Zodiac_Man) de sus almanaques unía cada parte del cuerpo a un signo del cielo.
+
+![El mapa de Teo, con el camino a Computación encendido en rojo: del cerebro, por Vida digital, al letrero fuera del marco](docs/media/es/way.jpg)
+
 ### Las treinta ramas
 
-El cuerpo reúne lo que cualquiera puede aprender. Las ramas son para quien lo vuelve su profesión, desde Derecho, Salud o Computación hasta Danza, Cocina o Campo. Cada una empieza en una habilidad del cuerpo, se abre en ramas más pequeñas y termina en un grabado de los siglos XV a XIX.
+Van desde Derecho, Salud o Computación hasta Danza, Cocina o Campo. Cada una empieza en una habilidad del cuerpo, se abre en ramas más pequeñas y termina en un grabado de los siglos XV a XIX.
 
 ![El plano abierto: la hoja con el cuerpo en el centro, treinta ramas que salen de ella y un cielo azul con estrellas doradas, un sol y una luna alrededor](docs/media/es/plane.jpg)
 
-**Derecho es la primera:** 104 habilidades en 12 ramas más pequeñas, de la teoría del derecho al trabajo del alguacil, para que quien se dedique a las leyes en cualquier país encuentre su lugar: códigos, precedentes, derecho islámico, judío, canónico, hindú y consuetudinario; jueces, fiscales y defensores públicos, pero también asistentes legales, estenógrafos, intérpretes, notarios y mediadores. Las otras 29 muestran su sitio y su ascensión mientras se escriben.
+**Derecho es la primera:** 104 habilidades en 12 ramas más pequeñas, de la teoría del derecho al trabajo del alguacil, para que quien se dedique a las leyes en cualquier país encuentre su lugar: códigos, precedentes, derecho islámico, judío, canónico, hindú y consuetudinario; jueces, fiscales y defensores públicos, pero también asistentes legales, estenógrafos, intérpretes, notarios y mediadores. Las 28 que faltan muestran su sitio y su ascensión mientras se escriben.
 
 ![La rama de Derecho con los nombres de sus habilidades, del papel a la derecha al cielo a la izquierda, donde brilla la Justicia](docs/media/es/law.jpg)
 
@@ -96,20 +107,36 @@ El cuerpo reúne lo que cualquiera puede aprender. Las ramas son para quien lo v
 | Una materia | Master en lo que trata un caso, como Derecho penal o Patentes |
 | Un oficio | Master en lo que haces con él, como Juicio oral, Notaría o Judicatura |
 | Una segunda materia | Otra en Experto, de una rama distinta |
-| La amplitud | Practicante en cinco de las siete ramas de materias |
+| La amplitud | Practicante en cuatro de las siete ramas de materias |
 | La voz | Redacción jurídica en Avanzado, y Doctrina y docencia, Escritura y Debate en Practicante |
 
 Un gran litigante que nunca enseñó, o alguien que solo sabe de derecho penal, no llega. Una habilidad marcada como oxidada deja de contar hasta que se vuelve a practicar, así que una ascensión también se puede apagar.
 
 ![La Justicia encendida: el grabado sobre un brillo dorado y, al lado, las condiciones cumplidas](docs/media/es/justice.jpg)
 
-Para recorrer una rama llena, abre [`examples/irene.json`](examples/irene.json) con *Opciones → Abrir datos*, después de guardar tu propio mapa.
+### Computación
+
+139 habilidades en 14 ramas más pequeñas, para quien trabaje con computadoras en cualquier país, con o sin título:
+
+| | |
+|---|---|
+| **Lo que sostiene a todos** | Fundamentos · La máquina |
+| **De qué trata el programa** | Las pantallas · Los datos · La inteligencia · Las cosas · Las redes · El cálculo · Los mundos · La organización |
+| **Qué haces con él** | El taller · La guardia · La muralla · La gente |
+
+Encuentra su lugar quien programa el núcleo de un sistema, y también quien repara teléfonos, tiende fibra, mantiene vivo el COBOL de un banco, etiqueta datos, modera un foro, cuida una hoja de cálculo o enseña a escribir el primer programa. Los oficios se compararon con las listas de varios países, como [ESCO](https://esco.ec.europa.eu/) en Europa, [SFIA](https://sfia-online.org/), y las de Japón, Alemania e India.
+
+![La rama de Computación con los nombres de sus habilidades, del papel a la derecha al cielo a la izquierda, donde brilla la Rueda de Libros](docs/media/es/computing.jpg)
+
+Su ascensión es la Rueda de Libros, dibujada en 1588 para saltar de un libro a otro sin levantarse: el hipervínculo, cuatro siglos antes. También pide ocho condiciones, entre ellas ser Master en una materia y en un oficio, Experto en programación y en depuración, Avanzado en algo de la máquina que hay debajo, y Practicante en cuatro de las ocho ramas de materias.
+
+Para recorrer una rama llena, abre [`examples/irene.json`](examples/irene.json) o [`examples/teo.json`](examples/teo.json) con *Opciones → Abrir datos*, después de guardar tu propio mapa.
 
 ### En Obsidian
 
 El mapa también viene como plugin de [Obsidian](https://obsidian.md). Se abre en su propia pestaña, aparte de tus notas, y tus respuestas se guardan en un archivo de tu vault, así que se sincronizan y se respaldan con todo lo demás.
 
-![El mapa de Bruno abierto en una pestaña de Obsidian, con las habilidades de una mano saliendo de ella](docs/media/es/obsidian.jpg)
+![El mapa de Teo abierto en una pestaña de Obsidian, con las treinta ramas alrededor del cuerpo y Computación encendida](docs/media/es/obsidian.jpg)
 
 1. Abre [su página en el directorio de la comunidad de Obsidian](https://community.obsidian.md/plugins/human-skill-tree) y pulsa **Add to Obsidian**, o busca *Human Skill Tree*, que es como se llama ahí, en los ajustes, dentro de *Plugins de la comunidad*.
 2. Instálalo y actívalo.
@@ -157,7 +184,7 @@ npm ci --prefix lint && npm run lint    # las reglas de Obsidian para plugins; s
 
 **Para escribir una rama,** sigue la de Derecho:
 
-1. `src/fields/leyes.js` tiene sus ramas pequeñas, el id y el icono de cada habilidad y las condiciones de su ascensión. `leyes.en.js` y `leyes.es.js` tienen los nombres, papeles, pruebas, hazañas y conexiones, y explican su formato.
+1. `src/fields/leyes.js` tiene sus ramas pequeñas, el id y el icono de cada habilidad y las condiciones de su ascensión. Un oficio que hoy está en el cuerpo pasa a su rama con el id que tenía (`kept`, en `computacion.js`), para que nadie pierda lo que guardó. `leyes.en.js` y `leyes.es.js` tienen los nombres, papeles, pruebas, hazañas y conexiones, y explican su formato.
 2. Ejecuta `node icons.mjs <icons.json>` y `node plane-map.mjs`, que coloca las habilidades sin que los nombres se toquen.
 3. Añade a `check.mjs` quién debería llegar a la ascensión y quién no, y ejecuta `npm run check`.
 

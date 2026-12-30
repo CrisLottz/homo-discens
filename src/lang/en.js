@@ -19,7 +19,7 @@ LANG.en = {
   views: { todo: ["All"], se: ["What I know"], alcance: ["Within reach", "You don't know them yet, but they connect to two or more that you do."], falta: ["To learn"], oxidadas: ["Rusty"], dudas: ["To confirm"], mias: ["Added by me"] },
   topics: {
     idiomas: "Do you speak another language besides your own?", cocina: "Do you cook?", gente: "Are you good with people?", fuerza: "Do you train strength or a combat sport?",
-    computo: "Can you do things with a computer that others can't?", instrumento: "Do you sing or play an instrument?", sociedad: "Do you like to understand why people and countries are the way they are?",
+    computo: "Are you good with computers?", instrumento: "Do you sing or play an instrument?", sociedad: "Do you like to understand why people and countries are the way they are?",
     aire: "Do you like to travel, or to sleep far from the city?", negocio: "Have you sold something or started a business?", dinero: "Do you keep track of your money?", cargo: "Have other people depended on your work?",
     imagen: "Do you draw, paint or design?", camara: "Do you watch films closely, or make photos and videos?", publico: "Do you dare to speak in front of a group?", manos: "Do you fix things instead of calling someone?",
     cuidado: "Do you look after a home, someone ill or an animal?", hijos: "Do you have children, or look after any?", juegos: "Is there a game you take seriously?", aguante: "Do you run, swim or cycle?",
@@ -48,16 +48,26 @@ LANG.en = {
     rusty: "Rusty", unsure: "To confirm.", rustyLevel: (level) => `${level}, rusty`, ofFive: (n) => `${n} of 5`, mark: "Mark what you have already done", again: "I practice it again", dropped: "I haven't practiced it for a while", still: "I still practice it",
     linkedTo: "It connects to", linkWith: "Connect to another skill", remove: "Remove from the map", byYou: "you connected it",
     ownTests: ["You did it once, from start to finish", "You do it without help", "You do it often and it shows", "People seek you out or pay you for it", "Others learn from you"],
-    notes: [["We are all born equal;", "what you learn", "is drawn on you."], ["No skill grows", "on its own."]],
+    guide: "How to read the map", notes: [["We are all born equal;", "what you learn", "is drawn on you."], ["No skill grows", "on its own."]],
   },
   plane: {
-    open: "Open plane", where: "Where to look", branches: "Branches", mini: "Small map of the plane", sign: (field) => `Branch: ${field}`, all: "The thirty branches", intro: "Each one leaves the body, grows its skills and ends in an ascension.",
+    open: "Open plane", where: "Where to look", branches: "Branches", mini: "Small map of the plane", sign: (field) => `Branch: ${field}`, all: "The thirty branches", intro: "Each one leaves a part of the body, grows its skills and ends in an ascension.",
     soon: "Being written", count: (n, all) => `${n} of ${all} skills`, masters: (n) => `${n} ${n === 1 ? "Master" : "Masters"}`, about: (ascension, n, all) => `${ascension}. ${n} of ${all}`,
     master: "Master", rare: "A feat that about one in a hundred people of the trade have. One of the two is enough.", when: "When and where?", wait: (n) => `The feat already counts. The stars come with the five tests: ${n} to go.`,
     leads: "It leads to", steps: (ascension, n, all) => `${ascension}: ${n} of ${all} conditions`, ascension: (field) => `Ascension of ${field}`, lit: (title) => `Lit. Title: ${title}`, off: (n, all) => `${n} of ${all} conditions`,
     rule: (n) => `It lights up when all ${n} are true at the same time. A rusty skill doesn't count until you practice it again.`, has: (name, n, need) => `${name}: ${n} of ${need}`, reached: (n, all) => `${n} of ${all}`,
     whole: "See the whole branch", saveBranch: "Save image of the branch", blank: "This branch is still being written: its places are blank, waiting for their skills.", grows: "It grows from", goesOn: (field) => `It goes on in a branch: ${field}`, inside: "In the branches",
     rises: (ascension) => `${ascension} lights up`, falls: (ascension) => `${ascension} goes out`, mastered: (name) => `${name}: Master`, follow: (field) => `Go on with ${field}`,
+    key: "Near the body, what nearly everyone does; far from it, what takes years or a teacher.",
+    ranks: ["Nearly everyone has done it: it grows next to the body.", "It is common: it grows near the body.", "A hobby or a subject: it grows half way out.", "It takes years or a teacher: it grows far from the body.", "A trade or a rare pursuit: as far from the body as it gets."],
+    guide: [
+      ["The body", "Everything starts at the part of the body that puts in the most: what you understand comes out of the brain, what you carry out of the shoulders and what you feed others out of the stomach."],
+      ["Near or far", "In each part, what nearly everyone has done grows next to the body, and what takes years or a teacher ends up farther away. The distance doesn't say how much something is worth, but how many people do it."],
+      ["Inside the frame", "The sheet holds what anyone can learn in life, whatever their job is: cooking, keeping accounts, dealing with paperwork, using a computer."],
+      ["Outside the frame", "Trades and sciences go on outside, in thirty branches. A line joins each one with the part of the body it comes out of. They are written one by one, and meanwhile some trades wait at the edge of the sheet."],
+      ["The sky", "Each branch ends in an ascension: an engraving that only lights up for those who reach mastery."],
+      ["Why like this", "The scholars of the Renaissance called the human being a little world, made to the measure of the great one. In their almanacs, the Zodiac Man tied each part of the body to a sign of the sky with a line. Here the line ties it to what it can come to know."],
+    ],
   },
   sieve: {
     branches: "Branches", search: "Search for a skill", closeIt: "Close the filters", see: "Show", from: "From level", parts: "Parts of the body", links: "Connections", all: "All", mine: "Between what I know", none: "None",
@@ -82,9 +92,7 @@ LANG.en = {
 
   // ---- reading what someone types: other ways to say a skill, and the words that say where a new one goes
   also: `
-programacion: programmer, coding, code, web development, software development, make apps, build websites, python, javascript, java
-datos: sql, databases, data analysis, data, excel | ia: ai, artificial intelligence, prompts, chatgpt | nube: servers, linux, aws, azure, cloud computing | redes: networks
-seguridad: hacking, hack, security, infosec | reparacion: computer repair, build pcs, build computers, fix computers | mecanografia: touch typing, type fast | matematicas: math, maths, algebra, calculus
+digital: use a computer, using computers, computers, computer, internet, smartphone, word, email, office software | reparacion: computer repair, build pcs, build computers, fix computers | mecanografia: touch typing, type fast | matematicas: math, maths, algebra, calculus
 senas: asl, bsl | interpretacion: translation, translate, translating | oratoria: speak in public, speaking in public, presentations, giving talks | narrar: tell stories, telling stories
 humor: jokes, telling jokes, comedy, stand up, standup | actuacion: theater, theatre, act | canto: sing, karaoke | viento: saxophone, sax, flute, trumpet, clarinet, trombone | mandarin: chinese
 bateria: percussion, drumming | bajo: bass guitar | dj: djing, mix music | produccion: produce music, record music | composicion: compose, write songs, songwriting, writing songs
@@ -99,7 +107,7 @@ modelado: blender, 3d modelling, 3d | caligrafia: lettering | estilo: fashion, s
 costura: sew | carpinteria: woodworking, wood, furniture, make furniture | electricidad: electricity, wiring | electronica: arduino, circuits | mecanica: fix cars, cars, auto repair | fontaneria: fix pipes
 soldadura: weld, solder | alfareria: ceramics, clay | cerrajeria: lock picking, lockpicking, pick locks | impresion3d: 3d printer, print in 3d
 finanzas: saving, save money, budgeting, budget | inversion: invest, stocks, stock market | vender: sell, sales | emprender: business, my business, entrepreneurship, entrepreneur, startup, startups | liderazgo: lead, lead teams, management | negociar: negotiate
-ensenar: teach, tutoring, tutor | proyectos: manage projects, scrum | hogar: cleaning, clean, housekeeping, laundry | crianza: babysitting, babysit, look after children, kids | cuidar: nursing, care for the elderly
+ensenar: teach, tutoring, tutor | proyectos: manage projects | hogar: cleaning, clean, housekeeping, laundry | crianza: babysitting, babysit, look after children, kids | cuidar: nursing, care for the elderly
 animales: dogs, train dogs, dog training, pets, cats | escritura: write, write stories | poesia: poems, write poems | diario: diary, journal, write a diary | voluntariado: volunteer, help others
 escuchar: listen, give advice | gente: make friends, socializing, socialize, talk to people | autocontrol: discipline, patience | medicina: first aid, cpr | psicologia: therapy
 derecho: contracts, paperwork, legal paperwork | biologia: evolution | paleontologia: dinosaurs | astronomia: stars, telescope, telescopes | videojuegos: gaming, play video games, videogames | ajedrez: play chess
@@ -122,6 +130,7 @@ buenpadre: fatherhood, being a father, being a dad, dad | buenamadre: motherhood
 memoria | Memory | Mnemonist | You remember the names of a new group; You use a memory palace for a list of 20; You memorize a whole deck of cards; You compete in memory sports; You break a record
 historia | History | Historian | You put ten key events in order; You explain the causes of a war or a revolution; You weigh sources that contradict each other; You do research in archives; You write the reference work on a subject
 geografia | Geography | Geographer | You place 50 countries on a map; You place almost all of them, with their capitals; You explain a country by its terrain, climate and neighbors; You make maps or regional analyses; You teach or research geography
+digital | Digital life | Netizen | You spot a fake message before you click; You keep copies of your photos and papers, and have already got something back from them; You make a spreadsheet that does the sums for you; You fix the computer problems of your family or your office; You teach others to use it, and they stop calling you
 psicologia | Psychology | Psychologist | You explain three biases and spot them in yourself; You read its main authors; You interpret a test or a study, limits included; You practice with clinical training, or do research; Your work changes how something is treated
 matematicas | Mathematics | Mathematician | You work out percentages and ratios without a calculator; You handle algebra and functions with ease; You apply calculus to a problem of your own; You write correct proofs; You publish a new result
 economia | Economics | Economist | You explain inflation, interest and supply; You read economic news critically; You compare countries' models using data; You analyze markets or policies for a living; Your ideas shape a policy
@@ -135,14 +144,7 @@ astronomia | Astronomy | Astronomer | You recognize five constellations; You fin
 estadistica | Statistics | Statistician | You tell mean, median and correlation apart; You catch a misleading chart; You analyze your own data with the right test; You design experiments or models that guide decisions; You develop new methods
 fisica | Physics | Physicist | You explain Newton's laws with examples; You solve problems on energy and electricity; You understand relativity and quantum physics, equations included; You work or do research in physics; You publish a discovery
 quimica | Chemistry | Chemist | You read the periodic table; You balance a reaction and predict its products; You do simple syntheses safely; You work in a lab; You create a new compound or process
-ia | AI agents | Artificer | You use a model daily and know when it is wrong; You automate a task of yours with an agent; You publish an agent that works outside your computer; You measure it with tests and other people depend on it; You create techniques that others adopt
-programacion | Programming | Engineer | You write a script that solves something real for you; You build a small complete app, with its own data; You maintain an app that other people use; You design and run production systems for a company; Other engineers learn from your work, after more than ten years in the trade
-datos | Data and SQL | Analyst | You query a table with filters and sums; You design a database with no duplicates; You build reports a company uses every day; You move and clean data from several systems without losing any; You design the data platform of a large organization
 paleontologia | Paleontology | Naturalist | You put the eras in order and know what lived in each; You explain the five great extinctions; You read papers on the subject and compare hypotheses; You work on a dig or in a collection; You describe a species
-redes | Networking | Network engineer | You explain what an IP address is and fix your Wi-Fi; You design a local network and work out its subnets; You build that network with real equipment, VLANs and a firewall; You run the network of several sites; You design carrier or data center networks
-seguridad | Cybersecurity | Sentinel | You use a password manager and two-factor login everywhere; You audit a website and find common flaws; You fix real vulnerabilities in production; You do an authorized penetration test, with a report; You discover new flaws and publish them with their CVE
-nube | Cloud | Administrator | You set up a server and log in over SSH; You publish an app with its own domain and HTTPS; You manage a company's access, backups and patches; You design automated infrastructure that survives failures; You answer for platforms with millions of users
-sistemas | System design | Architect | You draw the parts of an app and how they talk to each other; You explain why you choose a database or a queue; You design a system that others build; Your design survives failures and heavy traffic; You define the architecture of a large company
 
 cine | Film | Cinephile | You choose films by who directs them; You notice the framing, the editing and the cinematography; You have seen more than 200 and back your ratings with arguments; You publish reviews or direct a short; You make or study films for a living
 estilo | Dressing well | Dandy | You know your measurements and buy your size; You match cut and color to your body; You have a style of your own that others recognize; You order made-to-measure clothes and advise others; You design clothes that others wear
@@ -296,29 +298,11 @@ navegar | Sailing | Sailor | You help with a maneuver; You take the helm and tri
 
   // ---- skills that feed each other: "a b what carries over from one to the other"
   links: `
-programacion datos storing information
-programacion ia building agents
-programacion sistemas from code to blueprint
-programacion seguridad code without holes
-programacion matematicas logic
-programacion electronica giving orders to metal
-programacion mecanografia speed at the keyboard
-programacion diseno interfaces
-programacion ingles the documentation
-programacion videojuegos knowing how they are made
-datos estadistica finding the pattern
-datos ia what a model learns from
-datos finanzas spreadsheets
-datos economia measuring a country
-ia psicologia how a mind thinks
-sistemas nube where the system lives
-sistemas proyectos planning before building
-nube redes everything is a network
-nube seguridad who gets in
-redes seguridad closing ports
-redes reparacion diagnosis
-redes electricidad cabling
-seguridad cerrajeria thinking like an intruder
+digital mecanografia typing without looking
+digital reparacion restart first, open it later
+digital finanzas the accounts in a spreadsheet
+digital derecho paperwork online
+digital videojuegos losing the fear of the machine
 matematicas estadistica probability
 matematicas fisica the language of physics
 matematicas ajedrez calculating moves

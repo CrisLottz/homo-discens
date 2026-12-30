@@ -15,7 +15,8 @@
   const tie = (c) => { kin[c.a].push([c.b, c]); kin[c.b].push([c.a, c]); };
   CONNECTIONS.forEach(tie); const BUILTIN_LINKS = CONNECTIONS.length;
   const LEAF = Object.fromEntries(LEAVES.map((s) => [s.id, s])), skillOf = (id) => byId[id] ?? LEAF[id], ties = {}; // the skills of the branches, and what connects with them: [other, connection]
-  for (const c of LEAF_LINKS) { (ties[c.a] ??= []).push([c.b, c]); (ties[c.b] ??= []).push([c.a, c]); }
+  const knot = (c) => { (ties[c.a] ??= []).push([c.b, c]); (ties[c.b] ??= []).push([c.a, c]); };
+  LEAF_LINKS.forEach(knot);
   const calm = matchMedia("(prefers-reduced-motion: reduce)"), touch = matchMedia("(hover: none)");
   const at = (id) => PLACE[id]; // [x, y, parent, depth]
   const stage = $("stage");
@@ -153,8 +154,10 @@
       return { a, b, ra, rb, path };
     });
     exits = FIELDS.map((f) => { // inside the plate a branch is only a thread, from the skill it grows from to its sign
-      const [x, y] = at(f.root), [ex, ey] = way(f), [sx, sy] = PLANE.fields[f.id].side, path = new Path2D(); path.moveTo(x, y);
-      path.bezierCurveTo(x + (ex - x) * 0.3, y + (ey - y) * 0.1, ex - sx * 260, ey - sy * 260, ex, ey); return { f, path };
+      const [x, y] = at(f.root), [ex, ey] = way(f), [sx, sy] = PLANE.fields[f.id].side, path = new Path2D(), part = byId[f.root].region, stem = [], vein = new Path2D(); path.moveTo(x, y);
+      path.bezierCurveTo(x + (ex - x) * 0.3, y + (ey - y) * 0.1, ex - sx * 260, ey - sy * 260, ex, ey);
+      for (let id = f.root; id; id = at(id)[2]) stem.unshift(id); // from the body to the frame: the part, its trunk, the skills on the way
+      vein.moveTo(...anchors[part]); vein.lineTo(...HUBS[part]); for (const id of stem) vein.lineTo(at(id)[0], at(id)[1]); vein.addPath(path); return { f, path, part, stem, vein, from: anchors[part] };
     });
     svgRoots();
   }
@@ -185,7 +188,7 @@
       ctx.strokeStyle = live ? GOLD : BONE; ctx.lineWidth = thin(live ? 1 : 0.8);
       ctx.stroke(t.path);
     }
-    if (open) { ctx.setLineDash([22, 13]); for (const { f, path } of exits) { const on = trail === f.id, live = known(f.root); ctx.globalAlpha = on ? 0.95 : skill || region ? 0.12 : live ? 0.55 : 0.28; ctx.strokeStyle = on ? ACTIVE : live ? GOLD : FAINT; ctx.lineWidth = thin(on ? 3 : 2); ctx.stroke(path); } ctx.setLineDash([]); }
+    if (open) { ctx.setLineDash([22, 13]); for (const { f, path } of exits) { const on = (ray ?? trail) === f.id, live = known(f.root); ctx.globalAlpha = on ? 0.95 : skill || region ? 0.12 : live ? 0.55 : 0.28; ctx.strokeStyle = on ? ACTIVE : live ? GOLD : FAINT; ctx.lineWidth = thin(on ? 3 : 2); ctx.stroke(path); } ctx.setLineDash([]); }
     const branch = (v, color, on, part, rest = web.on, ghost = false) => { // ghost: filtered out, only a trace of it
       if (part <= 0) return;
       const { bed, ink } = part < 1 ? trace(v, part) : v.whole;
@@ -199,6 +202,7 @@
       branch(trunks[region], ACTIVE, true, step(0));
       for (const s of members[region]) branch(twigs[s.id], tone(s.id), true, step(at(s.id)[3]), web.on, lost(s.id));
     }
+    if (open && (ray ?? trail)) { const { part, stem } = exits.find(({ f }) => f.id === (ray ?? trail)); branch(trunks[part], ACTIVE, true, 1); for (const id of stem) branch(twigs[id], ACTIVE, true, 1); } // the whole way of a branch, from the body
     if (skill) for (const t of threads) if (t.a === skill || t.b === skill) { // the connections of one skill, with a pulse that travels along them
       ctx.globalAlpha = 0.9; ctx.strokeStyle = INK; ctx.lineWidth = thin(4); ctx.stroke(t.path);
       ctx.globalAlpha = 1; ctx.strokeStyle = known(t.a) && known(t.b) ? ACTIVE : BONE; ctx.lineWidth = thin(1.6); ctx.stroke(t.path);
@@ -221,8 +225,8 @@
     for (const id of BUILTIN) parts[id] = drawNode(byId[id]);
     signs();
     const { w, h: hh } = WORLD, right = w - 60;
-    el("text", { class: "plate", x: right, y: hh - 128, id: "plate" }, view); el("text", { class: "plate2", x: right, y: hh - 88, id: "plate2" }, view);
-    el("text", { class: "credit", x: right, y: hh - 54, id: "credit" }, view); el("text", { class: "credit", x: right, y: hh - 28, id: "credit2" }, view).textContent = T.ui.icons;
+    el("text", { class: "plate", x: right, y: hh - 142, id: "plate" }, view); el("text", { class: "plate2", x: right, y: hh - 103, id: "plate2" }, view); el("text", { class: "plate2 key", x: right, y: hh - 72, id: "key" }, view).textContent = T.plane.key;
+    el("text", { class: "credit", x: right, y: hh - 44, id: "credit" }, view); el("text", { class: "credit", x: right, y: hh - 20, id: "credit2" }, view).textContent = T.ui.icons;
   }
   // Around the frame, a sign for each branch where it leaves the plate. They keep their size on screen.
   function signs() {
@@ -278,6 +282,7 @@
     for (const s of SKILLS.slice(BUILTIN.length)) { parts[s.id]?.g.remove(); members[s.region] = members[s.region].filter((x) => x !== s); for (const o of [parts, byId, kin]) delete o[s.id]; if (isOwn(s.id)) delete PLACE[s.id]; }
     SKILLS.splice(BUILTIN.length); CONNECTIONS.splice(BUILTIN_LINKS);
     const fixed = new Set(CONNECTIONS); for (const id of BUILTIN) kin[id] = kin[id].filter(([, c]) => fixed.has(c));
+    for (const id in ties) if (!(ties[id] = ties[id].filter(([, c]) => !c.own)).length) delete ties[id];
     const enter = (s) => {
       SKILLS.push(s); byId[s.id] = s; members[s.region].push(s); kin[s.id] = [];
       parts[s.id] = drawNode(s); if (s.region === region) { parts[s.id].g.classList.add("show"); parts[s.id].g.setAttribute("tabindex", 0); }
@@ -289,6 +294,7 @@
       enter({ id: o.id, region: o.region, name: o.name, role: "", tests: T.ui.ownTests });
     }
     for (const o of state.own) for (const b of new Set(o.links)) if (byId[b] && b !== o.id && !kin[o.id].some(([x]) => x === b)) link({ a: o.id, b, why: T.ui.byYou });
+    for (const o of state.own) for (const b of new Set(o.links)) if (LEAF[b]) knot({ a: o.id, b, why: T.ui.byYou, own: true }); // to a skill that left the body when its branch was written
     const over = Math.max(0, ...state.own.map((o) => { const x = at(o.id)[0], { half } = footprint(o.name, at(o.id)); return Math.max(half + 12 - x, x + half + 12 - WORLD.w); }));
     if (Math.ceil(over) !== wider) { wider = Math.ceil(over); SHEET.x = -40 - wider; SHEET.w = 3920 + 2 * wider; sheet(); signs(); if ($("back").hidden) { cancelAnimationFrame(flight); cam = home(); } }
   }
@@ -318,14 +324,14 @@
       const n = members[r.id].filter((s) => known(s.id)).length, t = T.ui.skills(n, members[r.id].length);
       heads[r.id].querySelector(".count").textContent = `${n}/${members[r.id].length}`; heads[r.id].setAttribute("aria-label", `${r.name}. ${r.motto}. ${t}`);
     }
-    sift(); $("plate").textContent = heading2();
+    survey(); sift(); $("plate").textContent = heading2(); // the title of the plate depends on which ascensions are lit
     $("plate2").textContent = summary();
     $("credit").textContent = figure().credit;
     document.title = state.name ? `Homo Discens: ${state.name}` : "Homo Discens - Human Skill Tree";
     for (const b of document.querySelectorAll("[data-figure]")) b.setAttribute("aria-pressed", b.dataset.figure === state.figure);
     for (const b of document.querySelectorAll("[data-sheet]")) b.setAttribute("aria-pressed", b.dataset.sheet === state.sheet);
     $("cover").checked = state.cover; $("pelvis").checked = state.pelvis;
-    survey(); subs(); filters?.draw(); lightBody(); if (filters) place(); repaint();
+    subs(); filters?.draw(); lightBody(); if (filters) place(); repaint();
   }
   // How far each written branch is from its ascension. It is worked out here once, and not at every frame.
   const ascents = {}, ascent = (id) => ascents[id] ?? { steps: [], lit: false };
@@ -475,7 +481,7 @@
   function repaint() { if (!dirty) { dirty = true; requestAnimationFrame(frame); } }
   let grown = 0;
   const fill = (c, dpr) => { const w = Math.round(size.w * dpr), hh = Math.round(size.h * dpr); if (c.width !== w || c.height !== hh) { c.width = w; c.height = hh; c.style.width = size.w + "px"; c.style.height = size.h + "px"; } };
-  const sight = () => { const id = outside?.kind === "leaf" ? outside.id : null, over = id ?? glance; return { hover: glance, chosen: id, near: over ? new Map(ties[over].map(([o, c]) => [o, c.why])) : null, field: aimed ?? (outside && outside.kind !== "leaf" ? outside.id : null), trail }; };
+  const sight = () => { const id = outside?.kind === "leaf" ? outside.id : null, over = id ?? glance; return { hover: glance, chosen: id, near: over ? new Map(ties[over].map(([o, c]) => [o, c.why])) : null, field: aimed ?? (outside && outside.kind !== "leaf" ? outside.id : null), trail, ray }; };
   function frame(now) {
     dirty = false;
     const grow = region ? (calm.matches ? 1 : Math.min(1, (now - grown) / 620)) : 1, asked = hover ?? selected, dpr = Math.min(2, devicePixelRatio || 1), moving = plane.busy(now), off = stage.classList.contains("far");
@@ -525,20 +531,21 @@
 
   // ------------------------------------------------------------------ the open plane
   // What the panel shows of the branches: { kind: "menu" | "field" | "climb" | "leaf", id }, or null.
-  let outside = null, glance = null, aimed = null, trail = null; // glance and aimed: the skill and the ascension under the mouse
-  const plane = makePlane({ repaint: () => { stale = true; repaint(); }, old, known, rusted, master, levelText: (id) => levelText(id), testsOf: (id) => passedTests(get(id)), level: (id) => get(id).level, dim: (id) => sieve.on && !sieve.pass.has(id), risen: (id) => ascent(id).lit, about: (id) => branches.about(id), wider: () => wider, calm: () => calm.matches });
-  const branches = makeBranches({ h, get, known, rusted, master, skillOf, ties, ascent, levelText: (id) => levelText(id), regionName: (id) => regionOf[id].name, figure: () => state.figure, reason: (v) => reason(v), select: (id) => select(id), visit, close, mark, image: branchImage,
+  let outside = null, glance = null, aimed = null, trail = null, ray = null; // glance and aimed: the skill and the ascension under the mouse; ray: the branch whose sign or row is
+  function shine(id) { if (id === ray) return; ray = id; stale = true; if (!region) light(id ? exits.find(({ f }) => f.id === id).part : null); repaint(); }
+  const plane = makePlane({ repaint: () => { stale = true; repaint(); }, old, known, rusted, master, levelText: (id) => levelText(id), testsOf: (id) => passedTests(get(id)), level: (id) => get(id).level, dim: (id) => sieve.on && !sieve.pass.has(id), risen: (id) => ascent(id).lit, about: (id) => branches.about(id), wider: () => wider, veins: () => exits, calm: () => calm.matches });
+  const branches = makeBranches({ h, get, known, rusted, master, skillOf, ties, ascent, levelText: (id) => levelText(id), regionName: (id) => regionOf[id].name, figure: () => state.figure, reason: (v) => reason(v), select: (id) => select(id), visit, shine, close, mark, image: branchImage,
     when: (id, text) => { state.skills[id].when = text; persist(); }, part: (text, kind, id) => h("button", { className: "part", textContent: text, onclick: () => visit(kind, id, false) }) });
   const showing = (key) => branches.draw($("panel"), outside, key);
   function aim(kind, id) { // where the camera goes for each page of the panel
-    if (kind === "menu") return sky(); const f = plane.field(id); if (kind === "field") return below(f.view, 0.6);
+    if (kind === "menu" || kind === "guide") return sky(); const f = plane.field(id); if (kind === "field") return below(f.view, 0.6);
     if (kind === "climb") { const [x, y, w, hh] = f.box; return below([x - 700, y - 250, x + w + 700, y + hh + 330], 0.6); }
     const n = plane.leafAt(id), r = room(), k = cam.k > 0.42 && cam.k < 1.4 ? cam.k : 0.62; return { k, x: r.w / 2 - n.x * k, y: r.h / 2 - n.y * k };
   }
   function visit(kind, id, move = true) {
     const inside = $("panel").contains(document.activeElement) || document.activeElement?.closest?.(".sign, #where"); if (selected) close(); quiz.close(true); filters.close(true); ask(null); clearTimeout(timer); activate(null);
-    if (kind !== "menu" && BRANCHES[id] && sieve.on && !LEAVES.some((l) => l.field === id && sieve.pass.has(l.id))) { free(); change(); } // a filter that would leave the whole branch blank ends here
-    outside = { kind, id }; $("panel").classList.add("open"); showing(); $("panel").scrollTop = 0; if (inside) $("panel").querySelector(".close").focus({ preventScroll: true });
+    if (BRANCHES[id] && sieve.on && !LEAVES.some((l) => l.field === id && sieve.pass.has(l.id))) { free(); change(); } // a filter that would leave the whole branch blank ends here
+    ray = null; outside = { kind, id }; $("panel").classList.add("open"); showing(); $("panel").scrollTop = 0; if (inside) $("panel").querySelector(".close").focus({ preventScroll: true });
     trail = null; away(true); if (move) fly(aim(kind, id), 700); else apply();
   }
   function follow(id) { // from the frame of the plate to the ascension, along the branch
@@ -557,7 +564,7 @@
     persist(); if (!was && master(id)) { plane.pop(id); hint(T.plane.mastered(skillOf(id).name)); } sift(); survey(); $("plate2").textContent = summary(); filters?.draw(); if (outside) showing(key); repaint();
   }
   $("open").onclick = () => { trip++; close(); activate(null); trail = null; away(true); fly(sky(), 1300); };
-  $("branches").onclick = () => { trip++; visit("menu"); };
+  $("branches").onclick = () => { trip++; visit("menu"); }; $("guide").onclick = () => { trip++; $("options").parentNode.removeAttribute("open"); visit("guide"); };
   const jump = (e) => { const b = $("mini").getBoundingClientRect(), [x, y] = plane.spotOn((e.clientX - b.left) / b.width, (e.clientY - b.top) / b.height); trip++; cancelAnimationFrame(flight); cam = { k: cam.k, x: size.w / 2 - x * cam.k, y: size.h / 2 - y * cam.k }; apply(); };
   $("mini").onpointerdown = (e) => { $("mini").setPointerCapture(e.pointerId); jump(e); }; $("mini").onpointermove = (e) => { if (e.buttons) jump(e); };
   async function branchImage(id) { // a whole branch with its names, whatever is on screen
@@ -603,7 +610,7 @@
   }
   // Moving from the body to the skills crosses other parts, so a new part waits a moment before taking over.
   function point(e) {
-    const p = world(e), out = e.target.closest?.(".sign") ? {} : plane.under(...p, cam.k), was = glance + "/" + aimed; glance = out?.leaf ?? null; aimed = out?.field ?? null; if (glance + "/" + aimed !== was) { stale = true; repaint(); }
+    const p = world(e), sign = e.target.closest?.(".sign"), out = sign ? {} : plane.under(...p, cam.k), was = glance + "/" + aimed; shine(sign?.dataset.field ?? null); glance = out?.leaf ?? null; aimed = out?.field ?? null; if (glance + "/" + aimed !== was) { stale = true; repaint(); }
     if (out) { stage.classList.toggle("over", !!(out.leaf || out.field || out.body)); ask(null); candidate = undefined; clearTimeout(timer); if (region && !selected) timer = setTimeout(() => activate(null), 500); return; }
     const u = under(p), shown = u.skill && (has(u.skill, "show") || (has(u.skill, "hit") && !region));
     stage.classList.toggle("over", !!u.region);
@@ -624,7 +631,7 @@
   stage.addEventListener("wheel", (e) => { e.preventDefault(); trip++; zoom(Math.exp(-e.deltaY * 0.0014), e.clientX, e.clientY); }, { passive: false });
   stage.addEventListener("pointerdown", (e) => { fingers.set(e.pointerId, [e.clientX, e.clientY]); if (fingers.size === 1) moved = 0; cancelAnimationFrame(flight); trip++; });
   stage.addEventListener("pointermove", (e) => { stopIntro(); if (!fingers.size && e.pointerType === "mouse") point(e); });
-  stage.addEventListener("pointerleave", (e) => { if (e.pointerType !== "mouse" || fingers.size) return; ask(null); candidate = undefined; clearTimeout(timer); if (quiz.isOpen()) timer = setTimeout(() => activate(topic), 200); /* back to the question */ else if (!selected && $("back").hidden) timer = setTimeout(() => activate(null), 500); });
+  stage.addEventListener("pointerleave", (e) => { if (e.pointerType !== "mouse" || fingers.size) return; ask(null); shine(null); candidate = undefined; clearTimeout(timer); if (quiz.isOpen()) timer = setTimeout(() => activate(topic), 200); /* back to the question */ else if (!selected && $("back").hidden) timer = setTimeout(() => activate(null), 500); });
   addEventListener("pointermove", (e) => {
     const was = fingers.get(e.pointerId); if (!was) return;
     const now = [e.clientX, e.clientY];
@@ -649,7 +656,7 @@
   svg.addEventListener("focusin", (e) => {
     if (!e.target.matches(":focus-visible")) return;
     const g = e.target.closest("[data-region]"), n = e.target.closest("[data-id]"); stopIntro();
-    if (e.target.closest(".sign")) return ask(null);
+    { const sign = e.target.closest(".sign"); shine(sign?.dataset.field ?? null); if (sign) return ask(null); }
     if (g) { ask(null); activate(g.dataset.region); } else if (n) ask(n.dataset.id);
   });
   svg.addEventListener("keydown", (e) => {
@@ -694,7 +701,7 @@
     p.replaceChildren(...[x,
       h("p", { className: "part", textContent: `${regionOf[s.region].name}. ${regionOf[s.region].motto}` }), h("h2", { textContent: s.name }),
       h("p", { className: "level" + (rusty ? " rusty" : v.level ? "" : " off"), textContent: levelText(s.id) + (v.level ? `. ${T.ui.ofFive(v.level)}` : "") }),
-      v.why && reason(v),
+      s.rank && h("p", { className: "dim", textContent: T.plane.ranks[s.rank - 1] }), v.why && reason(v),
       h("h3", { textContent: T.ui.mark }), h("ol", {}, ...tests),
       v.level > 0 && h("button", { className: "btn", textContent: rusty ? T.ui.again : T.ui.dropped, onclick: () => { state.skills[s.id] = { ...v, rusty: !rusty }; persist(); refresh(); panel(); } }),
       (links.length > 0 || isOwn(s.id)) && h("h3", { className: "gap", textContent: T.ui.linkedTo }), h("ul", { className: "kin-list" }, ...links), ...branches.inPlate(s.id), ...(isOwn(s.id) ? ownTools(s) : [])].filter(Boolean));
@@ -803,7 +810,7 @@
   const quiz = makeQuiz({
     h, box: $("quiz"), skillOf, regionOf, everything, visit, rusted, levelText, title, addOwn, rebuild, select, save: persist, state: () => state, levelOf: (id) => get(id).level, testsOf: (id) => passedTests(get(id)),
     set: (id, tests, rusty) => { show(skillOf(id).region ?? null); setTests(id, tests, rusty); }, show, image: () => $("png").click(),
-    mainRegion: (ids) => { const n = {}; for (const id of ids) n[byId[id].region] = (n[byId[id].region] ?? 0) + 1; return Object.keys(n).sort((a, b) => n[b] - n[a])[0]; },
+    mainRegion: (ids) => { const n = {}; for (const id of ids) if (byId[id]) n[byId[id].region] = (n[byId[id].region] ?? 0) + 1; return Object.keys(n).sort((a, b) => n[b] - n[a])[0]; },
     rename: (v) => { $("name").value = v; state.name = v.trim(); persist(); refresh(); }, figure: figureTo, tongue: tongueTo,
     whole: () => { goal = {}; topic = null; close(); activate(null); away(false); fly(home()); },
   });

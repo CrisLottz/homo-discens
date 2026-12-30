@@ -140,7 +140,7 @@ restaurativa sewing-needle`,
     "master matter",
     "master craft",
     "second matter 5",
-    "breadth matter 3 5",
+    "breadth matter 3 4",
     "level ley-redaccion:4 ley-doctrina:3 escritura:3 debate:3",
   ],
 };

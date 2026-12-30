@@ -11,4 +11,7 @@ electronica *impresion3d building prototypes
   also: `
 electronica: arduino, circuits
 `,
+  people: `
+electronica | Steve Wozniak | Designed the Apple II almost alone
+electronica | Wilson Greatbatch | His circuit was the first pacemaker that went inside the body and lasted`,
 };

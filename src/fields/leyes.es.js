@@ -369,4 +369,215 @@ laboral: derecho del trabajo, laboralista, despidos, abogado laboral | sindical:
 investigacion: investigador juridico, jurisprudencia y doctrina | redaccion: redaccion de demandas, escritos juridicos | procesal: litigio civil, demandas, derecho procesal, litigio | pericial: perito, criminalistica, forense, derecho probatorio, pruebas | interrogar: interrogatorio, contrainterrogatorio | juicio: juicios orales, litigante, litigacion oral, audiencias | apelaciones: casacion, recursos, segunda instancia | colectivas: litigio estrategico, demandas colectivas | ejecucion: cobranza, embargos, cobro de deudas | arbitraje: arbitro, laudo | mediacion: mediador, conciliacion, conciliador, resolucion de conflictos
 empresa: abogado de empresa, abogado in house, asesor legal, departamento legal | cumplimiento: compliance, prevencion de lavado, oficial de cumplimiento | notaria: notario publico, escribano, escribania, fedatario | registro: registro de la propiedad, registro civil, registrador, estudio de titulo | socio: bufete, despacho de abogados, abogado independiente, estudio juridico | asistencia: paralegal, secretaria legal, pasante, auxiliar juridico | procuracion: gestor, tramitador, notificador, procurador de tribunales, gestoria | traduccion: traductor jurado, perito traductor, interprete judicial | legaltech: legal tech, tecnologia legal, software juridico, operaciones legales
 judicatura: juez, jueza, magistrado, magistrada, poder judicial | paz: jurado, juez lego, facilitador judicial | fiscalia: fiscal, ministerio publico, acusacion | defensa: defensor publico, defensor de oficio | estado: procuraduria, procurador general, abogado municipal | legislativa: asesor legislativo, tecnico legislativo, proyectos de ley | secretaria: secretario judicial, actuario, oficial de juzgado, archivo judicial | estenografia: taquigrafo, taquigrafia, estenotipista | alguacil: ujier, actuario ejecutor, oficial de justicia, agente judicial | pueblo: ombudsman, defensor del pueblo, defensor de los habitantes | ayuda: asistencia juridica gratuita, consultorio juridico, bufete popular, pro bono | restaurativa: circulos restaurativos, comision de la verdad`,
+  people: `
+derecho | Mahatma Gandhi | Se hizo abogado en Londres y ejerció durante años en Sudáfrica
+derecho | Amal Clooney | Ejerce en dos países, de Nueva York a los tribunales de Inglaterra
+teoria | Hans Kelsen | Escribió la Teoría pura del derecho, que se lee en facultades de todo el mundo
+teoria | H. L. A. Hart | El concepto de derecho sigue siendo el punto de partida de la discusión
+argumentacion | Robert Alexy | Escribió la teoría de la argumentación jurídica con la que se ponderan derechos
+argumentacion | Aharon Barak | Juez cuya forma de interpretar la ley estudian jueces de muchos países
+etica | Jesselyn Radack = en:Jesselyn Radack | Reveló que su propio departamento había ignorado su consejo de ética
+etica | Monroe H. Freedman = en:Monroe H. Freedman | Preguntó en voz alta qué le debe un abogado al cliente que miente, y cambió la enseñanza de la ética
+comparado | Andrés Bello | Escribió el código civil de Chile, que adoptaron varios países de América
+comparado | Gustave Boissonade = en:Gustave Boissonade | Jurista francés que redactó los primeros códigos modernos de Japón
+doctrina | William Blackstone | Los tribunales citan sus Comentarios desde hace más de dos siglos
+doctrina | Christopher Columbus Langdell = en:Christopher Columbus Langdell | Creó el método de casos, con el que se enseña derecho en muchos países
+romano | Theodor Mommsen | Su edición del Digesto de Justiniano sigue siendo la de referencia
+romano | Jean-Étienne-Marie Portalis = Jean-Étienne Portalis | Uno de los cuatro autores del Código Napoleónico
+common | Lord Atkin = en:Richard Atkin, Baron Atkin | Resolvió el caso del caracol en la botella, que todo estudiante conoce
+common | Lord Denning = en:Tom Denning, Baron Denning | Sus fallos, como High Trees, cambiaron el derecho de los contratos
+islamico | Taqi Usmani = en:Taqi Usmani | Preside el consejo que fija las normas de la sharía para la banca islámica
+islamico | Abd El-Razzak El-Sanhuri = en:Abd El-Razzak El-Sanhuri | Escribió el código civil de Egipto, modelo de buena parte del mundo árabe
+judio | Moshé Feinstein | Sus respuestas, el Igrot Moshe, todavía se usan para decidir
+judio | Ovadia Yosef | Liberó a las esposas de casi mil soldados desaparecidos en la guerra de Yom Kipur
+canonico | Raimundo de Peñafort | Compiló las Decretales, la ley de la Iglesia durante siete siglos
+canonico | Pietro Gasparri | Dirigió la redacción del primer Código de Derecho Canónico
+hindu | Indira Jaising = en:Indira Jaising | Ganó para las madres hindúes el derecho a ser tutoras de sus hijos
+hindu | Pandurang Vaman Kane | Su Historia del Dharmaśāstra es la gran referencia del derecho hindú
+consuetudinario | Eddie Mabo | Logró que Australia reconociera que la tierra ya tenía dueños
+consuetudinario | Thomas R. Berger = en:Thomas R. Berger | Abogado de los nisga'a en el caso que reconoció el título indígena en Canadá
+constitucional | B. R. Ambedkar = B.R. Ambedkar | Presidió el comité que redactó la Constitución de la India
+constitucional | Albie Sachs = en:Albie Sachs | Ayudó a dar forma a la constitución de Sudáfrica y fue juez de su tribunal
+administrativo | Eduardo García de Enterría | Enseñó a todo un país a controlar el poder de su administración
+administrativo | Kenneth Culp Davis = en:Kenneth Culp Davis | Su tratado dio forma al derecho administrativo de Estados Unidos
+contratacion | Oby Ezekwesili | Limpió la contratación pública de Nigeria, donde la llamaron Madam Due Process
+contratacion | Daria Kaleniuk = en:Daria Kaleniuk | Cofundó el centro que persigue la corrupción en el gasto público de Ucrania
+tributario | Stanley S. Surrey = en:Stanley S. Surrey | Cambió cómo su país, y sus tratados, piensan los impuestos
+tributario | Klaus Vogel = en:Klaus Vogel | Su comentario sobre los tratados fiscales se usa en todo el mundo
+electoral | Charles Morgan Jr. = en:Charles Morgan Jr. | Ganó el caso que hizo que todos los votos valieran igual
+electoral | Jimmy Carter | Encabezó misiones para observar elecciones en decenas de países
+migratorio | Wayne M. Collins = en:Wayne M. Collins | Devolvió la ciudadanía a miles de estadounidenses de origen japonés
+migratorio | Fridtjof Nansen | Creó un pasaporte para la gente sin país
+urbanistico | Edward Bassett = en:Edward Bassett | Escribió la zonificación de Nueva York, la primera de todo un país
+urbanistico | Jane Jacobs | Encabezó a los vecinos que frenaron la autopista que iba a partir Manhattan en dos
+ambiental | M. C. Mehta = en:M. C. Mehta | Consiguió que los tribunales limpiaran el Ganges y protegieran el Taj Mahal
+ambiental | Farhana Yamin = en:Farhana Yamin | Logró que la meta de cero emisiones netas entrara en el Acuerdo de París
+energia | Juan Pablo Pérez Alfonzo | El abogado detrás de la ley petrolera de Venezuela y del nacimiento de la OPEP
+energia | Elwood Mead | Escribió las leyes de agua de Wyoming, que copiaron otros estados
+educativo | Charles Hamilton Houston | Abrió las puertas de una facultad que no admitía estudiantes negros
+educativo | Jules Ferry | Sus leyes hicieron gratuita, laica y obligatoria la escuela francesa
+penal | Bryan Stevenson = en:Bryan Stevenson | Su organización ha salvado a más de 130 personas de la pena de muerte
+penal | Arthur Conan Doyle | El autor de Sherlock Holmes ayudó a limpiar el nombre de dos condenados inocentes
+economico | José Ugaz | El procurador que recuperó millones robados al Perú
+economico | Eva Joly | Investigó el caso Elf, el gran escándalo de corrupción de Francia
+victimas | Kenneth Feinberg = en:Kenneth Feinberg | Dirigió el fondo que indemnizó a las familias del 11 de septiembre
+victimas | Ellen Pence | Creó el modelo Duluth, que siguen policías y tribunales de muchos países
+transito | Ralph Nader | Por su libro, los coches llevan cinturón por ley
+transito | William Phelps Eno | Escribió el primer código de tránsito de Nueva York, y nunca aprendió a conducir
+penitenciario | Victoria Kent | Dirigió las prisiones de España y retiró de ellas grilletes y cadenas
+penitenciario | Kiran Bedi | Convirtió en escuela una de las cárceles más grandes del mundo
+militar | Francis Lieber | Escribió el primer código moderno de las leyes de la guerra
+militar | Charles Swift = en:Charles Swift | El abogado de la Marina que defendió a un preso de Guantánamo hasta la Corte Suprema, y ganó
+internacional | Philippe Sands | Defendió en La Haya la devolución de las islas Chagos
+internacional | Tommy Koh = en:Tommy Koh | Presidió la conferencia que escribió la constitución de los océanos
+humanos | Jeff Dudgeon = en:Jeff Dudgeon | Le ganó a su país en Estrasburgo, y ser gay dejó de ser delito
+humanos | René Cassin | Uno de los autores de la Declaración Universal de Derechos Humanos
+atrocidades | Ben Ferencz | Con 27 años fue fiscal jefe en uno de los juicios de Núremberg
+atrocidades | Souleymane Guengueng = en:Souleymane Guengueng | Reunió en secreto los testimonios que condenaron a un dictador
+integracion | Éliane Vogel-Polsky | Llevó al tribunal europeo el caso que ganó la igualdad de salario para las mujeres
+integracion | Walter Hallstein | El profesor de derecho que ayudó a fundar la Comunidad Europea
+conflictos | Tobias Asser = Tobias Michael Carel Asser | Fundó la Conferencia de La Haya de Derecho Internacional Privado y ganó el Nobel
+conflictos | Antonio Sánchez de Bustamante y Sirvén | Escribió el código de derecho internacional privado de quince países
+comercio | Carla Anderson Hills | Abogada que negoció el tratado de libre comercio de América del Norte
+comercio | Roberto Azevêdo | Defendió los casos de Brasil en la Organización Mundial del Comercio, y luego la dirigió
+obligaciones | Karl Llewellyn | Autor principal del código de comercio que se usa en todo Estados Unidos
+obligaciones | Robert Joseph Pothier | Su tratado de las obligaciones pasó en buena parte al Código Napoleónico
+danos | Melvin Belli = en:Melvin Belli | Conocido como el rey de los daños, ganó derechos para consumidores heridos
+danos | Robert Bilott | Pasó veinte años contra DuPont por el agua que había envenenado
+consumo | Harvey Washington Wiley = en:Harvey Washington Wiley | Padre de la ley que sacó los venenos de la comida y las medicinas
+consumo | Elizabeth Warren | La profesora de derecho que ideó una agencia que protege a los deudores
+inmobiliario | Hernando de Soto = Hernando de Soto (economista) | Impulsó el programa que dio títulos a un millón de familias en el Perú
+inmobiliario | James Rouse = en:James Rouse | Compró en secreto los terrenos de una ciudad entera, y la construyó
+arrendamiento | Irene Grootboom = en:Irene Grootboom | Desde una chabola ganó el fallo sobre el derecho a la vivienda en Sudáfrica
+arrendamiento | Mary Barbour | Su huelga de alquileres logró la ley que congeló las rentas de un país
+construccion | Michael Latham = en:Michael Latham | Su informe cambió cómo se contratan y se pagan las obras
+construccion | William Nelson Cromwell = en:William Nelson Cromwell | El abogado que cerró el trato con el que se terminó el canal de Panamá
+familia | Mary Bonauto | Ganó el matrimonio de parejas del mismo sexo ante la Corte Suprema
+familia | Bernard S. Cohen = en:Bernard S. Cohen | Ganó el caso que permitió casarse a personas de distinta raza
+infancia | Eglantyne Jebb | Escribió la primera declaración de los derechos del niño
+infancia | Kailash Satyarthi | Ha sacado del trabajo forzado a decenas de miles de niños
+capacidad | Judith Heumann | Ganó, junto a otros, la ley que protege a las personas con discapacidad en su país
+capacidad | Mathew Rosengart = en:Mathew Rosengart | Terminó con los trece años de tutela de Britney Spears
+sucesiones | Myra Clark Gaines = en:Myra Clark Gaines | Peleó por su herencia más de cincuenta años, y ganó
+sucesiones | Jesse Dukeminier = en:Jesse Dukeminier | Escribió el libro con el que se enseñan los testamentos en su país
+societario | William T. Allen = en:William T. Allen | Su fallo Caremark definió qué deben vigilar los directores
+societario | Adolf Berle | Explicó quién manda de verdad en una gran empresa
+asociaciones | Peter Benenson | El abogado que fundó Amnistía Internacional
+asociaciones | Hermann Schulze-Delitzsch | Fundó las primeras cooperativas de crédito y redactó la ley que las ampara
+fusiones | Martin Lipton = en:Martin Lipton | Inventó la píldora venenosa, la defensa contra compras hostiles
+fusiones | Joseph Flom = en:Joseph Flom | El abogado que buscaban las empresas en cada compra hostil
+financiero | H. Rodgin Cohen = en:H. Rodgin Cohen | Estuvo en casi todos los rescates bancarios de la crisis de 2008
+financiero | Muhammad Yunus | Inventó el crédito para quienes ningún banco prestaba, y ganó el Nobel
+valores | Larry Sonsini = en:Larry Sonsini | El abogado de Silicon Valley: Apple, Google, Netscape
+valores | Irving Picard = en:Irving Picard | Recuperó miles de millones para las víctimas del fraude de Madoff
+insolvencia | Harvey R. Miller = en:Harvey R. Miller | Dirigió la quiebra de Lehman Brothers, la más grande de la historia
+insolvencia | John J. Ray III | Lo llamaron para poner orden tras Enron y FTX
+seguros | Cuthbert Heath = en:Cuthbert Heath | Aseguró lo que nadie aseguraba, del robo a los terremotos
+seguros | Lord Mansfield = William Murray | Fijó que quien contrata un seguro debe decir toda la verdad
+competencia | Margrethe Vestager | Multó a los gigantes de la tecnología en nombre de Europa
+competencia | Thurman Arnold = en:Thurman Arnold | Llevó a juicio a más monopolios que nadie antes que él
+maritimo | Hugo Grocio | De la captura de un barco sacó la libertad de los mares
+maritimo | Samuel Plimsoll = en:Samuel Plimsoll | Logró la línea del casco que impide sobrecargar los barcos
+aeroespacial | Manfred Lachs = en:Manfred Lachs | Dirigió la negociación del tratado que rige el espacio exterior
+aeroespacial | Eilene Galloway = en:Eilene Galloway | Ayudó a fundar la NASA, y luego trabajó décadas en el derecho del espacio
+marcas | Christian Louboutin | Registró un color: el rojo de sus suelas
+marcas | Fritz G. Lanham = en:Fritz G. Lanham | La ley de marcas de Estados Unidos lleva su nombre
+autor | Victor Hugo | Impulsó el tratado que protege a los autores en todo el mundo
+autor | Pierre N. Leval = en:Pierre N. Leval | Su artículo definió qué se puede citar y transformar
+patentes | Robert Kearns | Inventó el limpiaparabrisas intermitente y les ganó a Ford y a Chrysler
+patentes | Giles Rich = en:Giles Rich | Escribió la ley de patentes de 1952 y la aplicó como juez durante décadas
+datos | Max Schrems | Siendo estudiante tumbó el acuerdo de datos entre Europa y Estados Unidos
+datos | Spiros Simitis = en:Spiros Simitis | Padre de la primera ley de protección de datos del mundo
+tecnologia | Lawrence Lessig | Fundó Creative Commons y explicó que el código es ley
+tecnologia | Tim Wu = en:Tim Wu | Acuñó la neutralidad de la red, hoy en la ley de muchos países
+medios | James Goodale = en:James Goodale | Le dijo al New York Times que publicara los Papeles del Pentágono
+medios | Floyd Abrams = en:Floyd Abrams | Lleva décadas defendiendo la libertad de expresión ante la Corte Suprema
+entretenimiento | Olivia de Havilland | Le ganó a su estudio, y la ley sobre contratos de artistas lleva su nombre
+entretenimiento | Allen Grubman = en:Allen Grubman | El primer abogado en el Salón de la Fama del Rock and Roll
+deportivo | Jean-Marc Bosman | Por su caso, los futbolistas quedan libres al terminar su contrato
+deportivo | Dick Pound | El abogado que presidió por primera vez la Agencia Mundial Antidopaje
+arte | E. Randol Schoenberg = en:E. Randol Schoenberg | Recuperó los cuadros de Klimt para la familia a la que se los robaron
+arte | Nikolái Roerich | Lleva su nombre un tratado que protege el arte en la guerra
+laboral | Frances Perkins | Detrás del salario mínimo y la semana de cuarenta horas de su país
+laboral | Hugo Sinzheimer = en:Hugo Sinzheimer | Uno de los padres del derecho laboral, desde la constitución de Weimar
+sindical | Lech Wałęsa | Un electricista que firmó el acuerdo que legalizó los sindicatos libres
+sindical | Marvin Miller = en:Marvin Miller | Convirtió a los beisbolistas en uno de los sindicatos más fuertes de su país
+social | William Beveridge | Su informe fue el plano del Estado de bienestar británico
+social | Wilbur J. Cohen = en:Wilbur J. Cohen | Ayudó a escribir la seguridad social de su país, y luego Medicare
+accidentes | Alice Hamilton | Demostró que el plomo y otros venenos enfermaban a los obreros
+accidentes | Crystal Eastman | Escribió la primera ley de accidentes de trabajo de Nueva York
+igualdad | Clara Campoamor | Ganó en el Parlamento el voto para las mujeres de España
+igualdad | Pauli Murray | Escribió el argumento con el que se venció la discriminación por raza y sexo
+salud | Zackie Achmat = en:Zackie Achmat | Su campaña ganó el tratamiento gratuito del VIH para todo un país
+salud | Mary Warnock | Dirigió el informe que fijó los límites de la investigación con embriones
+agrario | Emiliano Zapata | Puso por escrito que la tierra es de quien la trabaja
+agrario | Vandana Shiva | Lleva décadas peleando contra las patentes sobre las semillas
+animal | Richard Martin = en:Richard Martin (Irish politician) | Logró una de las primeras leyes del mundo contra la crueldad animal
+animal | Steven M. Wise = en:Steven M. Wise | Llevó a los tribunales los derechos de chimpancés y de una elefanta
+investigacion | Carl Malamud = Carl Malumud | Puso las leyes en línea gratis, y ganó en la Corte Suprema
+investigacion | John Briggs West = en:John Briggs West | Construyó el sistema con el que se buscan sentencias en su país
+redaccion | Louis Brandeis | Ganó con un escrito lleno de datos; ese tipo de escrito lleva su nombre
+redaccion | Bryan A. Garner = en:Bryan A. Garner | Escribió los manuales con los que los abogados aprenden a redactar
+procesal | David Dudley Field II = en:David Dudley Field II | Escribió el código procesal civil que copió medio país
+procesal | Eduardo Juan Couture | Escribió el proyecto de código del que viene buena parte del proceso latinoamericano
+pericial | Alec Jeffreys | Su prueba de ADN libró a un inocente y encontró al culpable
+pericial | Barry Scheck | Su Proyecto Inocencia ha liberado a cientos de personas con el ADN
+interrogar | Clarence Darrow | Sentó a declarar al propio acusador en el juicio sobre la evolución
+interrogar | David Maxwell Fyfe = en:David Maxwell Fyfe, 1st Earl of Kilmuir | Su contrainterrogatorio a Göring en Núremberg todavía se estudia
+juicio | Gerry Spence = en:Gerry Spence | Ganó el caso Silkwood y nunca perdió un juicio penal
+juicio | Abraham Lincoln | Antes de ser presidente ganó un juicio por asesinato con un almanaque
+apelaciones | Constance Baker Motley = en:Constance Baker Motley | Ganó nueve de los diez casos que defendió ante la Corte Suprema
+apelaciones | Dale Minami = en:Dale Minami | Logró que se anulara una condena cuarenta años después
+colectivas | Thurgood Marshall | Ganó el caso que acabó con las escuelas segregadas
+colectivas | Martyn Day = en:Martyn Day (lawyer) | Ganó indemnizaciones para miles de kenianos torturados bajo el dominio británico
+ejecucion | Solón | Liberó a los atenienses que eran esclavos por deudas
+ejecucion | Luis María Drago | Logró que las deudas de un país no se cobren con barcos de guerra
+arbitraje | Yves Fortier = en:Yves Fortier (ambassador) | Presidió el arbitraje de Yukos, el laudo más grande de la historia
+arbitraje | Federico Sclopis = en:Federico Sclopis | Presidió el arbitraje que evitó una guerra entre dos potencias
+mediacion | Martti Ahtisaari | Medió en la paz de Aceh, que sigue en pie, y ganó el Nobel
+mediacion | Frank Sander = en:Frank Sander | Imaginó el tribunal de muchas puertas, y una es la mediación
+empresa | Brad Smith = en:Brad Smith (American lawyer) | Cerró desde el área legal las guerras de Microsoft por monopolio
+empresa | Benjamin W. Heineman Jr. = en:Benjamin W. Heineman Jr. | Construyó el área legal de General Electric, modelo para las demás
+cumplimiento | Cynthia Cooper = en:Cynthia Cooper (accountant) | Descubrió, trabajando de noche, el fraude de WorldCom
+cumplimiento | Harry Markopolos = en:Harry Markopolos | Advirtió durante años que los números de Madoff eran imposibles
+notaria | Rolandino de' Passaggeri = it:Rolandino de' Passaggeri | Su Suma enseñó el oficio a los notarios durante siglos
+notaria | Juan Vallet de Goytisolo | Notario que llegó a presidir la academia de jurisprudencia de España
+registro | Robert Richard Torrens = en:Robert Richard Torrens | Inventó el registro de tierras que usan decenas de países
+registro | Nandan Nilekani = en:Nandan Nilekani | Dio identidad oficial a más de mil millones de personas
+socio | Paul Drennan Cravath = en:Paul Drennan Cravath | Inventó la forma en que aún se organizan los grandes bufetes
+socio | Nelson Mandela | Abrió con Oliver Tambo el primer bufete negro de Sudáfrica
+asistencia | Erin Brockovich | Asistente sin título que encontró los papeles que vencieron a un gigante
+asistencia | Merrell Williams Jr. = en:Merrell Williams Jr. | El paralegal que sacó a la luz los secretos de las tabacaleras
+procuracion | Cass Sunstein | Desde la Casa Blanca persiguió los trámites que no le sirven a nadie
+procuracion | Philip K. Howard = en:Philip K. Howard | Lleva décadas quitando reglas absurdas de los trámites de su país
+traduccion | Mitsukuri Rinsho = en:Mitsukuri Rinsho | Tradujo los códigos franceses e inventó las palabras legales que faltaban en japonés
+traduccion | Henry Campbell Black | Escribió el diccionario jurídico que los abogados siguen usando
+legaltech | Richard Susskind = en:Richard Susskind | Vio con décadas de ventaja cómo cambiaría la abogacía con las computadoras
+legaltech | Robert Shapiro | Uno de los fundadores de LegalZoom, documentos legales sin abogado
+judicatura | John Marshall Harlan = en:John Marshall Harlan | Votó solo contra la segregación, y la historia le dio la razón
+judicatura | Brenda Hale | La primera mujer que presidió la Corte Suprema del Reino Unido
+paz | Anton Çetta = en:Anton Çetta | Reconcilió a cientos de familias que se mataban desde hacía generaciones
+paz | Esther Hobart Morris | La primera mujer juez de paz de Estados Unidos
+fiscalia | Giovanni Falcone | Metió en prisión a cientos de mafiosos en un solo juicio
+fiscalia | Julio César Strassera | El fiscal del juicio a las juntas de Argentina: "Nunca más"
+defensa | John Adams | Defendió a los soldados que toda la ciudad odiaba, y absolvieron a casi todos
+defensa | Clarence Earl Gideon = en:Clarence Earl Gideon | Desde su celda, a lápiz, ganó un abogado para todo el que no puede pagarlo
+estado | Archibald Cox | Abogado del Estado, y el fiscal que le pidió las cintas a un presidente
+estado | M. C. Setalvad = en:M. C. Setalvad | El primer fiscal general de la India, y el que más años sirvió
+legislativa | Benjamin V. Cohen = en:Benjamin V. Cohen | Redactó leyes del New Deal que siguen vigentes
+legislativa | Henry Thring = en:Henry Thring, 1st Baron Thring | Escribió el manual con el que se redactan las leyes en inglés
+secretaria | Arthur T. Vanderbilt | Reorganizó los tribunales de Nueva Jersey, y otros estados lo copiaron
+secretaria | William Howard Taft | El único presidente que también dirigió la Corte Suprema: puso orden en los tribunales
+estenografia | Charles Dickens | Antes de sus novelas tomaba juicios en taquigrafía
+estenografia | Isaac Pitman | Inventó la taquigrafía con la que se tomaron juicios durante un siglo
+alguacil | Bass Reeves = en:Bass Reeves | Detuvo a más de tres mil prófugos, y nunca lo hirieron
+alguacil | Tom Dart | El sheriff que se negó a desalojar a inquilinos que sí pagaban
+pueblo | Thuli Madonsela | Hizo que un presidente devolviera lo que gastó en su casa
+pueblo | Emily O'Reilly | Defensora del pueblo de Irlanda y luego de toda la Unión Europea
+ayuda | Reginald Heber Smith = en:Reginald Heber Smith | Su libro puso en marcha la ayuda legal en Estados Unidos
+ayuda | Clara Shortridge Foltz = Clara Shortridge | Ideó la defensoría pública, para quien no puede pagar un abogado
+restaurativa | Howard Zehr = en:Howard Zehr | Lo llaman el abuelo de la justicia restaurativa
+restaurativa | Desmond Tutu | Presidió la Comisión de la Verdad y la Reconciliación de Sudáfrica
+@ | Ruth Bader Ginsburg | Enseñó, comparó sistemas legales, ganó casos por la igualdad y llegó a la Corte Suprema
+@ | Cicerón | Ganó juicios, gobernó, escribió sobre las leyes y se le sigue leyendo dos mil años después`,
 };

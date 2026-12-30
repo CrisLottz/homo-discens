@@ -14,4 +14,9 @@ dj *escucha repertorio
   also: `
 produccion: producir musica, grabar musica | dj: mezclar musica, pinchar
 `,
+  people: `
+produccion | Quincy Jones | Produjo Thriller, el disco más vendido de la historia
+produccion | Rick Rubin | Empezó un sello discográfico en su cuarto de la universidad
+dj | Grandmaster Flash | Convirtió el tocadiscos en un instrumento
+dj | David Guetta | De los clubes de París a los escenarios de los mayores festivales`,
 };

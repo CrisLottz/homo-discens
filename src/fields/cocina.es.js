@@ -11,4 +11,7 @@ cata *cafe aromas
   also: `
 cata: vino, vinos
 `,
+  people: `
+cata | Jancis Robinson | La primera persona de fuera del negocio que llegó a Master of Wine
+cata | Gerard Basset = en:Gerard Basset | Mejor sumiller del mundo a los 53 años, tras seis intentos`,
 };

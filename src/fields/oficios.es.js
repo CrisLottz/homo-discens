@@ -14,4 +14,9 @@ cerrajeria *mecanica mecanismos
   also: `
 soldadura: soldar | cerrajeria: abrir cerraduras
 `,
+  people: `
+soldadura | Konstantin Khrenov = en:Konstantin Khrenov | Inventó la soldadura bajo el agua
+soldadura | Julio González | Aprendió a soldar en una fábrica de coches y lo convirtió en escultura
+cerrajeria | Alfred Charles Hobbs = en:Alfred Charles Hobbs | Abrió en 1851 las cerraduras que nadie había podido abrir
+cerrajeria | LockPickingLawyer = en:LockPickingLawyer | Abre en video, en segundos, candados que se venden como seguros`,
 };

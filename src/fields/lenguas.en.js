@@ -12,4 +12,7 @@ interpretacion *espanol one language on each side
   also: `
 interpretacion: translation, translate, translating
 `,
+  people: `
+interpretacion | Pavel Palazhchenko | Interpreted between Gorbachev and Reagan at the end of the Cold War
+interpretacion | La Malinche | Interpreted between Cortés and Moctezuma`,
 };

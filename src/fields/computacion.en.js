@@ -506,4 +506,285 @@ soporte: help desk, helpdesk, it support, tech support | tecnico: phone repair, 
 seguridad: hacking, hacker, computer security, information security | intrusion: pentesting, pentester, ethical hacking, red team | aplicaciones: appsec, bug bounty, owasp | vigilancia: blue team, siem, soc analyst | incidentes: ransomware, csirt | forense: computer forensics | malware: viruses, virus analysis | inversa: reversing, cracking | amenazas: osint, open source intelligence | identidad: iam, sso, access control | cumplimiento: iso 27001, it audit, grc | humana: phishing, scams | abuso: content moderation, moderator, trust and safety
 producto: product manager, product owner | experiencia: ux, ui, usability, user research, interface design | equipos: tech lead, engineering manager | proyectos: scrum, scrum master, agile, jira | ti: cto, cio, it manager | consultoria: freelance, freelancer, contractor | ventas: presales, selling software | libre: open source, contributing to projects | estandares: w3c, ietf, iso | docencia: teaching programming, computer science teacher | investigacion: computer science research, papers | comunidad: devrel, developer relations, hackathons, meetups | preservacion: history of computing, internet archive
 `,
+  people: `
+programacion | Ada Lovelace | Published the first program for a machine that didn't exist yet
+programacion | Gennady Korotkevich | Won six gold medals in a row at the world olympiad, starting at twelve
+algoritmos | Donald Knuth | Wrote The Art of Computer Programming, the great work on algorithms
+algoritmos | Tim Peters = Tim Peters (software engineer) | His sorting algorithm, Timsort, went into Python and then into Java
+teoria | Alan Turing | Defined what a machine can compute before computers existed
+teoria | Stephen Cook | Posed the P versus NP problem, still open and worth a million dollars
+versiones | Linus Torvalds | Wrote Git because no other tool was good enough for Linux
+versiones | Tom Preston-Werner | Cofounded GitHub, where most of the world's open code lives
+terminal | Brian Fox = Brian Fox (programmer) | Wrote Bash, the console of Linux and, for years, of the Mac
+terminal | Brian Kernighan | Coauthor of AWK and of the book that taught people to use Unix
+depuracion | Andreas Zeller | Invented the method that corners a bug by removing half each time
+depuracion | Andres Freund = XZ Utils backdoor | Half a second of delay led him to a back door planted in half the internet
+etica | Frances Haugen | Revealed what Facebook knew about the harm it did
+etica | Donald Gotterbarn | Led the writing of the code of ethics of software engineers
+arquitectura | Sophie Wilson | Designed the instructions of the ARM processor, the one in your phone
+arquitectura | David Patterson = David Patterson (computer scientist) | Father of RISC and of RISC-V, the open instruction set
+chips | Federico Faggin | Designed the Intel 4004, the first commercial microprocessor
+chips | Lynn Conway | Changed how chips are designed, with a book and a course
+ensamblador | Chris Sawyer | Wrote RollerCoaster Tycoon almost entirely in assembly, by himself
+ensamblador | Michael Abrash | Squeezed the machine by hand to make Quake possible
+operativos | Ken Thompson | Created Unix with Dennis Ritchie, the grandfather of nearly every system
+operativos | Andrew S. Tanenbaum | Wrote MINIX to teach, and Linux was born from it
+compiladores | Guido van Rossum | Started Python as a hobby one Christmas
+compiladores | Chris Lattner | Started LLVM as a student; half the world compiles with it today
+concurrencia | Edsger W. Dijkstra | Solved how two processes share something without stepping on each other
+concurrencia | Doug Lea | Wrote the concurrency tools that come with Java
+formales | Tony Hoare | Created the logic with which programs are proven correct
+formales | Xavier Leroy | Wrote CompCert, a compiler with a mathematical proof
+cuantica | Peter Shor | His algorithm would break today's encryption on a quantum computer
+cuantica | John M. Martinis | Led the experiment in which a quantum chip beat a supercomputer
+web | Håkon Wium Lie | Proposed CSS, the language that gives every website its look
+web | John Resig | Wrote jQuery at 21; most of the web came to use it
+servidores | Ryan Dahl | Created Node.js, which took JavaScript to the server
+servidores | Igor Sysoev | Wrote nginx, the server behind a good part of the web
+moviles | Jan Koum | Created WhatsApp with Brian Acton; billions of people write on it
+moviles | Nick D'Aloisio | Wrote an app at fifteen and sold it to Yahoo at seventeen
+escritorio | Thomas Knoll | Started Photoshop during his doctorate, with his brother
+escritorio | Charles Simonyi | Led the birth of Word and Excel, and then travelled to space twice
+contenido | Matt Mullenweg | Started WordPress at 19
+contenido | Dries Buytaert | Created Drupal in his student room
+comercio | Tobias Lütke | Wanted to sell snowboards and ended up creating Shopify
+comercio | Patrick Collison | Founded Stripe with his brother
+accesibilidad | Chieko Asakawa | Blind since she was fourteen, she gave the web a voice
+accesibilidad | Ray Kurzweil | Built the first machine that read any book aloud to blind people
+localizacion | Chu Bong-Foo | Made it possible to type Chinese on any keyboard, and gave up the patent
+localizacion | Mark Davis = Mark Davis (Unicode) | Cofounded Unicode, which lets every language fit on a computer
+posicion | Danny Sullivan = Danny Sullivan (technologist) | Spent years explaining how search engines work, until Google hired him
+posicion | Matt Cutts | Led Google's fight against pages that cheat to rank
+datos | Donald Chamberlin | One of the two authors of SQL
+datos | Christopher J. Date | Millions learned databases from his book
+bases | Edgar F. Codd | Invented the relational model, the basis of nearly every database
+bases | Jim Gray = Jim Gray (computer scientist) | Worked out how a transfer is never left half done
+motores | Michael Stonebraker | Created Postgres and won the Turing Award
+motores | D. Richard Hipp | Wrote SQLite, the most widely used database in the world
+tuberias | Doug Cutting | Created Hadoop and named it after his son's toy elephant
+tuberias | Matei Zaharia | Started Apache Spark during his doctorate
+negocio | Billy Beane | Rebuilt a poor baseball team with statistics, the story of Moneyball
+negocio | Ralph Kimball | Taught a whole trade how to arrange data so it can be asked
+visualizacion | Florence Nightingale | Her charts convinced a government that dirt killed more than bullets
+visualizacion | Mike Bostock | Created D3.js, with which newspapers draw their data
+ciencia | Jeremy Howard = Jeremy Howard (entrepreneur) | Was the top-ranked competitor in the world on Kaggle
+ciencia | John Snow | Found the source of a cholera outbreak by counting cases on a map
+busqueda | Karen Spärck Jones | Came up with the measure search engines still use to weigh words
+busqueda | Larry Page | His PageRank, a student project, became Google
+calidad | Henriette Avram | Created the format in which the world's libraries exchange their catalogs
+calidad | Denny Vrandečić | Founded Wikidata, the free database everyone can consult
+mapas | Roger Tomlinson | Created the first geographic information system, for Canada
+mapas | Jack Dangermond | Founded Esri, whose maps are used by governments all over the world
+ia | Peter Steinberger = Peter Steinberger (programmer) | Created OpenClaw, one of the most popular personal agents
+ia | Pattie Maes | Pioneer of software agents at MIT, decades before they were in fashion
+aprendizaje | Arthur Samuel = Arthur Samuel (computer scientist) | Taught a computer to play checkers better than he did
+aprendizaje | Demis Hassabis | His AlphaFold predicts proteins; it won him the Nobel
+neuronas | Geoffrey Hinton | Believed in neural networks for decades, and won the Nobel
+neuronas | Ashish Vaswani | First author of the paper on the transformer, the architecture of today's models
+vision | Fei-Fei Li | Built ImageNet, the set of images that taught machines to see
+vision | Yann LeCun | His networks read the handwritten checks of the banks
+lenguaje | Tomáš Mikolov | Turned words into numbers that keep their meaning
+lenguaje | Christopher D. Manning | A generation learned language processing from his books and his free course
+voz | Dennis H. Klatt | Stephen Hawking spoke with the voice he made from his own
+voz | Frederick Jelinek | Taught machines to understand speech with statistics
+generativa | Ian Goodfellow | Invented the generative networks that compete with each other
+generativa | Refik Anadol | His works made with data and AI are in museums such as the MoMA
+produccion | Jeff Dean | Built the systems Google runs on, and TensorFlow
+produccion | Ion Stoica | From his lab came Spark and Ray, which run models at scale
+evaluacion | Joy Buolamwini | Proved that face recognition failed dark-skinned women, and companies fixed it
+evaluacion | Dan Hendrycks | Wrote the exam laboratories measure their models with
+entrenamiento | Timnit Gebru | Proposed that every data set carry a sheet saying where it comes from
+entrenamiento | Douglas Lenat | Spent nearly forty years writing down common sense for machines
+embebidos | Limor Fried | Started Adafruit in her dorm; its boards teach electronics to the world
+embebidos | Eben Upton | Created the Raspberry Pi so that children would program again
+iot | Kevin Ashton | Gave the internet of things its name
+iot | Andy Stanford-Clark | Coauthor of MQTT, the language in which millions of devices talk
+industrial | Dick Morley | Father of the PLC, the computer that runs factories
+industrial | George Devol | Invented the first industrial robot, which took over a dangerous job
+robotica | Vandi Verma | Drives robots on Mars
+robotica | Marc Raibert | Founded Boston Dynamics and taught robots to walk and jump
+controladores | Greg Kroah-Hartman | Looks after the drivers and the stable versions of Linux
+controladores | Alyssa Rosenzweig | As a teenager she started writing free graphics drivers others now use
+criticos | Margaret Hamilton = Margaret Hamilton (software engineer) | Led the software that landed people on the Moon
+criticos | Nancy Leveson | Investigated the machine whose software killed patients, so it wouldn't happen again
+vehiculos | Sebastian Thrun | His driverless car crossed the desert and won the race
+vehiculos | Ernst Dickmanns | Had cars driving themselves on the motorway in the nineties
+cajeros | John Shepherd-Barron | Led the first cash machine in the world, in London
+cajeros | Barnaby Jack | Made a cash machine spit out its money on stage, so that they'd be fixed
+redes | Radia Perlman | Her spanning tree protocol made large networks possible
+redes | Robert Metcalfe | Invented Ethernet, the cable of every office
+inalambricas | Mahabir Pun | Brought Wi-Fi to the villages of the Himalayas with homemade antennas
+inalambricas | Hedy Lamarr | A film star who patented the frequency hopping that Bluetooth uses
+telecom | Martin Cooper = Martin Cooper (inventor) | Made the first call from a handheld mobile phone
+telecom | Mo Ibrahim | Brought mobile phones to millions of people in Africa
+cableado | Charles K. Kao | Proved that a glass fiber could carry the world's calls
+cableado | Cyrus W. Field | Tried again and again until a telegraph cable crossed the Atlantic
+internet | Jon Postel | For years he kept the names and numbers of the whole internet
+internet | Yakov Rekhter | Designed BGP, the protocol that joins the networks of the world
+protocolos | Vint Cerf | Designed TCP/IP with Bob Kahn, the language of the internet
+protocolos | Dan Kaminsky | Found a flaw in DNS and got the whole world to fix it at once
+distribuidos | Leslie Lamport | Worked out how many computers agree even when some fail
+distribuidos | Barbara Liskov | Made systems that go on working even if a part lies
+cadenas | Vitalik Buterin | Proposed Ethereum at 19
+cadenas | Satoshi Nakamoto | Created Bitcoin, and nobody knows for sure who it was
+telefonia | Niklas Zennström | Cofounded Skype, and calling abroad became free
+telefonia | Mark Spencer = Mark Spencer (computer engineer) | Wrote Asterisk because he couldn't afford a telephone exchange
+streaming | Fabrice Bellard | Started FFmpeg, which is inside almost everything that plays video
+streaming | Justin Kan | Broadcast his own life around the clock, and Twitch came out of that
+cientifica | Travis Oliphant | Created NumPy, on which science in Python stands
+cientifica | Katie Bouman | Was part of the team that took the first image of a black hole
+supercomputo | Seymour Cray | Built the fastest computers in the world for decades
+supercomputo | Jack Dongarra | His test decides the list of the five hundred fastest machines
+gpu | Jensen Huang | Bet his company on graphics cards that could compute anything
+gpu | Alex Krizhevsky | Trained on two graphics cards the network that changed AI
+bioinformatica | Sikhulile Moyo | Identified the Omicron variant of the coronavirus from Botswana
+bioinformatica | Margaret Oakley Dayhoff | Gathered the first collection of protein sequences
+clinica | Judith Faulkner | Started Epic in a basement; it keeps the records of millions of patients
+clinica | Homer R. Warner | Was among the first to have a computer help doctors decide
+finanzas | Jim Simons | A mathematician who beat the market for thirty years
+finanzas | Fischer Black | Coauthor of the formula with which options are priced
+optimizacion | George Dantzig | Solved two famous open problems because he thought they were homework
+optimizacion | Leonid Kantorovich | Started with a plywood factory and ended with a Nobel
+criptografia | Joan Daemen | Coauthor of AES, the cipher that protects almost everything
+criptografia | Wang Xiaoyun | Broke MD5 and weakened SHA-1, and the world had to change them
+gemelos | David Gelernter | Imagined in 1991 the software twins of cities and institutions
+gemelos | Michael Grieves | Proposed the idea of the digital twin
+juegos | Eric Barone | Made Stardew Valley alone: code, art and music
+juegos | Toby Fox | Made Undertale almost alone, and its music
+graficos | Edwin Catmull | Dreamed of making a film by computer, and cofounded Pixar
+graficos | Ken Perlin | Won an Oscar for an algorithm: the noise that looks natural
+motorjuego | John Carmack | Wrote the engines of Doom and Quake
+motorjuego | Tim Sweeney | Wrote the first Unreal Engine, on which thousands of games run
+multijugador | Richard Bartle | Coauthor of the first virtual world, as a student
+multijugador | David Baszucki | Created Roblox, where millions play at the same time
+inmersiva | Ivan Sutherland | Built the first virtual reality headset in 1968
+inmersiva | Palmer Luckey | Built the Oculus Rift in a garage and a camper van
+audio | Karlheinz Brandenburg | Tuned the MP3 by listening to the same song hundreds of times
+audio | Max Mathews | Made a computer play music for the first time in 1957
+emulacion | Tony Sale | Rebuilt Colossus, the wartime computer that had been destroyed
+emulacion | Jason Scott | Put thousands of old programs and games back to work inside the browser
+arte | Vera Molnár | Pioneer of computer art, she took it to the Venice Biennale at 98
+arte | Casey Reas | Cocreator of Processing, with which artists learn to program
+letras | Michael Everson | Has brought dozens of scripts into Unicode
+letras | Matthew Carter | Drew Verdana and Georgia, made to be read on a screen
+erp | Hasso Plattner | Cofounded SAP, which runs a good part of the world's companies
+erp | David Duffield | Founded PeopleSoft, lost it, and started again with Workday
+clientes | Marc Benioff | Took business software to the web with Salesforce
+clientes | Thomas Siebel | Founded Siebel Systems, which made the CRM an industry
+central | Grace Hopper | Her ideas became COBOL; the Navy called her back from retirement
+central | Jean E. Sammet | Was on the committee that designed COBOL
+hojas | Dan Bricklin | Invented the spreadsheet in a classroom
+hojas | Thomas Herndon | A student who found the Excel mistake behind a whole economic policy
+oficina | Evelyn Berezin | Built the first word processor for secretaries
+oficina | Ray Ozzie | Created Lotus Notes, where offices learned to work together
+banca | Dee Hock | Got rival banks to share one network: Visa
+banca | David Vélez | Founded Nubank, the first account of millions of people
+integracion | Douglas Crockford | Gave JSON its name and form, and everything talks with it
+integracion | Dave Winer | Pioneer of RSS and of calls between systems over the web
+publico | Audrey Tang | Self-taught programmer who opened up Taiwan's government
+publico | Toomas Hendrik Ilves | Pushed for computers in every school of Estonia, today a digital state
+educativa | Luis von Ahn | Guatemalan who created Duolingo, with free lessons for millions
+educativa | Sal Khan | Began by tutoring his cousin; millions learn on his academy
+documentos | John Warnock | Father of the PDF, the paper of computers
+documentos | Columba Stewart | A monk who digitizes manuscripts threatened by war
+sistemas | Martin Fowler = Martin Fowler (software engineer) | His books gave a name to the patterns of large systems
+sistemas | Erich Gamma | Coauthor of Design Patterns, the book every designer has read
+requisitos | Ivar Jacobson | Invented use cases, the way to write what a system must do
+requisitos | Tom DeMarco | Pioneer of structured analysis: draw the system before writing it
+pruebas | Kent Beck | Wrote JUnit on a plane and taught people to test first
+pruebas | Glenford Myers | Wrote The Art of Software Testing
+revision | Eric S. Raymond | Said why open code gets better: with enough eyes, every bug is shallow
+revision | Andrew Morton = Andrew Morton (computer programmer) | For years the changes of Linux passed through his hands
+rendimiento | Brendan Gregg | Created the flame graphs with which slow programs are found
+rendimiento | Gene Amdahl | His law says how much a program can be sped up
+legado | Bob Bemer | Warned of the year 2000 problem in 1971
+legado | Peter de Jager | Convinced the world to fix its old systems before the year 2000
+entrega | Mark Shuttleworth | A new Ubuntu every six months since 2004
+entrega | Kohsuke Kawaguchi | Wrote Jenkins, with which thousands of teams release
+bibliotecas | Joshua Bloch | Designed the Java collections millions use every day
+bibliotecas | Wes McKinney | Wrote pandas, with which half the world handles data in Python
+documentacion | W. Richard Stevens | His books taught Unix and networks to a generation
+documentacion | Dennis Ritchie | The C book, his and Kernighan's, is the model of a short manual
+herramientas | Bram Moolenaar | Looked after Vim for more than thirty years
+herramientas | Anders Hejlsberg | Author of Turbo Pascal, C# and TypeScript
+soporte | Peter Norton | Gave people back the files they had deleted by mistake
+soporte | Leo Laporte | Has answered people's computer questions on the air for decades
+tecnico | Louis Rossmann | Teaches how to repair the boards others throw away, and defends the right to do it
+tecnico | Andrew Huang = Andrew Huang (hacker) | Opened the Xbox and built his own laptop, down to the board
+administracion | Evi Nemeth | Wrote the handbook every system administrator has read
+administracion | Mark Russinovich | Wrote the Sysinternals tools every Windows administrator carries
+directorio | Ray Tomlinson | Sent the first email between machines and chose the @
+directorio | Tim Howes | Coauthor of LDAP, the directory of every large office
+nube | Andy Jassy | Led the cloud of Amazon from the first idea
+nube | Werner Vogels | Designed systems on the idea that everything fails, all the time
+contenedores | Poul-Henning Kamp | Wrote the FreeBSD jails, the ancestors of the container
+contenedores | Kelsey Hightower | Self-taught, he taught Kubernetes to half the trade
+infraestructura | Mitchell Hashimoto = HashiCorp | Started Vagrant as a student, and then came Terraform
+infraestructura | Mark Burgess = Mark Burgess (computer scientist) | His CFEngine was the first to repair servers by itself
+fiabilidad | Mikey Dickerson | Went to rescue the health website of a whole country
+fiabilidad | Joe Armstrong = Joe Armstrong (programmer) | Created Erlang for telephone systems that can't go down
+monitoreo | Mike Muuss | Wrote ping in one night
+monitoreo | Van Jacobson | Wrote traceroute and saved the internet from collapsing
+respaldos | Andrew Tridgell | Created rsync, with which half the world makes its copies
+respaldos | Galyn Susman = Toy Story 2 | The copy she had at home saved Toy Story 2
+virtualizacion | Mendel Rosenblum | Cofounded VMware and brought virtual machines to ordinary computers
+virtualizacion | Diane Greene | Turned VMware into the standard of data centers
+centros | Urs Hölzle | Designed Google's data centers, among the most efficient
+centros | Luiz André Barroso | A Brazilian engineer who explained the data center as one computer
+servicios | Fred Luddy | Founded ServiceNow at nearly fifty, after losing everything
+servicios | Taiichi Ohno | Invented the kanban, the board on which IT teams follow their work today
+seguridad | Tavis Ormandy | Found serious flaws in Windows, and even in antivirus programs
+seguridad | Peiter Zatko | Told the Senate he could take down the internet in thirty minutes
+intrusion | Charlie Miller = Charlie Miller (security researcher) | Won the Pwn2Own contest four times, and stopped a car from a distance
+intrusion | H. D. Moore | Created Metasploit, the tool defenders and attackers train with
+aplicaciones | Michał Zalewski | His program AFL has found flaws in what everyone uses
+aplicaciones | Katie Moussouris | Started Microsoft's and the Pentagon's bug bounties
+vigilancia | Dorothy E. Denning | Designed the model of intrusion detection systems
+vigilancia | Martin Roesch | Wrote Snort, whose rules watch over networks all over the world
+incidentes | Clifford Stoll | From a 75-cent difference he caught a spy in his computers
+incidentes | Tsutomu Shimomura | Broken into by Kevin Mitnick, he tracked him down until the arrest
+forense | Hany Farid | Can tell when a photo has been altered, and testifies about it
+forense | Dan Farmer | Coauthor of one of the first free digital forensics kits
+malware | Marcus Hutchins | Stopped the WannaCry attack by registering a domain
+malware | Mikko Hyppönen | Went to Pakistan to meet the authors of the first PC virus
+inversa | Jon Lech Johansen | Opened the DVD at fifteen, and was acquitted twice
+inversa | Ilfak Guilfanov | Created IDA, the tool of the trade
+amenazas | Eliot Higgins | From his sofa, with public photos, he proved who used weapons in Syria
+amenazas | Ronald Deibert | His Citizen Lab uncovered the spying of Pegasus and GhostNet
+identidad | Fernando J. Corbató | Put the first passwords on a computer
+identidad | Kim Cameron = Kim Cameron (computer scientist) | Wrote the seven laws of digital identity
+cumplimiento | Willis Ware | His report of 1970 was the first on the security of shared computers
+cumplimiento | Harri Hursti | His audits showed how a voting machine could be altered
+humana | Kevin Mitnick | The most famous deceiver of the trade, later a teacher of defense
+humana | Jim Browning = Jim Browning (YouTuber) | Gets into the computers of phone scammers and warns their victims
+abuso | Eva Galperin | Got antivirus companies to detect the programs used to stalk partners
+abuso | Steve Linford | Founded Spamhaus, which keeps spam out of billions of mailboxes
+producto | Steve Jobs | Put a computer in everyone's hands, twice
+producto | Tony Fadell | Led the team of the iPod, and then came the Nest thermostat
+experiencia | Don Norman | Explained why doors, and programs, confuse us
+experiencia | Larry Tesler | Created cut, copy and paste
+equipos | Robert Taylor = Robert Taylor (computer scientist) | Led the labs where the personal computer and the network were born
+equipos | Andrew Grove | Led Intel and wrote the book engineering managers read
+proyectos | Fred Brooks | Led IBM's largest project and told why adding people delays it
+proyectos | Jeff Sutherland | Cocreator of Scrum, the way half the trade works today
+ti | Satya Nadella | Turned Microsoft around toward the cloud
+ti | Vivek Kundra | The first chief information officer of the United States
+consultoria | Steve Shirley | Started a software company with women who worked from home
+consultoria | N. R. Narayana Murthy | Started Infosys with 250 dollars and seven engineers
+ventas | Thomas J. Watson | Started out selling pianos and organs from a cart and built IBM
+ventas | Ross Perot | Filled his yearly quota at IBM in two weeks, and left to found his company
+libre | Richard Stallman | Started free software and wrote its license
+libre | Ian Murdock | Founded Debian as a student
+estandares | Tim Berners-Lee | Invented the web, gave it away and looks after its standards
+estandares | Leonardo Chiariglione | Chaired MPEG: the MP3 and digital video came from there
+docencia | Mitchel Resnick | Leads Scratch, with which millions of children program
+docencia | David J. Malan | Teaches CS50, the course through which millions have started
+investigacion | Shafi Goldwasser | Coinventor of zero-knowledge proofs, winner of the Turing Award
+investigacion | Frances Allen | The first woman to win the Turing Award
+comunidad | Reshma Saujani | Founded Girls Who Code
+comunidad | Joel Spolsky | Cofounded Stack Overflow, where every programmer asks
+preservacion | Brewster Kahle | Founded the Internet Archive, the memory of the web
+preservacion | Michael S. Hart | Typed the first electronic book in 1971 and started Project Gutenberg
+@ | John von Neumann | Gave the computer its form, and used it for physics, weather and games
+@ | Fabrice Bellard | Video, compilers, emulators, a record for pi: each one alone would be a career`,
 };

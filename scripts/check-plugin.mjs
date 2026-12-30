@@ -18,6 +18,7 @@ if (page !== read("dist/homo-discens.html")) wrong.push("its page is not dist/ho
 const shell = read("obsidian/main.js");
 if (/\bfetch\s*\(|requestUrl|XMLHttpRequest|WebSocket|sendBeacon|\beval\s*\(|https?:\/\//.test(shell)) wrong.push("its own code could reach a server");
 if (!shell.includes("default-src 'none'") || /allow-same-origin/.test(shell)) wrong.push("the page is not isolated");
+if (!shell.includes("SITES.test(url.hostname)") || /\bopenExternal\b|require\("(?!obsidian")/.test(shell)) wrong.push("a link of the page could open any address");
 if (manifest.version !== JSON.parse(read("package.json")).version) wrong.push("its version is not the one of package.json");
 if (!/^[a-z-]+$/.test(manifest.id) || manifest.id.includes("obsidian")) wrong.push("its id breaks Obsidian's rules");
 if (manifest.description.length > 250 || !manifest.description.endsWith(".")) wrong.push("its description breaks Obsidian's rules");

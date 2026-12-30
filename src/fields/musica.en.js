@@ -14,4 +14,9 @@ dj *escucha repertoire
   also: `
 produccion: produce music, record music | dj: djing, mix music
 `,
+  people: `
+produccion | Quincy Jones | Produced Thriller, the best-selling album in history
+produccion | Rick Rubin | Started a record label in his university dorm
+dj | Grandmaster Flash | Turned the record player into an instrument
+dj | David Guetta | From the clubs of Paris to closing the largest festivals`,
 };

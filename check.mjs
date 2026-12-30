@@ -60,11 +60,15 @@ for (const [id, branch] of Object.entries(BRANCHES)) {
   for (const l of en) expect(l.split(" ").every(real) && !l.startsWith("*"), `${id}: bad link "${l}"`);
   for (const code of Object.keys(LANG)) {
     const say = (what) => `${id}, ${code}: ${what}`, mine = branch[code]; if (!mine) { expect(false, say("not translated")); continue; }
-    const { skills, links, also } = d.fieldTexts(id, code), names = Object.values(skills).map((s) => s.name);
+    const { skills, links, also, people } = d.fieldTexts(id, code), names = Object.values(skills).map((s) => s.name);
     expect(Object.keys(skills).sort().join() === [...own].sort().join(), say("not the same skills")); expect(new Set(names).size === names.length, say("two skills with the same name"));
     for (const s of own) { const t = skills[s] ?? {}; expect(t.name && t.role && t.tests?.length === 5 && t.tests.every(Boolean) && t.feats?.length === 2 && t.feats.every(Boolean), say(`${s} needs a name, a role, five tests and two feats`)); expect(d.forFigure(t.name ?? "", "hombre").length <= 34, say(`the name of ${s} is too long for the map`)); }
     expect(Object.keys(links).sort().join() === [...en].sort().join() && Object.values(links).every(Boolean), say("not the same connections"));
     expect(Object.keys(also).every((s) => own.includes(s)), say("other names for a skill that isn't there"));
+    // Real people: two for each skill and, in a branch already written, two more for its ascension.
+    const cast = [...own, ...(written(id) ? ["@"] : [])];
+    expect(Object.keys(people).every((s) => cast.includes(s)), say("people for a skill that isn't there"));
+    for (const s of cast) { const two = people[s] ?? []; expect(two.length >= 2 && new Set(two.map((p) => p.url)).size === two.length, say(`${s} needs two real people`)); expect(two.length === (d.fieldTexts(id, "en").people[s] ?? []).length, say(`${s} has other people than in English`)); for (const p of two) expect(p.name && p.did?.length > 9 && p.did.length <= 110 && !p.did.endsWith("."), say(`${s}, ${p.name}: what they did, in 10 to 110 letters and with no full stop`)); }
     if (written(id)) expect(boughs.every((b) => mine.boughs[b]?.length === 2) && mine.title && mine.summit.length === branch.summit.length && mine.summit.every((s) => s.length === 2), say("boughs, title or conditions missing"));
     for (const f of figures) for (const text of [mine.title ?? "", ...Object.values(skills).flatMap((s) => [s.name, s.role, ...s.tests, ...s.feats])]) expect(!/[{}]/.test(d.forFigure(text, f)), say(`a brace is left in "${text}"`));
   }

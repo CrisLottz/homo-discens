@@ -51,15 +51,15 @@ LANG.es = {
     master: "Master", rare: "Una hazaña que tiene más o menos una de cada cien personas del oficio. Basta una de las dos.", when: "¿Cuándo y dónde?", wait: (n) => `La hazaña ya cuenta. Las estrellas llegan con las cinco pruebas: te ${n === 1 ? "falta 1" : `faltan ${n}`}.`,
     leads: "Adónde lleva", steps: (ascension, n, all) => `${ascension}: ${n} de ${all} condiciones`, ascension: (field) => `Ascensión de ${field}`, lit: (title) => `Encendida. Título: ${title}`, off: (n, all) => `${n} de ${all} condiciones`,
     rule: (n) => `Se enciende cuando las ${n} se cumplen a la vez. Una habilidad oxidada no cuenta hasta que la vuelvas a practicar.`, has: (name, n, need) => `${name}: ${n} de ${need}`, reached: (n, all) => `${n} de ${all}`,
-    whole: "Ver toda la rama", saveBranch: "Guardar imagen de la rama", blank: "Esta rama todavía se está escribiendo: sus lugares están en blanco, a la espera de sus habilidades.", grows: "Crece desde", goesOn: (field) => `Sigue en una rama: ${field}`, inside: "En las ramas",
+    whole: "Ver toda la rama", saveBranch: "Guardar imagen de la rama", blank: "Esta rama todavía se está escribiendo: sus lugares están en blanco, a la espera de sus habilidades.", begun: "Esta rama todavía se está escribiendo. Lo que ya tiene salió de la hoja; el resto de sus lugares está en blanco.", later: "Lo que pide esta ascensión se escribirá con el resto de la rama.", grows: "Crece desde", goesOn: (field) => `Sigue en una rama: ${field}`, inside: "En las ramas",
     rises: (ascension) => `${ascension}: ascensión encendida`, falls: (ascension) => `${ascension}: ascensión apagada`, mastered: (name) => `${name}: Master`, follow: (field) => `Seguir con ${field}`,
     key: "Cerca del cuerpo, lo que casi todos hacen; lejos, lo que pide años o un maestro.",
-    ranks: ["Casi todos lo hemos hecho: crece pegada al cuerpo.", "Es común: crece cerca del cuerpo.", "Es una afición o una materia: crece a medio camino.", "Pide años o un maestro: crece lejos del cuerpo.", "Es un oficio o una rareza: de lo más lejano del cuerpo."],
+    ranks: ["Casi todos lo hemos hecho: crece pegada al cuerpo.", "Es común: crece cerca del cuerpo.", "Es una afición o una materia: crece a medio camino.", "Pide años o un maestro: crece lejos del cuerpo.", "Es una rareza: de lo más lejano del cuerpo."],
     guide: [
       ["El cuerpo", "Todo empieza en la parte del cuerpo que más pone: lo que entiendes sale del cerebro, lo que cargas sale de los hombros y lo que das de comer sale del estómago."],
       ["Cerca o lejos", "En cada parte, lo que casi todos hemos hecho crece pegado al cuerpo, y lo que pide años o un maestro queda más lejos. La distancia no dice cuánto vale algo, sino cuánta gente lo hace."],
       ["Dentro del marco", "En la hoja está lo que cualquiera puede aprender en la vida, trabaje en lo que trabaje: cocinar, llevar sus cuentas, hacer un trámite, usar una computadora."],
-      ["Fuera del marco", "Los oficios y las ciencias siguen fuera, en treinta ramas. Una línea une cada una con la parte del cuerpo de la que sale. Se escriben una por una, y mientras tanto algunos oficios esperan en la orilla de la hoja."],
+      ["Fuera del marco", "Los oficios y las ciencias siguen fuera, en treinta ramas. Una línea une cada una con la parte del cuerpo de la que sale. Se escriben una por una: las que faltan enseñan sus lugares en blanco, y algunas ya tienen los oficios que antes estaban en la hoja."],
       ["El cielo", "Cada rama termina en una ascensión: un grabado que solo se enciende para quien llega a la maestría."],
       ["Por qué así", "Los sabios del Renacimiento llamaban al ser humano un mundo pequeño, hecho a la medida del grande. En sus almanaques, el Hombre Zodiaco unía con líneas cada parte del cuerpo a un signo del cielo. Aquí la línea la une a lo que puede llegar a saber."],
     ],
@@ -88,23 +88,23 @@ LANG.es = {
   // ---- leer lo que alguien escribe
   also: `
 digital: usar la computadora, computadora, computacion, informatica, internet, celular, word, correo electronico, ofimatica | reparacion: reparar computadoras, armar computadoras, arreglar computadoras | mecanografia: escribir rapido, teclear
-senas: lenguaje de senas, senas | interpretacion: traducir, traduccion | oratoria: hablar en publico, exponer | narrar: cuentacuentos, contar cuentos
+senas: lenguaje de senas, senas | oratoria: hablar en publico, exponer | narrar: cuentacuentos, contar cuentos
 humor: contar chistes, comedia, stand up | actuacion: actuar, teatro | canto: cantar, karaoke | viento: saxofon, saxo, flauta, trompeta, clarinete, trombon
-bateria: percusion | bajo: bajo electrico | dj: mezclar musica, pinchar | produccion: producir musica, grabar musica | composicion: componer, componer canciones
+bateria: percusion | bajo: bajo electrico | composicion: componer, componer canciones
 cocina: cocinar | parrilla: asar carne, asados, barbacoa, bbq | reposteria: pasteles, postres, hacer pasteles | panaderia: hacer pan, pan | cocteleria: cocteles, tragos, preparar tragos
-cafe: barista | cata: vino, vinos | huerto: jardineria, sembrar, cultivar, plantas | fermentacion: hacer cerveza, cerveza artesanal
+cafe: barista | huerto: jardineria, sembrar, cultivar, plantas | fermentacion: hacer cerveza, cerveza artesanal
 pesas: gimnasio, gym, levantar pesas, ir al gimnasio, crossfit | boxeo: boxear, box | jiujitsu: jiu jitsu, judo, lucha | arco: arqueria | beisbol: baseball | futbol: soccer
 baloncesto: basquet, basket, basquetbol | correr: trotar, running, atletismo | natacion: nadar | ciclismo: andar en bicicleta, bicicleta, bici | yoga: pilates | meditacion: meditar, mindfulness
 salsa: bailar salsa, bachata, merengue, bailar bachata | tango: bailar tango | urbano: hip hop, breakdance, bailar reggaeton | conducir: manejar, manejar carro, conducir carro | moto: manejar moto, motos
 patinaje: patinar, skate, skateboard | surf: surfear | senderismo: caminar en la montana, trekking, hacer senderismo | montana: alpinismo | pesca: pescar | viajar: viajar, viajes
-navegar: navegar, velero | dibujo: dibujar, ilustracion | pintura: pintar | diseno: diseno grafico, photoshop, figma, disenar | video: editar videos, edicion de videos, hacer videos | fotografia: fotos, tomar fotos
-modelado: blender, modelar en 3d | caligrafia: lettering | estilo: moda, vestirme bien, combinar ropa | interiores: decoracion, decorar | arte: museos | cine: peliculas, ver peliculas
-costura: coser | carpinteria: madera, muebles, hacer muebles | electricidad: instalaciones electricas | electronica: arduino, circuitos | mecanica: arreglar carros, mecanica automotriz | fontaneria: plomeria
-soldadura: soldar | alfareria: ceramica, barro | cerrajeria: abrir cerraduras | impresion3d: impresora 3d, imprimir en 3d
+navegar: navegar, velero | dibujo: dibujar, ilustracion | pintura: pintar | video: editar videos, edicion de videos, hacer videos | fotografia: fotos, tomar fotos
+caligrafia: lettering | estilo: moda, vestirme bien, combinar ropa | interiores: decoracion, decorar | arte: museos | cine: peliculas, ver peliculas
+costura: coser | carpinteria: madera, muebles, hacer muebles | electricidad: instalaciones electricas | mecanica: arreglar carros, mecanica automotriz | fontaneria: plomeria
+alfareria: ceramica, barro | impresion3d: impresora 3d, imprimir en 3d
 finanzas: ahorrar, presupuesto, ahorro | inversion: invertir, bolsa, acciones | vender: ventas | emprender: negocios, mi negocio | liderazgo: liderar, dirigir equipos | negociar: negociacion
 ensenar: dar clases, docencia, tutorias | proyectos: gestion de proyectos | hogar: limpiar, ordenar la casa, lavar | crianza: cuidar a ninos, criar hijos, ninera | cuidar: enfermeria, cuidar ancianos
 animales: perros, adiestrar perros, mascotas, gatos | escritura: escribir, escribir cuentos | poesia: escribir poemas, poemas | diario: escribir un diario, journaling | voluntariado: ayudar a otros
-escuchar: dar consejos | gente: hacer amigos, socializar, hablar con la gente | autocontrol: disciplina, paciencia | medicina: primeros auxilios, rcp | psicologia: terapia
+escuchar: dar consejos | gente: hacer amigos, socializar, hablar con la gente | autocontrol: disciplina, paciencia | auxilios: rcp, socorrismo, dar primeros auxilios | psicologia: terapia
 matematicas: mates, algebra, calculo | derecho: contratos, tramites, papeleo, tramites legales | biologia: evolucion | paleontologia: dinosaurios | astronomia: estrellas, telescopio | videojuegos: jugar videojuegos, gaming, juegos de video
 magia: trucos de magia, cartas | cubo: rubik, cubo rubik | modelismo: maquetas, figuras, warhammer | seduccion: ligar, coquetear, conquistar | placer: sexo | buenpadre: paternidad, ser papa | buenamadre: maternidad, ser mama`,
   hints: [
@@ -132,7 +132,7 @@ filosofia | Filosofía | Filósofo | Explicas la idea central de tres filósofos
 biologia | Biología | Biólogo | Explicas qué son la célula y el ADN; Explicas la selección natural con un ejemplo; Usas un microscopio y sabes qué miras; Trabajas en un laboratorio o en campo; Describes algo que nadie conocía
 ajedrez | Ajedrez | Ajedrecista | Juegas una partida completa sin errores de reglas; Ganas con mates y tácticas básicas; Llegas a 1500 de Elo; Llegas a 2000 o ganas un torneo local; Obtienes un título internacional
 derecho | Contratos y trámites | {Escribano/Escribana} | Lees un contrato y entiendes a qué te obliga; Haces por tu cuenta un trámite legal; Redactas un contrato que se usa; Ganas por escrito un reclamo o un recurso, sin abogado; Te pagan por llevar los contratos y trámites de otros
-medicina | Medicina | Médico | Haces RCP y primeros auxilios; Explicas cómo funcionan los sistemas del cuerpo; Apruebas las ciencias básicas de la carrera; Ejerces como {médico/médica}; Eres especialista y enseñas a otros médicos
+auxilios | Primeros auxilios | Socorrista | Sabes a qué número llamar y qué decir; Curas una herida, una quemadura leve y un sangrado de nariz; Haces un curso y practicas la RCP con un maniquí; Atiendes a alguien en una emergencia real hasta que llega la ambulancia; Enseñas primeros auxilios, o sirves en una brigada de rescate
 botanica | Botánica | Botánico | Reconoces diez plantas de tu zona; Mantienes varias especies vivas durante un año; Identificas una planta desconocida con una clave; Haces un herbario o injertos que prenden; Describes una especie
 astronomia | Astronomía | Astrónomo | Reconoces cinco constelaciones; Localizas planetas con telescopio; Fotografías el cielo profundo; Aportas observaciones a proyectos científicos; Descubres un objeto
 estadistica | Estadística | Estadístico | Distingues media, mediana y correlación; Detectas un gráfico engañoso; Analizas datos propios con una prueba adecuada; Diseñas experimentos o modelos que guían decisiones; Desarrollas métodos nuevos
@@ -149,20 +149,15 @@ video | Edición de video | Montador | Cortas y unes clips con sentido; Editas c
 pintura | Pintura | Pintor | Mezclas el color que buscas; Terminas un cuadro del natural; Dominas una técnica, óleo o acuarela; Vendes cuadros; Expones en solitario
 arte | Historia del arte | Curador | Reconoces diez obras y su época; Distingues movimientos por su estilo; Explicas una obra por su contexto; Trabajas en un museo o publicas; Organizas una exposición
 caligrafia | Caligrafía | Calígrafo | Escribes con letra clara y pareja; Dominas un alfabeto con pluma; Compones una lámina completa; Haces encargos; Creas tu propia tipografía
-diseno | Diseño visual | Diseñador | Eliges letra y color con una intención; Construyes una interfaz completa a partir de un diseño; Creas con tus manos una identidad coherente; Clientes te pagan por diseñar; Tu estilo influye en otros
-modelado | Modelado 3D | Escultor digital | Modelas un objeto sencillo; Le pones materiales y luz creíbles; Modelas un personaje completo; Vendes o usas modelos en un producto; Tu trabajo sale en cine o juegos
-animacion | Animación | Animador | Haces rebotar una pelota con peso; Animas un ciclo de caminar; Terminas un corto de un minuto; Animas como trabajo; Diriges animación
 
 escucha | Escucha musical | Melómano | Escuchas discos enteros, de principio a fin; Distingues géneros y épocas; Has comparado más de 100 discos y explicas tu orden; Reconoces de oído la estructura y la producción; Haces crítica o curaduría que otros siguen
 guitarra | Guitarra | Guitarrista | Cambias entre tres acordes sin parar; Acompañas una canción completa; Tocas un solo que te gusta, a su velocidad; Tocas en vivo con una banda; Otros guitarristas estudian lo que tocas
 piano | Piano | Pianista | Tocas una melodía sencilla con una mano; Tocas una pieza fácil con las dos manos; Tocas varias piezas completas delante de otros; Interpretas repertorio clásico o improvisas; Das conciertos
 bateria | Batería | Baterista | Mantienes un ritmo básico con manos y pies; Tocas una canción completa a tempo; Cambias de estilo y haces rellenos; Tocas en vivo con una banda; Te contratan para grabar con otros
 bajo | Bajo | Bajista | Sigues la raíz de cada acorde; Tocas una canción completa a tempo; Creas tus propias líneas; Tocas en vivo con una banda; Te contratan para grabar con otros
-dj | Mezclar en vivo | DJ | Unes dos canciones sin que se note; Mezclas una hora seguida; Lees a la gente y llenas la pista; Te contratan en fiestas; Tocas en festivales
 teoria | Teoría musical | Teórico | Lees notas en un pentagrama; Construyes escalas y acordes; Analizas la armonía de una canción; Arreglas para varios instrumentos; Enseñas en un conservatorio
 violin | Violín | Violinista | Sacas un sonido limpio; Tocas una melodía afinada; Tocas en un conjunto; Tocas en una orquesta; Eres solista
 composicion | Composición | Compositor | Inventas una melodía y la grabas; Terminas una canción; Publicas varias canciones; Compones por encargo; Otros interpretan tu obra
-produccion | Producción musical | Productor | Grabas una idea en tu PC; Mezclas una canción que suena bien en cualquier sitio; Publicas un disco o EP; Produces a otros artistas; Tus producciones marcan un sonido
 
 espanol | Español | Políglota | Te presentas y pides lo que necesitas; Mantienes una conversación sencilla; Trabajas o estudias en español; Negocias y escribes con precisión profesional; Bromeas, discutes y matizas como {un nativo/una nativa}
 ingles | Inglés | Políglota | Te presentas y pides lo que necesitas; Mantienes una conversación sencilla; Trabajas o estudias en inglés; Negocias y escribes con precisión profesional; Bromeas, discutes y matizas como {un nativo/una nativa}
@@ -178,7 +173,6 @@ actuacion | Actuación | Actor | Lees un personaje en voz alta con intención; M
 mandarin | Mandarín | Políglota | Te presentas con los tonos correctos; Reconoces 500 caracteres; Conversas quince minutos con un nativo; Trabajas o estudias en mandarín; Bromeas, discutes y matizas como {un nativo/una nativa}
 japones | Japonés | Políglota | Lees hiragana y katakana; Reconoces 500 kanji; Conversas quince minutos con un nativo; Trabajas o estudias en japonés; Bromeas, discutes y matizas como {un nativo/una nativa}
 senas | Lengua de señas | Intérprete de señas | Deletreas tu nombre y saludas; Mantienes una conversación sencilla; Conversas con una persona sorda sin apoyo; Interpretas como trabajo; Enseñas la lengua
-interpretacion | Interpretación | Intérprete | Traduces en vivo para un familiar; Interpretas una llamada completa sin perder el hilo; Trabajas como intérprete profesional; Varios años de casos críticos, médicos o legales; Interpretas conferencias en simultáneo
 
 hogar | Llevar una casa | Anfitrión | Lavas, limpias y ordenas sin que te lo pidan; Vives por tu cuenta un año; Mantienes una casa con más personas; Compras o construyes la tuya; Tu casa es el punto de reunión de los tuyos
 finanzas | Finanzas personales | Administrador | Sabes en qué se va tu dinero cada mes; Cumples un presupuesto tres meses; Tienes un fondo para seis meses y ninguna deuda cara; Tu patrimonio crece varios años seguidos; Vives de lo que tienes
@@ -228,7 +222,6 @@ panaderia | Panadería | Panadero | Horneas un pan que sube; Haces pan cada sema
 huerto | Huerto | Hortelano | Mantienes viva una hierba de cocina; Cosechas algo que sembraste; Comes cada semana de tu huerto; Vendes la cosecha; Vives de la tierra
 cocteleria | Coctelería | Bartender | Preparas bien un clásico; Preparas diez clásicos de memoria; Inventas uno que los demás vuelven a pedir; Trabajas detrás de una barra; Tu carta se copia en otros bares
 fermentacion | Fermentación | Fermentador | Haces encurtidos o yogur; Haces kombucha o chucrut; Haces cerveza o hidromiel bebible; Vendes lo que fermentas; Creas un producto propio
-cata | Cata de vinos | Sumiller | Distingues tres uvas; Describes un vino con orden; Eliges el vino para un menú; Tienes certificación de sumiller; Tu nota mueve el precio
 
 pesas | Pesas | Atleta | Haces los ejercicios básicos con buena técnica; Entrenas seis meses sin abandonar; Levantas {tu propio peso/la mitad de tu peso} en press de banca; Levantas {1.25 veces/tres cuartos de} tu peso en press de banca; Compites en fuerza o culturismo
 calistenia | Calistenia | Gimnasta | Haces {cinco dominadas limpias/una dominada limpia}; Haces {quince dominadas y veinte fondos/siete dominadas y nueve fondos}; Haces un muscle-up; Sostienes una plancha completa; Compites
@@ -248,9 +241,7 @@ mecanica | Mecánica | Mecánico | Cambias una llanta y el aceite; Cambias freno
 carpinteria | Carpintería | Carpintero | Cortas y unes dos piezas a escuadra; Haces un mueble sencillo; Haces ensambles sin tornillos; Vendes tus muebles; Eres {maestro/maestra} de taller
 reparacion | Reparar PC | Técnico | Cambias memoria o disco por tu cuenta; Diagnosticas y dejas lista la PC de otra persona; Das soporte técnico profesional; Reparas placas con soldadura; Otros técnicos te mandan los casos imposibles
 alfareria | Alfarería | Alfarero | Modelas y horneas una pieza; Centras el barro en el torno; Haces un juego de piezas iguales; Vendes tu cerámica; Tu obra se colecciona
-soldadura | Soldadura | Soldador | Haces un cordón recto; Unes piezas que aguantan peso; Construyes un portón o una mesa; Trabajas con certificación; Sueldas tuberías a presión o bajo el agua
 impresion3d | Impresión 3D | Fabricante | Imprimes un modelo descargado; Diseñas una pieza que encaja; Calibras y reparas tu impresora; Vendes piezas propias; Fabricas un producto
-electronica | Electrónica | Electrónico | Armas un circuito en protoboard y funciona; Programas un microcontrolador con sensores; Diseñas y sueldas tu propia placa; Tu diseño se fabrica en serie; Creas un chip o una patente
 
 videojuegos | Videojuegos | Jugador | Terminas un juego difícil; Pasas de 200 horas en uno competitivo; Dominas juegos de géneros distintos; Llegas al rango más alto de un competitivo; Ganas un torneo con premio
 mecanografia | Mecanografía | Mecanógrafo | Escribes sin mirar el teclado; Escribes 60 palabras por minuto; Escribes 90 palabras por minuto; Escribes 120 palabras por minuto; Compites
@@ -259,7 +250,6 @@ cubo | Cubo de Rubik | Cubero | Lo resuelves con ayuda; Lo resuelves de memoria;
 magia | Magia con cartas | Mago | Haces un truco que sorprende; Dominas tres técnicas sin que se vean; Presentas una rutina completa; Actúas ante público que paga; Inventas trucos que otros usan
 malabares | Malabares | Malabarista | Mantienes tres pelotas un minuto; Haces trucos con tres; Mantienes cinco pelotas; Actúas en público; Trabajas en un circo
 modelismo | Modelismo | Miniaturista | Armas un modelo de caja; Lo pintas con luces y sombras; Construyes un diorama; Vendes o ganas concursos; Diseñas tus propios modelos
-cerrajeria | Cerrajería | Cerrajero | Entiendes cómo funciona una cerradura; Abres la tuya con ganzúas; Cambias e instalas cerraduras; Trabajas como {cerrajero/cerrajera}; Abres cajas fuertes
 
 seduccion | Seducción | Galán | Invitas a salir a alguien que te gusta; Coqueteas y notas si le interesa o no; Tus primeras citas llevan a una segunda; Encajas un rechazo con gracia y sin insistir; Otros te piden consejo antes de una cita
 consentimiento | Consentimiento | Cómplice | Explicas qué es un sí claro; Preguntas antes de avanzar; Paras a la primera duda, sin reproches; Dices que no a mitad del camino y lo mantienes; Enseñas a otros a pedirlo y a respetarlo
@@ -311,9 +301,7 @@ fisica mecanica fuerzas
 fisica billar ángulos
 quimica cocina reacciones con calor
 quimica fermentacion microbios trabajando
-quimica medicina fármacos
 quimica biologia moléculas de la vida
-biologia medicina el cuerpo por dentro
 biologia paleontologia evolución
 biologia botanica vida vegetal
 biologia animales comportamiento
@@ -324,9 +312,6 @@ paleontologia geografia leer las rocas
 paleontologia dibujo reconstruir lo extinto
 botanica huerto saber qué necesita
 botanica supervivencia plantas comestibles
-medicina cuidar qué hacer y qué no
-medicina interpretacion vocabulario clínico
-medicina nutricion comer para sanar
 historia geografia el lugar explica el hecho
 historia arte cada época en imágenes
 historia filosofia de dónde vienen las ideas
@@ -354,11 +339,8 @@ memoria mandarin caracteres
 memoria cubo secuencias
 memoria magia recordar la baraja
 dibujo pintura forma antes que color
-dibujo animacion pose y movimiento
 dibujo caligrafia control del trazo
-dibujo modelado volumen
 dibujo interiores perspectiva
-dibujo diseno pensar en papel
 pintura arte técnica de los maestros
 pintura modelismo pincel fino
 pintura fotografia luz
@@ -369,24 +351,14 @@ cine video montaje
 cine escritura guion
 cine actuacion dirigir actores
 cine narrar estructura
-video animacion ritmo
-video produccion sonido
-modelado impresion3d del archivo a la pieza
-modelado animacion dar vida
-modelado alfareria forma
-diseno estilo proporción y color
-diseno caligrafia letra
-diseno vender que entre por los ojos
 estilo costura cómo cae la tela
 estilo gente la primera impresión
 interiores carpinteria muebles
 interiores hogar vivir a gusto
 caligrafia japones trazos en orden
 escucha teoria poner nombre a lo que oyes
-escucha dj repertorio
 escucha violin afinación
 escucha mandarin tonos
-escucha produccion oído crítico
 teoria piano todo a la vista
 teoria composicion armonía
 teoria viento lectura
@@ -399,10 +371,7 @@ bajo bateria la base rítmica
 bateria salsa compás
 bateria malabares manos independientes
 composicion poesia letras
-composicion produccion terminar la canción
-produccion dj mezclar
 violin viento tocar en conjunto
-ingles interpretacion un idioma a cada lado
 ingles aleman raíz común
 ingles viajar entenderte en cualquier lugar
 ingles frances vocabulario compartido
@@ -413,8 +382,6 @@ italiano canto ópera
 mandarin japones caracteres
 senas actuacion hablar con el cuerpo
 senas ensenar incluir a todos
-interpretacion escuchar no perder el hilo
-interpretacion memoria retener la frase
 oratoria debate pensar de pie
 oratoria ensenar explicar claro
 oratoria liderazgo mover a un grupo
@@ -468,6 +435,14 @@ amistad voluntariado causas compartidas
 pareja limites decir lo que no
 pareja tango guiar y dejarse guiar
 pareja crianza equipo
+auxilios cuidar hasta que llegue la ayuda
+auxilios crianza un niño que se atraganta
+auxilios conducir llegar primero a un choque
+auxilios natacion sacar a alguien del agua
+auxilios supervivencia lejos de un hospital
+auxilios voluntariado brigadas de rescate
+auxilios parto si el bebé no espera
+auxilios biologia por qué funciona la RCP
 cuidar animales constancia
 cuidar voluntariado servir
 diario escritura escribir a diario
@@ -484,10 +459,7 @@ cocina huerto de la tierra al plato
 panaderia reposteria masas
 panaderia fermentacion levadura
 reposteria quimica medidas exactas
-fermentacion cata paladar
-cocteleria cata paladar
 cocteleria cafe extracción y mezcla
-cafe cata aromas
 parrilla acampar fuego
 nutricion pesas proteína
 pesas calistenia fuerza
@@ -499,26 +471,24 @@ boxeo esgrima distancia
 calistenia escalada dominadas
 calistenia urbano acrobacia
 escalada montana cuerda y altura
-escalada cerrajeria sensibilidad en los dedos
 remo navegar leer el agua
 arco billar puntería
 tenis beisbol golpear a tiempo
 tenis esgrima reflejos
 beisbol futbol equipo
-reparacion electronica componentes
-electronica electricidad corriente
-electronica impresion3d construir prototipos
-carpinteria soldadura estructuras
 carpinteria modelismo cortar a medida
 mecanica conducir entender el carro
 mecanica moto entender el motor
-mecanica soldadura metal
-mecanica cerrajeria mecanismos
-fontaneria soldadura unir tubos
+impresion3d reparacion fabricar la pieza que ya no venden
+impresion3d modelismo piezas a medida
+impresion3d matematicas coordenadas en tres ejes
+reparacion electricidad trabajar sin llevarse una descarga
+alfareria historia lo que una vasija cuenta de su gente
+fontaneria electricidad agua y corriente no se mezclan
+cafe reposteria uno pide al otro
 costura modelismo pulso
 alfareria reposteria manos en la masa
 videojuegos mecanografia reflejos
-videojuegos animacion mundos
 magia malabares manos rápidas
 magia actuacion presencia
 cubo malabares coordinación
@@ -553,13 +523,11 @@ escuchar hablarsexo sin juzgar
 pareja placer cercanía
 pareja fertilidad decidir juntos
 saludsexual hablarsexo preguntas claras
-saludsexual medicina prevención
 saludsexual fertilidad anticoncepción
 fertilidad biologia hormonas
 fertilidad parto del ciclo al nacimiento
 parto crianza la llegada
 parto cuidar acompañar
-parto medicina emergencias
 parto suelopelvico recuperarse
 suelopelvico yoga respirar y sostener
 suelopelvico pesas cargar sin lesión
@@ -567,7 +535,6 @@ viajar acampar dormir donde sea
 espanol ingles miles de palabras del latín
 espanol portugues lenguas hermanas
 espanol italiano lenguas hermanas
-espanol interpretacion un idioma a cada lado
 masculinidad caballerosidad fuerza con modales
 masculinidad buenpadre el ejemplo que ve
 masculinidad autocontrol mandar sobre uno mismo

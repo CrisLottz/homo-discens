@@ -101,7 +101,7 @@ function makeQuiz(app) {
       return [h("h2", { textContent: class_ || T.quiz.begins }), h("p", { textContent: `${found()}${hits.length ? T.quiz.hits(hits.filter(Boolean).length, hits.length) : ""}` }),
         best.length > 0 && h("h3", { textContent: T.quiz.highest }), best.length > 0 && h("ul", { className: "picks" }, ...best.map((s) => jump(s, app.levelText(s.id)))),
         reach.length > 0 && h("h3", { textContent: T.quiz.nearest }), reach.length > 0 && h("ul", { className: "picks next" }, ...reach.map(({ s, n }) => jump(s, T.ui.linked(n)))),
-        h("div", { className: "answers" }, button(T.quiz.see, close, "main"), ...FIELDS.filter((f) => BRANCHES[f.id] && (levelOf(f.root) || LEAVES.some((s) => s.field === f.id && levelOf(s.id)))).map((f) => button(T.plane.follow(f.name), () => app.visit("field", f.id))), button(T.ui.image, app.image), left > 0 && button(T.quiz.keep(left), () => { more = true; ahead(); }), button(T.quiz.another, () => go({ type: "text" })))];
+        h("div", { className: "answers" }, button(T.quiz.see, close, "main"), ...FIELDS.filter((f) => written(f.id) && (levelOf(f.root) || LEAVES.some((s) => s.field === f.id && levelOf(s.id)))).map((f) => button(T.plane.follow(f.name), () => app.visit("field", f.id))), button(T.ui.image, app.image), left > 0 && button(T.quiz.keep(left), () => { more = true; ahead(); }), button(T.quiz.another, () => go({ type: "text" })))];
     },
   };
   const found = () => { return T.quiz.found(count()); };

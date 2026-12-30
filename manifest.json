@@ -1,7 +1,7 @@
 {
   "id": "human-skill-tree",
   "name": "Human Skill Tree",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "minAppVersion": "1.7.2",
   "description": "Map everything you know as a skill tree growing out of a Renaissance engraving, and keep it in your vault.",
   "author": "CrisLottz",

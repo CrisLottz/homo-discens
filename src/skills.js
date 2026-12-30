@@ -2,13 +2,13 @@
 // What a person reads (names, tests, reasons) is in src/lang/, one file per language.
 //
 // This is the sheet: what anyone can learn in life, whatever their job. Trades and sciences go on outside the frame, in
-// the branches of src/fields/. Some trades are still here because their branch isn't written; when it is, they move with
-// the id they have (`kept`, in computacion.js). A skill grows out of the part of the body that puts in the most.
+// the branches of src/fields/, even while their branch is being written (`kept`, in fields.js, is how a trade leaves the
+// sheet with the id it has). A skill grows out of the part of the body that puts in the most.
 //
 // Each line of a part of the body is a skill:
 //   id  how specialized it is  icon (game-icons.net)  [who it belongs to]
 // Specialized: 1 = nearly everyone has done it, 2 = common, 3 = a hobby or a subject, 4 = takes years or a teacher,
-// 5 = a profession or a rare pursuit. It is an estimate. layout.mjs puts 1 next to the body and 5 farthest from it.
+// 5 = a rare pursuit. It is an estimate. layout.mjs puts 1 next to the body and 5 farthest from it.
 // An id never changes, because saved maps use it (#10): `derecho` was called Law until 0.3.3 and is now Legal paperwork.
 // Who: a skill of one figure says "hombre" or "mujer=twin". Twins share a place on the map, one in each figure.
 const REGIONS = "cerebro ojos oidos boca hombros pulmones corazon estomago brazos oficios destreza pelvis piernas pies".split(" ").map((id) => ({ id }));
@@ -22,11 +22,11 @@ digital 1 computing
 psicologia 2 inner-self
 matematicas 2 abacus
 economia 2 chart
+auxilios 2 first-aid-kit
 filosofia 2 philosopher-bust
 biologia 2 dna1
 ajedrez 2 chess-knight
 derecho 3 gavel
-medicina 3 stethoscope
 botanica 3 ginkgo-leaf
 astronomia 3 ringed-planet
 estadistica 3 histogram
@@ -43,10 +43,7 @@ interiores 2 sofa
 video 2 film-strip
 pintura 3 palette
 arte 3 mona-lisa
-caligrafia 3 fountain-pen
-diseno 4 pencil-ruler
-modelado 5 cube
-animacion 5 wireframe-globe`,
+caligrafia 3 fountain-pen`,
 
   oidos: `
 escucha 1 headphones
@@ -54,11 +51,9 @@ guitarra 2 guitar
 piano 2 piano-keys
 bateria 3 drum-kit
 bajo 3 guitar-bass-head
-dj 3 compact-disc
 teoria 3 musical-score
 violin 4 violin
-composicion 4 musical-notes
-produccion 5 sound-waves`,
+composicion 4 musical-notes`,
 
   boca: `
 espanol 1 spain
@@ -74,8 +69,7 @@ aleman 3 castle
 actuacion 3 drama-masks
 mandarin 4 pagoda
 japones 4 shinto-shrine
-senas 4 hand
-interpretacion 5 caduceus`,
+senas 4 hand`,
 
   hombros: `
 hogar 1 house-keys
@@ -127,8 +121,7 @@ reposteria 2 cake-slice
 panaderia 3 bread
 huerto 3 plant-watering
 cocteleria 3 martini
-fermentacion 4 mason-jar
-cata 5 wine-glass`,
+fermentacion 4 mason-jar`,
 
   brazos: `
 pesas 1 weight-lifting-up
@@ -151,9 +144,7 @@ carpinteria 3 hand-saw
 reparacion 3 auto-repair
 escritura 4 scroll-quill
 alfareria 4 painted-pottery
-soldadura 4 torch
-impresion3d 4 cubes
-electronica 5 circuitry`,
+impresion3d 4 cubes`,
 
   destreza: `
 videojuegos 1 gamepad
@@ -162,8 +153,7 @@ billar 2 pool-triangle
 cubo 3 companion-cube
 magia 3 card-ace-spades
 malabares 4 juggler
-modelismo 4 chess-rook
-cerrajeria 5 lock-picking`,
+modelismo 4 chess-rook`,
 
   pelvis: `
 seduccion 1 cupidon-arrow

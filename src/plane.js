@@ -193,7 +193,7 @@ function makePlane(app) {
     if (what.names === false) return;
 
     // the names: the boughs from half way, the fields always
-    if (k > 0.1) for (const f of shown) if (BRANCHES[f.id]) for (const [id, [x, y]] of Object.entries(f.names)) { const name = BRANCHES[f.id][TONGUE].boughs[id][0], s = Math.min(150, Math.max(84, 19 / k)), half = name.length * s * 0.22; say(name, x, y, title(s), "fg", s * 0.17); labels.push([x - half, y - s, x + half, y + s * 0.3]); }
+    if (k > 0.1) for (const f of shown) for (const [id, [x, y]] of Object.entries(f.names)) { const name = BRANCHES[f.id][TONGUE].boughs[id][0], s = Math.min(150, Math.max(84, 19 / k)), half = name.length * s * 0.22; say(name, x, y, title(s), "fg", s * 0.17); labels.push([x - half, y - s, x + half, y + s * 0.3]); }
     for (const n of [...near].sort((a, b) => app.level(b.s.id) - app.level(a.s.id))) caption(n);
     for (const f of shown) {
       if (few && k < 0.045 && f.lit < 0.5 && f.id !== look.trail) continue; // on a phone, far away, only the ones that shine

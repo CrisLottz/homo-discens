@@ -236,7 +236,7 @@
       const [x, y] = way(f), [sx, sy] = PLANE.fields[f.id].side, w = Math.ceil(ruler.measureText(f.name).width) + 20, hh = 26, corner = sx && sy, g = el("g", { class: "sign", transform: `translate(${x} ${y})`, tabindex: 0, role: "button", "data-field": f.id, "aria-label": T.plane.sign(f.name) }, view);
       const bx = corner ? -w + 14 : sx ? (sx < 0 ? -w - 9 : 9) : -w / 2, by = corner ? -hh - 9 : sx ? -hh / 2 : sy > 0 ? 9 : -hh - 9 - (up++ % 2 ? hh + 5 : 0), tab = el("g", { class: "tab" }, g);
       el("rect", { x: bx, y: by, width: w, height: hh, rx: 2 }, tab); el("text", { x: bx + w / 2, y: by + 18 }, tab).textContent = f.name;
-      g.classList.toggle("ripe", !!BRANCHES[f.id]);
+      g.classList.toggle("ripe", written(f.id));
     }
   }
   function drawNode(s) {
@@ -337,7 +337,7 @@
   const ascents = {}, ascent = (id) => ascents[id] ?? { steps: [], lit: false };
   function survey(quiet) {
     stale = true;
-    for (const f of FIELDS) if (BRANCHES[f.id]) {
+    for (const f of FIELDS) if (written(f.id)) {
       const steps = climb(f.id, get), lit = steps.every((s) => s.ok), was = ascents[f.id]?.lit; ascents[f.id] = { steps, lit };
       if (quiet || was === undefined || was === lit) continue;
       if (lit) plane.rise(f.id); hint((lit ? T.plane.rises : T.plane.falls)(f.ascension));
@@ -647,7 +647,7 @@
     stopIntro(); clearTimeout(timer); candidate = undefined;
     const sign = e.target.closest?.(".sign"); if (sign) return follow(sign.dataset.field);
     const p = world(e), out = plane.under(...p, cam.k);
-    if (out) return out.leaf ? visit("leaf", out.leaf, cam.k < 0.42 || narrow()) : out.field ? visit(BRANCHES[out.field] ? "climb" : "field", out.field, cam.k < 0.12) : out.body ? $("back").click() : close();
+    if (out) return out.leaf ? visit("leaf", out.leaf, cam.k < 0.42 || narrow()) : out.field ? visit(written(out.field) ? "climb" : "field", out.field, cam.k < 0.12) : out.body ? $("back").click() : close();
     const u = under(p);
     if (u.skill && (has(u.skill, "show") || has(u.skill, "hit") || svg.classList.contains("near"))) return select(u.skill);
     close(); if (!u.region) return $("back").click();

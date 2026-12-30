@@ -48,9 +48,9 @@
 
 <p align="center"><em>The map of Irene, an invented jurist.</em></p>
 
-A skill tree like the ones in role-playing games, for real life: 152 skills in 14 parts of the body and 286 connections between them, each with its reason. Languages grow out of the mouth, pottery out of the palm of the hand, chess out of the brain.
+A skill tree like the ones in role-playing games, for real life: 142 skills in 14 parts of the body and 263 connections between them, each with its reason. Languages grow out of the mouth, pottery out of the palm of the hand, chess out of the brain.
 
-Beyond the sheet, thirty branches of knowledge leave the body and travel from the old paper to a painted sky, where each one ends in an ascension. Two are written: [Law](#the-thirty-branches), with 104 skills, and [Computing](#computing), with 139.
+Beyond the sheet, thirty branches of knowledge leave the body and travel from the old paper to a painted sky, where each one ends in an ascension. Two are written: [Law](#the-thirty-branches), with 104 skills, and [Computing](#computing), with 139. Another eight have begun, with trades such as medicine, interpreting or 3D modeling.
 
 ## Use it
 
@@ -91,7 +91,7 @@ They go from Law, Health or Computing to Dance, Cooking or the Farm. Each one st
 
 ![The open plane: the sheet with the body at the centre, thirty branches leaving it, and a blue sky with gold stars, a sun and a moon around them](docs/media/plane.jpg)
 
-**Law is the first one:** 104 skills in 12 smaller branches, from legal theory to the bailiff's work, so whoever works with the law anywhere finds a place in it: codes, precedent, Islamic, Jewish, canon, Hindu and customary law; judges, prosecutors and public defenders, but also paralegals, court reporters, interpreters, notaries and mediators. The 28 still being written show their place and their ascension.
+**Law is the first one:** 104 skills in 12 smaller branches, from legal theory to the bailiff's work, so whoever works with the law anywhere finds a place in it: codes, precedent, Islamic, Jewish, canon, Hindu and customary law; judges, prosecutors and public defenders, but also paralegals, court reporters, interpreters, notaries and mediators. The 28 still being written show their blank places and their ascension, and eight of them already hold the trades that used to be on the sheet, each with its tests and its two feats.
 
 ![The branch of Law with the names of its skills, from the paper on the right to the sky on the left, where Justice shines](docs/media/law.jpg)
 
@@ -184,7 +184,7 @@ npm ci --prefix lint && npm run lint    # Obsidian's rules for plugins; only thi
 
 **To write a branch,** follow Law:
 
-1. `src/fields/leyes.js` holds its smaller branches, the id and icon of each skill, and the conditions of its ascension. A trade that is on the body today moves to its branch with the id it had (`kept`, in `computacion.js`), so nobody loses what they saved. `leyes.en.js` and `leyes.es.js` hold the names, roles, tests, feats and connections, and explain their format.
+1. `src/fields/leyes.js` holds its smaller branches, the id and icon of each skill, and the conditions of its ascension. A trade that grew on the body keeps the id it had (`kept`, in `computacion.js`), so nobody loses what they saved. A branch can start with a few skills and no conditions, like `musica.js`: the page shows it as being written until it has a `summit`. `leyes.en.js` and `leyes.es.js` hold the names, roles, tests, feats and connections, and explain their format.
 2. Run `node icons.mjs <icons.json>` and `node plane-map.mjs`, which places the skills without names touching.
 3. Add to `check.mjs` who should reach the ascension and who shouldn't, and run `npm run check`.
 

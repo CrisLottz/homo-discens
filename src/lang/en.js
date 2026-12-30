@@ -56,15 +56,15 @@ LANG.en = {
     master: "Master", rare: "A feat that about one in a hundred people of the trade have. One of the two is enough.", when: "When and where?", wait: (n) => `The feat already counts. The stars come with the five tests: ${n} to go.`,
     leads: "It leads to", steps: (ascension, n, all) => `${ascension}: ${n} of ${all} conditions`, ascension: (field) => `Ascension of ${field}`, lit: (title) => `Lit. Title: ${title}`, off: (n, all) => `${n} of ${all} conditions`,
     rule: (n) => `It lights up when all ${n} are true at the same time. A rusty skill doesn't count until you practice it again.`, has: (name, n, need) => `${name}: ${n} of ${need}`, reached: (n, all) => `${n} of ${all}`,
-    whole: "See the whole branch", saveBranch: "Save image of the branch", blank: "This branch is still being written: its places are blank, waiting for their skills.", grows: "It grows from", goesOn: (field) => `It goes on in a branch: ${field}`, inside: "In the branches",
+    whole: "See the whole branch", saveBranch: "Save image of the branch", blank: "This branch is still being written: its places are blank, waiting for their skills.", begun: "This branch is still being written. What it already has came out of the sheet; the rest of its places are blank.", later: "What this ascension asks for will be written with the rest of the branch.", grows: "It grows from", goesOn: (field) => `It goes on in a branch: ${field}`, inside: "In the branches",
     rises: (ascension) => `${ascension} lights up`, falls: (ascension) => `${ascension} goes out`, mastered: (name) => `${name}: Master`, follow: (field) => `Go on with ${field}`,
     key: "Near the body, what nearly everyone does; far from it, what takes years or a teacher.",
-    ranks: ["Nearly everyone has done it: it grows next to the body.", "It is common: it grows near the body.", "A hobby or a subject: it grows half way out.", "It takes years or a teacher: it grows far from the body.", "A trade or a rare pursuit: as far from the body as it gets."],
+    ranks: ["Nearly everyone has done it: it grows next to the body.", "It is common: it grows near the body.", "A hobby or a subject: it grows half way out.", "It takes years or a teacher: it grows far from the body.", "A rare pursuit: as far from the body as it gets."],
     guide: [
       ["The body", "Everything starts at the part of the body that puts in the most: what you understand comes out of the brain, what you carry out of the shoulders and what you feed others out of the stomach."],
       ["Near or far", "In each part, what nearly everyone has done grows next to the body, and what takes years or a teacher ends up farther away. The distance doesn't say how much something is worth, but how many people do it."],
       ["Inside the frame", "The sheet holds what anyone can learn in life, whatever their job is: cooking, keeping accounts, dealing with paperwork, using a computer."],
-      ["Outside the frame", "Trades and sciences go on outside, in thirty branches. A line joins each one with the part of the body it comes out of. They are written one by one, and meanwhile some trades wait at the edge of the sheet."],
+      ["Outside the frame", "Trades and sciences go on outside, in thirty branches. A line joins each one with the part of the body it comes out of. They are written one by one: the ones to come show their places blank, and some already hold the trades that used to be on the sheet."],
       ["The sky", "Each branch ends in an ascension: an engraving that only lights up for those who reach mastery."],
       ["Why like this", "The scholars of the Renaissance called the human being a little world, made to the measure of the great one. In their almanacs, the Zodiac Man tied each part of the body to a sign of the sky with a line. Here the line ties it to what it can come to know."],
     ],
@@ -93,23 +93,23 @@ LANG.en = {
   // ---- reading what someone types: other ways to say a skill, and the words that say where a new one goes
   also: `
 digital: use a computer, using computers, computers, computer, internet, smartphone, word, email, office software | reparacion: computer repair, build pcs, build computers, fix computers | mecanografia: touch typing, type fast | matematicas: math, maths, algebra, calculus
-senas: asl, bsl | interpretacion: translation, translate, translating | oratoria: speak in public, speaking in public, presentations, giving talks | narrar: tell stories, telling stories
+senas: asl, bsl | oratoria: speak in public, speaking in public, presentations, giving talks | narrar: tell stories, telling stories
 humor: jokes, telling jokes, comedy, stand up, standup | actuacion: theater, theatre, act | canto: sing, karaoke | viento: saxophone, sax, flute, trumpet, clarinet, trombone | mandarin: chinese
-bateria: percussion, drumming | bajo: bass guitar | dj: djing, mix music | produccion: produce music, record music | composicion: compose, write songs, songwriting, writing songs
+bateria: percussion, drumming | bajo: bass guitar | composicion: compose, write songs, songwriting, writing songs
 cocina: cook | parrilla: grill, bbq, barbecue | reposteria: cakes, desserts, bake cakes, baking cakes | panaderia: bread, bake bread, bake, baking | cocteleria: cocktail, mixology, bartending, mix drinks
-cafe: barista | cata: wine, wines | huerto: gardening, garden, grow plants, plants | fermentacion: brewing, brew beer, homebrewing, make beer
+cafe: barista | huerto: gardening, garden, grow plants, plants | fermentacion: brewing, brew beer, homebrewing, make beer
 pesas: gym, lift weights, weightlifting, lifting, powerlifting, crossfit, go to the gym | boxeo: box | jiujitsu: jiu jitsu, bjj, judo, wrestling | arco: shoot a bow | futbol: football
 correr: run, jogging, jog | natacion: swim | ciclismo: bike, biking, bicycle, ride a bike, riding a bike | yoga: pilates | meditacion: meditate, mindfulness
 salsa: salsa dancing, bachata, merengue | urbano: hip hop, breakdance, breakdancing, breaking | conducir: drive, drive a car | moto: motorcycle, motorcycles, motorbike, ride a motorcycle
 patinaje: skate, skateboarding, skateboard, ice skating, roller skating | surf: surf | senderismo: hike, trekking | montana: alpinism | pesca: fish | viajar: travel, traveling, travelling
-navegar: sail | dibujo: draw, illustration, sketching | pintura: paint | diseno: graphic design, design, photoshop, figma | video: edit videos, make videos, videos | fotografia: photos, take photos, take pictures
-modelado: blender, 3d modelling, 3d | caligrafia: lettering | estilo: fashion, style | interiores: decorating, decoration | arte: museums, art | cine: movies, films, watch movies
-costura: sew | carpinteria: woodworking, wood, furniture, make furniture | electricidad: electricity, wiring | electronica: arduino, circuits | mecanica: fix cars, cars, auto repair | fontaneria: fix pipes
-soldadura: weld, solder | alfareria: ceramics, clay | cerrajeria: lock picking, lockpicking, pick locks | impresion3d: 3d printer, print in 3d
+navegar: sail | dibujo: draw, illustration, sketching | pintura: paint | video: edit videos, make videos, videos | fotografia: photos, take photos, take pictures
+caligrafia: lettering | estilo: fashion, style | interiores: decorating, decoration | arte: museums, art | cine: movies, films, watch movies
+costura: sew | carpinteria: woodworking, wood, furniture, make furniture | electricidad: electricity, wiring | mecanica: fix cars, cars, auto repair | fontaneria: fix pipes
+alfareria: ceramics, clay | impresion3d: 3d printer, print in 3d
 finanzas: saving, save money, budgeting, budget | inversion: invest, stocks, stock market | vender: sell, sales | emprender: business, my business, entrepreneurship, entrepreneur, startup, startups | liderazgo: lead, lead teams, management | negociar: negotiate
 ensenar: teach, tutoring, tutor | proyectos: manage projects | hogar: cleaning, clean, housekeeping, laundry | crianza: babysitting, babysit, look after children, kids | cuidar: nursing, care for the elderly
 animales: dogs, train dogs, dog training, pets, cats | escritura: write, write stories | poesia: poems, write poems | diario: diary, journal, write a diary | voluntariado: volunteer, help others
-escuchar: listen, give advice | gente: make friends, socializing, socialize, talk to people | autocontrol: discipline, patience | medicina: first aid, cpr | psicologia: therapy
+escuchar: listen, give advice | gente: make friends, socializing, socialize, talk to people | autocontrol: discipline, patience | auxilios: cpr | psicologia: therapy
 derecho: contracts, paperwork, legal paperwork | biologia: evolution | paleontologia: dinosaurs | astronomia: stars, telescope, telescopes | videojuegos: gaming, play video games, videogames | ajedrez: play chess
 magia: magic tricks, magic, card tricks | cubo: rubik, rubiks cube | modelismo: model kits, miniatures, warhammer | billar: billiards, snooker | seduccion: flirting, flirt, dating | placer: sex
 buenpadre: fatherhood, being a father, being a dad, dad | buenamadre: motherhood, being a mother, being a mom, mom`,
@@ -138,7 +138,7 @@ filosofia | Philosophy | Philosopher | You explain the central idea of three phi
 biologia | Biology | Biologist | You explain what cells and DNA are; You explain natural selection with an example; You use a microscope and know what you are looking at; You work in a lab or in the field; You describe something nobody knew
 ajedrez | Chess | Chess player | You play a whole game without breaking a rule; You win with basic checkmates and tactics; You reach an Elo of 1500; You reach 2000 or win a local tournament; You earn an international title
 derecho | Legal paperwork | Scrivener | You read a contract and understand what it binds you to; You handle a legal procedure yourself; You draft a contract that gets used; You win a claim or an appeal in writing, without a lawyer; You get paid to handle other people's contracts and paperwork
-medicina | Medicine | Physician | You can do CPR and first aid; You explain how the body's systems work; You pass the basic sciences of medical school; You practice as a doctor; You are a specialist and teach other doctors
+auxilios | First aid | First aider | You know which number to call and what to say; You treat a cut, a burn and a nosebleed; You take a course and practice CPR on a dummy; You help someone in a real emergency until the ambulance comes; You teach first aid, or serve in a rescue squad
 botanica | Botany | Botanist | You recognize ten plants from your area; You keep several species alive for a year; You identify an unknown plant with a key; You make a herbarium, or grafts that take; You describe a species
 astronomia | Astronomy | Astronomer | You recognize five constellations; You find planets with a telescope; You photograph the deep sky; You contribute observations to scientific projects; You discover an object
 estadistica | Statistics | Statistician | You tell mean, median and correlation apart; You catch a misleading chart; You analyze your own data with the right test; You design experiments or models that guide decisions; You develop new methods
@@ -155,20 +155,15 @@ video | Video editing | Editor | You cut and join clips so they make sense; You 
 pintura | Painting | Painter | You mix the color you are after; You finish a painting from life; You master a technique, oil or watercolor; You sell paintings; You have a solo show
 arte | Art history | Curator | You recognize ten works and their period; You tell movements apart by their style; You explain a work by its context; You work in a museum or publish; You organize an exhibition
 caligrafia | Calligraphy | Calligrapher | You write in a clear, even hand; You master one alphabet with a pen; You compose a whole sheet; You take commissions; You create your own typeface
-diseno | Visual design | Designer | You choose type and color with a purpose; You build a whole interface from a design; You create a coherent identity with your own hands; Clients pay you to design; Your style influences others
-modelado | 3D modeling | Digital sculptor | You model a simple object; You give it believable materials and light; You model a whole character; You sell models or use them in a product; Your work appears in films or games
-animacion | Animation | Animator | You make a ball bounce with weight; You animate a walk cycle; You finish a one-minute short; You animate for a living; You direct animation
 
 escucha | Music listening | Music lover | You listen to whole albums, from start to finish; You tell genres and eras apart; You have compared more than 100 albums and can explain your ranking; You recognize structure and production by ear; You write reviews or curate, and others follow you
 guitarra | Guitar | Guitarist | You switch between three chords without stopping; You accompany a whole song; You play a solo you like at full speed; You play live with a band; Other guitarists study what you play
 piano | Piano | Pianist | You play a simple melody with one hand; You play an easy piece with both hands; You play several whole pieces in front of others; You perform classical repertoire or improvise; You give concerts
 bateria | Drums | Drummer | You keep a basic beat with hands and feet; You play a whole song in time; You switch styles and play fills; You play live with a band; You get hired to record with others
 bajo | Bass | Bassist | You follow the root of each chord; You play a whole song in time; You create your own lines; You play live with a band; You get hired to record with others
-dj | Live mixing | DJ | You blend two songs and nobody notices; You mix for an hour straight; You read the crowd and fill the floor; You get booked for parties; You play at festivals
 teoria | Music theory | Theorist | You read notes on a staff; You build scales and chords; You analyze the harmony of a song; You arrange for several instruments; You teach at a conservatory
 violin | Violin | Violinist | You get a clean sound out of it; You play a melody in tune; You play in an ensemble; You play in an orchestra; You are a soloist
 composicion | Composition | Composer | You come up with a melody and record it; You finish a song; You publish several songs; You compose on commission; Others perform your work
-produccion | Music production | Producer | You record an idea on your computer; You mix a song that sounds good anywhere; You release an album or EP; You produce other artists; Your productions define a sound
 
 espanol | Spanish | Polyglot | You introduce yourself and ask for what you need; You hold a simple conversation; You work or study in Spanish; You negotiate and write with professional precision; You joke, argue and hint like a native
 ingles | English | Polyglot | You introduce yourself and ask for what you need; You hold a simple conversation; You work or study in English; You negotiate and write with professional precision; You joke, argue and hint like a native
@@ -184,7 +179,6 @@ actuacion | Acting | {Actor/Actress} | You read a character aloud with intention
 mandarin | Mandarin | Polyglot | You introduce yourself with the right tones; You recognize 500 characters; You talk with a native for fifteen minutes; You work or study in Mandarin; You joke, argue and hint like a native
 japones | Japanese | Polyglot | You read hiragana and katakana; You recognize 500 kanji; You talk with a native for fifteen minutes; You work or study in Japanese; You joke, argue and hint like a native
 senas | Sign language | Sign interpreter | You spell your name and say hello; You hold a simple conversation; You talk with a deaf person with no other help; You interpret for a living; You teach the language
-interpretacion | Interpreting | Interpreter | You translate live for a relative; You interpret a whole call without losing the thread; You work as a professional interpreter; You spend years on critical cases, medical or legal; You interpret conferences simultaneously
 
 hogar | Running a home | Homemaker | You wash, clean and tidy without being asked; You live on your own for a year; You keep up a home with more people in it; You buy or build your own; Your home is where your people gather
 finanzas | Personal finance | Administrator | You know where your money goes each month; You stick to a budget for three months; You have savings for six months and no expensive debt; Your net worth grows several years in a row; You live off what you own
@@ -234,7 +228,6 @@ panaderia | Bread baking | Baker | You bake a loaf that rises; You make bread ev
 huerto | Vegetable garden | Gardener | You keep a kitchen herb alive; You harvest something you planted; You eat from your garden every week; You sell the harvest; You live off the land
 cocteleria | Cocktails | Bartender | You make one classic well; You make ten classics from memory; You invent one that people order again; You work behind a bar; Other bars copy your menu
 fermentacion | Fermentation | Fermenter | You make pickles or yogurt; You make kombucha or sauerkraut; You make beer or mead worth drinking; You sell what you ferment; You create a product of your own
-cata | Wine tasting | Sommelier | You tell three grapes apart; You describe a wine in order; You choose the wine for a menu; You are a certified sommelier; Your score moves the price
 
 pesas | Weight training | Athlete | You do the basic lifts with good technique; You train for six months without quitting; You bench press {your own body weight/half your body weight}; You bench press {1.25 times/three quarters of} your body weight; You compete in strength or bodybuilding
 calistenia | Calisthenics | Gymnast | You do {five clean pull-ups/one clean pull-up}; You do {fifteen pull-ups and twenty dips/seven pull-ups and nine dips}; You do a muscle-up; You hold a full planche; You compete
@@ -254,9 +247,7 @@ mecanica | Car repair | Mechanic | You change a tire and the oil; You change bra
 carpinteria | Carpentry | Carpenter | You cut and join two pieces square; You build a simple piece of furniture; You make joints without screws; You sell your furniture; You are a master with a workshop
 reparacion | PC repair | Technician | You replace memory or a drive on your own; You diagnose someone else's PC and get it running; You do professional tech support; You repair boards with a soldering iron; Other technicians send you the impossible cases
 alfareria | Pottery | Potter | You shape a piece and fire it; You center clay on the wheel; You make a set of matching pieces; You sell your ceramics; People collect your work
-soldadura | Welding | Welder | You run a straight bead; You join pieces that hold weight; You build a gate or a table; You work with a certification; You weld pressure pipes or underwater
 impresion3d | 3D printing | Maker | You print a downloaded model; You design a part that fits; You calibrate and repair your printer; You sell your own parts; You manufacture a product
-electronica | Electronics | Electronics engineer | You build a circuit on a breadboard and it works; You program a microcontroller with sensors; You design and solder your own board; Your design goes into mass production; You create a chip or a patent
 
 videojuegos | Video games | Gamer | You finish a hard game; You pass 200 hours in a competitive one; You master games of different genres; You reach the top rank of a competitive game; You win a tournament with prize money
 mecanografia | Typing | Typist | You type without looking at the keyboard; You type 60 words per minute; You type 90 words per minute; You type 120 words per minute; You compete
@@ -265,7 +256,6 @@ cubo | Rubik's Cube | Cuber | You solve it with help; You solve it from memory; 
 magia | Card magic | Magician | You do a trick that surprises people; You master three sleights nobody sees; You perform a whole routine; You perform for a paying audience; You invent tricks that others use
 malabares | Juggling | Juggler | You keep three balls up for a minute; You do tricks with three; You keep five balls up; You perform in public; You work in a circus
 modelismo | Scale models | Miniaturist | You build a model from a kit; You paint it with light and shadow; You build a diorama; You sell your models or win contests; You design your own models
-cerrajeria | Locksmithing | Locksmith | You understand how a lock works; You open your own with picks; You replace and install locks; You work as a locksmith; You open safes
 
 seduccion | Seduction | Charmer | You ask out someone you like; You flirt and can tell whether they are interested; Your first dates lead to a second one; You take a rejection with grace and don't insist; Others ask you for advice before a date
 consentimiento | Consent | Trusted partner | You explain what a clear yes is; You ask before going further; You stop at the first doubt, with no reproach; You say no halfway through and stand by it; You teach others to ask for it and respect it
@@ -317,9 +307,7 @@ fisica mecanica forces
 fisica billar angles
 quimica cocina reactions with heat
 quimica fermentacion microbes at work
-quimica medicina drugs
 quimica biologia molecules of life
-biologia medicina the body from inside
 biologia paleontologia evolution
 biologia botanica plant life
 biologia animales behavior
@@ -330,9 +318,6 @@ paleontologia geografia reading the rocks
 paleontologia dibujo rebuilding the extinct
 botanica huerto knowing what it needs
 botanica supervivencia edible plants
-medicina cuidar what to do and what not to
-medicina interpretacion clinical vocabulary
-medicina nutricion eating to heal
 historia geografia the place explains the event
 historia arte each era in pictures
 historia filosofia where ideas come from
@@ -360,11 +345,8 @@ memoria mandarin characters
 memoria cubo sequences
 memoria magia remembering the deck
 dibujo pintura form before color
-dibujo animacion pose and movement
 dibujo caligrafia control of the stroke
-dibujo modelado volume
 dibujo interiores perspective
-dibujo diseno thinking on paper
 pintura arte the masters' technique
 pintura modelismo a fine brush
 pintura fotografia light
@@ -375,24 +357,14 @@ cine video editing
 cine escritura screenwriting
 cine actuacion directing actors
 cine narrar structure
-video animacion rhythm
-video produccion sound
-modelado impresion3d from file to object
-modelado animacion bringing to life
-modelado alfareria form
-diseno estilo proportion and color
-diseno caligrafia lettering
-diseno vender selling through the eyes
 estilo costura how fabric falls
 estilo gente the first impression
 interiores carpinteria furniture
 interiores hogar living at ease
 caligrafia japones strokes in order
 escucha teoria naming what you hear
-escucha dj repertoire
 escucha violin tuning
 escucha mandarin tones
-escucha produccion a critical ear
 teoria piano everything in plain sight
 teoria composicion harmony
 teoria viento reading music
@@ -405,10 +377,7 @@ bajo bateria the rhythm section
 bateria salsa the beat
 bateria malabares independent hands
 composicion poesia lyrics
-composicion produccion finishing the song
-produccion dj mixing
 violin viento playing in an ensemble
-ingles interpretacion one language on each side
 ingles aleman a common root
 ingles viajar being understood anywhere
 ingles frances shared vocabulary
@@ -419,8 +388,6 @@ italiano canto opera
 mandarin japones characters
 senas actuacion speaking with the body
 senas ensenar including everyone
-interpretacion escuchar not losing the thread
-interpretacion memoria holding the sentence
 oratoria debate thinking on your feet
 oratoria ensenar explaining clearly
 oratoria liderazgo moving a group
@@ -474,6 +441,14 @@ amistad voluntariado shared causes
 pareja limites saying what you won't accept
 pareja tango leading and being led
 pareja crianza teamwork
+auxilios cuidar until help arrives
+auxilios crianza a child who chokes
+auxilios conducir first at the scene of a crash
+auxilios natacion getting someone out of the water
+auxilios supervivencia far from any hospital
+auxilios voluntariado rescue squads
+auxilios parto if the baby won't wait
+auxilios biologia why CPR works
 cuidar animales constancy
 cuidar voluntariado serving
 diario escritura writing daily
@@ -490,10 +465,7 @@ cocina huerto from the soil to the plate
 panaderia reposteria doughs
 panaderia fermentacion yeast
 reposteria quimica exact measures
-fermentacion cata the palate
-cocteleria cata the palate
 cocteleria cafe extraction and mixing
-cafe cata aromas
 parrilla acampar fire
 nutricion pesas protein
 pesas calistenia strength
@@ -505,26 +477,24 @@ boxeo esgrima distance
 calistenia escalada pull-ups
 calistenia urbano acrobatics
 escalada montana rope and height
-escalada cerrajeria sensitive fingers
 remo navegar reading the water
 arco billar aim
 tenis beisbol hitting on time
 tenis esgrima reflexes
 beisbol futbol teamwork
-reparacion electronica components
-electronica electricidad current
-electronica impresion3d building prototypes
-carpinteria soldadura structures
 carpinteria modelismo cutting to size
 mecanica conducir understanding the car
 mecanica moto understanding the engine
-mecanica soldadura metal
-mecanica cerrajeria mechanisms
-fontaneria soldadura joining pipes
+impresion3d reparacion making the part nobody sells
+impresion3d modelismo parts to measure
+impresion3d matematicas coordinates in three axes
+reparacion electricidad working without getting a shock
+alfareria historia what a pot tells of its people
+fontaneria electricidad water and current don't mix
+cafe reposteria one asks for the other
 costura modelismo a steady hand
 alfareria reposteria hands in the dough
 videojuegos mecanografia reflexes
-videojuegos animacion worlds
 magia malabares quick hands
 magia actuacion presence
 cubo malabares coordination
@@ -559,13 +529,11 @@ escuchar hablarsexo without judging
 pareja placer closeness
 pareja fertilidad deciding together
 saludsexual hablarsexo clear questions
-saludsexual medicina prevention
 saludsexual fertilidad contraception
 fertilidad biologia hormones
 fertilidad parto from cycle to birth
 parto crianza the arrival
 parto cuidar being there
-parto medicina emergencies
 parto suelopelvico recovering
 suelopelvico yoga breathing and holding
 suelopelvico pesas lifting without injury
@@ -573,7 +541,6 @@ viajar acampar sleeping anywhere
 espanol ingles thousands of words from Latin
 espanol portugues sister languages
 espanol italiano sister languages
-espanol interpretacion one language on each side
 masculinidad caballerosidad strength with manners
 masculinidad buenpadre the example they see
 masculinidad autocontrol ruling yourself

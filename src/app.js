@@ -51,7 +51,7 @@
     for (const { id } of ALL) if (typeof data.quiz?.guesses?.[id] === "boolean") out.quiz.guesses[id] = data.quiz.guesses[id];
     for (const id of [...ALL.map((s) => s.id), ...out.own.map((o) => o.id), ...LEAVES.map((s) => s.id)]) { // the skills of the other figure too, so changing it loses nothing
       const s = data.skills?.[id], feats = LEAF[id] ? doneFeats(s) : [];
-      if (s) out.skills[id] = { ...scored(passedTests(s)), rusty: !!s.rusty, unsure: !!s.unsure, why: String(s.why ?? "").slice(0, 400), ...(feats.length && { feats, when: String(s.when ?? "").slice(0, 120) }) };
+      if (s) out.skills[id] = { ...scored(passedTests(s)), rusty: !!s.rusty, unsure: !!s.unsure, why: String(s.why ?? "").slice(0, 400), ...(feats.length && { feats, when: String(s.when ?? "").slice(0, STORY) }) };
     }
     return out;
   }

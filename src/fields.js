@@ -83,6 +83,7 @@ function speakFields(code, figure) { // writes the texts of a language into the 
 }
 
 // ---------------------------------------------------------------- Master and the ascensions
+const STORY = 300; // how much fits in the note of a feat
 const FEATS = [1, 2], doneFeats = (v) => FEATS.filter((n) => Array.isArray(v?.feats) && v.feats.includes(n));
 const isMaster = (v) => passedTests(v).length === 5 && doneFeats(v).length > 0;
 // Reads the conditions of a branch against someone's skills and says which ones hold. `of(id)` gives the saved skill.

@@ -55,17 +55,30 @@ function growBranches() { // once, when every branch file has been read
   }
 }
 const FIELD_TEXTS = {}; // each language, split once
+// People of real life known for a feat in a skill, or under "@" for the reach of the whole branch. One line each:
+//   skill | name | what they did        the article is called like the person
+//   skill | name = article | what they did
+// The article is in the Wikipedia of that language, or in another one if it starts with its code, as in "en:Tim Howes".
+function readPeople(text, code) {
+  const all = {};
+  for (const line of (text ?? "").trim().split("\n").filter(Boolean)) {
+    const [id, who, did] = line.split(" | "), [name, title = name] = who.split(" = "), [, tongue, article] = /^([a-z]{2}):(.+)$/.exec(title) ?? [null, code, title];
+    (all[id] ??= []).push({ name, did, tongue, url: `https://${tongue}.wikipedia.org/wiki/${encodeURIComponent(article.replaceAll(" ", "_"))}` });
+  }
+  return all;
+}
 function fieldTexts(field, code) {
   return (FIELD_TEXTS[`${field} ${code}`] ??= {
     skills: Object.fromEntries(BRANCHES[field][code].skills.trim().split("\n").filter(Boolean).map((line) => { const [id, name, role, tests, a, b] = line.split("|").map((t) => t.trim()); return [id, { name, role, tests: tests.split(";").map((t) => t.trim()), feats: [a, b] }]; })),
     links: Object.fromEntries(BRANCHES[field][code].links.trim().split("\n").map((line) => { const [a, b, ...why] = line.split(" "); return [`${a} ${b}`, why.join(" ")]; })),
+    people: readPeople(BRANCHES[field][code].people, code),
     also: Object.fromEntries(BRANCHES[field][code].also.replaceAll("\n", "|").split("|").map((t) => t.split(":")).filter((t) => t.length === 2).map(([id, names]) => [id.trim(), names.split(",").map((n) => n.trim())])),
   });
 }
 function speakFields(code, figure) { // writes the texts of a language into the fields and their skills
   const say = (text) => forFigure(text, figure);
   for (const f of FIELDS) { const [name, ascension, by, why] = LANG[code].fields[f.id]; Object.assign(f, { name, ascension, by, why }); }
-  for (const s of LEAVES) { const t = fieldTexts(s.field, code), own = t.skills[s.key]; Object.assign(s, { name: say(own.name), role: say(own.role), tests: own.tests.map(say), feats: own.feats.map(say), also: t.also[s.key] ?? [] }); }
+  for (const s of LEAVES) { const t = fieldTexts(s.field, code), own = t.skills[s.key]; Object.assign(s, { name: say(own.name), role: say(own.role), tests: own.tests.map(say), feats: own.feats.map(say), also: t.also[s.key] ?? [], people: t.people[s.key] ?? [] }); }
   for (const c of LEAF_LINKS) c.why = fieldTexts(c.field, code).links[c.key];
 }
 

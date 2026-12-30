@@ -14,4 +14,9 @@ cerrajeria *mecanica mechanisms
   also: `
 soldadura: weld, solder | cerrajeria: lock picking, lockpicking, pick locks
 `,
+  people: `
+soldadura | Konstantin Khrenov | Invented welding under water
+soldadura | Julio González = Julio González (sculptor) | Learned to weld in a car factory and turned it into sculpture
+cerrajeria | Alfred Charles Hobbs | Opened in 1851 the locks nobody had been able to open
+cerrajeria | LockPickingLawyer | Opens on video, in seconds, locks sold as safe`,
 };

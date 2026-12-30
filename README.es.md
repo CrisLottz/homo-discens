@@ -97,6 +97,8 @@ Van desde Derecho, Salud o Computación hasta Danza, Cocina o Campo. Cada una em
 
 **Master.** Pasar las cinco pruebas te hace experto. Por encima, cada habilidad de una rama tiene dos hazañas que tiene más o menos una de cada cien personas del oficio, como liberar a una persona inocente que ya estaba condenada. Basta una de las dos: la habilidad gana tres estrellas y un brillo dorado. Las habilidades del cuerpo todavía no tienen hazañas.
 
+**Sí es posible.** Debajo de sus hazañas, cada habilidad de una rama nombra a dos personas reales conocidas por algo parecido: Grace Hopper en COBOL, Bass Reeves en Alguacil y ejecución. También lo hace la ascensión de cada rama escrita. Cada nombre abre su artículo de Wikipedia, en tu idioma cuando existe.
+
 **La ascensión.** El grabado del final de una rama se enciende cuando se cumplen todas sus condiciones a la vez, y da un título que aparece en tu mapa. La Justicia tiene ocho:
 
 | Condición | Qué pide |
@@ -143,7 +145,7 @@ El mapa también viene como plugin de [Obsidian](https://obsidian.md). Se abre e
 3. Haz clic en la personita de la barra izquierda, o usa el comando *Abrir tu mapa*.
 
 - **Tu mapa es `homo-discens.json`,** en la raíz del vault. En los ajustes del plugin se cambian su nombre y su carpeta. Para traer el mapa que hiciste en el navegador, usa *Guardar datos* allá y *Abrir datos* aquí.
-- **No tiene acceso a tus notas ni a internet.** La página corre aislada y el plugin solo lee y escribe ese archivo; las imágenes y archivos que guardes van a tus descargas. [Una comprobación](scripts/check-plugin.mjs) detiene la publicación si el plugin pudiera conectarse a un servidor.
+- **No tiene acceso a tus notas ni a internet.** La página corre aislada y el plugin solo lee y escribe ese archivo; las imágenes y archivos que guardes van a tus descargas. Un enlace del mapa se abre en tu navegador, y solo si va a Wikipedia o a este repositorio. [Una comprobación](scripts/check-plugin.mjs) detiene la publicación si el plugin pudiera conectarse a un servidor.
 - **Obsidian te avisa cuando hay una versión nueva.** Para instalarlo a mano, descomprime [`homo-discens-obsidian.zip`](https://github.com/CrisLottz/homo-discens/releases/latest/download/homo-discens-obsidian.zip) en la carpeta `.obsidian/plugins/` de tu vault.
 - **Es solo para computadora:** no se ha probado en un teléfono.
 
@@ -184,7 +186,7 @@ npm ci --prefix lint && npm run lint    # las reglas de Obsidian para plugins; s
 
 **Para escribir una rama,** sigue la de Derecho:
 
-1. `src/fields/leyes.js` tiene sus ramas pequeñas, el id y el icono de cada habilidad y las condiciones de su ascensión. Un oficio que crecía en el cuerpo conserva el id que tenía (`kept`, en `computacion.js`), para que nadie pierda lo que guardó. Una rama puede empezar con pocas habilidades y sin condiciones, como `musica.js`: la página la muestra por escribir hasta que tenga un `summit`. `leyes.en.js` y `leyes.es.js` tienen los nombres, papeles, pruebas, hazañas y conexiones, y explican su formato.
+1. `src/fields/leyes.js` tiene sus ramas pequeñas, el id y el icono de cada habilidad y las condiciones de su ascensión. Un oficio que crecía en el cuerpo conserva el id que tenía (`kept`, en `computacion.js`), para que nadie pierda lo que guardó. Una rama puede empezar con pocas habilidades y sin condiciones, como `musica.js`: la página la muestra por escribir hasta que tenga un `summit`. `leyes.en.js` y `leyes.es.js` tienen los nombres, papeles, pruebas, hazañas, conexiones y personas reales, y explican su formato. `node scripts/check-people.mjs` le pregunta a Wikipedia si sus artículos siguen ahí.
 2. Ejecuta `node icons.mjs <icons.json>` y `node plane-map.mjs`, que coloca las habilidades sin que los nombres se toquen.
 3. Añade a `check.mjs` quién debería llegar a la ascensión y quién no, y ejecuta `npm run check`.
 

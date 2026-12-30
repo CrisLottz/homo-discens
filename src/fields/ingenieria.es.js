@@ -11,4 +11,7 @@ electronica *impresion3d construir prototipos
   also: `
 electronica: arduino, circuitos
 `,
+  people: `
+electronica | Steve Wozniak | Diseñó casi solo el Apple II
+electronica | Wilson Greatbatch | Su circuito fue uno de los primeros marcapasos dentro del cuerpo`,
 };

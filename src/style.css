@@ -139,6 +139,13 @@ button.part:hover { color: var(--fg); }
 .feat .field::placeholder { color: #6b4a1b; }
 .feat .wait { margin: 8px 0 0; }
 .feat :focus-visible { outline-color: #2c1a07; }
+.famous { list-style: none; margin: 0; padding: 0; }
+.famous a { display: block; padding: 9px 0; color: inherit; text-decoration: none; }
+.famous b { text-decoration: underline; text-decoration-color: var(--fg-faint); text-underline-offset: 3px; }
+.famous b::after { content: "\2197"; display: inline-block; margin-left: 5px; font: 400 14px/1 var(--text); color: var(--fg-dim); }
+.famous a:hover b { color: var(--known); text-decoration-color: currentColor; }
+.famous span { display: block; color: var(--fg-dim); }
+.famous em { display: block; font-size: 16px; color: var(--fg-dim); }
 .picks.tight .pick { padding: 6px 0; }
 .picks.tight li + li { border: 0; }
 aside .motto { margin: -4px 0 4px; }

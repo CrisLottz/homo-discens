@@ -9,6 +9,7 @@ function makeBranches(app) {
   const status = (id) => (master(id) ? (rusted(id) ? T.ui.rustyLevel(T.plane.master) : T.plane.master) : levelText(id));
   const row = (id, note) => h("li", {}, h("button", { className: "pick" + (known(id) ? " on" : "") + (rusted(id) ? " rusty" : ""), onclick: () => app.select(id) }, h("i"), h("b", { textContent: skillOf(id).name }), h("span", { textContent: note ?? (known(id) ? status(id) : "") })));
   const place = (s) => (written(s.field) ? BRANCHES[s.field][TONGUE].boughs[s.bough][0] : fieldOf(s.field).name); // its bough, or the whole branch while it is being written
+  const famous = (list, title) => (list?.length ? [h("h3", { className: "gap", textContent: title }), h("ul", { className: "famous" }, ...list.map((p) => { const a = h("a", { href: p.url, target: "_blank", rel: "noopener noreferrer" }, h("b", { textContent: p.name }), h("span", { textContent: p.did }), p.tongue !== TONGUE && h("em", { textContent: T.plane.articleIn(p.tongue) })); return h("li", {}, a); })), h("p", { className: "dim by", textContent: T.plane.theirStory })] : []); // people of real life, each with their article
   const steps = (id) => ascent(id).steps, done = (id) => steps(id).filter((s) => s.ok).length;
   const count = (id) => { const all = own(id), n = all.filter((s) => known(s.id)).length, m = all.filter((s) => master(s.id)).length; return T.plane.count(n, all.length) + (m ? `. ${T.plane.masters(m)}` : ""); };
 
@@ -34,7 +35,7 @@ function makeBranches(app) {
         const now = s.parts ? s.parts.map((p) => T.plane.has(skillOf(p.id).name, Math.min(p.has, p.need), p.need)).join(". ") : s.boughs ? T.plane.reached(Math.min(s.count, s.of), s.of) + (s.count ? `: ${T.list(s.boughs.map((x) => b[x][0]))}` : "") : s.best ? skillOf(s.best).name : "";
         const li = h("li", { className: s.ok ? "yes" : "" }, h("i", { textContent: "✓" }), h("b", { textContent: name }), h("span", { textContent: text }), now && h("em", { textContent: now })); return li; });
       return [app.part(f.name, "field", id), h("h2", { textContent: f.ascension }), h("p", { className: "level" + (lit ? "" : " off"), textContent: lit ? T.plane.lit(forFigure(BRANCHES[id][TONGUE].title, app.figure())) : T.plane.off(done(id), need.length) }),
-        ...engraving(f, lit), h("p", { textContent: T.plane.rule(need.length) }), h("ul", { className: "need" }, ...need)];
+        ...engraving(f, lit), h("p", { textContent: T.plane.rule(need.length) }), h("ul", { className: "need" }, ...need), ...famous(fieldTexts(id, TONGUE).people["@"], T.plane.arrived)];
     },
     leaf(id) {
       const s = skillOf(id), f = fieldOf(s.field), whole = written(s.field), v = get(id), passed = passedTests(v), next = TESTS.find((n) => !passed.includes(n)), rusty = rusted(id), top = master(id), feats = doneFeats(v);
@@ -47,6 +48,7 @@ function makeBranches(app) {
         h("p", { className: "level" + (rusty ? " rusty" : v.level ? "" : " off") }, h("span", { textContent: status(id) + (v.level && !top ? `. ${T.ui.ofFive(v.level)}` : "") }), top && stars(3, "stars")),
         v.why && app.reason(v), h("h3", { textContent: T.ui.mark }), h("ol", {}, ...tests),
         h("div", { className: "feat" }, h("h3", { textContent: T.plane.master }), h("p", { className: "how", textContent: T.plane.rare }), feat[0], h("div", { className: "or", textContent: T.or }), feat[1], when, feats.length > 0 && passed.length < 5 && h("p", { className: "wait", textContent: T.plane.wait(5 - passed.length) })),
+        ...famous(s.people, T.plane.famous),
         v.level > 0 && link(rusty ? T.ui.again : T.ui.dropped, () => app.mark(id, { rusty: !rusty }), "btn"),
         h("h3", { className: "gap", textContent: T.plane.leads }), whole ? link(T.plane.steps(f.ascension, done(s.field), steps(s.field).length), () => app.visit("climb", s.field), "btn") : link(f.ascension, () => app.visit("field", s.field), "btn"), !whole && h("p", { className: "dim", textContent: T.plane.later }),
         h("h3", { className: "gap", textContent: T.ui.linkedTo }), h("ul", { className: "kin-list" }, ...links)];

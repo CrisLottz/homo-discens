@@ -16,4 +16,7 @@ medicina *parto emergencies
   also: `
 medicina: doctor, physician, medical school
 `,
+  people: `
+medicina | Virginia Apgar | Her one-minute test has saved newborns all over the world
+medicina | Donald Henderson | Led the campaign that wiped out smallpox`,
 };

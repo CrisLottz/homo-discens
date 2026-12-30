@@ -12,4 +12,7 @@ diseno *vender que entre por los ojos
   also: `
 diseno: diseno grafico, photoshop, figma, disenar
 `,
+  people: `
+diseno | Milton Glaser | Dibujó el I ♥ NY en un taxi
+diseno | Susan Kare | Dibujó en papel cuadriculado los primeros iconos del Macintosh`,
 };

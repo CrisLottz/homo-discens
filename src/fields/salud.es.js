@@ -16,4 +16,7 @@ medicina *parto emergencias
   also: `
 medicina: medico, medica, doctor, doctora, ser medico
 `,
+  people: `
+medicina | Virginia Apgar | Su prueba de un minuto ha salvado recién nacidos en todo el mundo
+medicina | Donald Henderson | Dirigió la campaña que acabó con la viruela`,
 };

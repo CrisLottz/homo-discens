@@ -97,6 +97,8 @@ They go from Law, Health or Computing to Dance, Cooking or the Farm. Each one st
 
 **Master.** Passing the five tests makes you an expert. Above that, each skill of a branch has two feats that roughly one in a hundred people of the trade have, such as freeing an innocent person who had already been convicted. One of the two is enough: the skill gets three stars and a golden glow. The skills of the body don't have feats yet.
 
+**It can be done.** Under its feats, each skill of a branch names two real people known for something like them: Grace Hopper under COBOL, Bass Reeves under Enforcement officer. So does the ascension of each written branch. Every name opens its article on Wikipedia, in your language when there is one.
+
 **The ascension.** The engraving at the end of a branch lights up when all its conditions are met at once, and gives a title that goes on your map. Justice has eight:
 
 | Condition | What it takes |
@@ -143,7 +145,7 @@ The map also comes as a plugin for [Obsidian](https://obsidian.md). It opens in 
 3. Click the small person in the left bar, or run the command *Open your map*.
 
 - **Your map is `homo-discens.json`,** in the root of the vault. The plugin's settings change its name and folder. To bring the map you made in your browser, use *Save data* there and *Open data* here.
-- **It has no access to your notes or the internet.** The page runs isolated and the plugin reads and writes only that file; pictures and files you save go to your downloads. [A check](scripts/check-plugin.mjs) fails the build if the plugin could connect to a server.
+- **It has no access to your notes or the internet.** The page runs isolated and the plugin reads and writes only that file; pictures and files you save go to your downloads. A link of the map opens in your browser, and only if it goes to Wikipedia or to this repository. [A check](scripts/check-plugin.mjs) fails the build if the plugin could connect to a server.
 - **Obsidian tells you when there is a new version.** To install it by hand, unpack [`homo-discens-obsidian.zip`](https://github.com/CrisLottz/homo-discens/releases/latest/download/homo-discens-obsidian.zip) into the `.obsidian/plugins/` folder of your vault.
 - **For computers only:** it has not been tested on a phone.
 
@@ -184,7 +186,7 @@ npm ci --prefix lint && npm run lint    # Obsidian's rules for plugins; only thi
 
 **To write a branch,** follow Law:
 
-1. `src/fields/leyes.js` holds its smaller branches, the id and icon of each skill, and the conditions of its ascension. A trade that grew on the body keeps the id it had (`kept`, in `computacion.js`), so nobody loses what they saved. A branch can start with a few skills and no conditions, like `musica.js`: the page shows it as being written until it has a `summit`. `leyes.en.js` and `leyes.es.js` hold the names, roles, tests, feats and connections, and explain their format.
+1. `src/fields/leyes.js` holds its smaller branches, the id and icon of each skill, and the conditions of its ascension. A trade that grew on the body keeps the id it had (`kept`, in `computacion.js`), so nobody loses what they saved. A branch can start with a few skills and no conditions, like `musica.js`: the page shows it as being written until it has a `summit`. `leyes.en.js` and `leyes.es.js` hold the names, roles, tests, feats, connections and real people, and explain their format. `node scripts/check-people.mjs` asks Wikipedia whether their articles are still there.
 2. Run `node icons.mjs <icons.json>` and `node plane-map.mjs`, which places the skills without names touching.
 3. Add to `check.mjs` who should reach the ascension and who shouldn't, and run `npm run check`.
 

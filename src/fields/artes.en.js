@@ -16,4 +16,9 @@ animacion *videojuegos worlds
   also: `
 modelado: blender, 3d modelling, 3d
 `,
+  people: `
+modelado | Martin Newell = Martin Newell (computer scientist) | Modeled the teapot that has appeared in 3D for fifty years
+modelado | Steve Williams = Steve Williams (animator) | Built and animated the dinosaurs of Jurassic Park by computer
+animacion | Hayao Miyazaki | Drew by hand films the whole world has seen
+animacion | Gints Zilbalodis | Won the Oscar with Flow, made with a free program`,
 };

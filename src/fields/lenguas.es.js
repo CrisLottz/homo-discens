@@ -12,4 +12,7 @@ interpretacion *espanol un idioma a cada lado
   also: `
 interpretacion: traducir, traduccion
 `,
+  people: `
+interpretacion | Pavel Palazhchenko | Interpretó entre Gorbachov y Reagan al final de la Guerra Fría
+interpretacion | La Malinche | Interpretó entre Cortés y Moctezuma`,
 };

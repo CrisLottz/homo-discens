@@ -11,4 +11,7 @@ cata *cafe aromas
   also: `
 cata: wine, wines
 `,
+  people: `
+cata | Jancis Robinson | The first person outside the wine trade to become a Master of Wine
+cata | Gerard Basset | World's best sommelier at 53, after trying six times`,
 };

@@ -7,6 +7,9 @@ What changed in Homo Discens, one entry per version, newest first. The commits a
 
 ## Unreleased
 
+- People who did it: each skill of a branch names two real people known for a feat in it, from Ada Lovelace to Thurgood Marshall, and so do Justice and the Book Wheel. Each name opens its article on Wikipedia, in the language of the page when there is one (#39).
+- In Obsidian the links of the map open in your browser. Before, they did nothing. The plugin only opens Wikipedia and this repository (#38, #39).
+
 ## 0.5.0 · No trades left on the sheet
 
 - The trades that were still on the sheet moved to their branches, even though those branches aren't written yet: interpreting, visual design, 3D modeling, animation, music production, live mixing, wine tasting, medicine, welding, locksmithing and electronics. Everything you had marked goes with them, and each one now has two feats, so it can reach Master (#33, #37).

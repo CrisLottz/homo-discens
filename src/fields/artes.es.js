@@ -16,4 +16,9 @@ animacion *videojuegos mundos
   also: `
 modelado: blender, modelar en 3d
 `,
+  people: `
+modelado | Martin Newell = en:Martin Newell (computer scientist) | Modeló la tetera que lleva cincuenta años apareciendo en el 3D
+modelado | Steve Williams = en:Steve Williams (animator) | Modeló y animó por computadora los dinosaurios de Parque Jurásico
+animacion | Hayao Miyazaki | Dibujó a mano películas que ha visto todo el mundo
+animacion | Gints Zilbalodis | Ganó el Óscar con Flow, hecha con un programa gratuito`,
 };

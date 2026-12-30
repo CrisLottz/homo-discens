@@ -4,13 +4,16 @@
 // internet and never asks for any.
 //
 // The page runs in a sandboxed frame, so it can't reach the notes, Obsidian or the browser's storage, and POLICY keeps it
-// off the network. It believes it is saving to localStorage; that call arrives here as a message and goes to the file.
+// off the network. It believes it is saving to localStorage; that call arrives here as a message and goes to the file. A
+// link of the page can't open anything by itself either: it arrives as another message, and only the ones that go to SITES
+// open, in the browser of the person who clicked.
 const { ItemView, Notice, Plugin, PluginSettingTab, Setting, moment, normalizePath } = require("obsidian");
 
 const PAGE = ""; // build.mjs puts the page here
 const TYPE = "homo-discens";
 const FILE = "homo-discens.json"; // where the map is saved, unless the settings say another place
 const WAIT = 400; // ms without changes before writing
+const SITES = /^[a-z-]+\.wikipedia\.org$|^github\.com$/;
 const POLICY = "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; base-uri 'none'; form-action 'none'";
 
 const TEXTS = {
@@ -33,7 +36,19 @@ Object.defineProperty(window, "localStorage", { value: {
   getItem: () => null,
   setItem: (key, value) => parent.postMessage({ key, value }, "*"),
 } });
+addEventListener("click", (event) => {
+  const link = event.target.closest?.("a[target=_blank]");
+  if (!link) return;
+  event.preventDefault();
+  parent.postMessage({ open: link.href }, "*");
+});
 </script>`;
+
+function visit(win, address) {
+  let url;
+  try { url = new URL(address); } catch { return; }
+  if (url.protocol === "https:" && SITES.test(url.hostname)) win.open(url.href, "_blank", "noopener");
+}
 
 class MapView extends ItemView {
   constructor(leaf, plugin) {
@@ -84,7 +99,8 @@ class MapView extends ItemView {
   listen(win) {
     this.registerDomEvent(win, "message", (event) => {
       if (!this.frame || event.source !== this.frame.contentWindow) return;
-      const { key, value } = event.data ?? {};
+      const { key, value, open } = event.data ?? {};
+      if (open) return visit(win, open);
       if (key === "homo-discens:lang") this.map = { ...this.map, lang: value };
       else {
         let next;

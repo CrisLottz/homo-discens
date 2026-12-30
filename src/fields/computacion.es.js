@@ -506,4 +506,285 @@ soporte: help desk, helpdesk, mesa de ayuda, soporte de ti | tecnico: reparar ce
 seguridad: hacking, hackear, seguridad informatica, hacker | intrusion: pentesting, pentester, hacking etico, red team | aplicaciones: appsec, bug bounty, owasp | vigilancia: blue team, siem, analista soc | incidentes: ransomware, csirt | forense: analisis forense digital, forense digital | malware: virus, analisis de virus | inversa: reversing, cracking, reverse engineering | amenazas: osint, fuentes abiertas, ciberinteligencia | identidad: iam, sso, control de accesos | cumplimiento: iso 27001, auditoria de sistemas, grc | humana: phishing, estafas | abuso: moderacion de contenido, moderador, trust and safety
 producto: product manager, product owner | experiencia: ux, ui, usabilidad, investigacion de usuarios, diseno de interfaces | equipos: tech lead, lider tecnico, engineering manager | proyectos: scrum, scrum master, agile, jira | ti: cto, cio, gerente de ti, jefe de sistemas | consultoria: freelance, freelancer | ventas: preventa, vender software, vender tecnologia | libre: open source, codigo abierto, contribuir a proyectos | estandares: w3c, ietf, iso | docencia: ensenar a programar, profesor de informatica, maestro de computacion | investigacion: investigador en informatica, papers | comunidad: devrel, youtube de programacion, hackathons, meetups | preservacion: historia de la computacion, archivo de internet
 `,
+  people: `
+programacion | Ada Lovelace | Publicó el primer programa, para una máquina que aún no existía
+programacion | Gennady Korotkevich | Ganó seis oros seguidos en la olimpiada mundial, el primero a los doce años
+algoritmos | Donald Knuth | Escribió El arte de programar ordenadores, la gran obra sobre algoritmos
+algoritmos | Tim Peters | Su algoritmo de ordenación, Timsort, entró en Python y luego en Java
+teoria | Alan Turing | Definió qué puede calcular una máquina antes de que existieran
+teoria | Stephen Cook | Planteó el problema P contra NP, aún abierto y con un millón de premio
+versiones | Linus Torvalds | Escribió Git porque ninguna otra herramienta le servía para Linux
+versiones | Tom Preston-Werner | Cofundó GitHub, donde vive la mayor parte del código abierto del mundo
+terminal | Brian Fox = Brian Fox (programador) | Escribió Bash, la consola de Linux y durante años la del Mac
+terminal | Brian Kernighan | Coautor de AWK y del libro que enseñó a usar Unix
+depuracion | Andreas Zeller = en:Andreas Zeller | Inventó el método que acorrala un error quitando la mitad cada vez
+depuracion | Andres Freund = Ataque por puerta trasera a XZ Utils | Medio segundo de retraso lo llevó a una puerta trasera en medio internet
+etica | Frances Haugen | Reveló lo que Facebook sabía del daño que causaba
+etica | Donald Gotterbarn = en:Donald Gotterbarn | Dirigió la redacción del código de ética de los ingenieros de software
+arquitectura | Sophie Wilson | Diseñó las instrucciones del procesador ARM, el de tu teléfono
+arquitectura | David A. Patterson | Padre de RISC y de RISC-V, el juego de instrucciones abierto
+chips | Federico Faggin | Diseñó el Intel 4004, el primer microprocesador comercial
+chips | Lynn Conway | Cambió la forma de diseñar chips con un libro y un curso
+ensamblador | Chris Sawyer = Chris Sawyer (programador) | Escribió RollerCoaster Tycoon casi entero en ensamblador, él solo
+ensamblador | Michael Abrash | Exprimió la máquina a mano para que Quake fuera posible
+operativos | Ken Thompson | Creó Unix con Dennis Ritchie, el abuelo de casi todos los sistemas
+operativos | Andrew S. Tanenbaum | Escribió MINIX para enseñar, y de ahí nació Linux
+compiladores | Guido van Rossum | Empezó Python como pasatiempo una Navidad
+compiladores | Chris Lattner = en:Chris Lattner | Empezó LLVM siendo estudiante; hoy medio mundo compila con él
+concurrencia | Edsger Dijkstra | Resolvió cómo dos procesos comparten algo sin pisarse
+concurrencia | Doug Lea = en:Doug Lea | Escribió las herramientas de concurrencia que trae Java
+formales | Tony Hoare = C. A. R. Hoare | Creó la lógica con la que se demuestra que un programa es correcto
+formales | Xavier Leroy = en:Xavier Leroy | Escribió CompCert, un compilador con demostración matemática
+cuantica | Peter Shor | Su algoritmo rompería el cifrado de hoy en una computadora cuántica
+cuantica | John Martinis | Dirigió el experimento en que un chip cuántico superó a una supercomputadora
+web | Håkon Wium Lie = en:Håkon Wium Lie | Propuso CSS, el lenguaje que da su aspecto a todas las webs
+web | John Resig | Escribió jQuery con 21 años; la mayor parte de la web llegó a usarlo
+servidores | Ryan Dahl | Creó Node.js, que llevó JavaScript al servidor
+servidores | Igor Sysoev = en:Igor Sysoev | Escribió nginx, el servidor detrás de buena parte de la web
+moviles | Jan Koum | Creó WhatsApp con Brian Acton; ahí escriben miles de millones de personas
+moviles | Nick D'Aloisio | Hizo una app con quince años y se la vendió a Yahoo con diecisiete
+escritorio | Thomas Knoll | Empezó Photoshop durante su doctorado, con su hermano
+escritorio | Charles Simonyi | Dirigió el nacimiento de Word y Excel, y luego viajó dos veces al espacio
+contenido | Matt Mullenweg | Empezó WordPress con 19 años
+contenido | Dries Buytaert | Creó Drupal siendo estudiante
+comercio | Tobias Lütke = en:Tobias Lütke | Quería vender tablas de nieve y terminó creando Shopify
+comercio | Patrick Collison | Fundó Stripe con su hermano
+accesibilidad | Chieko Asakawa | Ciega desde los catorce años, le dio voz a la web
+accesibilidad | Ray Kurzweil = Raymond Kurzweil | Construyó la primera máquina que leía cualquier libro a personas ciegas
+localizacion | Chu Bong-Foo = en:Chu Bong-Foo | Hizo posible escribir chino en cualquier teclado, y renunció a la patente
+localizacion | Mark Davis = en:Mark Davis (Unicode) | Cofundó Unicode, con el que todas las lenguas caben en una computadora
+posicion | Danny Sullivan = en:Danny Sullivan (technologist) | Pasó años explicando cómo funcionan los buscadores, hasta que Google lo contrató
+posicion | Matt Cutts | Dirigió en Google la lucha contra las páginas tramposas
+datos | Donald Chamberlin = en:Donald Chamberlin | Uno de los dos autores de SQL
+datos | Christopher Date | Generaciones aprendieron bases de datos con su libro
+bases | Edgar F. Codd = Edgar Frank Codd | Inventó el modelo relacional, la base de casi todas las bases de datos
+bases | Jim Gray | Resolvió cómo una transferencia no se queda nunca a medias
+motores | Michael Stonebraker | Creó Postgres y ganó el premio Turing
+motores | D. Richard Hipp = en:D. Richard Hipp | Escribió SQLite, la base de datos más usada del mundo
+tuberias | Doug Cutting = en:Doug Cutting | Creó Hadoop y le puso el nombre del elefante de juguete de su hijo
+tuberias | Matei Zaharia = en:Matei Zaharia | Empezó Apache Spark en su doctorado
+negocio | Billy Beane = en:Billy Beane | Rehízo con estadística un equipo de béisbol sin dinero, la historia de Moneyball
+negocio | Ralph Kimball = en:Ralph Kimball | Enseñó a todo un oficio a ordenar los datos para poder preguntarles
+visualizacion | Florence Nightingale | Sus gráficos convencieron a un gobierno de que la suciedad mataba más que las balas
+visualizacion | Mike Bostock = en:Mike Bostock | Creó D3.js, con el que los periódicos dibujan sus datos
+ciencia | Jeremy Howard = en:Jeremy Howard (entrepreneur) | Fue el número uno del mundo en Kaggle
+ciencia | John Snow | Encontró el origen de un brote de cólera contando casos en un mapa
+busqueda | Karen Spärck Jones | Ideó la medida con la que los buscadores aún pesan las palabras
+busqueda | Larry Page | Su PageRank, un proyecto de estudiante, se convirtió en Google
+calidad | Henriette Avram | Creó el formato con el que las bibliotecas del mundo comparten sus catálogos
+calidad | Denny Vrandečić | Fundó Wikidata, la base de datos libre que todos pueden consultar
+mapas | Roger Tomlinson | Creó el primer sistema de información geográfica, para Canadá
+mapas | Jack Dangermond = en:Jack Dangermond | Fundó Esri, cuyos mapas usan gobiernos de todo el mundo
+ia | Peter Steinberger = en:Peter Steinberger (programmer) | Creó OpenClaw, uno de los agentes personales más populares
+ia | Pattie Maes = en:Pattie Maes | Pionera de los agentes de software en el MIT, décadas antes de la moda
+aprendizaje | Arthur L. Samuel | Enseñó a una computadora a jugar a las damas mejor que él
+aprendizaje | Demis Hassabis | Su AlphaFold predice proteínas y le valió el Nobel
+neuronas | Geoffrey Hinton | Creyó en las redes neuronales durante décadas, y ganó el Nobel
+neuronas | Ashish Vaswani = en:Ashish Vaswani | Primer autor del artículo del transformer, la arquitectura de los modelos de hoy
+vision | Fei-Fei Li = Fei-fei Li | Creó ImageNet, las imágenes con las que las máquinas aprendieron a ver
+vision | Yann LeCun | Sus redes leían los cheques escritos a mano de los bancos
+lenguaje | Tomáš Mikolov = en:Tomáš Mikolov | Convirtió las palabras en números que conservan su sentido
+lenguaje | Christopher D. Manning = en:Christopher D. Manning | Una generación aprendió con sus libros y su curso gratuito
+voz | Dennis H. Klatt = en:Dennis H. Klatt | Stephen Hawking hablaba con la voz que hizo a partir de la suya
+voz | Frederick Jelinek = en:Frederick Jelinek | Enseñó a las máquinas a entender el habla con estadística
+generativa | Ian Goodfellow = en:Ian Goodfellow | Inventó las redes generativas que compiten entre sí
+generativa | Refik Anadol | Sus obras hechas con datos e IA están en museos como el MoMA
+produccion | Jeff Dean | Construyó los sistemas sobre los que funciona Google, y TensorFlow
+produccion | Ion Stoica = en:Ion Stoica | De su laboratorio salieron Spark y Ray, que llevan modelos a gran escala
+evaluacion | Joy Buolamwini | Demostró que el reconocimiento facial fallaba con mujeres de piel oscura
+evaluacion | Dan Hendrycks = en:Dan Hendrycks | Escribió el examen con el que los laboratorios miden sus modelos
+entrenamiento | Timnit Gebru | Propuso que cada conjunto de datos lleve una ficha que diga de dónde sale
+entrenamiento | Douglas Lenat | Pasó casi cuarenta años escribiendo el sentido común para las máquinas
+embebidos | Limor Fried | Empezó Adafruit en su cuarto; sus placas enseñan electrónica a medio mundo
+embebidos | Eben Upton | Creó la Raspberry Pi para que los niños volvieran a programar
+iot | Kevin Ashton = en:Kevin Ashton | Le puso nombre al internet de las cosas
+iot | Andy Stanford-Clark = en:Andy Stanford-Clark | Coautor de MQTT, el idioma en que hablan millones de aparatos
+industrial | Dick Morley = en:Dick Morley | Padre del PLC, la computadora que mueve las fábricas
+industrial | George Devol | Inventó el primer robot industrial, que se quedó con un trabajo peligroso
+robotica | Vandi Verma | Conduce robots en Marte
+robotica | Marc Raibert = en:Marc Raibert | Fundó Boston Dynamics y enseñó a los robots a caminar y saltar
+controladores | Greg Kroah-Hartman = en:Greg Kroah-Hartman | Cuida los controladores y las versiones estables de Linux
+controladores | Alyssa Rosenzweig = en:Alyssa Rosenzweig | Empezó de adolescente a escribir controladores gráficos libres que hoy usan otros
+criticos | Margaret Hamilton = Margaret Hamilton (científica) | Dirigió el software que llevó personas a la Luna
+criticos | Nancy Leveson = en:Nancy Leveson | Investigó la máquina cuyo software mató a pacientes, para que no se repitiera
+vehiculos | Sebastian Thrun | Su coche sin conductor cruzó el desierto y ganó la carrera
+vehiculos | Ernst Dickmanns = en:Ernst Dickmanns | Ya tenía coches que se conducían solos por la autopista en los noventa
+cajeros | John Shepherd-Barron | Dirigió el primer cajero automático del mundo, en Londres
+cajeros | Barnaby Jack = en:Barnaby Jack | Hizo que un cajero escupiera billetes en un escenario, para que los arreglaran
+redes | Radia Perlman | Su protocolo de árbol de expansión hizo posibles las redes grandes
+redes | Robert Metcalfe | Inventó Ethernet, el cable de todas las oficinas
+inalambricas | Mahabir Pun = en:Mahabir Pun | Llevó Wi-Fi a las aldeas del Himalaya con antenas caseras
+inalambricas | Hedy Lamarr | Estrella de cine que patentó el salto de frecuencia, como el que usa Bluetooth
+telecom | Martin Cooper | Hizo la primera llamada desde un teléfono móvil de mano
+telecom | Mo Ibrahim = en:Mo Ibrahim | Llevó el teléfono móvil a millones de personas en África
+cableado | Charles K. Kao | Demostró que una fibra de vidrio podía llevar las llamadas del mundo
+cableado | Cyrus West Field | Lo intentó una y otra vez hasta cruzar el Atlántico con un cable
+internet | Jon Postel | Llevó durante años los nombres y números de todo internet
+internet | Yakov Rekhter = en:Yakov Rekhter | Diseñó BGP, el protocolo que une las redes del mundo
+protocolos | Vint Cerf = Vinton Cerf | Diseñó TCP/IP con Bob Kahn, el idioma de internet
+protocolos | Dan Kaminsky | Halló una falla en el DNS y logró que todo el mundo la arreglara a la vez
+distribuidos | Leslie Lamport | Resolvió cómo muchas computadoras se ponen de acuerdo aunque algunas fallen
+distribuidos | Barbara Liskov | Hizo sistemas que siguen funcionando aunque una parte mienta
+cadenas | Vitálik Buterin | Propuso Ethereum con 19 años
+cadenas | Satoshi Nakamoto | Creó Bitcoin, y nadie sabe con certeza quién fue
+telefonia | Niklas Zennström | Cofundó Skype, y llamar al extranjero pasó a ser gratis
+telefonia | Mark Spencer | Escribió Asterisk porque no podía pagar una centralita
+streaming | Fabrice Bellard | Empezó FFmpeg, que está en casi todo lo que reproduce video
+streaming | Justin Kan | Transmitió su vida las 24 horas, y de ahí salió Twitch
+cientifica | Travis Oliphant | Creó NumPy, sobre el que se apoya la ciencia en Python
+cientifica | Katie Bouman | Fue parte del equipo que obtuvo la primera imagen de un agujero negro
+supercomputo | Seymour Cray | Construyó durante décadas las computadoras más rápidas del mundo
+supercomputo | Jack Dongarra | Su prueba decide la lista de las quinientas máquinas más rápidas
+gpu | Jensen Huang | Apostó su empresa a que las tarjetas gráficas podían calcular de todo
+gpu | Alex Krizhevsky = en:Alex Krizhevsky | Entrenó con dos tarjetas gráficas la red que cambió la IA
+bioinformatica | Sikhulile Moyo = en:Sikhulile Moyo | Identificó desde Botsuana la variante Ómicron del coronavirus
+bioinformatica | Margaret Oakley Dayhoff | Reunió la primera colección de secuencias de proteínas
+clinica | Judith Faulkner | Empezó Epic en un sótano; hoy guarda la historia de millones de pacientes
+clinica | Homer R. Warner = en:Homer R. Warner | Fue de los primeros en lograr que una computadora ayudara a decidir a los médicos
+finanzas | Jim Simons | Matemático que le ganó al mercado durante treinta años
+finanzas | Fischer Black | Coautor de la fórmula con la que se calcula el precio de las opciones
+optimizacion | George Dantzig | Resolvió dos problemas abiertos porque creyó que eran la tarea
+optimizacion | Leonid Kantoróvich | Empezó por una fábrica de madera y terminó con un Nobel
+criptografia | Joan Daemen | Coautor de AES, el cifrado que protege casi todo
+criptografia | Wang Xiaoyun | Rompió MD5 y debilitó SHA-1, y el mundo tuvo que cambiarlos
+gemelos | David Gelernter = en:David Gelernter | Imaginó en 1991 los gemelos de software de ciudades e instituciones
+gemelos | Michael Grieves = en:Michael Grieves | Propuso la idea del gemelo digital
+juegos | Eric Barone | Hizo Stardew Valley solo: código, arte y música
+juegos | Toby Fox | Hizo Undertale casi solo, y también su música
+graficos | Edwin Catmull | Soñaba con hacer una película por computadora, y cofundó Pixar
+graficos | Ken Perlin | Ganó un Óscar por un algoritmo: el ruido que parece natural
+motorjuego | John Carmack | Escribió los motores de Doom y Quake
+motorjuego | Tim Sweeney | Escribió el primer Unreal Engine, con el que funcionan miles de juegos
+multijugador | Richard Bartle | Coautor del primer mundo virtual, siendo estudiante
+multijugador | David Baszucki | Creó Roblox, donde juegan millones a la vez
+inmersiva | Ivan Sutherland | Construyó el primer visor de realidad virtual en 1968
+inmersiva | Palmer Luckey | Hizo de adolescente el prototipo del Oculus Rift
+audio | Karlheinz Brandenburg | Afinó el MP3 oyendo cientos de veces la misma canción
+audio | Max Mathews | Fue el primero en hacer sonar música sintetizada en una computadora, en 1957
+emulacion | Tony Sale = en:Tony Sale | Reconstruyó Colossus, la computadora de guerra que habían destruido
+emulacion | Jason Scott = en:Jason Scott | Puso a funcionar en el navegador miles de programas y juegos viejos
+arte | Vera Molnár | Pionera del arte por computadora, expuso en la Bienal de Venecia con 98 años
+arte | Casey Reas = en:Casey Reas | Cocreador de Processing, con el que los artistas aprenden a programar
+letras | Michael Everson | Ha llevado decenas de escrituras a Unicode
+letras | Matthew Carter | Dibujó Verdana y Georgia, hechas para leerse en pantalla
+erp | Hasso Plattner | Cofundó SAP, con el que funciona buena parte de las empresas del mundo
+erp | David Duffield = en:David Duffield | Fundó PeopleSoft, la perdió y volvió a empezar con Workday
+clientes | Marc Benioff | Llevó el software de empresa a la web con Salesforce
+clientes | Thomas Siebel | Fundó Siebel Systems, que hizo del CRM una industria
+central | Grace Hopper = Grace Murray Hopper | De sus ideas salió COBOL; la Marina la sacó de su retiro
+central | Jean E. Sammet | Estuvo en el comité que diseñó COBOL
+hojas | Dan Bricklin | Inventó la hoja de cálculo en un salón de clases
+hojas | Thomas Herndon | Un estudiante que halló el error de Excel detrás de toda una política económica
+oficina | Evelyn Berezin | Construyó el primer procesador de textos para secretarias
+oficina | Ray Ozzie | Creó Lotus Notes, donde las oficinas aprendieron a trabajar juntas
+banca | Dee Hock = en:Dee Hock | Logró que bancos rivales compartieran una red: Visa
+banca | David Vélez = en:David Vélez | Fundó Nubank, la primera cuenta de millones de personas
+integracion | Douglas Crockford | Dio nombre y forma a JSON, con el que todo se comunica
+integracion | Dave Winer | Pionero de RSS y de las llamadas entre sistemas por la web
+publico | Audrey Tang | Aprendió a programar por su cuenta y abrió el gobierno de Taiwán
+publico | Toomas Hendrik Ilves | Impulsó computadoras en todas las escuelas de Estonia, hoy un Estado digital
+educativa | Luis von Ahn | Guatemalteco que creó Duolingo, con clases gratis para millones
+educativa | Sal Khan = Salman Khan (profesor) | Empezó dándole clases a su prima; millones aprenden en su academia
+documentos | John Warnock | Padre del PDF, el papel de las computadoras
+documentos | Columba Stewart = en:Columba Stewart | Monje que digitaliza manuscritos amenazados por la guerra
+sistemas | Martin Fowler | Sus libros pusieron nombre a los patrones de los grandes sistemas
+sistemas | Erich Gamma | Coautor de Patrones de diseño, el libro que todos han leído
+requisitos | Ivar Jacobson | Inventó los casos de uso, la forma de escribir qué debe hacer un sistema
+requisitos | Tom DeMarco = en:Tom DeMarco | Pionero del análisis estructurado: dibujar el sistema antes de escribirlo
+pruebas | Kent Beck | Escribió JUnit en un avión y enseñó a probar primero
+pruebas | Glenford Myers = en:Glenford Myers | Escribió El arte de probar el software
+revision | Eric S. Raymond | Dijo por qué el código abierto mejora: con suficientes ojos, todo error se ve
+revision | Andrew Morton = Andrew Morton (programador de software) | Durante años los cambios de Linux pasaron por sus manos
+rendimiento | Brendan Gregg = en:Brendan Gregg | Creó los gráficos de llamas con los que se busca lo que va lento
+rendimiento | Gene Amdahl | Su ley dice cuánto se puede acelerar un programa
+legado | Bob Bemer = Robert William Bemer | Advirtió del problema del año 2000 desde 1971
+legado | Peter de Jager = en:Peter de Jager | Convenció al mundo de arreglar sus sistemas viejos antes del año 2000
+entrega | Mark Shuttleworth | Un Ubuntu nuevo cada seis meses desde 2004
+entrega | Kohsuke Kawaguchi = en:Kohsuke Kawaguchi | Escribió Jenkins, con el que publican miles de equipos
+bibliotecas | Joshua Bloch = en:Joshua Bloch | Diseñó las colecciones de Java que se usan a diario
+bibliotecas | Wes McKinney = en:Wes McKinney | Escribió pandas, con el que medio mundo maneja datos en Python
+documentacion | W. Richard Stevens = en:W. Richard Stevens | Sus libros enseñaron Unix y redes a una generación
+documentacion | Dennis Ritchie | El libro de C, suyo y de Kernighan, es el modelo de manual breve
+herramientas | Bram Moolenaar | Cuidó de Vim durante más de treinta años
+herramientas | Anders Hejlsberg | Autor de Turbo Pascal, C# y TypeScript
+soporte | Peter Norton | Le devolvió a la gente los archivos que había borrado sin querer
+soporte | Leo Laporte = en:Leo Laporte | Lleva décadas respondiendo al aire dudas de computadoras
+tecnico | Louis Rossmann | Enseña a reparar placas que otros tiran, y defiende el derecho a hacerlo
+tecnico | Andrew Huang = en:Andrew Huang (hacker) | Abrió la Xbox y construyó su propia laptop desde la placa
+administracion | Evi Nemeth | Escribió el manual que todo administrador de sistemas ha leído
+administracion | Mark Russinovich | Escribió las herramientas Sysinternals que usa todo administrador de Windows
+directorio | Ray Tomlinson | Envió el primer correo entre máquinas y eligió la @
+directorio | Tim Howes | Coautor de LDAP, el directorio de las grandes oficinas
+nube | Andy Jassy | Dirigió la nube de Amazon desde el comienzo
+nube | Werner Vogels | Diseña los sistemas de Amazon con la idea de que todo falla
+contenedores | Poul-Henning Kamp = en:Poul-Henning Kamp | Escribió las jaulas de FreeBSD, las antepasadas del contenedor
+contenedores | Kelsey Hightower = en:Kelsey Hightower | Aprendió por su cuenta y le enseñó Kubernetes a medio oficio
+infraestructura | Mitchell Hashimoto = en:HashiCorp | Empezó Vagrant siendo estudiante, y después vino Terraform
+infraestructura | Mark Burgess = en:Mark Burgess (computer scientist) | Su CFEngine fue pionero en configurar servidores sin manos
+fiabilidad | Mikey Dickerson = en:Mikey Dickerson | Fue a rescatar la web de salud de todo un país
+fiabilidad | Joe Armstrong = en:Joe Armstrong (programmer) | Creó Erlang para centrales telefónicas que no se pueden caer
+monitoreo | Mike Muuss = en:Mike Muuss | Escribió ping en una noche
+monitoreo | Van Jacobson = en:Van Jacobson | Escribió traceroute y salvó a internet del colapso
+respaldos | Andrew Tridgell | Creó rsync, con el que medio mundo hace sus copias
+respaldos | Galyn Susman = Toy Story 2 | La copia que tenía en casa salvó Toy Story 2
+virtualizacion | Mendel Rosenblum = en:Mendel Rosenblum | Cofundó VMware y llevó las máquinas virtuales a los equipos comunes
+virtualizacion | Diane Greene | Convirtió VMware en el estándar de los centros de datos
+centros | Urs Hölzle = en:Urs Hölzle | Diseñó los centros de datos de Google, de los más eficientes
+centros | Luiz André Barroso = en:Luiz André Barroso | Ingeniero brasileño que explicó el centro de datos como una sola computadora
+servicios | Fred Luddy = en:Fred Luddy | Fundó ServiceNow a los casi cincuenta, después de perderlo todo
+servicios | Taiichi Ohno | Inventó el kanban, el tablero con el que los equipos de TI siguen su trabajo
+seguridad | Tavis Ormandy = en:Tavis Ormandy | Halló fallas graves en Windows, y hasta en los antivirus
+seguridad | Peiter Zatko = Peiter C. Zatko | Le dijo al Senado que podía tumbar internet en treinta minutos
+intrusion | Charlie Miller = en:Charlie Miller (security researcher) | Ganó cuatro veces el concurso Pwn2Own, y frenó un coche a distancia
+intrusion | H. D. Moore = en:H. D. Moore | Creó Metasploit, la herramienta con la que se entrena el oficio
+aplicaciones | Michał Zalewski = en:Michał Zalewski | Su programa AFL ha hallado fallas en lo que todos usan
+aplicaciones | Katie Moussouris = en:Katie Moussouris | Puso en marcha las recompensas por fallas de Microsoft y del Pentágono
+vigilancia | Dorothy E. Denning = en:Dorothy E. Denning | Diseñó el modelo de los sistemas que detectan intrusos
+vigilancia | Martin Roesch = en:Martin Roesch | Escribió Snort, cuyas reglas vigilan redes de todo el mundo
+incidentes | Clifford Stoll | Por una diferencia de 75 centavos atrapó a un espía en sus computadoras
+incidentes | Tsutomu Shimomura = en:Tsutomu Shimomura | Kevin Mitnick entró en sus computadoras, y él lo rastreó hasta su arresto
+forense | Hany Farid = en:Hany Farid | Sabe cuándo una foto está alterada, y ayudó a crear PhotoDNA
+forense | Dan Farmer = en:Dan Farmer | Coautor de uno de los primeros programas libres de análisis forense
+malware | Marcus Hutchins | Frenó el ataque de WannaCry registrando un dominio
+malware | Mikko Hyppönen = en:Mikko Hyppönen | Viajó a Pakistán a conocer a los autores del primer virus de PC
+inversa | Jon Lech Johansen | Abrió el DVD con quince años, y lo absolvieron dos veces
+inversa | Ilfak Guilfanov = en:Ilfak Guilfanov | Creó IDA, la herramienta del oficio
+amenazas | Eliot Higgins | Desde su casa, con fotos públicas, documentó las armas de la guerra de Siria
+amenazas | Ronald Deibert = en:Ronald Deibert | Su Citizen Lab destapó espionajes como GhostNet
+identidad | Fernando Corbató | Puso las primeras contraseñas en una computadora
+identidad | Kim Cameron = en:Kim Cameron (computer scientist) | Escribió las siete leyes de la identidad digital
+cumplimiento | Willis Ware | Su informe de 1970 fue de los primeros sobre seguridad en computadoras compartidas
+cumplimiento | Harri Hursti = en:Harri Hursti | Sus auditorías mostraron cómo se podía alterar una máquina de votar
+humana | Kevin Mitnick | El más famoso en engañar a la gente, que luego enseñó a defenderse
+humana | Jim Browning = en:Jim Browning (YouTuber) | Entra en las computadoras de estafadores telefónicos y avisa a las víctimas
+abuso | Eva Galperin = en:Eva Galperin | Logró que los antivirus detecten los programas con que se espía a la pareja
+abuso | Steve Linford = en:Steve Linford | Fundó Spamhaus, que filtra el spam de miles de millones de buzones
+producto | Steve Jobs | Puso una computadora en las manos de todos, dos veces
+producto | Tony Fadell = en:Tony Fadell | Dirigió el equipo del iPod, y después vino el termostato Nest
+experiencia | Don Norman = Donald Norman | Explicó por qué nos confunden las puertas, y los programas
+experiencia | Larry Tesler = Lawrence G. Tesler | Creó cortar, copiar y pegar
+equipos | Robert Taylor = Robert Taylor (informático) | Dirigió los laboratorios donde nacieron la red y la computadora personal
+equipos | Andrew Grove | Dirigió Intel y escribió el libro que leen los jefes de ingeniería
+proyectos | Fred Brooks = Frederick Brooks | Dirigió el mayor proyecto de IBM y contó por qué sumar gente lo retrasa
+proyectos | Jeff Sutherland = en:Jeff Sutherland | Cocreador de Scrum, la forma en que hoy trabaja medio oficio
+ti | Satya Nadella | Le dio la vuelta a Microsoft hacia la nube
+ti | Vivek Kundra = en:Vivek Kundra | El primer director de informática del gobierno de Estados Unidos
+consultoria | Steve Shirley | Fundó una empresa de software con mujeres que trabajaban desde casa
+consultoria | N. R. Narayana Murthy = en:N. R. Narayana Murthy | Empezó Infosys con 250 dólares prestados por su esposa
+ventas | Thomas J. Watson = Thomas John Watson | Empezó vendiendo pianos en una carreta y construyó IBM
+ventas | Ross Perot | Cumplió su cuota anual de IBM en dos semanas, y se fue a fundar su empresa
+libre | Richard Stallman | Inició el software libre y escribió su licencia
+libre | Ian Murdock | Fundó Debian siendo estudiante
+estandares | Tim Berners-Lee | Inventó la web, la regaló y fundó el consorcio de sus estándares
+estandares | Leonardo Chiariglione | Presidió MPEG: de ahí salieron el MP3 y el video digital
+docencia | Mitchel Resnick | Dirige Scratch, con el que programan millones de niños
+docencia | David J. Malan = en:David J. Malan | Da CS50, el curso con el que han empezado millones
+investigacion | Shafi Goldwasser = Shafrira Goldwasser | Coinventora de las pruebas de conocimiento cero y premio Turing
+investigacion | Frances Allen = Frances Elizabeth Allen | La primera mujer que ganó el premio Turing
+comunidad | Reshma Saujani = en:Reshma Saujani | Fundó Girls Who Code, donde han aprendido cientos de miles
+comunidad | Joel Spolsky | Cofundó Stack Overflow, donde preguntan todos los programadores
+preservacion | Brewster Kahle | Fundó Internet Archive, la memoria de la web
+preservacion | Michael S. Hart = Michael Hart (filántropo) | Tecleó el primer libro electrónico en 1971 y empezó el Proyecto Gutenberg
+@ | John von Neumann | Le dio su forma a la computadora, y la usó para la física, el clima y los juegos
+@ | Fabrice Bellard | Video, compiladores, emuladores, un récord de pi: cada cosa sola sería una carrera`,
 };

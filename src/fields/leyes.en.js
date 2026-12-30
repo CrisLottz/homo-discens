@@ -1,6 +1,9 @@
 // The branch of Law in English. leyes.es.js has the same skills and connections; check.mjs compares them.
 //   skills: id | name | role | five tests | first feat | second feat
 //   links:  a b why   (a name with * is a skill of the body, the others are of this branch)
+//   people: id | name | what they did   (two real people for each skill, and two under @ for the ascension)
+//           The name is also the title of their article in the Wikipedia of this language. If it isn't: name = title. If the
+//           article is only in another language: name = es:title. Say one fact the article or a good source backs up.
 // Nothing here belongs to one country: "your country" is whatever country the reader is in. A feat is a fact with a
 // date that about one in a hundred people of that trade can tell. Either of the two makes a Master.
 BRANCHES.leyes.en = {
@@ -373,4 +376,215 @@ laboral: labor law, employment lawyer, labour law | sindical: union, trade union
 investigacion: law clerk, law librarian, legal researcher | redaccion: legal drafting, briefs | procesal: litigation, litigator, civil litigation, lawsuits | pericial: forensic expert, expert witness, forensics, evidence law | interrogar: cross examination, witness examination | juicio: trial lawyer, trial advocacy, courtroom | apelaciones: appellate law, appeal | colectivas: class action, public interest litigation, strategic litigation | ejecucion: debt collection, collections, garnishment | arbitraje: arbitrator, international arbitration | mediacion: mediator, dispute resolution, adr
 empresa: general counsel, corporate counsel, legal department | cumplimiento: compliance officer, anti money laundering, kyc | notaria: notary public | registro: land registry, registrar, conveyancer, conveyancing, title search, civil registry | socio: law office, law practice, law partner | asistencia: paralegal, legal assistant, legal secretary | procuracion: process server, judicial scrivener, gestor | traduccion: court interpreter, sworn translator, lawyer linguist | legaltech: legal operations, legal engineer, ediscovery, legal software
 judicatura: judge, magistrate, justice | paz: jury, juror, lay judge, magistrates court | fiscalia: prosecutor, district attorney, state prosecutor | defensa: public defender | estado: attorney general, solicitor general, government lawyer, city attorney | legislativa: legislative drafter, bill drafting, parliamentary counsel | secretaria: court clerk, court administrator, usher | estenografia: court reporter, stenographer, stenography | alguacil: bailiff, sheriff, marshal, enforcement agent | pueblo: ombudsperson, public advocate | ayuda: legal aid lawyer, pro bono, law clinic, community paralegal | restaurativa: truth commission, victim offender mediation`,
+  people: `
+derecho | Mahatma Gandhi | Called to the bar in London, he practiced law in South Africa for years
+derecho | Amal Clooney | Practices in two countries, from New York to the courts of England
+teoria | Hans Kelsen | Wrote the Pure Theory of Law, read in law schools all over the world
+teoria | H. L. A. Hart | The Concept of Law is still where the discussion starts
+argumentacion | Robert Alexy | Wrote the theory of legal argumentation that courts use to weigh rights
+argumentacion | Aharon Barak | Judge whose way of interpreting the law is studied by judges of many countries
+etica | Jesselyn Radack | Revealed that her own department had ignored her ethics advice
+etica | Monroe H. Freedman | Asked aloud what a lawyer owes a client who lies, and changed how ethics is taught
+comparado | Andrés Bello | Wrote Chile's civil code, which several countries of the Americas adopted
+comparado | Gustave Boissonade | A French jurist who drafted the first modern codes of Japan
+doctrina | William Blackstone | Courts have cited his Commentaries for more than two centuries
+doctrina | Christopher Columbus Langdell | Created the case method, the way law is taught in many countries
+romano | Theodor Mommsen | His edition of Justinian's Digest is still the reference
+romano | Jean-Étienne-Marie Portalis | One of the four authors of the Napoleonic Code
+common | Lord Atkin = Richard Atkin, Baron Atkin | Decided the case of the snail in the bottle, which every student knows
+common | Lord Denning = Tom Denning, Baron Denning | His rulings, such as High Trees, changed the law of contract
+islamico | Taqi Usmani | Chairs the board that sets the sharia standards of Islamic banks
+islamico | Abd El-Razzak El-Sanhuri | Wrote the civil code of Egypt, a model for much of the Arab world
+judio | Moshe Feinstein | His responsa, the Igrot Moshe, are still used to rule
+judio | Ovadia Yosef | Freed the wives of nearly a thousand soldiers missing in the Yom Kippur War
+canonico | Raymond of Peñafort | Compiled the Decretals, the law of the Church for seven centuries
+canonico | Pietro Gasparri | Led the writing of the first Code of Canon Law
+hindu | Indira Jaising | Won for Hindu mothers the right to be guardians of their children
+hindu | Pandurang Vaman Kane | His History of Dharmaśāstra is the great reference on Hindu law
+consuetudinario | Eddie Mabo | Got Australia to recognize that the land already had owners
+consuetudinario | Thomas R. Berger | Lawyer of the Nisga'a in the case that recognized Indigenous title in Canada
+constitucional | B. R. Ambedkar | Chaired the committee that drafted the Constitution of India
+constitucional | Albie Sachs | Helped shape South Africa's constitution and then sat on its court
+administrativo | Eduardo García de Enterría | Taught a whole country how to control the power of its administration
+administrativo | Kenneth Culp Davis | His treatise shaped the administrative law of the United States
+contratacion | Oby Ezekwesili | Cleaned up public contracts in Nigeria, where they called her Madam Due Process
+contratacion | Daria Kaleniuk | Cofounded the center that hunts corruption in Ukraine's public spending
+tributario | Stanley S. Surrey | Rewrote how his country, and its treaties, think about taxes
+tributario | Klaus Vogel | His commentary on tax treaties is used all over the world
+electoral | Charles Morgan Jr. | Won the case that made every vote worth the same
+electoral | Jimmy Carter | Led missions to observe elections in dozens of countries
+migratorio | Wayne M. Collins | Gave thousands of Japanese Americans their citizenship back
+migratorio | Fridtjof Nansen | Created a passport for people without a country
+urbanistico | Edward Bassett | Wrote New York's zoning code, the first of a whole country
+urbanistico | Jane Jacobs | Led the neighbors who stopped the expressway that was going to cut Manhattan in two
+ambiental | M. C. Mehta | Got the courts to clean up the Ganges and protect the Taj Mahal
+ambiental | Farhana Yamin | Got the goal of net zero emissions into the Paris Agreement
+energia | Juan Pablo Pérez Alfonzo | The lawyer behind Venezuela's oil law and the founding of OPEC
+energia | Elwood Mead | Wrote the water laws of Wyoming, copied by other states
+educativo | Charles Hamilton Houston | Opened the doors of a law school that didn't admit Black students
+educativo | Jules Ferry | His laws made French schools free, secular and compulsory
+penal | Bryan Stevenson | His organization has saved more than 130 people from the death penalty
+penal | Arthur Conan Doyle | Sherlock Holmes's author helped clear two men convicted of crimes they didn't commit
+economico | José Ugaz | The prosecutor who recovered millions stolen from Peru
+economico | Eva Joly | Took on the Elf case, the great corruption scandal of France
+victimas | Kenneth Feinberg | Ran the fund that compensated the families of September 11
+victimas | Ellen Pence | Created the Duluth model, which police and courts follow in many countries
+transito | Ralph Nader | Cars carry seat belts by law because of his book
+transito | William Phelps Eno | Wrote the first traffic code of New York, and never learned to drive
+penitenciario | Victoria Kent | Ran the prisons of Spain and took the chains and shackles out of them
+penitenciario | Kiran Bedi | Turned one of the largest prisons in the world into a school
+militar | Francis Lieber | Wrote the first modern code of the laws of war
+militar | Charles Swift | The Navy lawyer who defended a Guantánamo prisoner up to the Supreme Court, and won
+internacional | Philippe Sands | Argued in The Hague for the return of the Chagos Islands
+internacional | Tommy Koh | Presided over the conference that wrote the constitution of the oceans
+humanos | Jeff Dudgeon | Beat his country in Strasbourg, and being gay stopped being a crime there
+humanos | René Cassin | One of the authors of the Universal Declaration of Human Rights
+atrocidades | Ben Ferencz | At 27 he was the chief prosecutor of one of the Nuremberg trials
+atrocidades | Souleymane Guengueng | Gathered in secret the testimonies that convicted a dictator
+integracion | Éliane Vogel-Polsky | Took to the European court the case that won equal pay for women
+integracion | Walter Hallstein | The law professor who helped found the European Community
+conflictos | Tobias Asser | Founded the Hague Conference on Private International Law and won the Nobel
+conflictos | Antonio Sánchez de Bustamante y Sirven | Wrote the code of private international law of fifteen countries
+comercio | Carla Anderson Hills | Lawyer who negotiated the free trade agreement of North America
+comercio | Roberto Azevêdo | Argued Brazil's cases at the World Trade Organization, and then ran it
+obligaciones | Karl Llewellyn | Main author of the commercial code used all over the United States
+obligaciones | Robert Joseph Pothier | His treatise on obligations went almost whole into the Napoleonic Code
+danos | Melvin Belli | Known as the King of Torts, he won rights for injured consumers
+danos | Robert Bilott | Spent twenty years against DuPont for the water it had poisoned
+consumo | Harvey Washington Wiley | Father of the law that took poisons out of food and medicines
+consumo | Elizabeth Warren | The law professor who devised an agency that protects borrowers
+inmobiliario | Hernando de Soto = Hernando de Soto (economist) | Drove the program that gave titles to a million families in Peru
+inmobiliario | James Rouse | Bought the land of a whole city in secret, and built it
+arrendamiento | Irene Grootboom | From a shack, won the ruling on the right to housing in South Africa
+arrendamiento | Mary Barbour | Her rent strike won the law that froze the rents of a country
+construccion | Michael Latham | His report changed how building contracts are made and paid
+construccion | William Nelson Cromwell | The lawyer who closed the deal that let the Panama Canal be finished
+familia | Mary Bonauto | Won marriage for same-sex couples before the Supreme Court
+familia | Bernard S. Cohen | Won the case that let people of different races marry
+infancia | Eglantyne Jebb | Wrote the first declaration of the rights of the child
+infancia | Kailash Satyarthi | Has taken tens of thousands of children out of forced labor
+capacidad | Judith Heumann | Won, with others, the law that protects disabled people in her country
+capacidad | Mathew Rosengart | Ended the thirteen-year guardianship of Britney Spears
+sucesiones | Myra Clark Gaines | Fought for her inheritance for more than fifty years, and won
+sucesiones | Jesse Dukeminier | Wrote the book from which wills are taught in his country
+societario | William T. Allen | His Caremark ruling defined what directors must watch over
+societario | Adolf A. Berle | Explained who really controls a large company
+asociaciones | Peter Benenson | The lawyer who founded Amnesty International
+asociaciones | Franz Hermann Schulze-Delitzsch | Founded the first credit unions and drafted the law that protects them
+fusiones | Martin Lipton | Invented the poison pill, the defense against hostile takeovers
+fusiones | Joseph Flom | The lawyer companies looked for in every hostile takeover
+financiero | H. Rodgin Cohen | Was in nearly every bank rescue of the 2008 crisis
+financiero | Muhammad Yunus | Invented loans for those no bank would lend to, and won the Nobel
+valores | Larry Sonsini | The lawyer of Silicon Valley: Apple, Google, Netscape
+valores | Irving Picard | Recovered billions for the victims of the Madoff fraud
+insolvencia | Harvey R. Miller | Led the bankruptcy of Lehman Brothers, the largest in history
+insolvencia | John J. Ray III | Called in to clean up after Enron and FTX
+seguros | Cuthbert Heath | Insured what nobody insured, from burglary to earthquakes
+seguros | Lord Mansfield = William Murray, 1st Earl of Mansfield | Settled that whoever takes out insurance must tell the whole truth
+competencia | Margrethe Vestager | Fined the technology giants in the name of Europe
+competencia | Thurman Arnold | Took more monopolies to court than anyone before him
+maritimo | Hugo Grotius | From the capture of a ship he drew the freedom of the seas
+maritimo | Samuel Plimsoll | Won the line on every hull that stops ships being overloaded
+aeroespacial | Manfred Lachs | Led the negotiation of the treaty that governs outer space
+aeroespacial | Eilene Galloway | Helped found NASA, and then worked on the law of outer space for decades
+marcas | Christian Louboutin | Registered a color: the red of his soles
+marcas | Fritz G. Lanham | The trademark law of the United States carries his name
+autor | Victor Hugo | Pushed for the treaty that protects authors all over the world
+autor | Pierre N. Leval | His article defined what may be quoted and transformed
+patentes | Robert Kearns | Invented the intermittent wiper and beat Ford and Chrysler in court
+patentes | Giles Rich | Wrote the patent law of 1952, and then judged by it for decades
+datos | Max Schrems | As a law student he brought down the data agreement between Europe and the US
+datos | Spiros Simitis | Father of the first data protection law in the world
+tecnologia | Lawrence Lessig | Founded Creative Commons and explained that code is law
+tecnologia | Tim Wu | Coined the term net neutrality, now part of the law of many countries
+medios | James Goodale | Told the New York Times to publish the Pentagon Papers
+medios | Floyd Abrams | Has defended freedom of expression before the Supreme Court for decades
+entretenimiento | Olivia de Havilland | Beat her film studio, and the law on artists' contracts carries her name
+entretenimiento | Allen Grubman | The first lawyer in the Rock and Roll Hall of Fame
+deportivo | Jean-Marc Bosman | Because of his case, footballers leave free when their contract ends
+deportivo | Dick Pound | The lawyer who was the first president of the World Anti-Doping Agency
+arte | E. Randol Schoenberg | Got Klimt's paintings back for the family they were stolen from
+arte | Nicholas Roerich | A treaty that protects art in wartime carries his name
+laboral | Frances Perkins | Behind the minimum wage and the forty-hour week of her country
+laboral | Hugo Sinzheimer | One of the fathers of labor law, in the Weimar constitution
+sindical | Lech Wałęsa | An electrician who signed the agreement that legalized free unions
+sindical | Marvin Miller | Turned baseball players into one of the strongest unions of his country
+social | William Beveridge | His report was the plan of the British welfare state
+social | Wilbur J. Cohen | Helped write his country's social security, and later Medicare
+accidentes | Alice Hamilton | Proved that lead and other poisons made factory workers ill
+accidentes | Crystal Eastman | Wrote the first workers' compensation law of New York
+igualdad | Clara Campoamor | Won the vote for the women of Spain in Parliament
+igualdad | Pauli Murray | Wrote the argument with which racial and sex discrimination were beaten
+salud | Zackie Achmat | His campaign won free HIV treatment for a whole country
+salud | Mary Warnock = Mary Warnock, Baroness Warnock | Led the report that set the limits of research with embryos
+agrario | Emiliano Zapata | Put in writing that the land belongs to those who work it
+agrario | Vandana Shiva | Has spent decades fighting the patents on seeds
+animal | Richard Martin = Richard Martin (Irish politician) | Won the first law in the world against cruelty to cattle
+animal | Steven M. Wise | Took the rights of chimpanzees and an elephant to court
+investigacion | Carl Malamud | Put the law online for free, and won in the Supreme Court
+investigacion | John Briggs West | Built the system with which case law is searched in his country
+redaccion | Louis Brandeis | Won with a brief full of facts; that kind of brief has his name
+redaccion | Bryan A. Garner | Wrote the manuals from which lawyers learn to write
+procesal | David Dudley Field II | Wrote the code of civil procedure that half his country copied
+procesal | Eduardo Juan Couture | Wrote the draft code from which much of Latin America's procedure comes
+pericial | Alec Jeffreys | His DNA test freed an innocent man and found the culprit
+pericial | Barry Scheck | His Innocence Project has freed hundreds of people with DNA
+interrogar | Clarence Darrow | Put the prosecutor himself on the stand in the trial over evolution
+interrogar | David Maxwell Fyfe = David Maxwell Fyfe, 1st Earl of Kilmuir | His cross-examination of Göring at Nuremberg is still studied
+juicio | Gerry Spence | Won the Silkwood case and never lost a criminal trial
+juicio | Abraham Lincoln | Before he was president he won a murder trial with an almanac
+apelaciones | Constance Baker Motley | Won nine of the ten cases she argued before the Supreme Court
+apelaciones | Dale Minami | Got a conviction overturned forty years later
+colectivas | Thurgood Marshall | Won the case that ended segregated schools
+colectivas | Martyn Day = Martyn Day (lawyer) | Won compensation for thousands of Kenyans tortured under British rule
+ejecucion | Solon | Freed the Athenians who had been enslaved for debt
+ejecucion | Luis María Drago | Got it accepted that a country's debts aren't collected with warships
+arbitraje | Yves Fortier = Yves Fortier (ambassador) | Presided over the Yukos arbitration, the largest award in history
+arbitraje | Federico Sclopis | Presided over the arbitration that avoided a war between two powers
+mediacion | Martti Ahtisaari | Mediated the peace of Aceh, which still holds, and won the Nobel
+mediacion | Frank Sander | Imagined the courthouse with many doors, one of them mediation
+empresa | Brad Smith = Brad Smith (American lawyer) | Closed Microsoft's antitrust wars from its legal department
+empresa | Benjamin W. Heineman Jr. | Built General Electric's legal department, a model for the rest
+cumplimiento | Cynthia Cooper = Cynthia Cooper (accountant) | Found, working at night, the WorldCom fraud
+cumplimiento | Harry Markopolos | Warned for years that Madoff's numbers were impossible
+notaria | Rolandino de' Passaggeri = it:Rolandino de' Passaggeri | His Summa taught notaries for centuries
+notaria | Juan Vallet de Goytisolo = es:Juan Vallet de Goytisolo | A notary who came to preside over Spain's academy of law
+registro | Robert Richard Torrens | Invented the land registry that dozens of countries use
+registro | Nandan Nilekani | Gave an official identity to more than a billion people
+socio | Paul Drennan Cravath | Invented the way large law firms are still organized
+socio | Nelson Mandela | Opened with Oliver Tambo the first Black law firm of South Africa
+asistencia | Erin Brockovich | A clerk with no law degree who found the files that beat a giant
+asistencia | Merrell Williams Jr. | The paralegal who brought the tobacco industry's secrets to light
+procuracion | Cass Sunstein | From the White House he went after paperwork that serves nobody
+procuracion | Philip K. Howard | Has spent decades cutting absurd rules out of his country's paperwork
+traduccion | Mitsukuri Rinsho | Translated the French codes and invented the legal words Japanese lacked
+traduccion | Henry Campbell Black | Wrote the legal dictionary that lawyers still use
+legaltech | Richard Susskind | Saw decades ahead how computers would change lawyers' work
+legaltech | Robert Shapiro = Robert Shapiro (lawyer) | One of the founders of LegalZoom, legal papers without a lawyer
+judicatura | John Marshall Harlan | Dissented alone against segregation, and history proved him right
+judicatura | Brenda Hale = Brenda Hale, Baroness Hale of Richmond | The first woman to preside over the Supreme Court of the United Kingdom
+paz | Anton Çetta | Reconciled hundreds of families that had been killing each other for generations
+paz | Esther Hobart Morris | The first woman justice of the peace in the United States
+fiscalia | Giovanni Falcone | Put hundreds of mafiosi in prison in a single trial
+fiscalia | Julio César Strassera | The prosecutor in the trial of the juntas of Argentina: "Never again"
+defensa | John Adams | Defended the soldiers the whole city hated, and most were acquitted
+defensa | Clarence Earl Gideon | From his cell, in pencil, he won a lawyer for everyone who can't pay
+estado | Archibald Cox | Solicitor general, and the prosecutor who asked a president for the tapes
+estado | M. C. Setalvad | India's first attorney general, and the one who served the longest
+legislativa | Benjamin V. Cohen | Drafted the New Deal laws that are still in force
+legislativa | Henry Thring = Henry Thring, 1st Baron Thring | Wrote the manual from which laws are drafted in English
+secretaria | Arthur T. Vanderbilt | Reorganized the courts of New Jersey, and other states copied him
+secretaria | William Howard Taft | The only president who was also chief justice: he put the courts in order
+estenografia | Charles Dickens | Before his novels he recorded trials in shorthand
+estenografia | Isaac Pitman | Invented the shorthand with which trials were recorded for a century
+alguacil | Bass Reeves | Arrested more than three thousand fugitives, and was never wounded
+alguacil | Tom Dart | The sheriff who refused to evict tenants who had paid their rent
+pueblo | Thuli Madonsela | Made a president pay back what he spent on his house
+pueblo | Emily O'Reilly | Ombudsman of Ireland and then of the whole European Union
+ayuda | Reginald Heber Smith | His book started legal aid in the United States
+ayuda | Clara Shortridge Foltz | Came up with the public defender, for those who can't pay a lawyer
+restaurativa | Howard Zehr | Known as the grandfather of restorative justice
+restaurativa | Desmond Tutu | Presided over the Truth and Reconciliation Commission of South Africa
+@ | Ruth Bader Ginsburg | Taught, compared legal systems, won cases for equality and ended up on the Supreme Court
+@ | Cicero | Won trials, governed, wrote on the laws and is still read two thousand years later`,
 };

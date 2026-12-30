@@ -12,4 +12,7 @@ diseno *vender selling through the eyes
   also: `
 diseno: graphic design, design, photoshop, figma
 `,
+  people: `
+diseno | Milton Glaser | Drew I ♥ NY in a taxi
+diseno | Susan Kare | Drew the first icons of the Macintosh on graph paper`,
 };

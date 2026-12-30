@@ -208,3 +208,8 @@ const SEXED = ALL.filter((s) => s.only), SEXED_LINKS = ALL_LINKS.filter((c) => S
 // What is on the map. app.js adds the skills of the figure in use and the ones a person writes.
 const SKILLS = ALL.filter((s) => !s.only), CONNECTIONS = ALL_LINKS.filter((c) => !SEXED_LINKS.includes(c));
 const LEVELS = [0, 1, 2, 3, 4, 5];
+// The level of a skill is how many of its five tests are passed, in any order. A saved map lists them in `tests` (1 to 5)
+// only when one was skipped; without that list they are the first `level` ones, as in every map saved until 0.3.3.
+const TESTS = [1, 2, 3, 4, 5], passedTests = (v) => TESTS.filter((n) => (Array.isArray(v?.tests) ? v.tests.includes(n) : n <= Math.round(Number(v?.level) || 0)));
+const scored = (tests) => (tests.every((n, i) => n === i + 1) ? { level: tests.length } : { level: tests.length, tests });
+const toggled = (tests, n) => TESTS.filter((x) => (x === n) !== tests.includes(x));

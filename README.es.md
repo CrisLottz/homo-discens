@@ -59,7 +59,7 @@ Después:
 
 1. **Responde las preguntas.** Son entre 19 y 25, elegidas según lo que ya respondiste, y a veces adivina una habilidad. También puedes saltarlas y llenar el mapa a mano.
 2. **Añade lo que falte** con tus palabras («toco ukelele, hablo ruso»). Se une al mapa, que crece cuando no hay sitio.
-3. **Sube de nivel con pruebas.** Cada nivel es algo que puedes demostrar que hiciste, no una opinión. Lo que aprendiste y dejaste se marca como oxidado.
+3. **Sube de nivel con pruebas.** Cada habilidad tiene cinco pruebas, cosas que puedes demostrar que hiciste, y tu nivel es cuántas has pasado, en cualquier orden. Lo que aprendiste y dejaste se marca como oxidado.
 4. **Explora.** Señala una parte del cuerpo y sus habilidades crecen de ella; señala una habilidad para ver con qué se conecta y por qué.
 5. **Fíltralo:** lo que sabes, lo que tienes a tu alcance (aún no lo sabes, pero se conecta con dos o más cosas que sí), lo que te falta, por nivel, parte del cuerpo o nombre.
 6. **Guárdalo como imagen** para compartirlo.

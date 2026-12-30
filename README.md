@@ -59,7 +59,7 @@ Then:
 
 1. **Answer the questions.** The interview asks 19 to 25, chosen by what you already answered, and sometimes guesses a skill. You can also skip it and fill in the map by hand.
 2. **Add what is missing** in your own words (“play the ukulele, speak Russian”). It joins the map, which grows when there is no room.
-3. **Raise your levels with proof.** Each level is something you can show you did, not an opinion. What you learned and dropped can be marked as rusty.
+3. **Raise your levels with proof.** Each skill has five tests, things you can show you did, and your level is how many you have passed, in any order. What you learned and dropped can be marked as rusty.
 4. **Look around.** Point at a part of the body and its skills grow out of it; point at a skill to see what it connects to and why.
 5. **Filter it:** what you know, what is within reach (you don't know it yet, but it connects to two or more things you do), what is still to learn, by level, part of the body or name.
 6. **Save it as an image** to share it.

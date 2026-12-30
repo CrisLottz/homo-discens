@@ -8,6 +8,7 @@ What changed in Homo Discens, one entry per version, newest first. The commits a
 ## Unreleased
 
 - The level of a skill is how many of its five tests you have passed, in any order. Marking one no longer marks the ones before it, so a test you skipped stays visible. Maps saved before keep their levels (#15, #22).
+- Law is now Legal paperwork, what anyone can do without being a lawyer: contracts, procedures and claims. Its first three tests are the same, so maps saved before keep their levels; the last two no longer ask for a law degree. Law as a profession will get skills of its own (#23, #24).
 
 ## 0.3.3 · Human Skill Tree in Obsidian
 

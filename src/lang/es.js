@@ -88,7 +88,7 @@ finanzas: ahorrar, presupuesto, ahorro | inversion: invertir, bolsa, acciones | 
 ensenar: dar clases, docencia, tutorias | proyectos: gestion de proyectos, scrum | hogar: limpiar, ordenar la casa, lavar | crianza: cuidar a ninos, criar hijos, ninera | cuidar: enfermeria, cuidar ancianos
 animales: perros, adiestrar perros, mascotas, gatos | escritura: escribir, escribir cuentos | poesia: escribir poemas, poemas | diario: escribir un diario, journaling | voluntariado: ayudar a otros
 escuchar: dar consejos | gente: hacer amigos, socializar, hablar con la gente | autocontrol: disciplina, paciencia | medicina: primeros auxilios, rcp | psicologia: terapia
-matematicas: mates, algebra, calculo | derecho: leyes | biologia: evolucion | paleontologia: dinosaurios | astronomia: estrellas, telescopio | videojuegos: jugar videojuegos, gaming, juegos de video
+matematicas: mates, algebra, calculo | derecho: contratos, tramites, papeleo, tramites legales | biologia: evolucion | paleontologia: dinosaurios | astronomia: estrellas, telescopio | videojuegos: jugar videojuegos, gaming, juegos de video
 magia: trucos de magia, cartas | cubo: rubik, cubo rubik | modelismo: maquetas, figuras, warhammer | seduccion: ligar, coquetear, conquistar | placer: sexo | buenpadre: paternidad, ser papa | buenamadre: maternidad, ser mama`,
   hints: [
     ["oidos", /\b(toco|tocar|arpa|ukelele|acordeon|marimba|cello|musica\w*|cancion\w*|sonido|podcast\w*)\b/], ["boca", /\b(hablo|hablar|idioma|ruso|coreano|arabe|latin|griego|holandes|hebreo|locucion|voz|imitar|vender)\b/],
@@ -113,7 +113,7 @@ economia | Economía | Economista | Explicas inflación, interés y oferta; Lees
 filosofia | Filosofía | Filósofo | Explicas la idea central de tres filósofos; Lees una obra original completa; Defiendes una postura y su mejor objeción; Publicas ensayos que otros discuten; Creas una idea que lleva tu nombre
 biologia | Biología | Biólogo | Explicas qué son la célula y el ADN; Explicas la selección natural con un ejemplo; Usas un microscopio y sabes qué miras; Trabajas en un laboratorio o en campo; Describes algo que nadie conocía
 ajedrez | Ajedrez | Ajedrecista | Juegas una partida completa sin errores de reglas; Ganas con mates y tácticas básicas; Llegas a 1500 de Elo; Llegas a 2000 o ganas un torneo local; Obtienes un título internacional
-derecho | Derecho | Jurista | Lees un contrato y entiendes a qué te obliga; Haces tú mismo un trámite legal; Redactas un contrato que se usa; Ejerces como {abogado/abogada}; Sientas un precedente
+derecho | Contratos y trámites | {Escribano/Escribana} | Lees un contrato y entiendes a qué te obliga; Haces por tu cuenta un trámite legal; Redactas un contrato que se usa; Ganas por escrito un reclamo o un recurso, sin abogado; Te pagan por llevar los contratos y trámites de otros
 medicina | Medicina | Médico | Haces RCP y primeros auxilios; Explicas cómo funcionan los sistemas del cuerpo; Apruebas las ciencias básicas de la carrera; Ejerces como {médico/médica}; Eres especialista y enseñas a otros médicos
 botanica | Botánica | Botánico | Reconoces diez plantas de tu zona; Mantienes varias especies vivas durante un año; Identificas una planta desconocida con una clave; Haces un herbario o injertos que prenden; Describes una especie
 astronomia | Astronomía | Astrónomo | Reconoces cinco constelaciones; Localizas planetas con telescopio; Fotografías el cielo profundo; Aportas observaciones a proyectos científicos; Descubres un objeto
@@ -350,7 +350,7 @@ psicologia autocontrol conocer tus impulsos
 psicologia crianza etapas del niño
 economia inversion ciclos
 economia finanzas interés e inflación
-derecho debate defender una posición
+derecho debate defender un reclamo
 derecho negociar contratos
 derecho emprender papeles del negocio
 ajedrez boxeo leer al rival

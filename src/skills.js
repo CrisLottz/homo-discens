@@ -5,6 +5,7 @@
 //   id  how specialized it is  icon (game-icons.net)  [who it belongs to]
 // Specialized: 1 = nearly everyone has done it, 2 = common, 3 = a hobby or a subject, 4 = takes years or a teacher,
 // 5 = a profession or a rare pursuit. It is an estimate. layout.mjs puts 1 next to the body and 5 farthest from it.
+// An id never changes, because saved maps use it (#10): `derecho` was called Law until 0.3.3 and is now Legal paperwork.
 // Who: a skill of one figure says "hombre" or "mujer=twin". Twins share a place on the map, one in each figure.
 const REGIONS = "cerebro ojos oidos boca hombros pulmones corazon estomago brazos oficios destreza pelvis piernas pies".split(" ").map((id) => ({ id }));
 

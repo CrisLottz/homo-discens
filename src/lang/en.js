@@ -93,7 +93,7 @@ finanzas: saving, save money, budgeting, budget | inversion: invest, stocks, sto
 ensenar: teach, tutoring, tutor | proyectos: manage projects, scrum | hogar: cleaning, clean, housekeeping, laundry | crianza: babysitting, babysit, look after children, kids | cuidar: nursing, care for the elderly
 animales: dogs, train dogs, dog training, pets, cats | escritura: write, write stories | poesia: poems, write poems | diario: diary, journal, write a diary | voluntariado: volunteer, help others
 escuchar: listen, give advice | gente: make friends, socializing, socialize, talk to people | autocontrol: discipline, patience | medicina: first aid, cpr | psicologia: therapy
-derecho: laws | biologia: evolution | paleontologia: dinosaurs | astronomia: stars, telescope, telescopes | videojuegos: gaming, play video games, videogames | ajedrez: play chess
+derecho: contracts, paperwork, legal paperwork | biologia: evolution | paleontologia: dinosaurs | astronomia: stars, telescope, telescopes | videojuegos: gaming, play video games, videogames | ajedrez: play chess
 magia: magic tricks, magic, card tricks | cubo: rubik, rubiks cube | modelismo: model kits, miniatures, warhammer | billar: billiards, snooker | seduccion: flirting, flirt, dating | placer: sex
 buenpadre: fatherhood, being a father, being a dad, dad | buenamadre: motherhood, being a mother, being a mom, mom`,
   hints: [
@@ -119,7 +119,7 @@ economia | Economics | Economist | You explain inflation, interest and supply; Y
 filosofia | Philosophy | Philosopher | You explain the central idea of three philosophers; You read a whole original work; You defend a position and its best objection; You publish essays that others discuss; You create an idea that bears your name
 biologia | Biology | Biologist | You explain what cells and DNA are; You explain natural selection with an example; You use a microscope and know what you are looking at; You work in a lab or in the field; You describe something nobody knew
 ajedrez | Chess | Chess player | You play a whole game without breaking a rule; You win with basic checkmates and tactics; You reach an Elo of 1500; You reach 2000 or win a local tournament; You earn an international title
-derecho | Law | Jurist | You read a contract and understand what it binds you to; You handle a legal procedure yourself; You draft a contract that gets used; You practice law; You set a precedent
+derecho | Legal paperwork | Scrivener | You read a contract and understand what it binds you to; You handle a legal procedure yourself; You draft a contract that gets used; You win a claim or an appeal in writing, without a lawyer; You get paid to handle other people's contracts and paperwork
 medicina | Medicine | Physician | You can do CPR and first aid; You explain how the body's systems work; You pass the basic sciences of medical school; You practice as a doctor; You are a specialist and teach other doctors
 botanica | Botany | Botanist | You recognize ten plants from your area; You keep several species alive for a year; You identify an unknown plant with a key; You make a herbarium, or grafts that take; You describe a species
 astronomia | Astronomy | Astronomer | You recognize five constellations; You find planets with a telescope; You photograph the deep sky; You contribute observations to scientific projects; You discover an object
@@ -356,7 +356,7 @@ psicologia autocontrol knowing your impulses
 psicologia crianza the stages of childhood
 economia inversion cycles
 economia finanzas interest and inflation
-derecho debate defending a position
+derecho debate defending a claim
 derecho negociar contracts
 derecho emprender the paperwork of a business
 ajedrez boxeo reading the rival

@@ -50,7 +50,7 @@
 
 Un árbol de habilidades como los de los juegos de rol, pero de la vida real: 142 habilidades en 14 partes del cuerpo y 263 conexiones entre ellas, cada una con su motivo. Los idiomas salen de la boca, la alfarería de la palma de la mano y el ajedrez del cerebro.
 
-Más allá de la hoja, treinta ramas del saber salen del cuerpo y viajan del papel viejo a un cielo pintado, donde cada una termina en una ascensión. Cinco ya están escritas: [Derecho](#las-treinta-ramas), con 104 habilidades, [Computación](#computación), con 139, [Don de gentes](#don-de-gentes), con 120, [Salud](#salud), con 144, y [Cuerpo](#cuerpo), con 170. Otras siete ya empezaron, con oficios como la interpretación, la soldadura o el modelado 3D.
+Más allá de la hoja, treinta ramas del saber salen del cuerpo y viajan del papel viejo a un cielo pintado, donde cada una termina en una ascensión. Seis ya están escritas: [Derecho](#las-treinta-ramas), con 104 habilidades, [Computación](#computación), con 139, [Don de gentes](#don-de-gentes), con 120, [Salud](#salud), con 144, [Cuerpo](#cuerpo), con 170, y [Lenguas](#lenguas), con 187. Otras seis ya empezaron, con oficios como la soldadura, la animación o el modelado 3D.
 
 ## Cómo se usa
 
@@ -61,7 +61,7 @@ Más allá de la hoja, treinta ramas del saber salen del cuerpo y viajan del pap
 Después:
 
 1. **Responde las preguntas.** Son entre 19 y 25, elegidas según lo que ya respondiste, y a veces adivina una habilidad. También puedes saltarlas y llenar el mapa a mano.
-2. **Añade lo que falte** con tus palabras («toco ukelele, hablo ruso»). Se une al mapa, que crece cuando no hay sitio.
+2. **Añade lo que falte** con tus palabras ("toco ukelele, hablo frisón"). Se une al mapa, que crece cuando no hay sitio.
 3. **Sube de nivel con pruebas.** Cada habilidad tiene cinco pruebas, cosas que puedes demostrar que hiciste, y tu nivel es cuántas has pasado, en cualquier orden. Lo que aprendiste y dejaste se marca como oxidado.
 4. **Explora.** Señala una parte del cuerpo y sus habilidades crecen de ella; señala una habilidad para ver con qué se conecta y por qué.
 5. **Fíltralo:** lo que sabes, lo que tienes a tu alcance (aún no lo sabes, pero se conecta con dos o más cosas que sí), lo que te falta, por nivel, parte del cuerpo o nombre.
@@ -91,7 +91,7 @@ Van desde Derecho, Salud o Computación hasta Danza, Cocina o Campo. Cada una em
 
 ![El plano abierto: la hoja con el cuerpo en el centro, treinta ramas que salen de ella y un cielo azul con estrellas doradas, un sol y una luna alrededor](docs/media/es/plane.jpg)
 
-**Derecho es la primera:** 104 habilidades en 12 ramas más pequeñas, de la teoría del derecho al trabajo del alguacil, para que quien se dedique a las leyes en cualquier país encuentre su lugar: códigos, precedentes, derecho islámico, judío, canónico, hindú y consuetudinario; jueces, fiscales y defensores públicos, pero también asistentes legales, estenógrafos, intérpretes, notarios y mediadores. Las 25 que faltan muestran sus lugares en blanco y su ascensión, y siete de ellas ya tienen los oficios que antes estaban en la hoja, cada uno con sus pruebas y sus dos hazañas.
+**Derecho es la primera:** 104 habilidades en 12 ramas más pequeñas, de la teoría del derecho al trabajo del alguacil, para que quien se dedique a las leyes en cualquier país encuentre su lugar: códigos, precedentes, derecho islámico, judío, canónico, hindú y consuetudinario; jueces, fiscales y defensores públicos, pero también asistentes legales, estenógrafos, intérpretes, notarios y mediadores. Las 24 que faltan muestran sus lugares en blanco y su ascensión, y seis de ellas ya tienen los oficios que antes estaban en la hoja, cada uno con sus pruebas y sus dos hazañas.
 
 ![La rama de Derecho con los nombres de sus habilidades, del papel a la derecha al cielo a la izquierda, donde brilla la Justicia](docs/media/es/law.jpg)
 
@@ -182,7 +182,23 @@ Encuentra su lugar quien corre los cien metros, y también quien juega goalball 
 
 Su ascensión es el Hércules Farnesio, que descansa sobre su maza después de sus trabajos. Nadie tiene que ser campeón para llegar: puede una guía de montaña, el profesor de una escuela de pueblo o una corredora en silla de ruedas. Entre sus ocho condiciones están ser Experto en constancia, en planificar y en aguante, Master en un deporte y en un oficio del deporte, y Practicante en cuatro de las once ramas de lo que hace un cuerpo. También pide descanso y juego limpio: quien gana haciendo trampa no llega.
 
-Para recorrer una rama llena, abre [`examples/irene.json`](examples/irene.json), [`examples/teo.json`](examples/teo.json), [`examples/nora.json`](examples/nora.json), [`examples/ciro.json`](examples/ciro.json) o [`examples/vera.json`](examples/vera.json) con *Opciones → Abrir datos*, después de guardar tu propio mapa.
+### Lenguas
+
+187 habilidades en 20 ramas más pequeñas, para quien aprende, traduce, interpreta, enseña o salva una lengua, y para quien solo quiere entender a sus abuelos:
+
+| | |
+|---|---|
+| **Cómo se aprende, funciona y se escribe** | Aprender · La lengua por dentro · La escritura |
+| **Qué lengua** | Las hijas del latín · Las germánicas · Eslavas y bálticas · Las que van por su cuenta · De Arabia a la estepa · El subcontinente indio · El este de Asia · Las del mar · África · Las primeras de América · Las señas · Las antiguas · Las nuevas |
+| **Qué haces con ella por otros** | La página · La cabina · El aula · El archivo |
+
+Encuentra su lugar quien interpreta en congresos, y también quien traduce a sus padres las cartas del banco, interpreta un concierto en señas, subtitula películas, lee cuneiforme, escribe el diccionario de una lengua a la que le quedan diez hablantes o inventa una propia. Hay unas siete mil lenguas, así que estas son solo algunas, elegidas para que cada continente encuentre las suyas; la que falte se añade con tus palabras. [Glottolog](https://glottolog.org/) guarda la lista completa. Los oficios son los del grupo 2643 de la [Clasificación Internacional Uniforme de Ocupaciones](https://ilostat.ilo.org/methods/concepts-and-definitions/classification-occupation/), traductores, intérpretes y otros lingüistas, más los de quien enseña. La traducción jurídica está en Derecho, y los programas en muchos idiomas, en Computación.
+
+![La rama de Lenguas con los nombres de sus habilidades, del papel a la izquierda al cielo a la derecha, donde brilla la Torre de Babel](docs/media/es/languages.jpg)
+
+Su ascensión es la Torre de Babel, dibujada en 1679 para un sabio que quería saber de dónde venían todas las lenguas, y su título es Dragomán, el intérprete de las antiguas cortes y puertos de Oriente. No basta con coleccionar idiomas: entre sus ocho condiciones están ser Experto en dos lenguas de familias distintas, Practicante en una tercera, Master en un oficio que las ponga al servicio de otros, y cuidar la propia. Tu lengua materna cuenta como una de las dos, y también las del cuerpo, como el francés o el japonés. Ninguna condición pide oír ni hablar en voz alta, así que también llega una profesora sorda.
+
+Para recorrer una rama llena, abre [`examples/irene.json`](examples/irene.json), [`examples/teo.json`](examples/teo.json), [`examples/nora.json`](examples/nora.json), [`examples/ciro.json`](examples/ciro.json), [`examples/vera.json`](examples/vera.json) o [`examples/elio.json`](examples/elio.json) con *Opciones → Abrir datos*, después de guardar tu propio mapa.
 
 ### En Obsidian
 

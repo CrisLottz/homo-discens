@@ -54,6 +54,7 @@ for (const [id, branch] of Object.entries(BRANCHES)) {
   const own = LEAVES.filter((s) => s.field === id).map((s) => s.key), boughs = Object.keys(branch.boughs), real = (x) => (x.startsWith("*") ? ids.has(x.slice(1)) || LEAVES.some((s) => s.id === x.slice(1) && s.field !== id) : own.includes(x)), en = branch.en.links.trim().split("\n").map((l) => l.split(" ").slice(0, 2).join(" "));
   expect(FIELDS.some((f) => f.id === id), `${id}: not one of the fields`);
   if (written(id)) expect(Object.values(branch.kinds).flat().sort().join() === [...boughs].sort().join(), `${id}: each bough must be of one kind`);
+  for (const [bough, guests] of Object.entries(branch.guests ?? {})) for (const s of guests) expect(boughs.includes(bough) && ids.has(s) && !byId[s].only && Object.values(branch.guests).flat().filter((x) => x === s).length === 1, `${id}: ${s} can't be a guest of "${bough}"`);
   for (const s of branch.kept ?? []) expect(own.includes(s), `${id}: ${s} keeps its old id and isn't in any bough`);
   for (const s of own) { expect(PLANE.fields[id].skills?.[LEAVES.find((x) => x.field === id && x.key === s).id], `${id}: ${s} has no place, run plane-map.mjs`); expect(en.some((l) => l.split(" ").includes(s)), `${id}: ${s} connects with nothing`); }
   expect(new Set(en.map((l) => l.replaceAll("*", "~").split(" ").sort().join(" "))).size === en.length, `${id}: repeated link`);
@@ -177,6 +178,27 @@ ascend("cuerpo", [
   ["a grandmother who walks every morning", false, "caminar 5 constancia 5 equilibrio 4 descanso 4 limpio 4"],
   ["nobody", false, ""],
 ]);
+const tongues = "bilingue 5 hablar 4 propia 4 *escritura 3 gramatica 4 *escuchar 4 *ensenar 3 *gen-culturas 3";
+ascend("lenguas", [
+  ["an interpreter of great conferences", true, `${tongues} *espanol 5 *ingles 5 ruso 3 simultanea 5* terminologia 4`],
+  ["a translator of novels who gives classes", true, `${tongues} *frances 5 *japones 5 *ingles 3 literaria 5* ensenarlengua 4`],
+  ["a deaf teacher who won a law for signs", true, `${tongues} *senas 5 internacional 3 *espanol 5 *ingles 3 escuela 5* politica 4`],
+  ["one who woke up the language of her grandparents", true, `${tongues} miskito 5 *ingles 5 *espanol 3 revivir 5* escuela 4`],
+  ["a village interpreter in a far country", true, `${tongues} kiche 5 *espanol 5 *ingles 3 migrantes 5* politica 4`],
+  ["one who puts games into words", true, `${tongues.replace("gramatica", "sociolinguistica")} *japones 5 *ingles 5 *espanol 3 videojuegos 5* acentoactor 4`],
+  ["the same interpreter, years after leaving the booth", false, `${tongues} *espanol 5 *ingles 5 ruso 3 simultanea 5*- terminologia 4`],
+  ["one who collects languages and works with none", false, `${tongues} varios 5* *espanol 5 *ingles 5 *mandarin 5 ruso 5 arabe 5 hindi 4`],
+  ["a great linguist with a single language", false, `${tongues.replace("bilingue 5", "bilingue 1")} fonologia 5* *ingles 5 forense 5* divulgar 5`],
+  ["one who only knows sister languages", false, `${tongues} *espanol 5 *portugues 5 *italiano 5 catalan 5 literaria 5* ensenarlengua 4`],
+  ["one with two languages and no third", false, `${tongues} *espanol 5 *ingles 5 simultanea 5* terminologia 4`],
+  ["one whose two trades are neighbours", false, `${tongues} *espanol 5 *ingles 5 ruso 3 simultanea 5* diplomatica 5`],
+  ["a translator who neglects her own language", false, `${tongues.replace("propia 4", "propia 2")} *frances 5 *japones 5 *ingles 3 literaria 5* ensenarlengua 4`],
+  ["an interpreter who doesn't listen", false, `${tongues.replace("*escuchar 4", "*escuchar 2")} *espanol 5 *ingles 5 ruso 3 simultanea 5* terminologia 4`],
+  ["a feat without the five tests", false, `${tongues} *espanol 5 *ingles 5 ruso 3 simultanea 4* terminologia 4`],
+  ["a tourist with a phrase book", false, "empezar 3 *ingles 2 *frances 1 *italiano 1 *espanol 5"],
+  ["nobody", false, ""],
+]);
+
 // ---- the map: common skills next to the body, specialized ones farther out, and no branch from special to common
 for (const r of REGIONS) {
   const own = men.skills.filter((s) => s.region === r.id).map((s) => ({ s, far: Math.hypot(PLACE[s.id][0] - HUBS[r.id][0], PLACE[s.id][1] - HUBS[r.id][1]) }));
@@ -186,12 +208,12 @@ for (const r of REGIONS) {
 
 // ---- free text
 for (const [code, cases] of Object.entries({
-  en: [["I play the ukulele, I speak Russian", "+Ukulele@oidos +Russian@boca"], ["drive, Sewing and cooking", "conducir costura cocina"], ["guitr, photograpy", "guitarra fotografia"], ["knitting\nI can dance bachata", "+Knitting@destreza +Dance bachata@piernas"], ["GUITAR; guitar", "guitarra"],
+  en: [["I play the ukulele, I speak Frisian", "+Ukulele@oidos +Frisian@boca"], ["drive, Sewing and cooking", "conducir costura cocina"], ["guitr, photograpy", "guitarra fotografia"], ["knitting\nI can dance bachata", "+Knitting@destreza +Dance bachata@piernas"], ["GUITAR; guitar", "guitarra"],
     ["play the guitar", "guitarra"], ["I like origami", "+Origami@destreza"], ["  ,, .", ""], ["japanese cooking", "+Japanese cooking@estomago"], ["play chess", "ajedrez"], ["I'm good at math", "matematicas"], ["cocinar", "cocina"], ["biking, hiking", "ciclismo senderismo"], ["salt and pepper", "+Salt and pepper@cerebro"],
-    ["criminal law, divorce lawyer, notary", "ley-penal ley-familia ley-notaria"], ["contracts", "derecho"], ["law; privacy", "ley-derecho ley-datos"], ["python, sql", "programacion datos"], ["pentesting, kubernetes", "com-intrusion com-contenedores"], ["excel; cobol", "com-hojas com-central"], ["help desk, make games", "com-soporte com-juegos"], ["computers", "digital"], ["nurse, dentist; acupuncture", "sal-enfermeria sal-odontologia sal-china"], ["blood pressure, midwife", "sal-signos sal-parteria"], ["first aid, blender", "auxilios modelado"], ["welding, graphic design", "soldadura diseno"], ["judo, rock climbing; scuba diving", "cue-judo escalada buceo"], ["bench press, personal trainer", "cue-banca cue-personal"], ["phone repair", "com-tecnico"], ["paralegal, court reporter", "ley-asistencia ley-estenografia"]],
-  es: [["toco ukelele, hablo ruso", "+Ukelele@oidos +Ruso@boca"], ["manejar, Coser y cocinar", "conducir costura cocina"], ["ajedres", "ajedrez"], ["corte y confección", "+Corte y confección@cerebro"],
+    ["criminal law, divorce lawyer, notary", "ley-penal ley-familia ley-notaria"], ["contracts", "derecho"], ["law; privacy", "ley-derecho ley-datos"], ["python, sql", "programacion datos"], ["pentesting, kubernetes", "com-intrusion com-contenedores"], ["excel; cobol", "com-hojas com-central"], ["help desk, make games", "com-soporte com-juegos"], ["computers", "digital"], ["nurse, dentist; acupuncture", "sal-enfermeria sal-odontologia sal-china"], ["blood pressure, midwife", "sal-signos sal-parteria"], ["first aid, blender", "auxilios modelado"], ["welding, graphic design", "soldadura diseno"], ["judo, rock climbing; scuba diving", "cue-judo escalada buceo"], ["bench press, personal trainer", "cue-banca cue-personal"], ["phone repair", "com-tecnico"], ["I speak Russian; ancient Greek, Swahili", "len-ruso len-griegoantiguo len-suajili"], ["translate, court interpreter; French", "len-literaria len-tribunal frances"], ["sign language, ASL", "senas len-asl"], ["paralegal, court reporter", "ley-asistencia ley-estenografia"]],
+  es: [["toco ukelele, hablo frisón", "+Ukelele@oidos +Frisón@boca"], ["manejar, Coser y cocinar", "conducir costura cocina"], ["ajedres", "ajedrez"], ["corte y confección", "+Corte y confección@cerebro"],
     ["Sé tejer\nsé bailar bachata", "+Tejer@destreza salsa"], ["GUITARRA; guitarra", "guitarra"], ["toco la guitarra", "guitarra"], ["me gusta el origami", "+Origami@destreza"], ["  ,, .", ""], ["cocina japonesa", "+Cocina japonesa@estomago"], ["jugar ajedrez", "ajedrez"], ["cooking", "cocina"],
-    ["derecho penal, abogada de familia", "ley-penal ley-familia"], ["contratos", "derecho"], ["derecho; notario", "ley-derecho ley-notaria"], ["criminal law", "ley-penal"], ["juez, fiscal", "ley-judicatura ley-fiscalia"], ["programar, bases de datos", "programacion datos"], ["hacking etico", "com-intrusion"], ["soporte tecnico; excel", "com-soporte com-hojas"], ["hacer videojuegos", "com-juegos"], ["enfermera, dentista; acupuntura", "sal-enfermeria sal-odontologia sal-china"], ["tomar la presion, partera", "sal-signos sal-parteria"], ["leer radiografias", "sal-radiologia"], ["usar la computadora", "digital"], ["inteligencia artificial, redes", "ia redes"], ["rcp; soldar", "auxilios soldadura"], ["judo, escalar en roca; triatlon", "cue-judo escalada cue-triatlon"], ["press de banca, entrenadora personal", "cue-banca cue-personal"], ["producir musica, vinos", "produccion cata"]],
+    ["derecho penal, abogada de familia", "ley-penal ley-familia"], ["contratos", "derecho"], ["derecho; notario", "ley-derecho ley-notaria"], ["criminal law", "ley-penal"], ["juez, fiscal", "ley-judicatura ley-fiscalia"], ["programar, bases de datos", "programacion datos"], ["hacking etico", "com-intrusion"], ["soporte tecnico; excel", "com-soporte com-hojas"], ["hacer videojuegos", "com-juegos"], ["enfermera, dentista; acupuntura", "sal-enfermeria sal-odontologia sal-china"], ["tomar la presion, partera", "sal-signos sal-parteria"], ["leer radiografias", "sal-radiologia"], ["usar la computadora", "digital"], ["inteligencia artificial, redes", "ia redes"], ["rcp; soldar", "auxilios soldadura"], ["judo, escalar en roca; triatlon", "cue-judo escalada cue-triatlon"], ["press de banca, entrenadora personal", "cue-banca cue-personal"], ["hablo ruso; latin, holandes", "len-ruso len-latin len-neerlandes"], ["traducir, interprete medico; ingles", "len-literaria len-clinica ingles"], ["subtitular; ortografia", "len-subtitulos len-ortografia"], ["producir musica, vinos", "produccion cata"]],
 })) {
   d.speak(code, "hombre");
   const pool = [...d.SKILLS, ...LEAVES]; for (const [text, want] of cases) { const got = readSkills(text, pool).map((x) => (x.known ? x.known : `+${x.name}@${x.region}`)).join(" "); expect(got === want, `${code}, text "${text}": ${got} instead of ${want}`); }

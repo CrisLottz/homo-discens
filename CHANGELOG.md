@@ -7,6 +7,12 @@ What changed in Homo Discens, one entry per version, newest first. The commits a
 
 ## Unreleased
 
+## 0.9.0 · Languages
+
+- The sixth branch is Languages: 187 skills in 20 smaller branches and 514 connections, for whoever learns, translates, interprets, teaches or saves a language in any country, from the first word to reviving one that had gone silent. It has languages of every continent, with signed, ancient, creole and invented ones. Each skill has two people who did it. Its ascension is the Tower of Babel, and its title Dragoman. The other 24 are being written (#27, #46).
+- The languages of the body, such as French or Sign language, also belong to the new branch: its panel shows them with their family, and they count for its ascension (#45, #46).
+- When you add what is missing in your own words, languages such as Russian, Arabic or Quechua now go to their own skill, *court interpreter* goes to Languages instead of Law, and *chino* is Mandarin (#46).
+
 ## 0.8.0 · The Body
 
 - The fifth branch is the Body: 170 skills in 16 smaller branches and 497 connections, for whoever moves, competes, teaches or works in sport in any country, from walking and falling safely to weightlifting, wrestling of many peoples, wheelchair racing, caving, refereeing and looking after a field. Each skill has two people who did it. Its ascension is the Farnese Hercules, and its title Heraclid. The other 25 are being written (#27, #44).

@@ -41,6 +41,10 @@ const BRANCHES = {}; // the branches that have skills: src/fields/<id>.js, and <
 // left the sheet: `kept` lists the skills that grew on the body and keep the id they had, so nobody loses what they saved
 // (#10). They hang from the trunk, among the blank places, and need no boughs with a name, no kinds and no title.
 const written = (id) => !!BRANCHES[id]?.summit;
+// Some skills stay on the body because everybody looks for them there, and still belong to a bough: speaking French is a
+// language of the branch of Languages. `guests` lists them by bough. The ascension counts them like the ones of the branch,
+// and the panel shows them at the head of their bough. They have no feats, so they never make a Master.
+const guestsOf = (field) => Object.entries(BRANCHES[field]?.guests ?? {}).flatMap(([bough, ids]) => ids.map((id) => ({ id, bough })));
 
 // ---------------------------------------------------------------- the skills of the branches
 // A branch skill works like one of the body: five tests, levels, connections. It also has two feats, and with the five
@@ -89,7 +93,7 @@ const isMaster = (v) => passedTests(v).length === 5 && doneFeats(v).length > 0;
 // Reads the conditions of a branch against someone's skills and says which ones hold. `of(id)` gives the saved skill.
 // What each word means is explained next to the conditions, in the file of the branch.
 function climb(field, of) {
-  const branch = BRANCHES[field], own = LEAVES.filter((s) => s.field === field), fresh = (id) => { const v = of(id); return v && !v.rusty ? passedTests(v).length : 0; }, crowned = (s) => { const v = of(s.id); return !!v && !v.rusty && isMaster(v); };
+  const branch = BRANCHES[field], kindOf = (bough) => Object.keys(branch.kinds).find((k) => branch.kinds[k].includes(bough)), own = [...guestsOf(field).map((s) => ({ ...s, kind: kindOf(s.bough) })), ...LEAVES.filter((s) => s.field === field)], fresh = (id) => { const v = of(id); return v && !v.rusty ? passedTests(v).length : 0; }, crowned = (s) => { const v = of(s.id); return !!v && !v.rusty && isMaster(v); };
   const masters = own.filter(crowned), ofKind = (kind) => own.filter((s) => s.kind === kind);
   return branch.summit.map((rule) => {
     const [what, ...rest] = rule.split(" ");

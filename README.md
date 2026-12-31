@@ -50,7 +50,7 @@
 
 A skill tree like the ones in role-playing games, for real life: 142 skills in 14 parts of the body and 263 connections between them, each with its reason. Languages grow out of the mouth, pottery out of the palm of the hand, chess out of the brain.
 
-Beyond the sheet, thirty branches of knowledge leave the body and travel from the old paper to a painted sky, where each one ends in an ascension. Six are written: [Law](#the-thirty-branches), with 104 skills, [Computing](#computing), with 139, [People skills](#people-skills), with 120, [Health](#health), with 144, [the Body](#the-body), with 170, and [Languages](#languages), with 187. Another six have begun, with trades such as welding, animation or 3D modeling.
+Beyond the sheet, thirty branches of knowledge leave the body and travel from the old paper to a painted sky, where each one ends in an ascension. Seven are written: [Law](#the-thirty-branches), with 104 skills, [Computing](#computing), with 139, [People skills](#people-skills), with 120, [Health](#health), with 144, [the Body](#the-body), with 170, [Languages](#languages), with 187, and [Psychology](#psychology), with 192. Another six have begun, with trades such as welding, animation or 3D modeling.
 
 ## Use it
 
@@ -144,7 +144,7 @@ Its ascension is the Book Wheel, drawn in 1588 to jump from one book to another 
 
 Its map is the chapter on relationships of the [International Classification of Functioning](https://www.who.int/standards/classifications/international-classification-of-functioning-disability-and-health) of the World Health Organization, from strangers to family, plus the trades that live from people: waiters, tour guides, social workers, event producers, negotiators, sociologists.
 
-![The branch of People skills with the names of its skills, from the paper on the left to the sky on the right, where Saint Martin shines](docs/media/people.jpg)
+<p align="center"><img src="docs/media/people.jpg" width="640" alt="The branch of People skills with the names of its skills, from the paper at the top left to the sky at the bottom right, where Saint Martin shines"></p>
 
 Its ascension is Saint Martin, who cut his cloak in two to share it with a beggar. Among its eight conditions are being an Expert in conversation and empathy, Master with someone and Master of something you do for others, and being Practitioner with four kinds of people or moments: the best host in town doesn't reach it by leaving when it hurts. It also asks for limits, so that whoever cares for others doesn't end up without a cloak.
 
@@ -198,7 +198,25 @@ A conference interpreter finds a place in it, and so do those who translate the 
 
 Its ascension is the Tower of Babel, drawn in 1679 for a scholar who wanted to know where every language came from, and its title is Dragoman, the interpreter of the old courts and ports of the East. Collecting languages is not enough: among its eight conditions are being an Expert in two languages of different families, Practitioner in a third, Master of a trade that puts them at the service of others, and looking after your own. Your mother tongue counts as one of the two, and so do the languages of the body, such as French or Japanese. No condition asks to hear or to speak aloud, so a deaf teacher can reach it too.
 
-To look around with a full branch, open [`examples/irene.json`](examples/irene.json), [`examples/teo.json`](examples/teo.json), [`examples/nora.json`](examples/nora.json), [`examples/ciro.json`](examples/ciro.json), [`examples/vera.json`](examples/vera.json) or [`examples/elio.json`](examples/elio.json) with *Options → Open data*, after saving your own map.
+### Psychology
+
+192 skills in 17 smaller branches, for whoever studies the mind, sees patients, does research or looks after a school, and for whoever only wants to understand themselves better:
+
+| | |
+|---|---|
+| **What it stands on** | Knowing yourself · The foundations |
+| **What is studied, and what hurts** | The mind · Brain and body · The ages · Mood and fear · The wounds · Body and mind · Different minds · Other views |
+| **What you do with it for others** | The laboratory · The consulting room · Changing by practice · Changing by talking · The school · Work and the market · The law and the street |
+
+A psychoanalyst finds a place in it, and so do those who measure memory in a laboratory, treat panic, guide a school, design a cockpit, accompany witnesses in a trial, sit with a village after an earthquake or heal as their people always have. Depression, autism or hearing voices are skills because there are people who live with them, people who stand by them and people who treat them, and the tests are for all three. Nearly all of the 54 [divisions of the American Psychological Association](https://www.apa.org/about/division) have a place here or next door: sport is in the Body, couples and families in People skills, and psychiatry and sleep in Health.
+
+<p align="center"><img src="docs/media/psychology.jpg" width="640" alt="The branch of Psychology with the names of its skills, from the paper at the bottom left to the sky at the top right, where Melancholy shines"></p>
+
+Its ascension is Melancholy, engraved by Dürer in 1514: a figure with wings and every tool who can't move. Its title is Psychagogue, in Greek the guide of souls. A therapist, a researcher who never had patients, a school psychologist or someone who came back from psychosis and helps others back can reach it. Among its eight conditions are being Master of one field and of one trade, and Practitioner in four of the eight branches of what is studied. Nobody gets there without looking at themselves first, at what they feel and at their own biases, nor on faith alone: it also asks for reading a study with a critical eye.
+
+The map diagnoses nobody and doesn't replace a professional. The tests that treat someone ask for training, and a therapy whose evidence is disputed says so. If you or someone close needs help today, [Find a Helpline](https://findahelpline.com/) lists crisis lines by country.
+
+To look around with a full branch, open [`examples/irene.json`](examples/irene.json), [`examples/teo.json`](examples/teo.json), [`examples/nora.json`](examples/nora.json), [`examples/ciro.json`](examples/ciro.json), [`examples/vera.json`](examples/vera.json), [`examples/elio.json`](examples/elio.json) or [`examples/alma.json`](examples/alma.json) with *Options → Open data*, after saving your own map.
 
 ### In Obsidian
 

@@ -108,9 +108,9 @@ caligrafia: lettering | estilo: fashion, style | interiores: decorating, decorat
 costura: sew | carpinteria: woodworking, wood, furniture, make furniture | electricidad: electricity, wiring | mecanica: fix cars, cars, auto repair | fontaneria: fix pipes
 alfareria: ceramics, clay | impresion3d: 3d printer, print in 3d
 finanzas: saving, save money, budgeting, budget | inversion: invest, stocks, stock market | vender: sell, sales | emprender: business, my business, entrepreneurship, entrepreneur, startup, startups | liderazgo: lead, lead teams, management | negociar: negotiate
-ensenar: teach, tutoring, tutor | proyectos: manage projects | hogar: cleaning, clean, housekeeping, laundry | crianza: babysitting, babysit, look after children, kids | cuidar: nursing, care for the elderly
+ensenar: teach, tutoring, tutor | proyectos: manage projects | hogar: cleaning, clean, housekeeping, laundry | crianza: parenting, babysitting, babysit, look after children, kids | cuidar: nursing, care for the elderly
 animales: dogs, train dogs, dog training, pets, cats | escritura: write, write stories | poesia: poems, write poems | diario: diary, journal, write a diary | voluntariado: volunteer, help others
-escuchar: listen, give advice | gente: make friends, socializing, socialize, talk to people | autocontrol: discipline, patience | auxilios: cpr | psicologia: therapy
+escuchar: listen, give advice | gente: make friends, socializing, socialize, talk to people | autocontrol: discipline, patience | auxilios: cpr | psicologia: therapy, psychologist
 derecho: contracts, paperwork, legal paperwork | biologia: evolution | paleontologia: dinosaurs | astronomia: stars, telescope, telescopes | videojuegos: gaming, play video games, videogames | ajedrez: play chess
 magia: magic tricks, magic, card tricks | cubo: rubik, rubiks cube | modelismo: model kits, miniatures, warhammer | billar: billiards, snooker | seduccion: flirting, flirt, dating | placer: sex
 buenpadre: fatherhood, being a father, being a dad, dad | buenamadre: motherhood, being a mother, being a mom, mom`,

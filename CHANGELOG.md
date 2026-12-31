@@ -7,6 +7,12 @@ What changed in Homo Discens, one entry per version, newest first. The commits a
 
 ## Unreleased
 
+## 0.10.0 · Psychology
+
+- The seventh branch is Psychology: 192 skills in 17 smaller branches and 448 connections, for whoever studies the mind, sees patients, does research or works in a school, a company, a court or a street of any country, and for whoever only wants to understand themselves better. What hurts, such as depression or hearing voices, is there for those who live with it, those who stand by them and those who treat it. Each skill has two people who did it. Its ascension is Melancholy, and its title Psychagogue. The other 23 are being written (#27, #48).
+- On the open plane the names of the thirty branches no longer run into each other in a small window, which had come back as the plane grew, and a branch steps aside from its neighbours. A check keeps it that way (#47, #48).
+- When you add what is missing in your own words, *depression*, *shyness*, *chronic pain* or *suicide prevention* now go to their own skill of Psychology, *psychologist* to psychology, and *family therapy* or *parenting* to their place (#48).
+
 ## 0.9.0 · Languages
 
 - The sixth branch is Languages: 187 skills in 20 smaller branches and 514 connections, for whoever learns, translates, interprets, teaches or saves a language in any country, from the first word to reviving one that had gone silent. It has languages of every continent, with signed, ancient, creole and invented ones. Each skill has two people who did it. Its ascension is the Tower of Babel, and its title Dragoman. The other 24 are being written (#27, #46).

@@ -1,0 +1,456 @@
+{
+  "name": "Alma",
+  "figure": "mujer",
+  "sheet": "papel",
+  "cover": true,
+  "skills": {
+    "psicologia": {
+      "level": 5
+    },
+    "escuchar": {
+      "level": 5
+    },
+    "ensenar": {
+      "level": 4
+    },
+    "filosofia": {
+      "level": 3
+    },
+    "estadistica": {
+      "level": 3
+    },
+    "limites": {
+      "level": 5
+    },
+    "autocontrol": {
+      "level": 4
+    },
+    "meditacion": {
+      "level": 4
+    },
+    "diario": {
+      "level": 5
+    },
+    "amistad": {
+      "level": 5
+    },
+    "pareja": {
+      "level": 4
+    },
+    "escritura": {
+      "level": 4
+    },
+    "oratoria": {
+      "level": 3
+    },
+    "yoga": {
+      "level": 3
+    },
+    "senderismo": {
+      "level": 3
+    },
+    "cocina": {
+      "level": 3
+    },
+    "pintura": {
+      "level": 2
+    },
+    "piano": {
+      "level": 2,
+      "rusty": true
+    },
+    "natacion": {
+      "level": 3
+    },
+    "crianza": {
+      "level": 3
+    },
+    "voluntariado": {
+      "level": 4
+    },
+    "digital": {
+      "level": 2
+    },
+    "biologia": {
+      "level": 3
+    },
+    "auxilios": {
+      "level": 3
+    },
+    "ingles": {
+      "level": 3
+    },
+    "gen-empatia": {
+      "level": 5
+    },
+    "gen-preguntar": {
+      "level": 5
+    },
+    "gen-conversacion": {
+      "level": 4
+    },
+    "gen-confianza": {
+      "level": 4
+    },
+    "gen-consolar": {
+      "level": 5
+    },
+    "gen-duelo": {
+      "level": 4
+    },
+    "gen-crisis": {
+      "level": 4
+    },
+    "gen-calmar": {
+      "level": 4
+    },
+    "gen-violencia": {
+      "level": 3
+    },
+    "gen-facilitar": {
+      "level": 3
+    },
+    "cue-caminar": {
+      "level": 4
+    },
+    "cue-respirar": {
+      "level": 4
+    },
+    "sal-psiquiatria": {
+      "level": 2
+    },
+    "sal-sueno": {
+      "level": 2
+    },
+    "sal-musicoterapia": {
+      "level": 1
+    },
+    "psi-emociones": {
+      "level": 5
+    },
+    "psi-pensamientos": {
+      "level": 5
+    },
+    "psi-sesgos": {
+      "level": 4
+    },
+    "psi-habitos": {
+      "level": 4
+    },
+    "psi-postergar": {
+      "level": 3
+    },
+    "psi-estres": {
+      "level": 5
+    },
+    "psi-enojo": {
+      "level": 4
+    },
+    "psi-miedos": {
+      "level": 4
+    },
+    "psi-trato": {
+      "level": 4
+    },
+    "psi-paraque": {
+      "level": 4
+    },
+    "psi-tuhistoria": {
+      "level": 5
+    },
+    "psi-suenos": {
+      "level": 3
+    },
+    "psi-decidir": {
+      "level": 4
+    },
+    "psi-terapia": {
+      "level": 5
+    },
+    "psi-bienestar": {
+      "level": 4
+    },
+    "psi-solas": {
+      "level": 4
+    },
+    "psi-pasado": {
+      "level": 4
+    },
+    "psi-etica": {
+      "level": 5
+    },
+    "psi-estudio": {
+      "level": 4
+    },
+    "psi-numeros": {
+      "level": 3
+    },
+    "psi-mitos": {
+      "level": 4
+    },
+    "psi-escuelas": {
+      "level": 4
+    },
+    "psi-ensenar": {
+      "level": 3
+    },
+    "psi-divulgar": {
+      "level": 2
+    },
+    "psi-atencion": {
+      "level": 3
+    },
+    "psi-recuerdo": {
+      "level": 3
+    },
+    "psi-condicionar": {
+      "level": 4
+    },
+    "psi-emocion": {
+      "level": 4
+    },
+    "psi-personalidad": {
+      "level": 4
+    },
+    "psi-cultura": {
+      "level": 3
+    },
+    "psi-felicidad": {
+      "level": 2
+    },
+    "psi-neurociencia": {
+      "level": 2
+    },
+    "psi-alarma": {
+      "level": 3
+    },
+    "psi-farmaco": {
+      "level": 2
+    },
+    "psi-bebes": {
+      "level": 2
+    },
+    "psi-apego": {
+      "level": 5
+    },
+    "psi-infantil": {
+      "level": 4
+    },
+    "psi-jugar": {
+      "level": 3
+    },
+    "psi-adolescente": {
+      "level": 4
+    },
+    "psi-posparto": {
+      "level": 3
+    },
+    "psi-vejez": {
+      "level": 2
+    },
+    "psi-criar": {
+      "level": 3
+    },
+    "psi-depresion": {
+      "level": 5
+    },
+    "psi-bipolar": {
+      "level": 3
+    },
+    "psi-ansiedad": {
+      "level": 5
+    },
+    "psi-panico": {
+      "level": 5
+    },
+    "psi-fobias": {
+      "level": 4
+    },
+    "psi-toc": {
+      "level": 3
+    },
+    "psi-timidez": {
+      "level": 4
+    },
+    "psi-suicidio": {
+      "level": 4
+    },
+    "psi-autolesion": {
+      "level": 3
+    },
+    "psi-insomnio": {
+      "level": 3
+    },
+    "psi-agotamiento": {
+      "level": 4
+    },
+    "psi-trauma": {
+      "level": 5,
+      "feats": [
+        1
+      ],
+      "when": "Nine years with people who left a war. I wrote down what stays when the harm lasted for years, and two clinics now teach it."
+    },
+    "psi-maltrato": {
+      "level": 4
+    },
+    "psi-abuso": {
+      "level": 4
+    },
+    "psi-exilio": {
+      "level": 3
+    },
+    "psi-resiliencia": {
+      "level": 4
+    },
+    "psi-prolongado": {
+      "level": 4
+    },
+    "psi-disociacion": {
+      "level": 3
+    },
+    "psi-alimentacion": {
+      "level": 2
+    },
+    "psi-dolor": {
+      "level": 2
+    },
+    "psi-cronica": {
+      "level": 3
+    },
+    "psi-autismo": {
+      "level": 3
+    },
+    "psi-tdah": {
+      "level": 3
+    },
+    "psi-psicosis": {
+      "level": 2
+    },
+    "psi-limite": {
+      "level": 3
+    },
+    "psi-liberacion": {
+      "level": 3
+    },
+    "psi-genero": {
+      "level": 3
+    },
+    "psi-observar": {
+      "level": 3
+    },
+    "psi-test": {
+      "level": 3
+    },
+    "psi-cualitativa": {
+      "level": 2
+    },
+    "psi-caso": {
+      "level": 3
+    },
+    "psi-entrevista": {
+      "level": 5
+    },
+    "psi-evaluacion": {
+      "level": 4
+    },
+    "psi-diagnosticar": {
+      "level": 4
+    },
+    "psi-formular": {
+      "level": 5
+    },
+    "psi-alianza": {
+      "level": 5
+    },
+    "psi-grupo": {
+      "level": 4
+    },
+    "psi-ninos": {
+      "level": 3
+    },
+    "psi-joven": {
+      "level": 4
+    },
+    "psi-linea": {
+      "level": 4
+    },
+    "psi-supervision": {
+      "level": 4
+    },
+    "psi-todos": {
+      "level": 3
+    },
+    "psi-tcc": {
+      "level": 5
+    },
+    "psi-exposicion": {
+      "level": 5
+    },
+    "psi-conducta": {
+      "level": 3
+    },
+    "psi-activacion": {
+      "level": 4
+    },
+    "psi-aceptacion": {
+      "level": 4
+    },
+    "psi-dialectica": {
+      "level": 3
+    },
+    "psi-esquemas": {
+      "level": 3
+    },
+    "psi-motivacional": {
+      "level": 3
+    },
+    "psi-plena": {
+      "level": 4
+    },
+    "psi-bio": {
+      "level": 3
+    },
+    "psi-traumaterapia": {
+      "level": 5,
+      "feats": [
+        2
+      ],
+      "when": "Ten sessions, written with those who had been through them. The veterans hospital of my city uses it."
+    },
+    "psi-breve": {
+      "level": 3
+    },
+    "psi-psicoanalisis": {
+      "level": 2
+    },
+    "psi-centrada": {
+      "level": 4
+    },
+    "psi-gestalt": {
+      "level": 2
+    },
+    "psi-narrativa": {
+      "level": 3
+    },
+    "psi-orientador": {
+      "level": 2,
+      "rusty": true
+    },
+    "psi-estudiar": {
+      "level": 3
+    },
+    "psi-riesgos": {
+      "level": 2
+    },
+    "psi-victimas": {
+      "level": 3
+    },
+    "psi-primeros": {
+      "level": 4
+    },
+    "psi-comunitaria": {
+      "level": 3
+    }
+  }
+}

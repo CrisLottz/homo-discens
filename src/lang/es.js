@@ -103,9 +103,9 @@ caligrafia: lettering | estilo: moda, vestirme bien, combinar ropa | interiores:
 costura: coser | carpinteria: madera, muebles, hacer muebles | electricidad: instalaciones electricas | mecanica: arreglar carros, mecanica automotriz | fontaneria: plomeria
 alfareria: ceramica, barro | impresion3d: impresora 3d, imprimir en 3d
 finanzas: ahorrar, presupuesto, ahorro | inversion: invertir, bolsa, acciones | vender: ventas | emprender: negocios, mi negocio | liderazgo: liderar, dirigir equipos | negociar: negociacion
-ensenar: dar clases, docencia, tutorias | proyectos: gestion de proyectos | hogar: limpiar, ordenar la casa, lavar | crianza: cuidar a ninos, criar hijos, ninera | cuidar: enfermeria, cuidar ancianos
+ensenar: dar clases, docencia, tutorias | proyectos: gestion de proyectos | hogar: limpiar, ordenar la casa, lavar | crianza: crianza, cuidar a ninos, criar hijos, ninera | cuidar: enfermeria, cuidar ancianos
 animales: perros, adiestrar perros, mascotas, gatos | escritura: escribir, escribir cuentos | poesia: escribir poemas, poemas | diario: escribir un diario, journaling | voluntariado: ayudar a otros
-escuchar: dar consejos | gente: hacer amigos, socializar, hablar con la gente | autocontrol: disciplina, paciencia | auxilios: rcp, socorrismo, dar primeros auxilios | psicologia: terapia
+escuchar: dar consejos | gente: hacer amigos, socializar, hablar con la gente | autocontrol: disciplina, paciencia | auxilios: rcp, socorrismo, dar primeros auxilios | psicologia: terapia, psicologo, psicologa
 matematicas: mates, algebra, calculo | derecho: contratos, tramites, papeleo, tramites legales | biologia: evolucion | paleontologia: dinosaurios | astronomia: estrellas, telescopio | videojuegos: jugar videojuegos, gaming, juegos de video
 magia: trucos de magia, cartas | cubo: rubik, cubo rubik | modelismo: maquetas, figuras, warhammer | seduccion: ligar, coquetear, conquistar | placer: sexo | buenpadre: paternidad, ser papa | buenamadre: maternidad, ser mama`,
   hints: [

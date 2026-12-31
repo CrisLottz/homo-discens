@@ -111,7 +111,7 @@ function findSkill(phrase, skills) { // the skill of the map someone means, or n
   for (const [list, same] of [[mine, (a, b) => a === b], [all, (a, b) => a === b], [mine, near1]]) for (const t of forms) { const hit = list.find(([, n]) => same(t, n)); if (hit) return hit[0]; }
   return null;
 }
-function readSkills(text, skills) { // "I play the ukulele, I speak Russian" -> [{ name, region, known }]
+function readSkills(text, skills) { // "I play the ukulele, I speak Frisian" -> [{ name, region, known }]
   const out = [], joint = new RegExp(`\\s+(?:${mineFirst().flatMap((l) => l.joints).join("|")})\\s+`, "i");
   for (const piece of text.split(/[\n,;.•]+/).flatMap((t) => { const two = t.split(joint); return two.length > 1 && two.some((x) => findSkill(x, skills)) ? two : [t]; })) {
     let words = piece.trim().replace(/\s+/g, " ").split(" ").filter(Boolean); if (!words.length) continue;

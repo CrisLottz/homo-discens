@@ -26,7 +26,7 @@ function makeBranches(app) {
       const lit = ascent(id).lit;
       return [app.part(T.plane.branches, "menu"), h("h2", { textContent: f.name }), h("p", { className: "dim", textContent: `${T.plane.grows}: ${part}, ${T.low(root.name)}` }), h("p", { className: "level", textContent: count(id) }),
         h("button", { className: "btn climb" + (lit ? " lit" : ""), onclick: () => app.visit("climb", id) }, stars(1, "stars"), h("span", { textContent: T.plane.steps(f.ascension, done(id), steps(id).length) })),
-        ...Object.entries(BRANCHES[id].boughs).flatMap(([b]) => { const [name, motto] = BRANCHES[id][TONGUE].boughs[b], all = own(id).filter((s) => s.bough === b); return [h("h3", { className: "gap", textContent: name }), h("p", { className: "dim motto", textContent: motto }), h("ul", { className: "picks tight" }, ...all.map((s) => row(s.id)))]; }),
+        ...Object.entries(BRANCHES[id].boughs).flatMap(([b]) => { const [name, motto] = BRANCHES[id][TONGUE].boughs[b], all = [...guestsOf(id), ...own(id)].filter((s) => s.bough === b); return [h("h3", { className: "gap", textContent: name }), h("p", { className: "dim motto", textContent: motto }), h("ul", { className: "picks tight" }, ...all.map((s) => row(s.id, skillOf(s.id).field || known(s.id) ? undefined : T.plane.onBody)))]; }),
         ...from, link(T.plane.saveBranch, () => app.image(id), "btn")];
     },
     climb(id) {

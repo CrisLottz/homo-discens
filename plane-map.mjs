@@ -59,8 +59,8 @@ const ribAt = (trunk, s0, s1, off) => {
 function layout(id) {
   const names = Object.keys(BRANCHES[id].boughs), { trunk, total } = out[id], count = (b) => LEAVES.filter((s) => s.field === id && s.bough === b).length, middle = names.slice(1, -1);
   const first = LEAVES.filter((s) => s.field === id && s.bough === names[0]).map(widest), crowded = (from) => first.some((w, i) => { // the trunk may still run close to its neighbours when it leaves the frame
-    const p = pointAt(trunk, from + 165 * i), side = i % 2 ? 1 : -1, b = box({ x: p.x - p.ty * 190 * side, y: p.y + p.tx * 190 * side, half: Math.max(R + 12, w * 6.9) }); return Object.entries(out).some(([k, o]) => k !== id && o.trunk.pts.some(([x, y]) => x > b[0] - 60 && x < b[2] + 60 && y > b[1] - 60 && y < b[3] + 60)); });
-  let from = 760; while (crowded(from) && from < 2400) from += 40;
+    const p = pointAt(trunk, from + 165 * i), side = i % 2 ? 1 : -1, b = box({ x: p.x - p.ty * 190 * side, y: p.y + p.tx * 190 * side, half: Math.max(R + 12, w * 6.9) }); return Object.entries(out).some(([k, o]) => k !== id && o.trunk.pts.some(([x, y]) => x > b[0] - 90 && x < b[2] + 90 && y > b[1] - 90 && y < b[3] + 90)); });
+  let from = 760; while (crowded(from) && from < total * 0.3) from += 40; if (from > 760) console.log(`${id}: its first bough starts at ${from}`);
   const to = from + 165 * (count(names[0]) - 1), z1 = total - 250, z0 = z1 - 205 * (count(names.at(-1)) - 1);
   const thin = (l) => l.pts.filter((_, i) => i % 3 === 0 || i === l.pts.length - 1), others = Object.entries(out).flatMap(([k, o]) => (k === id ? [] : [[thin(o.trunk), AWAY], ...Object.values(o.boughs ?? {}).map((l) => [thin(l), AWAY * 1.75])]));
   const clean = (l) => thin(l).every(([x, y], i, all) => (i < all.length * 0.2 ? true : others.every(([pts, far]) => pts.every(([p, q]) => Math.abs(p - x) > far || Math.abs(q - y) > far || Math.hypot(p - x, q - y) > far)) && figures.every(([a, b, w, h]) => x < a - 330 || x > a + w + 330 || y < b - 330 || y > b + h + 460)));

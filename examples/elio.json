@@ -1,0 +1,269 @@
+{
+  "name": "Elio",
+  "figure": "hombre",
+  "sheet": "papel",
+  "cover": true,
+  "skills": {
+    "espanol": {
+      "level": 5
+    },
+    "ingles": {
+      "level": 5
+    },
+    "escuchar": {
+      "level": 4
+    },
+    "ensenar": {
+      "level": 4
+    },
+    "escritura": {
+      "level": 3
+    },
+    "memoria": {
+      "level": 4
+    },
+    "voluntariado": {
+      "level": 4
+    },
+    "viajar": {
+      "level": 3
+    },
+    "cocina": {
+      "level": 3
+    },
+    "oratoria": {
+      "level": 3
+    },
+    "narrar": {
+      "level": 4
+    },
+    "guitarra": {
+      "level": 2
+    },
+    "digital": {
+      "level": 3
+    },
+    "debate": {
+      "level": 3
+    },
+    "futbol": {
+      "level": 2
+    },
+    "frances": {
+      "level": 2,
+      "rusty": true
+    },
+    "gen-culturas": {
+      "level": 4
+    },
+    "gen-conversacion": {
+      "level": 4
+    },
+    "len-empezar": {
+      "level": 5
+    },
+    "len-palabras": {
+      "level": 5
+    },
+    "len-escucha": {
+      "level": 5
+    },
+    "len-acento": {
+      "level": 4
+    },
+    "len-hablar": {
+      "level": 5
+    },
+    "len-leer": {
+      "level": 5
+    },
+    "len-escribir": {
+      "level": 4
+    },
+    "len-inmersion": {
+      "level": 5
+    },
+    "len-bilingue": {
+      "level": 5
+    },
+    "len-varios": {
+      "level": 3
+    },
+    "len-refranes": {
+      "level": 4
+    },
+    "len-examenes": {
+      "level": 3
+    },
+    "len-propia": {
+      "level": 5
+    },
+    "len-herencia": {
+      "level": 5
+    },
+    "len-gramatica": {
+      "level": 4
+    },
+    "len-pragmatica": {
+      "level": 4
+    },
+    "len-dialectos": {
+      "level": 3
+    },
+    "len-sociolinguistica": {
+      "level": 3
+    },
+    "len-fonetica": {
+      "level": 2
+    },
+    "len-etimologia": {
+      "level": 2
+    },
+    "len-semantica": {
+      "level": 2
+    },
+    "len-ortografia": {
+      "level": 4
+    },
+    "len-taquigrafia": {
+      "level": 2
+    },
+    "len-afi": {
+      "level": 2
+    },
+    "len-kiche": {
+      "level": 5
+    },
+    "len-maya": {
+      "level": 2
+    },
+    "len-nahuatl": {
+      "level": 1
+    },
+    "len-miskito": {
+      "level": 1
+    },
+    "senas": {
+      "level": 2
+    },
+    "len-isn": {
+      "level": 1
+    },
+    "len-haitiano": {
+      "level": 3
+    },
+    "len-garifuna": {
+      "level": 1
+    },
+    "len-catalan": {
+      "level": 1
+    },
+    "len-quechua": {
+      "level": 1
+    },
+    "len-latin": {
+      "level": 1
+    },
+    "len-mayaclasico": {
+      "level": 2
+    },
+    "len-esperanto": {
+      "level": 1
+    },
+    "portugues": {
+      "level": 2
+    },
+    "len-literaria": {
+      "level": 2
+    },
+    "len-poesia": {
+      "level": 1
+    },
+    "len-sagrada": {
+      "level": 1
+    },
+    "len-medica": {
+      "level": 3
+    },
+    "len-terminologia": {
+      "level": 4
+    },
+    "len-teoria": {
+      "level": 2
+    },
+    "len-subtitulos": {
+      "level": 2
+    },
+    "len-maquina": {
+      "level": 2
+    },
+    "interpretacion": {
+      "level": 5
+    },
+    "len-familia": {
+      "level": 5,
+      "feats": [
+        1
+      ],
+      "when": "At nine I read my grandmother the letters from the bank."
+    },
+    "len-consecutiva": {
+      "level": 4
+    },
+    "len-simultanea": {
+      "level": 2
+    },
+    "len-clinica": {
+      "level": 4
+    },
+    "len-tribunal": {
+      "level": 4
+    },
+    "len-migrantes": {
+      "level": 5,
+      "feats": [
+        2
+      ],
+      "when": "Twelve years at a shelter near the border. Now I run the office that receives those who arrive, in five languages."
+    },
+    "len-enlace": {
+      "level": 3
+    },
+    "len-ensenarlengua": {
+      "level": 3
+    },
+    "len-alfabetizar": {
+      "level": 4
+    },
+    "len-crianza": {
+      "level": 4
+    },
+    "len-escuela": {
+      "level": 3
+    },
+    "len-divulgar": {
+      "level": 2
+    },
+    "len-campo": {
+      "level": 2
+    },
+    "len-ultimos": {
+      "level": 2
+    },
+    "len-diccionarios": {
+      "level": 1
+    },
+    "len-revivir": {
+      "level": 2
+    },
+    "len-politica": {
+      "level": 4
+    },
+    "len-toponimos": {
+      "level": 2
+    },
+    "len-oral": {
+      "level": 4
+    }
+  }
+}

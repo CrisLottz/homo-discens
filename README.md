@@ -50,7 +50,7 @@
 
 A skill tree like the ones in role-playing games, for real life: 142 skills in 14 parts of the body and 263 connections between them, each with its reason. Languages grow out of the mouth, pottery out of the palm of the hand, chess out of the brain.
 
-Beyond the sheet, thirty branches of knowledge leave the body and travel from the old paper to a painted sky, where each one ends in an ascension. Five are written: [Law](#the-thirty-branches), with 104 skills, [Computing](#computing), with 139, [People skills](#people-skills), with 120, [Health](#health), with 144, and [the Body](#the-body), with 170. Another seven have begun, with trades such as interpreting, welding or 3D modeling.
+Beyond the sheet, thirty branches of knowledge leave the body and travel from the old paper to a painted sky, where each one ends in an ascension. Six are written: [Law](#the-thirty-branches), with 104 skills, [Computing](#computing), with 139, [People skills](#people-skills), with 120, [Health](#health), with 144, [the Body](#the-body), with 170, and [Languages](#languages), with 187. Another six have begun, with trades such as welding, animation or 3D modeling.
 
 ## Use it
 
@@ -61,7 +61,7 @@ Beyond the sheet, thirty branches of knowledge leave the body and travel from th
 Then:
 
 1. **Answer the questions.** The interview asks 19 to 25, chosen by what you already answered, and sometimes guesses a skill. You can also skip it and fill in the map by hand.
-2. **Add what is missing** in your own words (“play the ukulele, speak Russian”). It joins the map, which grows when there is no room.
+2. **Add what is missing** in your own words ("play the ukulele, speak Frisian"). It joins the map, which grows when there is no room.
 3. **Raise your levels with proof.** Each skill has five tests, things you can show you did, and your level is how many you have passed, in any order. What you learned and dropped can be marked as rusty.
 4. **Look around.** Point at a part of the body and its skills grow out of it; point at a skill to see what it connects to and why.
 5. **Filter it:** what you know, what is within reach (you don't know it yet, but it connects to two or more things you do), what is still to learn, by level, part of the body or name.
@@ -91,7 +91,7 @@ They go from Law, Health or Computing to Dance, Cooking or the Farm. Each one st
 
 ![The open plane: the sheet with the body at the centre, thirty branches leaving it, and a blue sky with gold stars, a sun and a moon around them](docs/media/plane.jpg)
 
-**Law is the first one:** 104 skills in 12 smaller branches, from legal theory to the bailiff's work, so whoever works with the law anywhere finds a place in it: codes, precedent, Islamic, Jewish, canon, Hindu and customary law; judges, prosecutors and public defenders, but also paralegals, court reporters, interpreters, notaries and mediators. The 25 still being written show their blank places and their ascension, and seven of them already hold the trades that used to be on the sheet, each with its tests and its two feats.
+**Law is the first one:** 104 skills in 12 smaller branches, from legal theory to the bailiff's work, so whoever works with the law anywhere finds a place in it: codes, precedent, Islamic, Jewish, canon, Hindu and customary law; judges, prosecutors and public defenders, but also paralegals, court reporters, interpreters, notaries and mediators. The 24 still being written show their blank places and their ascension, and six of them already hold the trades that used to be on the sheet, each with its tests and its two feats.
 
 ![The branch of Law with the names of its skills, from the paper on the right to the sky on the left, where Justice shines](docs/media/law.jpg)
 
@@ -182,7 +182,23 @@ A sprinter finds a place in it, and so do those who play goalball without seeing
 
 Its ascension is the Farnese Hercules, resting on his club after his labours. Nobody has to be a champion to reach it: a mountain guide, the teacher of a village school or a wheelchair racer can. Among its eight conditions are being an Expert in consistency, planning and grit, Master of one sport and of one trade of sport, and Practitioner in four of the eleven branches of what a body does. It also asks for rest and for fair play: one who wins by cheating doesn't get there.
 
-To look around with a full branch, open [`examples/irene.json`](examples/irene.json), [`examples/teo.json`](examples/teo.json), [`examples/nora.json`](examples/nora.json), [`examples/ciro.json`](examples/ciro.json) or [`examples/vera.json`](examples/vera.json) with *Options → Open data*, after saving your own map.
+### Languages
+
+187 skills in 20 smaller branches, for whoever learns, translates, interprets, teaches or saves a language, and for whoever only wants to understand their grandparents:
+
+| | |
+|---|---|
+| **How a language is learned, works and is written** | Learning · Inside language · Writing |
+| **Which language** | Daughters of Latin · The Germanic ones · Slavic and Baltic · Going their own way · From Arabia to the steppe · The subcontinent · East Asia · The ones of the sea · Africa · First of the Americas · Signs · The ancient ones · The new ones |
+| **What you do with it for others** | The page · The booth · The classroom · The archive |
+
+A conference interpreter finds a place in it, and so do those who translate the bank's letters for their parents, sign for a concert, subtitle films, read cuneiform, write a dictionary of a language with ten speakers left or invent one of their own. There are around seven thousand languages, so these are only some, chosen so that every continent finds its own; add yours with your own words. [Glottolog](https://glottolog.org/) keeps the whole list. The trades are those of group 2643 of the [International Standard Classification of Occupations](https://ilostat.ilo.org/methods/concepts-and-definitions/classification-occupation/), translators, interpreters and other linguists, plus those who teach. Legal translation is in Law, and software in many languages in Computing.
+
+![The branch of Languages with the names of its skills, from the paper on the left to the sky on the right, where the Tower of Babel shines](docs/media/languages.jpg)
+
+Its ascension is the Tower of Babel, drawn in 1679 for a scholar who wanted to know where every language came from, and its title is Dragoman, the interpreter of the old courts and ports of the East. Collecting languages is not enough: among its eight conditions are being an Expert in two languages of different families, Practitioner in a third, Master of a trade that puts them at the service of others, and looking after your own. Your mother tongue counts as one of the two, and so do the languages of the body, such as French or Japanese. No condition asks to hear or to speak aloud, so a deaf teacher can reach it too.
+
+To look around with a full branch, open [`examples/irene.json`](examples/irene.json), [`examples/teo.json`](examples/teo.json), [`examples/nora.json`](examples/nora.json), [`examples/ciro.json`](examples/ciro.json), [`examples/vera.json`](examples/vera.json) or [`examples/elio.json`](examples/elio.json) with *Options → Open data*, after saving your own map.
 
 ### In Obsidian
 

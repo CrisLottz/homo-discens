@@ -47,7 +47,7 @@ LANG.es = {
   },
   plane: {
     open: "Plano abierto", where: "Dónde mirar", branches: "Ramas", mini: "Mapa pequeño del plano", sign: (field) => `Rama: ${field}`, all: "Las treinta ramas", intro: "Cada una sale de una parte del cuerpo, da sus habilidades y termina en una ascensión.",
-    soon: "Por escribir", count: (n, all) => `${n} de ${all} habilidades`, masters: (n) => `${n} en Master`, about: (ascension, n, all) => `${ascension}. ${n} de ${all}`,
+    soon: "Por escribir", onBody: "En el cuerpo", count: (n, all) => `${n} de ${all} habilidades`, masters: (n) => `${n} en Master`, about: (ascension, n, all) => `${ascension}. ${n} de ${all}`,
     master: "Master", rare: "Una hazaña que tiene más o menos una de cada cien personas del oficio. Basta una de las dos.", when: "¿Cuándo y dónde?", wait: (n) => `La hazaña ya cuenta. Las estrellas llegan con las cinco pruebas: te ${n === 1 ? "falta 1" : `faltan ${n}`}.`,
     famous: "Gente que lo hizo", arrived: "Quienes llegaron", theirStory: "Cada nombre abre su historia en Wikipedia.", articleIn: (code) => `Artículo en ${{ en: "inglés", it: "italiano", fr: "francés", de: "alemán", pt: "portugués", ca: "catalán" }[code] ?? code}`,
     leads: "Adónde lleva", steps: (ascension, n, all) => `${ascension}: ${n} de ${all} condiciones`, ascension: (field) => `Ascensión de ${field}`, lit: (title) => `Encendida. Título: ${title}`, off: (n, all) => `${n} de ${all} condiciones`,
@@ -80,7 +80,7 @@ LANG.es = {
     what: "¿Qué, exactamente?", whatBefore: "¿Qué hacías?", openEach: "Abre cada una y marca todo lo que ya hiciste.",
     guessing: "Déjame adivinar", guess: (name) => `También sabes algo de ${name}.`, because: (about) => `Lo digo por ${about}.`, right: "Acertaste", wrong: "Fallaste",
     howFar: "¿Hasta dónde llegaste?", hardest: "Marca todo lo que ya hiciste.", hardestEach: "Marca todo lo que ya hiciste en cada una.",
-    else: "¿Qué más sabes hacer?", write: "Escríbelo con tus palabras, separado por comas. Si no está en el mapa, le hago un lugar.", example: "tocar el ukelele, hablar ruso, hacer origami", others: "Otras habilidades", nothing: "No falta nada",
+    else: "¿Qué más sabes hacer?", write: "Escríbelo con tus palabras, separado por comas. Si no está en el mapa, le hago un lugar.", example: "tocar el ukelele, hablar frisón, hacer origami", others: "Otras habilidades", nothing: "No falta nada",
     understood: "Esto entendí", fix: "Corrige el nombre o la parte del cuerpo si hace falta.", same: (name) => `Es «${name}»`, newIn: (region) => `Nueva en ${region}`, called: "Nombre", where: (name) => `Dónde va ${name}`, drop: (name) => `Quitar ${name}`, add: "Añadir al mapa",
     begins: "Tu mapa empieza aquí", hits: (n, all) => ` Adiviné ${n} de ${all}.`, highest: "Lo más alto de tu mapa", nearest: "Lo que más se conecta con lo que ya sabes",
     see: "Ver mi mapa", keep: (n) => `Seguir preguntando (${n === 1 ? "queda 1" : `quedan ${n}`})`, another: "Añadir otra",
@@ -89,7 +89,7 @@ LANG.es = {
   // ---- leer lo que alguien escribe
   also: `
 digital: usar la computadora, computadora, computacion, informatica, internet, celular, word, correo electronico, ofimatica | reparacion: reparar computadoras, armar computadoras, arreglar computadoras | mecanografia: escribir rapido, teclear
-senas: lenguaje de senas, senas | oratoria: hablar en publico, exponer | narrar: cuentacuentos, contar cuentos
+senas: lenguaje de senas, senas | mandarin: chino | oratoria: hablar en publico, exponer | narrar: cuentacuentos, contar cuentos
 humor: contar chistes, comedia, stand up | actuacion: actuar, teatro | canto: cantar, karaoke | viento: saxofon, saxo, flauta, trompeta, clarinete, trombon
 bateria: percusion | bajo: bajo electrico | composicion: componer, componer canciones
 cocina: cocinar | parrilla: asar carne, asados, barbacoa, bbq | reposteria: pasteles, postres, hacer pasteles | panaderia: hacer pan, pan | cocteleria: cocteles, tragos, preparar tragos

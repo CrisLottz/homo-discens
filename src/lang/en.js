@@ -52,7 +52,7 @@ LANG.en = {
   },
   plane: {
     open: "Open plane", where: "Where to look", branches: "Branches", mini: "Small map of the plane", sign: (field) => `Branch: ${field}`, all: "The thirty branches", intro: "Each one leaves a part of the body, grows its skills and ends in an ascension.",
-    soon: "Being written", count: (n, all) => `${n} of ${all} skills`, masters: (n) => `${n} ${n === 1 ? "Master" : "Masters"}`, about: (ascension, n, all) => `${ascension}. ${n} of ${all}`,
+    soon: "Being written", onBody: "On the body", count: (n, all) => `${n} of ${all} skills`, masters: (n) => `${n} ${n === 1 ? "Master" : "Masters"}`, about: (ascension, n, all) => `${ascension}. ${n} of ${all}`,
     master: "Master", rare: "A feat that about one in a hundred people of the trade have. One of the two is enough.", when: "When and where?", wait: (n) => `The feat already counts. The stars come with the five tests: ${n} to go.`,
     famous: "People who did it", arrived: "Those who got there", theirStory: "Each name opens their story on Wikipedia.", articleIn: (code) => `Article in ${{ es: "Spanish", it: "Italian", fr: "French", de: "German", pt: "Portuguese", ca: "Catalan" }[code] ?? code}`,
     leads: "It leads to", steps: (ascension, n, all) => `${ascension}: ${n} of ${all} conditions`, ascension: (field) => `Ascension of ${field}`, lit: (title) => `Lit. Title: ${title}`, off: (n, all) => `${n} of ${all} conditions`,
@@ -85,7 +85,7 @@ LANG.en = {
     what: "What, exactly?", whatBefore: "What did you do?", openEach: "Open each one and mark everything you have done.",
     guessing: "Let me guess", guess: (name) => `You also know something about ${name}.`, because: (about) => `I say so because of ${about}.`, right: "You got it", wrong: "No, I don't",
     howFar: "How far did you get?", hardest: "Mark everything you have done.", hardestEach: "Mark everything you have done in each one.",
-    else: "What else can you do?", write: "Write it in your own words, separated by commas. If it isn't on the map, I'll make room for it.", example: "play the ukulele, speak Russian, make origami", others: "Other skills", nothing: "Nothing is missing",
+    else: "What else can you do?", write: "Write it in your own words, separated by commas. If it isn't on the map, I'll make room for it.", example: "play the ukulele, speak Frisian, make origami", others: "Other skills", nothing: "Nothing is missing",
     understood: "This is what I understood", fix: "Correct the name or the part of the body if you need to.", same: (name) => `It's “${name}”`, newIn: (region) => `New in ${region}`, called: "Name", where: (name) => `Where ${name} goes`, drop: (name) => `Remove ${name}`, add: "Add to the map",
     begins: "Your map starts here", hits: (n, all) => ` I guessed ${n} of ${all}.`, highest: "The highest on your map", nearest: "What connects most to what you know",
     see: "See my map", keep: (n) => `Keep asking (${n} left)`, another: "Add another",
@@ -94,7 +94,7 @@ LANG.en = {
   // ---- reading what someone types: other ways to say a skill, and the words that say where a new one goes
   also: `
 digital: use a computer, using computers, computers, computer, internet, smartphone, word, email, office software | reparacion: computer repair, build pcs, build computers, fix computers | mecanografia: touch typing, type fast | matematicas: math, maths, algebra, calculus
-senas: asl, bsl | oratoria: speak in public, speaking in public, presentations, giving talks | narrar: tell stories, telling stories
+senas: bsl, signing | oratoria: speak in public, speaking in public, presentations, giving talks | narrar: tell stories, telling stories
 humor: jokes, telling jokes, comedy, stand up, standup | actuacion: theater, theatre, act | canto: sing, karaoke | viento: saxophone, sax, flute, trumpet, clarinet, trombone | mandarin: chinese
 bateria: percussion, drumming | bajo: bass guitar | composicion: compose, write songs, songwriting, writing songs
 cocina: cook | parrilla: grill, bbq, barbecue | reposteria: cakes, desserts, bake cakes, baking cakes | panaderia: bread, bake bread, bake, baking | cocteleria: cocktail, mixology, bartending, mix drinks

@@ -13,9 +13,11 @@ import { writeFileSync } from "node:fs";
 import { load } from "./load.mjs";
 
 const { FIELDS, BRANCHES, written: isWritten, LEAVES, LANG, fieldTexts, forFigure, random, apart, curve, pointAt, nearest, twoRows } = load();
-// The room of a field depends on how many skills it has, and the ring grows with the sum of the rooms: nothing to tune.
-const room = (f) => (isWritten(f.id) ? 1 + LEAVES.filter((s) => s.field === f.id).length / 20 : 1), rooms = FIELDS.reduce((t, f) => t + room(f), 0);
-const O = [1920, 950], RX = Math.round(rooms * 228), RY = Math.round(rooms * 156), PLATE = [-40, -40, 3880, 1940], START = (136 / 180) * Math.PI, TAU = Math.PI * 2;
+// The size of a field depends on how many skills it has, and the ring grows with the sum of the sizes: nothing to tune. A
+// field still to be written is small, but from afar its name is as large as any other, so it gets a wider piece of the ring.
+const size = (f) => 1 + (isWritten(f.id) ? LEAVES.filter((s) => s.field === f.id).length / 20 : 0), room = (f) => (isWritten(f.id) ? size(f) : 1.9);
+const sizes = FIELDS.reduce((t, f) => t + size(f), 0), rooms = FIELDS.reduce((t, f) => t + room(f), 0);
+const O = [1920, 950], RX = Math.round(sizes * 228), RY = Math.round(sizes * 156), PLATE = [-40, -40, 3880, 1940], START = (136 / 180) * Math.PI, TAU = Math.PI * 2;
 const line = curve, dist = apart;
 
 // ---- 1. the ring
@@ -25,8 +27,8 @@ const whole = steps[3600], angleAt = (s) => { s = ((s % whole) + whole) % whole;
 let along = steps[Math.round((START / TAU) * 3600)] - (room(FIELDS[0]) / 2 / rooms) * whole;
 const longest = (f) => Math.max(...Object.keys(LANG).map((code) => LANG[code].fields[f.id][0].length)); // letters of its name, which from afar is wider than the figure
 const seats = FIELDS.map((f, i) => { const share = (room(f) / rooms) * whole, big = isWritten(f.id), c = ring(angleAt(along + share / 2), big ? 1.16 : [0.98, 1.09][i % 2]), w = big ? 860 : 680; along += share; return { c, w, hh: Math.round(w / 0.72), name: longest(f) }; });
-for (let t = 0; t < 400; t++) for (const p of seats) for (const q of seats) { // room for each figure, its name and its light
-  if (p === q) continue; const dx = q.c[0] - p.c[0], dy = q.c[1] - p.c[1], ox = Math.max((p.w + q.w) / 2 + 380, (p.name + q.name) * 106 + 150) - Math.abs(dx), oy = (p.hh + q.hh) / 2 + 620 - Math.abs(dy); if (ox <= 0 || oy <= 0) continue;
+for (let t = 0; t < 400; t++) for (const p of seats) for (const q of seats) { // room for each figure, its light and its name, which seen from afar grows with the ring
+  if (p === q) continue; const dx = q.c[0] - p.c[0], dy = q.c[1] - p.c[1], ox = Math.max((p.w + q.w) / 2 + 380, (p.name + q.name) * RX * 0.0097 + 150) - Math.abs(dx), oy = (p.hh + q.hh) / 2 + RX * 0.056 - Math.abs(dy); if (ox <= 0 || oy <= 0) continue;
   const k = ox < oy ? 0 : 1, m = Math.min(ox, oy) * 0.12 * Math.sign(k ? dy : dx); q.c[k] += m; p.c[k] -= m;
 }
 
@@ -49,6 +51,8 @@ console.log(`${knots.length} trunks crossing`, knots.join(", "));
 const SIZE = 27, R = 33;
 const widest = (s) => Math.max(...Object.keys(LANG).map((code) => { const own = fieldTexts(s.field, code).skills[s.key].name; return Math.max(...["hombre", "mujer"].flatMap((g) => twoRows(forFigure(own, g))).map((t) => t.length)); }));
 const box = (n) => [n.x - n.half, n.y - R - 24, n.x + n.half, n.y + R + 14 + SIZE * 3.1]; // the medal with its stars, two lines of name and the level
+const spans = new Map(), around = (l) => spans.get(l) ?? spans.set(l, [0, 1].map((k) => Math.min(...l.pts.map((p) => p[k]))).concat([0, 1].map((k) => Math.max(...l.pts.map((p) => p[k]))))).get(l); // the box around a line, measured once
+const aside = (l, [a, b, c, d], by) => { const [x0, y0, x1, y1] = around(l); return x0 > c + by || x1 < a - by || y0 > d + by || y1 < b - by; }; // so far from the box that its points needn't be looked at
 const AWAY = 420, figures = Object.values(out).map((o) => o.box);
 const ribAt = (trunk, s0, s1, off) => {
   const a = pointAt(trunk, s0), b = pointAt(trunk, s1), q = [b.x + b.ty * off, b.y - b.tx * off], L = dist([a.x, a.y], q), g = Math.sign(off);
@@ -85,8 +89,15 @@ for (const f of FIELDS) {
   seat(trunk, last, z0, Math.min(z1, me.total - 250), 205);
   // Names, medals and boughs must not touch: a few rounds of pushing apart.
   const lines = [trunk, ...Object.values(me.boughs)], all = nodes; for (const l of lines) { const xs = l.pts.map((p) => p[0]), ys = l.pts.map((p) => p[1]); l.at = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)]; }
+  // The neighbours stay where they are, and this branch steps aside: from their trunks, and from the boughs and names already in place.
+  const others = Object.entries(out).filter(([k]) => k !== f.id).map(([, o]) => o), land = [0, 1, 2, 3].map((k) => (k < 2 ? Math.min : Math.max)(...lines.map((l) => l.at[k])) + (k < 2 ? -500 : 500));
+  const passing = others.flatMap((o) => [o.trunk, ...Object.values(o.boughs ?? {})]).filter((l) => !aside(l, land, 0)), standing = others.flatMap((o) => o.nodes ?? []).map(box).filter((b) => b[0] < land[2] && b[2] > land[0] && b[1] < land[3] && b[3] > land[1]);
   for (let t = 0; t < 900; t++) {
     let moved = 0;
+    for (const n of all) {
+      for (const c of standing) { const b = box(n), ox = Math.min(b[2], c[2]) - Math.max(b[0], c[0]) + 18, oy = Math.min(b[3], c[3]) - Math.max(b[1], c[1]) + 14; if (ox <= 0 || oy <= 0) continue; moved++; if (ox < oy) n.x += ox * 0.5 * Math.sign(b[0] + b[2] - c[0] - c[2] || 1); else n.y += oy * 0.5 * Math.sign(b[1] + b[3] - c[1] - c[3] || 1); }
+      for (const l of passing) { const b = box(n); if (aside(l, b, 46)) continue; const q = l.pts.find(([x, y]) => x > b[0] - 46 && x < b[2] + 46 && y > b[1] - 46 && y < b[3] + 46); if (!q) continue; moved++; const p = pointAt(l, nearest(l, [n.x, n.y])[1]), dx = n.x - p.x, dy = n.y - p.y, e = Math.hypot(dx, dy) || 1; n.x += (dx / e) * 12; n.y += (dy / e) * 12; }
+    }
     for (let i = 0; i < all.length; i++) for (let j = i + 1; j < all.length; j++) {
       const a = box(all[i]), b = box(all[j]), ox = Math.min(a[2], b[2]) - Math.max(a[0], b[0]) + 18, oy = Math.min(a[3], b[3]) - Math.max(a[1], b[1]) + 14; if (ox <= 0 || oy <= 0) continue; moved++;
       const k = ox < oy ? "x" : "y", m = Math.min(ox, oy) * 0.26 * Math.sign(all[j][k] - all[i][k] || 1); all[j][k] += m; all[i][k] -= m;
@@ -103,17 +114,17 @@ for (const f of FIELDS) {
 }
 // The name of each bough: beside it, on a clean place, and closer to it than to any other bough. Every branch has its skills in place by now, so no name lands on a neighbour.
 const taken = Object.values(out).flatMap((m) => m.nodes ?? []).map(box), lines = Object.values(out).flatMap((m) => [m.trunk, ...Object.values(m.boughs ?? {})]);
-const spans = new Map(), around = (l) => spans.get(l) ?? spans.set(l, [0, 1].map((k) => Math.min(...l.pts.map((p) => p[k]))).concat([0, 1].map((k) => Math.max(...l.pts.map((p) => p[k]))))).get(l);
 for (const f of FIELDS) {
   if (!isWritten(f.id)) continue;
   const branch = BRANCHES[f.id], me = out[f.id], { trunk, nodes } = me, { trunk: [first, a0, a1], tip: [, z0, z1] } = PLAN[f.id]; me.names = {}; const closer = (ls, [x, y], d) => ls.some((l) => { const [x0, y0, x1, y1] = around(l); return Math.hypot(Math.max(x0 - x, 0, x - x1), Math.max(y0 - y, 0, y - y1)) < d && nearest(l, [x, y])[0] < d; });
   const wide = (id) => Math.max(...Object.keys(LANG).map((code) => branch[code].boughs[id][0].length)) * 38 + 40, touch = (a, b) => Math.min(a[2], b[2]) > Math.max(a[0], b[0]) && Math.min(a[3], b[3]) > Math.max(a[1], b[1]);
   for (const id of Object.keys(branch.boughs)) {
     const rib = me.boughs[id], goal = rib ? pointAt(rib, 1e9) : pointAt(trunk, id === first ? (a0 + a1) / 2 : (z0 + z1) / 2), aim = rib ? [goal.x + goal.tx * 150, goal.y + goal.ty * 150] : [goal.x, goal.y], w = wide(id) / 2, own = rib ?? trunk, strange = Object.values(out).filter((o) => rib || o !== me).flatMap((o) => [o.trunk, ...Object.values(o.boughs ?? {})]).filter((l) => l !== rib && l !== trunk); let best = null;
-    for (let i = -60; i <= 60; i++) for (let j = -60; j <= 60; j++) {
-      const x = aim[0] + i * 26, y = aim[1] + j * 26, cost = Math.hypot(x - aim[0], (y - aim[1]) * 1.2); if (best && cost >= best.cost) continue; const b = [x - w, y - 82, x + w, y + 26];
-      if (taken.some((t) => touch(t, b)) || lines.some((l) => l.pts.some(([p, q]) => p > b[0] - 24 && p < b[2] + 24 && q > b[1] - 24 && q < b[3] + 24)) || touch(b, [me.box[0] - 40, me.box[1] - 200, me.box[0] + me.box[2] + 40, me.box[1] + me.box[3] + 260]) || touch(b, PLATE) || closer(strange, [x, y - 28], nearest(own, [x, y - 28])[0])) continue;
-      best = { cost, p: [x, y], b };
+    const tries = []; for (let i = -60; i <= 60; i++) for (let j = -60; j <= 60; j++) { const x = aim[0] + i * 26, y = aim[1] + j * 26; tries.push([x, y, Math.hypot(x - aim[0], (y - aim[1]) * 1.2)]); }
+    for (const [x, y, cost] of tries.sort((a, b) => a[2] - b[2])) { // the closest clean place
+      const b = [x - w, y - 82, x + w, y + 26];
+      if (taken.some((t) => touch(t, b)) || lines.some((l) => !aside(l, b, 24) && l.pts.some(([p, q]) => p > b[0] - 24 && p < b[2] + 24 && q > b[1] - 24 && q < b[3] + 24)) || touch(b, [me.box[0] - 40, me.box[1] - 200, me.box[0] + me.box[2] + 40, me.box[1] + me.box[3] + 260]) || touch(b, PLATE) || closer(strange, [x, y - 28], nearest(own, [x, y - 28])[0])) continue;
+      best = { cost, p: [x, y], b }; break;
     }
     me.names[id] = best.p; taken.push([best.b[0] - w * 0.75, best.b[1] - 90, best.b[2] + w * 0.75, best.b[3] + 60]); /* from afar the names are drawn larger */ if (best.cost > 700) console.log("far name:", id, Math.round(best.cost));
   }
@@ -123,8 +134,8 @@ for (const f of FIELDS) {
 
 // Nothing of a branch may touch another one: neither its names, nor its boughs, nor the trunks that pass by.
 {
-  let hits = 0; const say = (...what) => { hits++; console.log("cross:", ...what); }, hit = (b, l) => l.pts.some(([x, y]) => x > b[0] - 40 && x < b[2] + 40 && y > b[1] - 40 && y < b[3] + 40);
-  const near = (l, m) => l.pts.some((p) => m.pts.some((q) => dist(p, q) < 90));
+  let hits = 0; const say = (...what) => { hits++; console.log("cross:", ...what); }, hit = (b, l) => !aside(l, b, 40) && l.pts.some(([x, y]) => x > b[0] - 40 && x < b[2] + 40 && y > b[1] - 40 && y < b[3] + 40);
+  const near = (l, m) => !aside(l, around(m), 90) && l.pts.some((p) => m.pts.some((q) => dist(p, q) < 90));
   for (const f of FIELDS) for (const g of FIELDS) {
     if (f === g || !out[f.id].nodes) continue; const mine = out[f.id], other = out[g.id], lines = [other.trunk, ...Object.values(other.boughs ?? {})];
     for (const n of mine.nodes) { const b = box(n); if (lines.some((l) => hit(b, l))) say(n.id, "and a line of", g.id); if (f.id < g.id) for (const m of other.nodes ?? []) { const c = box(m); if (Math.min(b[2], c[2]) > Math.max(b[0], c[0]) && Math.min(b[3], c[3]) > Math.max(b[1], c[1])) say(n.id, "and", m.id); } }

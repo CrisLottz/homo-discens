@@ -50,7 +50,7 @@
 
 Un árbol de habilidades como los de los juegos de rol, pero de la vida real: 142 habilidades en 14 partes del cuerpo y 263 conexiones entre ellas, cada una con su motivo. Los idiomas salen de la boca, la alfarería de la palma de la mano y el ajedrez del cerebro.
 
-Más allá de la hoja, treinta ramas del saber salen del cuerpo y viajan del papel viejo a un cielo pintado, donde cada una termina en una ascensión. Seis ya están escritas: [Derecho](#las-treinta-ramas), con 104 habilidades, [Computación](#computación), con 139, [Don de gentes](#don-de-gentes), con 120, [Salud](#salud), con 144, [Cuerpo](#cuerpo), con 170, y [Lenguas](#lenguas), con 187. Otras seis ya empezaron, con oficios como la soldadura, la animación o el modelado 3D.
+Más allá de la hoja, treinta ramas del saber salen del cuerpo y viajan del papel viejo a un cielo pintado, donde cada una termina en una ascensión. Siete ya están escritas: [Derecho](#las-treinta-ramas), con 104 habilidades, [Computación](#computación), con 139, [Don de gentes](#don-de-gentes), con 120, [Salud](#salud), con 144, [Cuerpo](#cuerpo), con 170, [Lenguas](#lenguas), con 187, y [Psicología](#psicología), con 192. Otras seis ya empezaron, con oficios como la soldadura, la animación o el modelado 3D.
 
 ## Cómo se usa
 
@@ -144,7 +144,7 @@ Su ascensión es la Rueda de Libros, dibujada en 1588 para saltar de un libro a 
 
 Su mapa es el capítulo de relaciones de la [Clasificación Internacional del Funcionamiento](https://www.who.int/standards/classifications/international-classification-of-functioning-disability-and-health) de la Organización Mundial de la Salud, de los extraños a la familia, más los oficios que viven de la gente: meseros, guías, trabajadores sociales, productores de eventos, negociadores, sociólogos.
 
-![La rama de Don de gentes con los nombres de sus habilidades, del papel a la izquierda al cielo a la derecha, donde brilla San Martín](docs/media/es/people.jpg)
+<p align="center"><img src="docs/media/es/people.jpg" width="640" alt="La rama de Don de gentes con los nombres de sus habilidades, del papel arriba a la izquierda al cielo abajo a la derecha, donde brilla San Martín"></p>
 
 Su ascensión es San Martín, que partió su capa en dos para compartirla con un mendigo. Entre sus ocho condiciones están ser Experto en conversación y en empatía, Master con alguien y Master en algo que haces por otros, y Practicante con cuatro clases de gente o de momentos: el mejor anfitrión de la ciudad no llega si se va cuando duele. También pide saber poner límites, para que quien cuida a otros no se quede sin capa.
 
@@ -198,7 +198,25 @@ Encuentra su lugar quien interpreta en congresos, y también quien traduce a sus
 
 Su ascensión es la Torre de Babel, dibujada en 1679 para un sabio que quería saber de dónde venían todas las lenguas, y su título es Dragomán, el intérprete de las antiguas cortes y puertos de Oriente. No basta con coleccionar idiomas: entre sus ocho condiciones están ser Experto en dos lenguas de familias distintas, Practicante en una tercera, Master en un oficio que las ponga al servicio de otros, y cuidar la propia. Tu lengua materna cuenta como una de las dos, y también las del cuerpo, como el francés o el japonés. Ninguna condición pide oír ni hablar en voz alta, así que también llega una profesora sorda.
 
-Para recorrer una rama llena, abre [`examples/irene.json`](examples/irene.json), [`examples/teo.json`](examples/teo.json), [`examples/nora.json`](examples/nora.json), [`examples/ciro.json`](examples/ciro.json), [`examples/vera.json`](examples/vera.json) o [`examples/elio.json`](examples/elio.json) con *Opciones → Abrir datos*, después de guardar tu propio mapa.
+### Psicología
+
+192 habilidades en 17 ramas más pequeñas, para quien estudia la mente, atiende pacientes, investiga o cuida una escuela, y para quien solo quiere entenderse mejor:
+
+| | |
+|---|---|
+| **En qué se apoya** | Conocerte · Los cimientos |
+| **Qué se estudia, y qué duele** | La mente · Cerebro y cuerpo · Las edades · Ánimo y miedo · Las heridas · Cuerpo y mente · Mentes distintas · Otras miradas |
+| **Qué haces con ello por otros** | El laboratorio · La consulta · Cambiar practicando · Cambiar hablando · La escuela · El trabajo y el mercado · La ley y la calle |
+
+Encuentra su lugar quien psicoanaliza, y también quien mide la memoria en un laboratorio, trata el pánico, orienta una escuela, diseña una cabina de avión, acompaña a testigos en un juicio, se sienta con un pueblo después de un terremoto o cura como siempre lo hizo su gente. La depresión, el autismo o escuchar voces son habilidades porque hay quien vive con ellas, quien acompaña y quien las trata, y las pruebas son para los tres. Casi todas las 54 [divisiones de la Asociación Estadounidense de Psicología](https://www.apa.org/about/division) tienen su lugar aquí o al lado: el deporte está en Cuerpo, la pareja y la familia en Don de gentes, y la psiquiatría y el sueño en Salud.
+
+<p align="center"><img src="docs/media/es/psychology.jpg" width="640" alt="La rama de Psicología con los nombres de sus habilidades, del papel abajo a la izquierda al cielo arriba a la derecha, donde brilla la Melancolía"></p>
+
+Su ascensión es la Melancolía, que Durero grabó en 1514: una figura con alas y todas las herramientas que no puede moverse. Su título es Psicagogo, en griego el guía de las almas. Puede llegar una terapeuta, un investigador que nunca tuvo pacientes, la psicóloga de una escuela o quien volvió de una psicosis y ayuda a otros a volver. Entre sus ocho condiciones están ser Master en una materia y en un oficio, y Practicante en cuatro de las ocho ramas de lo que se estudia. Nadie llega sin mirarse antes, lo que siente y sus propios sesgos, ni solo con fe: también pide leer un estudio con ojo crítico.
+
+El mapa no diagnostica a nadie y no sustituye a un profesional. Las pruebas que tratan a alguien piden formación, y una terapia con evidencia discutida lo dice. Si tú o alguien cercano necesita ayuda hoy, [Find a Helpline](https://findahelpline.com/) reúne líneas de crisis por país.
+
+Para recorrer una rama llena, abre [`examples/irene.json`](examples/irene.json), [`examples/teo.json`](examples/teo.json), [`examples/nora.json`](examples/nora.json), [`examples/ciro.json`](examples/ciro.json), [`examples/vera.json`](examples/vera.json), [`examples/elio.json`](examples/elio.json) o [`examples/alma.json`](examples/alma.json) con *Opciones → Abrir datos*, después de guardar tu propio mapa.
 
 ### En Obsidian
 
@@ -260,7 +278,7 @@ npm ci --prefix lint && npm run lint    # las reglas de Obsidian para plugins; s
 
 ## Cómo funciona
 
-- **La entrevista** (`src/questions.js`) tiene 34 temas. Cada uno tiene una probabilidad de «sí» que se mueve con tus respuestas a través de las conexiones entre habilidades. Pregunta el tema que más vale, adivina una habilidad cuando ya sabes casi todas sus vecinas y se detiene cuando lo que queda es probablemente un «no». `src/quiz.js` la dibuja.
+- **La entrevista** (`src/questions.js`) tiene 34 temas. Cada uno tiene una probabilidad de "sí" que se mueve con tus respuestas a través de las conexiones entre habilidades. Pregunta el tema que más vale, adivina una habilidad cuando ya sabes casi todas sus vecinas y se detiene cuando lo que queda es probablemente un "no". `src/quiz.js` la dibuja.
 - **Tus propias habilidades** se comparan primero con el catálogo (otros nombres, errores al teclear). Lo demás va al sitio libre más cercano junto a su parte del cuerpo, que se deduce de unas pocas palabras clave. Valen los nombres en español y en inglés, sea cual sea el idioma de la página.
 - **El mapa** (`src/app.js`) dibuja ramas y conexiones en un canvas y las habilidades en SVG. `src/filters.js` tiene los filtros y `src/figures.js` los grabados.
 - **La hoja vieja** (`src/sheet.js`) dibuja las manchas, los dobleces, el marco de carta náutica, el círculo y el cuadrado de Vitruvio, la rosa de los vientos y la escritura en espejo. `tools/paper.py` hace el grano del papel.

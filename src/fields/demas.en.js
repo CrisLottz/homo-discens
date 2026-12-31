@@ -432,10 +432,10 @@ padres: caregiving, aging parents | abuelos: grandparents, grandchildren | matri
 ruptura: divorce, separation, breaking up | reconstituida: stepfamily, stepparent, stepchildren | adopcion: foster care, adoption | amistades: old friends, best friend
 casa: roommates, flatmates, shared flat | vecinos: neighbour, neighbours, neighbourhood | companeros: colleagues, teamwork | jefe: managing up, boss
 cargo: management, supervisor, team lead, line manager | mentoria: mentorship, sponsor | contactos: contacts, network | clubes: rotary, lions, associations, societies
-barrio: community organizing, tenants association | dificil: toxic people, narcissists | hielo: breaking the ice, shyness | culturas: intercultural, multicultural
+barrio: community organizing, tenants association | dificil: toxic people, narcissists | hielo: breaking the ice, talking to strangers | culturas: intercultural, multicultural
 enlinea: netiquette, forums, social media | ninos: kids | discapacidad: disabled people, inclusion | distinto: tolerance, polarization
 recienllegados: refugees, immigrants, onboarding | hospitalidad: hosting, guests, couchsurfing | duelo: grief, mourning, bereavement | final: hospice, palliative care, death doula
-crisis: suicide prevention, crisis hotline | adicciones: addiction, sobriety, al-anon | violencia: domestic violence, women's shelter | soledad: befriending, isolation
+crisis: crisis hotline, crisis line | adicciones: addiction, sobriety, al-anon | violencia: domestic violence, women's shelter | soledad: befriending, isolation
 sinhogar: homelessness, homeless | desastre: emergency, red cross, earthquake | presos: jail, prison ministry | hambre: food bank, soup kitchen
 fiesta: parties, hosting a party | mesa: dinner party, family dinner | regalo: gifts, presents | boda: wedding planning, bride
 ceremonia: funeral, civil celebrant, rites | cartas: letter writing, pen pal | etiqueta: table manners | brindis: eulogy, speech, toast
@@ -445,10 +445,10 @@ voluntarios: volunteering | comunidades: community manager, community management
 conflictos: conflict resolution, conflict management | rehenes: hostage negotiation | acoso: bully, harassment, cyberbullying | dialogo: peacebuilding, reconciliation
 noviolencia: civil disobedience, peaceful protest | pandillas: gangs, truce | defender: advocacy, ally, whistleblowing | policia: police officer, police
 mesero: waiter, server, waitressing | hotel: front desk, hospitality industry, housekeeping | cliente: call center, customer support | guia: tourism, tourist guide
-cabina: flight attendant, steward, stewardess | protocolo: diplomatic protocol, ceremonial | seleccion: hr, recruiting, recruitment | asistente: secretary, personal assistant
+cabina: flight attendant, steward, stewardess | protocolo: diplomatic protocol, ceremonial | seleccion: hr, recruiting, recruitment, hiring | asistente: secretary, personal assistant
 casamentero: dating, setting people up | publicas: pr, press office | social: welfare, case management | mayores: care home, nursing home, aged care
 infancia: babysitting, daycare, babysitter | jovenes: teenagers, adolescents | asistencia: home care, carer | coaching: life coach, executive coach
-pares: support group, alcoholics anonymous, self-help | familia: marriage counseling, couples counseling | sociologia: society | antropologia: cultural anthropology, culture
+pares: support group, alcoholics anonymous, self-help | familia: marriage counseling, couples counseling, couples therapy, family therapy | sociologia: society | antropologia: cultural anthropology, culture
 campo: ethnography, participant observation | psicosocial: conformity, obedience | vinculos: network science, graph of people | encuestas: survey, polling
 demografia: population, census | comunicacion: media studies, mass media | criminologia: crime prevention | donar: charity, donation, philanthropy
 sangre: blood donation, organ donation | fondos: grants, crowdfunding | ong: ngo, charity, foundation | activismo: protest, campaigning

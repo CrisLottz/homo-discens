@@ -198,6 +198,36 @@ ascend("lenguas", [
   ["a tourist with a phrase book", false, "empezar 3 *ingles 2 *frances 1 *italiano 1 *espanol 5"],
   ["nobody", false, ""],
 ]);
+const inward = "*psicologia 4 etica 4 emociones 4 sesgos 4 estudio 4 pasado 3 *escuchar 4 *gen-empatia 4 *ensenar 3";
+ascend("psicologia", [
+  ["a therapist who treats trauma", true, `${inward} trauma 5* depresion 5 apego 3 autismo 3 traumaterapia 5*`],
+  ["a researcher of memory who never had patients", true, `${inward} recuerdo 5* neuropsicologia 5 vejez 3 cultura 3 dislexia 3 experimento 5*`],
+  ["the psychologist of a public school", true, `${inward} dislexia 5* adolescente 5 maltrato 3 ansiedad 3 orientador 5*`],
+  ["one who works with her neighborhood", true, `${inward} liberacion 5* exilio 5 infantil 3 depresion 3 comunitaria 5*`],
+  ["an analyst who reads dreams", true, `${inward} personalidad 5* depresion 5 apego 3 limite 3 jung 5*`],
+  ["one who came back from psychosis and helps others back", true, `${inward} voces 5* depresion 5 trauma 3 cultura 3 grupo 5*`],
+  ["the same therapist, years after closing the office", false, `${inward} trauma 5* depresion 5 apego 3 autismo 3 traumaterapia 5*-`],
+  ["a great therapist who never looks at herself", false, `${inward.replace("emociones 4 sesgos 4", "emociones 2 sesgos 1")} trauma 5* depresion 5 apego 3 autismo 3 traumaterapia 5*`],
+  ["one who never reads a study", false, `${inward.replace("estudio 4", "estudio 1")} trauma 5* depresion 5 apego 3 autismo 3 traumaterapia 5*`],
+  ["one without ethics", false, `${inward.replace("etica 4", "etica 2")} trauma 5* depresion 5 apego 3 autismo 3 traumaterapia 5*`],
+  ["one who knows the books and doesn't listen", false, `${inward.replace("*escuchar 4", "*escuchar 1")} recuerdo 5* neuropsicologia 5 vejez 3 cultura 3 dislexia 3 experimento 5*`],
+  ["a great expert in a single thing", false, `${inward} trauma 5* traumaterapia 5*`],
+  ["one whose two best fields are neighbours", false, `${inward} depresion 5* ansiedad 5 apego 3 autismo 3 trauma 3 tcc 5*`],
+  ["one who knows it all and practices nothing", false, `${inward} trauma 5* depresion 5* apego 5 autismo 5 cultura 5 tcc 4`],
+  ["a feat without the five tests", false, `${inward} trauma 4* depresion 5 apego 3 autismo 3 traumaterapia 5*`],
+  ["one who knows himself well and stops there", false, "emociones 5 pensamientos 5 sesgos 5 habitos 5 terapia 5 bienestar 5 *escuchar 4"],
+  ["nobody", false, ""],
+]);
+
+// ---- the open plane seen whole: the names of the thirty branches never touch, not even in a small window. The sizes are the ones of src/plane.js
+for (const [w, h] of [[1500, 790], [1250, 790], [1000, 700]]) {
+  const boxes = FIELDS.map((f) => PLANE.fields[f.id].box), wide = Math.max(...boxes.map((b) => b[0] + b[2])) - Math.min(...boxes.map((b) => b[0])) + 1200, high = Math.max(...boxes.map((b) => b[1] + b[3])) - Math.min(...boxes.map((b) => b[1])) + 1600;
+  const k = Math.min(w / wide, (h - 70) / high), s = Math.max(Math.min(110, 16.5 / k) * 1.35, 16 / k);
+  for (const code of Object.keys(LANG)) {
+    const names = FIELDS.map((f) => { const { box: [x, y, a, b], above } = PLANE.fields[f.id], half = LANG[code].fields[f.id][0].length * s * 0.22, base = above ? y - 44 : y + b + 34 + s * 0.86; return { id: f.id, x0: x + a / 2 - half, x1: x + a / 2 + half, y0: base - s * 0.7, y1: base + s * 0.22 }; });
+    names.forEach((p, i) => names.slice(i + 1).forEach((q) => expect(p.x1 <= q.x0 || q.x1 <= p.x0 || p.y1 <= q.y0 || q.y1 <= p.y0, `open plane, ${code}, ${w} x ${h}: ${p.id} touches ${q.id}`)));
+  }
+}
 
 // ---- the map: common skills next to the body, specialized ones farther out, and no branch from special to common
 for (const r of REGIONS) {
@@ -210,10 +240,10 @@ for (const r of REGIONS) {
 for (const [code, cases] of Object.entries({
   en: [["I play the ukulele, I speak Frisian", "+Ukulele@oidos +Frisian@boca"], ["drive, Sewing and cooking", "conducir costura cocina"], ["guitr, photograpy", "guitarra fotografia"], ["knitting\nI can dance bachata", "+Knitting@destreza +Dance bachata@piernas"], ["GUITAR; guitar", "guitarra"],
     ["play the guitar", "guitarra"], ["I like origami", "+Origami@destreza"], ["  ,, .", ""], ["japanese cooking", "+Japanese cooking@estomago"], ["play chess", "ajedrez"], ["I'm good at math", "matematicas"], ["cocinar", "cocina"], ["biking, hiking", "ciclismo senderismo"], ["salt and pepper", "+Salt and pepper@cerebro"],
-    ["criminal law, divorce lawyer, notary", "ley-penal ley-familia ley-notaria"], ["contracts", "derecho"], ["law; privacy", "ley-derecho ley-datos"], ["python, sql", "programacion datos"], ["pentesting, kubernetes", "com-intrusion com-contenedores"], ["excel; cobol", "com-hojas com-central"], ["help desk, make games", "com-soporte com-juegos"], ["computers", "digital"], ["nurse, dentist; acupuncture", "sal-enfermeria sal-odontologia sal-china"], ["blood pressure, midwife", "sal-signos sal-parteria"], ["first aid, blender", "auxilios modelado"], ["welding, graphic design", "soldadura diseno"], ["judo, rock climbing; scuba diving", "cue-judo escalada buceo"], ["bench press, personal trainer", "cue-banca cue-personal"], ["phone repair", "com-tecnico"], ["I speak Russian; ancient Greek, Swahili", "len-ruso len-griegoantiguo len-suajili"], ["translate, court interpreter; French", "len-literaria len-tribunal frances"], ["sign language, ASL", "senas len-asl"], ["paralegal, court reporter", "ley-asistencia ley-estenografia"]],
+    ["criminal law, divorce lawyer, notary", "ley-penal ley-familia ley-notaria"], ["contracts", "derecho"], ["law; privacy", "ley-derecho ley-datos"], ["python, sql", "programacion datos"], ["pentesting, kubernetes", "com-intrusion com-contenedores"], ["excel; cobol", "com-hojas com-central"], ["help desk, make games", "com-soporte com-juegos"], ["computers", "digital"], ["nurse, dentist; acupuncture", "sal-enfermeria sal-odontologia sal-china"], ["blood pressure, midwife", "sal-signos sal-parteria"], ["first aid, blender", "auxilios modelado"], ["welding, graphic design", "soldadura diseno"], ["judo, rock climbing; scuba diving", "cue-judo escalada buceo"], ["bench press, personal trainer", "cue-banca cue-personal"], ["phone repair", "com-tecnico"], ["I speak Russian; ancient Greek, Swahili", "len-ruso len-griegoantiguo len-suajili"], ["translate, court interpreter; French", "len-literaria len-tribunal frances"], ["sign language, ASL", "senas len-asl"], ["paralegal, court reporter", "ley-asistencia ley-estenografia"], ["psychologist; shyness, ADHD", "psicologia psi-timidez psi-tdah"], ["CBT, Jung; suicide prevention", "psi-tcc psi-jung psi-suicidio"], ["parenting, family therapy; couples counseling", "crianza gen-familia"]],
   es: [["toco ukelele, hablo frisón", "+Ukelele@oidos +Frisón@boca"], ["manejar, Coser y cocinar", "conducir costura cocina"], ["ajedres", "ajedrez"], ["corte y confección", "+Corte y confección@cerebro"],
     ["Sé tejer\nsé bailar bachata", "+Tejer@destreza salsa"], ["GUITARRA; guitarra", "guitarra"], ["toco la guitarra", "guitarra"], ["me gusta el origami", "+Origami@destreza"], ["  ,, .", ""], ["cocina japonesa", "+Cocina japonesa@estomago"], ["jugar ajedrez", "ajedrez"], ["cooking", "cocina"],
-    ["derecho penal, abogada de familia", "ley-penal ley-familia"], ["contratos", "derecho"], ["derecho; notario", "ley-derecho ley-notaria"], ["criminal law", "ley-penal"], ["juez, fiscal", "ley-judicatura ley-fiscalia"], ["programar, bases de datos", "programacion datos"], ["hacking etico", "com-intrusion"], ["soporte tecnico; excel", "com-soporte com-hojas"], ["hacer videojuegos", "com-juegos"], ["enfermera, dentista; acupuntura", "sal-enfermeria sal-odontologia sal-china"], ["tomar la presion, partera", "sal-signos sal-parteria"], ["leer radiografias", "sal-radiologia"], ["usar la computadora", "digital"], ["inteligencia artificial, redes", "ia redes"], ["rcp; soldar", "auxilios soldadura"], ["judo, escalar en roca; triatlon", "cue-judo escalada cue-triatlon"], ["press de banca, entrenadora personal", "cue-banca cue-personal"], ["hablo ruso; latin, holandes", "len-ruso len-latin len-neerlandes"], ["traducir, interprete medico; ingles", "len-literaria len-clinica ingles"], ["subtitular; ortografia", "len-subtitulos len-ortografia"], ["producir musica, vinos", "produccion cata"]],
+    ["derecho penal, abogada de familia", "ley-penal ley-familia"], ["contratos", "derecho"], ["derecho; notario", "ley-derecho ley-notaria"], ["criminal law", "ley-penal"], ["juez, fiscal", "ley-judicatura ley-fiscalia"], ["programar, bases de datos", "programacion datos"], ["hacking etico", "com-intrusion"], ["soporte tecnico; excel", "com-soporte com-hojas"], ["hacer videojuegos", "com-juegos"], ["enfermera, dentista; acupuntura", "sal-enfermeria sal-odontologia sal-china"], ["tomar la presion, partera", "sal-signos sal-parteria"], ["leer radiografias", "sal-radiologia"], ["usar la computadora", "digital"], ["inteligencia artificial, redes", "ia redes"], ["rcp; soldar", "auxilios soldadura"], ["judo, escalar en roca; triatlon", "cue-judo escalada cue-triatlon"], ["press de banca, entrenadora personal", "cue-banca cue-personal"], ["hablo ruso; latin, holandes", "len-ruso len-latin len-neerlandes"], ["traducir, interprete medico; ingles", "len-literaria len-clinica ingles"], ["subtitular; ortografia", "len-subtitulos len-ortografia"], ["psicologa; timidez, tdah", "psicologia psi-timidez psi-tdah"], ["tcc, jung; prevencion del suicidio", "psi-tcc psi-jung psi-suicidio"], ["duelo, neurociencia; procrastinar", "gen-duelo psi-neurociencia psi-postergar"], ["producir musica, vinos", "produccion cata"]],
 })) {
   d.speak(code, "hombre");
   const pool = [...d.SKILLS, ...LEAVES]; for (const [text, want] of cases) { const got = readSkills(text, pool).map((x) => (x.known ? x.known : `+${x.name}@${x.region}`)).join(" "); expect(got === want, `${code}, text "${text}": ${got} instead of ${want}`); }

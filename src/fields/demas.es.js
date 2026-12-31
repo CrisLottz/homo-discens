@@ -432,10 +432,10 @@ padres: cuidar a papa, cuidar a mama | abuelos: abuela, abuelo, nietos | matrimo
 ruptura: divorcio, separacion, terminar | reconstituida: padrastro, madrastra, hijastros | adopcion: adoptar, familia de acogida | amistades: mejor amigo, mejor amiga, amigos
 casa: companeros de piso, roomies, piso compartido | vecinos: vecina, vecindario | companeros: colegas, trabajo en equipo | jefe: patron, jefa
 cargo: supervisar, gerente, encargado | mentoria: mentor, tutor | contactos: networking, conexiones | clubes: rotarios, club de leones, gremio
-barrio: junta vecinal, comite de barrio | dificil: gente toxica, narcisistas | hielo: romper el hielo, timidez | culturas: interculturalidad, multicultural
+barrio: junta vecinal, comite de barrio | dificil: gente toxica, narcisistas | hielo: romper el hielo, hablar con desconocidos | culturas: interculturalidad, multicultural
 enlinea: netiqueta, foros, redes sociales | ninos: ninas, peques | discapacidad: inclusion, personas con discapacidad | distinto: tolerancia, polarizacion
-recienllegados: refugiados, migrantes, inmigrantes | hospitalidad: huespedes, anfitrion, recibir invitados | duelo: luto, velorio, perdida | final: cuidados paliativos, hospicio, doula
-crisis: prevencion del suicidio, linea de crisis | adicciones: adiccion, alcoholismo, sobriedad | violencia: violencia domestica, violencia de genero, casa de acogida | soledad: aislamiento, visitar ancianos
+recienllegados: refugiados, migrantes, inmigrantes | hospitalidad: huespedes, anfitrion, recibir invitados | duelo: duelo, luto, velorio, perdida | final: cuidados paliativos, hospicio, doula
+crisis: linea de crisis, telefono de la esperanza | adicciones: adiccion, alcoholismo, sobriedad | violencia: violencia domestica, violencia de genero, casa de acogida | soledad: soledad, aislamiento, visitar ancianos
 sinhogar: personas sin hogar, situacion de calle | desastre: emergencias, cruz roja, terremoto | presos: carcel, pastoral penitenciaria | hambre: banco de alimentos, comedor social
 fiesta: fiestas, reuniones | mesa: cenas, sobremesa | regalo: regalos, obsequios | boda: casamiento, wedding planner
 ceremonia: funeral, ritos, celebrante | cartas: correspondencia, amigos por carta | etiqueta: modales en la mesa | brindis: discurso, elogio funebre, brindar
@@ -448,7 +448,7 @@ mesero: camarero, camarera, mozo | hotel: recepcionista, recepcion | cliente: se
 cabina: azafata, azafato, sobrecargo, aeromoza | protocolo: ceremonial, protocolo diplomatico | seleccion: rrhh, reclutamiento | asistente: secretaria, secretario
 casamentero: celestina, citas | publicas: rrpp, prensa, comunicacion corporativa | social: asistente social, bienestar | mayores: ancianos, tercera edad, residencia
 infancia: ninera, guarderia, bebes | jovenes: adolescentes, juventud | asistencia: ayuda a domicilio, vida independiente | coaching: coach de vida, coach ejecutivo
-pares: grupo de apoyo, alcoholicos anonimos | familia: consejeria matrimonial, terapia de pareja | sociologia: sociedad | antropologia: antropologia cultural, cultura
+pares: grupo de apoyo, alcoholicos anonimos | familia: consejeria matrimonial, terapia de pareja, terapia familiar | sociologia: sociedad | antropologia: antropologia cultural, cultura
 campo: etnografia, observacion participante | psicosocial: conformidad, influencia social | vinculos: redes sociales, sociograma | encuestas: sondeos, encuesta
 demografia: poblacion, censo | comunicacion: medios de comunicacion, periodismo | criminologia: prevencion del delito | donar: caridad, donacion, filantropia
 sangre: donacion de sangre, donacion de organos | fondos: subvenciones, colecta | ong: fundacion, asociacion civil | activismo: protesta, campana

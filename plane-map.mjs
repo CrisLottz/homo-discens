@@ -33,19 +33,26 @@ for (let t = 0; t < 400; t++) for (const p of seats) for (const q of seats) { //
 }
 
 // ---- 2. the trunks
-const out = {};
-FIELDS.forEach((f, i) => {
+const out = {}, grow = (f, i, turn = 1) => { // turn: how far it goes straight before it bends, over the usual
   const { c: [cx, cy], w, hh } = seats[i], [ex, ey] = f.exit, corner = ex < 0 && ey < 0, side = corner ? [-0.82, -0.57] : ex < 0 ? [-1, 0] : ex > 3840 ? [1, 0] : ey < 0 ? [0, -1] : [0, 1];
   const v = [O[0] - cx, O[1] - cy], cut = Math.min(Math.abs((w / 2 + 26) / v[0]), Math.abs((hh / 2 + 26) / v[1])), end = [cx + v[0] * cut, cy + v[1] * cut], L = dist(f.exit, end), l = Math.hypot(...v);
-  const way = isWritten(f.id) ? 0.4 : side[0] ? 0.26 * (0.3 + (0.7 * (1560 - ey)) / 1130) : side[1] > 0 && end[0] > ex ? 0.12 : 0.3, trunk = line([f.exit, [ex + side[0] * L * way, ey + side[1] * L * way], // the ones still to be written turn sooner, so they leave room for the others, and the lowest one first, so none crosses the next
+  const way = turn * (isWritten(f.id) ? 0.4 : side[0] ? 0.26 * (0.3 + (0.7 * (1560 - ey)) / 1130) : side[1] > 0 && end[0] > ex ? 0.12 : 0.3), trunk = line([f.exit, [ex + side[0] * L * way, ey + side[1] * L * way], // the ones still to be written turn sooner, so they leave room for the others, and the lowest one first, so none crosses the next
     [end[0] + (v[0] / l) * L * 0.33, end[1] + (v[1] / l) * L * 0.33], end]);
   out[f.id] = { box: [cx - w / 2, cy - hh / 2, w, hh], side, trunk, total: trunk.len.at(-1), above: cy < O[1] && Math.abs(end[1] - (cy + hh / 2)) < 60 };
-});
+};
+FIELDS.forEach((f, i) => grow(f, i));
 
 const meet = (a, b, c, d) => { const s = (p, q, r) => Math.sign((q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0])); return s(a, b, c) !== s(a, b, d) && s(c, d, a) !== s(c, d, b); };
-const paths = Object.entries(out).map(([id, o]) => [id, Array.from({ length: 61 }, (_, k) => o.trunk.pts[Math.round((k / 60) * (o.trunk.pts.length - 1))])]), knots = [];
-paths.forEach(([a, p], i) => paths.slice(i + 1).forEach(([b, q]) => { for (let m = 1; m < p.length; m++) for (let n = 1; n < q.length; n++) if (meet(p[m - 1], p[m], q[n - 1], q[n])) return knots.push(`${a} x ${b}`); }));
-console.log(`${knots.length} trunks crossing`, knots.join(", "));
+const sample = (id) => Array.from({ length: 61 }, (_, k) => out[id].trunk.pts[Math.round((k / 60) * (out[id].trunk.pts.length - 1))]), paths = Object.fromEntries(FIELDS.map((f) => [f.id, sample(f.id)]));
+const cross = (p, q) => { for (let m = 1; m < p.length; m++) for (let n = 1; n < q.length; n++) if (meet(p[m - 1], p[m], q[n - 1], q[n])) return true; return false; };
+const knotsOf = (id) => FIELDS.filter((f) => f.id !== id && cross(paths[id], paths[f.id])).map((f) => f.id), knots = () => FIELDS.flatMap((f) => knotsOf(f.id).filter((k) => f.id < k).map((k) => [f.id, k]));
+// When the ring grows, two trunks that leave the frame side by side may cross. One of them bends sooner or later, as little as it takes.
+for (const pair of knots()) {
+  if (!cross(paths[pair[0]], paths[pair[1]])) continue;
+  const tries = [0.9, 1.1, 0.8, 1.2, 0.7, 1.3, 0.6, 1.45, 0.5, 1.6, 0.4, 0.3].flatMap((turn) => pair.map((id) => [id, turn])), i = (id) => FIELDS.findIndex((f) => f.id === id), set = (id, turn) => { grow(FIELDS[i(id)], i(id), turn); paths[id] = sample(id); };
+  const found = tries.find(([id, turn]) => { set(id, turn); if (!knotsOf(id).length) return true; set(id, 1); return false; }); console.log(pair.join(" x "), found ? `: ${found[0]} bends at ${found[1]}` : ": still crossing");
+}
+console.log(`${knots().length} trunks crossing`, knots().map((k) => k.join(" x ")).join(", "));
 
 // ---- 3. the written branches
 const SIZE = 27, R = 33;
@@ -67,7 +74,7 @@ function layout(id) {
   let from = 760; while (crowded(from) && from < total * 0.3) from += 40; if (from > 760) console.log(`${id}: its first bough starts at ${from}`);
   const to = from + 165 * (count(names[0]) - 1), z1 = total - 250, z0 = z1 - 205 * (count(names.at(-1)) - 1);
   const thin = (l) => l.pts.filter((_, i) => i % 3 === 0 || i === l.pts.length - 1), others = Object.entries(out).flatMap(([k, o]) => (k === id ? [] : [[thin(o.trunk), AWAY], ...Object.values(o.boughs ?? {}).map((l) => [thin(l), AWAY * 1.75])]));
-  const clean = (l) => thin(l).every(([x, y], i, all) => (i < all.length * 0.2 ? true : others.every(([pts, far]) => pts.every(([p, q]) => Math.abs(p - x) > far || Math.abs(q - y) > far || Math.hypot(p - x, q - y) > far)) && figures.every(([a, b, w, h]) => x < a - 330 || x > a + w + 330 || y < b - 330 || y > b + h + 460)));
+  const clean = (l) => thin(l).every(([x, y], i, all) => (i < all.length * 0.2 ? others.every(([pts]) => pts.every((q) => dist(q, [x, y]) > 130)) : others.every(([pts, far]) => pts.every(([p, q]) => Math.abs(p - x) > far || Math.abs(q - y) > far || Math.hypot(p - x, q - y) > far)) && figures.every(([a, b, w, h]) => x < a - 330 || x > a + w + 330 || y < b - 330 || y > b + h + 460)));
   for (let gap = 1300; gap >= 560; gap -= 20) {
     const edge = { 1: from + 560, "-1": from + 560 }, boughs = {}; let last = -1, before = 0;
     for (const b of middle) {

@@ -1,0 +1,374 @@
+{
+  "name": "Otto",
+  "figure": "hombre",
+  "sheet": "papel",
+  "cover": true,
+  "skills": {
+    "filosofia": {
+      "level": 5
+    },
+    "escritura": {
+      "level": 4
+    },
+    "ensenar": {
+      "level": 4
+    },
+    "escuchar": {
+      "level": 4
+    },
+    "debate": {
+      "level": 4
+    },
+    "historia": {
+      "level": 3
+    },
+    "diario": {
+      "level": 4
+    },
+    "meditacion": {
+      "level": 3
+    },
+    "cafe": {
+      "level": 4
+    },
+    "oratoria": {
+      "level": 3
+    },
+    "ajedrez": {
+      "level": 3
+    },
+    "senderismo": {
+      "level": 4
+    },
+    "aleman": {
+      "level": 3
+    },
+    "ingles": {
+      "level": 4
+    },
+    "amistad": {
+      "level": 5
+    },
+    "pareja": {
+      "level": 4
+    },
+    "cocina": {
+      "level": 3
+    },
+    "panaderia": {
+      "level": 3
+    },
+    "escucha": {
+      "level": 3
+    },
+    "cine": {
+      "level": 3
+    },
+    "humor": {
+      "level": 4
+    },
+    "huerto": {
+      "level": 3
+    },
+    "ciclismo": {
+      "level": 4
+    },
+    "reparacion": {
+      "level": 2
+    },
+    "animales": {
+      "level": 3
+    },
+    "piano": {
+      "level": 2,
+      "rusty": true
+    },
+    "fil-asombro": {
+      "level": 5
+    },
+    "fil-definir": {
+      "level": 4
+    },
+    "fil-argumento": {
+      "level": 5
+    },
+    "fil-falacias": {
+      "level": 5
+    },
+    "fil-objecion": {
+      "level": 4
+    },
+    "fil-dudar": {
+      "level": 4
+    },
+    "fil-mentales": {
+      "level": 4
+    },
+    "fil-leer": {
+      "level": 5
+    },
+    "fil-dialogo": {
+      "level": 5
+    },
+    "fil-porescrito": {
+      "level": 4
+    },
+    "fil-cambiar": {
+      "level": 4
+    },
+    "fil-examen": {
+      "level": 4
+    },
+    "fil-buenavida": {
+      "level": 4
+    },
+    "fil-sencillez": {
+      "level": 5
+    },
+    "fil-suerte": {
+      "level": 3
+    },
+    "fil-morir": {
+      "level": 4
+    },
+    "fil-dilemas": {
+      "level": 4
+    },
+    "fil-coherencia": {
+      "level": 4
+    },
+    "fil-contemplar": {
+      "level": 3
+    },
+    "fil-cosmopolita": {
+      "level": 3
+    },
+    "fil-existir": {
+      "level": 3
+    },
+    "fil-nada": {
+      "level": 2
+    },
+    "fil-tiempo": {
+      "level": 3
+    },
+    "fil-libertad": {
+      "level": 4
+    },
+    "fil-identidad": {
+      "level": 4
+    },
+    "fil-mentecuerpo": {
+      "level": 3
+    },
+    "fil-dios": {
+      "level": 3
+    },
+    "fil-mal": {
+      "level": 4
+    },
+    "fil-conocer": {
+      "level": 4
+    },
+    "fil-verdad": {
+      "level": 4
+    },
+    "fil-testimonio": {
+      "level": 2
+    },
+    "fil-relativismo": {
+      "level": 3
+    },
+    "fil-sabiduria": {
+      "level": 3
+    },
+    "fil-silogismo": {
+      "level": 3
+    },
+    "fil-simbolica": {
+      "level": 2
+    },
+    "fil-paradojas": {
+      "level": 4
+    },
+    "fil-significado": {
+      "level": 3
+    },
+    "fil-interpretar": {
+      "level": 2
+    },
+    "fil-signos": {
+      "level": 1
+    },
+    "fil-virtud": {
+      "level": 5
+    },
+    "fil-deber": {
+      "level": 4
+    },
+    "fil-consecuencias": {
+      "level": 4
+    },
+    "fil-cuidado": {
+      "level": 3
+    },
+    "fil-otro": {
+      "level": 5
+    },
+    "fil-culpa": {
+      "level": 4
+    },
+    "fil-bestias": {
+      "level": 2
+    },
+    "fil-tierra": {
+      "level": 3
+    },
+    "fil-mentira": {
+      "level": 4
+    },
+    "fil-estado": {
+      "level": 3
+    },
+    "fil-justicia": {
+      "level": 4
+    },
+    "fil-libertades": {
+      "level": 3
+    },
+    "fil-anarquismo": {
+      "level": 2
+    },
+    "fil-democracia": {
+      "level": 4
+    },
+    "fil-poder": {
+      "level": 3
+    },
+    "fil-utopia": {
+      "level": 3
+    },
+    "fil-bello": {
+      "level": 2
+    },
+    "fil-ficcion": {
+      "level": 3
+    },
+    "fil-cine": {
+      "level": 2
+    },
+    "fil-metodo": {
+      "level": 3
+    },
+    "fil-maquinas": {
+      "level": 2
+    },
+    "fil-historia": {
+      "level": 1
+    },
+    "fil-presocraticos": {
+      "level": 3
+    },
+    "fil-platon": {
+      "level": 5
+    },
+    "fil-aristotelismo": {
+      "level": 4
+    },
+    "fil-cinicos": {
+      "level": 5,
+      "feats": [
+        1
+      ],
+      "when": "I left my father's firm and its money, and for eleven years my table in the square has been my only office."
+    },
+    "fil-estoicos": {
+      "level": 5
+    },
+    "fil-epicureos": {
+      "level": 4
+    },
+    "fil-escepticos": {
+      "level": 3
+    },
+    "fil-interior": {
+      "level": 2
+    },
+    "fil-critica": {
+      "level": 2
+    },
+    "fil-nietzsche": {
+      "level": 3
+    },
+    "fil-existencialismo": {
+      "level": 4
+    },
+    "fil-absurdo": {
+      "level": 4
+    },
+    "fil-fenomenologia": {
+      "level": 2
+    },
+    "fil-razonvital": {
+      "level": 2
+    },
+    "fil-actual": {
+      "level": 3
+    },
+    "fil-taoismo": {
+      "level": 3
+    },
+    "fil-vacuidad": {
+      "level": 2
+    },
+    "fil-zen": {
+      "level": 2
+    },
+    "fil-ubuntu": {
+      "level": 2
+    },
+    "fil-andina": {
+      "level": 1
+    },
+    "fil-liberacion": {
+      "level": 2
+    },
+    "fil-historiador": {
+      "level": 2
+    },
+    "fil-ninos": {
+      "level": 3
+    },
+    "fil-bachillerato": {
+      "level": 4
+    },
+    "fil-paratodos": {
+      "level": 4
+    },
+    "fil-cafe": {
+      "level": 5,
+      "feats": [
+        1
+      ],
+      "when": "Every Thursday since a rainy one with four people. There are now tables like mine in nineteen cities."
+    },
+    "fil-divulgar": {
+      "level": 4
+    },
+    "fil-podcast": {
+      "level": 2
+    },
+    "fil-ensayo": {
+      "level": 3
+    },
+    "fil-aforismo": {
+      "level": 2
+    },
+    "fil-humor": {
+      "level": 3
+    },
+    "fil-escuela": {
+      "level": 3
+    }
+  }
+}

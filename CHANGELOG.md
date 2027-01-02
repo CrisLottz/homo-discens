@@ -7,6 +7,12 @@ What changed in Homo Discens, one entry per version, newest first. The commits a
 
 ## Unreleased
 
+## 0.11.0 · Philosophy
+
+- The eighth branch is Philosophy: 182 skills in 17 smaller branches and 408 connections, for whoever reads, writes, teaches or argues philosophy in any tradition, from China, India, Islam, Africa and the Americas to Greece and Germany, and for whoever never opened a book of it and can't stop asking why. No test asks what you think, only for your reasons and the best objection to them. Each skill has two people who did it. Its ascension is Diogenes, and its title Scholarch. The other 22 are being written (#27, #50).
+- On the open plane no trunk crosses another one: when two would, one of them bends sooner (#49, #50).
+- When you add what is missing in your own words, *stoicism*, *Nietzsche*, *critical thinking*, *minimalism* or *essay writing* now go to their own skill of Philosophy, and so do *buddhism*, *semiotics* and *AI ethics*, which went to another branch (#50).
+
 ## 0.10.0 · Psychology
 
 - The seventh branch is Psychology: 192 skills in 17 smaller branches and 448 connections, for whoever studies the mind, sees patients, does research or works in a school, a company, a court or a street of any country, and for whoever only wants to understand themselves better. What hurts, such as depression or hearing voices, is there for those who live with it, those who stand by them and those who treat it. Each skill has two people who did it. Its ascension is Melancholy, and its title Psychagogue. The other 23 are being written (#27, #48).

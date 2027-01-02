@@ -50,7 +50,7 @@
 
 A skill tree like the ones in role-playing games, for real life: 142 skills in 14 parts of the body and 263 connections between them, each with its reason. Languages grow out of the mouth, pottery out of the palm of the hand, chess out of the brain.
 
-Beyond the sheet, thirty branches of knowledge leave the body and travel from the old paper to a painted sky, where each one ends in an ascension. Seven are written: [Law](#the-thirty-branches), with 104 skills, [Computing](#computing), with 139, [People skills](#people-skills), with 120, [Health](#health), with 144, [the Body](#the-body), with 170, [Languages](#languages), with 187, and [Psychology](#psychology), with 192. Another six have begun, with trades such as welding, animation or 3D modeling.
+Beyond the sheet, thirty branches of knowledge leave the body and travel from the old paper to a painted sky, where each one ends in an ascension. Eight are written: [Law](#the-thirty-branches), with 104 skills, [Computing](#computing), with 139, [People skills](#people-skills), with 120, [Health](#health), with 144, [the Body](#the-body), with 170, [Languages](#languages), with 187, [Psychology](#psychology), with 192, and [Philosophy](#philosophy), with 182. Another six have begun, with trades such as welding, animation or 3D modeling.
 
 ## Use it
 
@@ -216,7 +216,25 @@ Its ascension is Melancholy, engraved by Dürer in 1514: a figure with wings and
 
 The map diagnoses nobody and doesn't replace a professional. The tests that treat someone ask for training, and a therapy whose evidence is disputed says so. If you or someone close needs help today, [Find a Helpline](https://findahelpline.com/) lists crisis lines by country.
 
-To look around with a full branch, open [`examples/irene.json`](examples/irene.json), [`examples/teo.json`](examples/teo.json), [`examples/nora.json`](examples/nora.json), [`examples/ciro.json`](examples/ciro.json), [`examples/vera.json`](examples/vera.json), [`examples/elio.json`](examples/elio.json) or [`examples/alma.json`](examples/alma.json) with *Options → Open data*, after saving your own map.
+### Philosophy
+
+182 skills in 17 smaller branches, for whoever reads, writes, teaches or argues philosophy in any tradition, and for whoever never opened a book of it and can't stop asking why:
+
+| | |
+|---|---|
+| **For everyone** | Thinking well · Living |
+| **What is thought about** | Being · Knowing · Logic and language · Ethics · Politics · Art and beauty · Science and mind · From Greece to the Renaissance · Modern schools · Asia · Islam, Africa and the Americas |
+| **What you do with it for others** | The study · The classroom · The square · Advice |
+
+A professor of logic finds a place in it, and so do those who keep a table for strangers in a cafe, sit on the ethics committee of a hospital, think with six-year-olds, translate Sanskrit, teach in a prison, practice Stoicism before breakfast or carry the proverbs of their people. Greece and Germany are there, and so are China, India, Japan, Korea, Tibet, Islam, Africa, the Andes and the Mexica. Faith itself will have its own branch, Religion; here it is an argument, for and against.
+
+<p align="center"><img src="docs/media/philosophy.jpg" width="820" alt="The branch of Philosophy with the names of its skills, from the paper on the left to the sky on the right, where Diogenes shines"></p>
+
+Its ascension is Diogenes, who lived in a jar and looked for an honest person with a lamp in broad daylight, in the woodcut Ugo da Carpi made about 1525. Its title is Scholarch, the head of a school in ancient Athens. No condition asks for a degree or a chair. Among its eight are being Master of one question and of one trade, Practitioner in five of the eleven branches of what is thought about, Advanced in looking for the best objection to your own ideas, and one exercise of living that you practice, not just read about.
+
+No test asks what you think, only for your reasons and the best case against them. Two people who disagree about God, the market or free will can reach the same place.
+
+To look around with a full branch, open [`examples/irene.json`](examples/irene.json), [`examples/teo.json`](examples/teo.json), [`examples/nora.json`](examples/nora.json), [`examples/ciro.json`](examples/ciro.json), [`examples/vera.json`](examples/vera.json), [`examples/elio.json`](examples/elio.json), [`examples/alma.json`](examples/alma.json) or [`examples/otto.json`](examples/otto.json) with *Options → Open data*, after saving your own map.
 
 ### In Obsidian
 

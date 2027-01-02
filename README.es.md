@@ -50,7 +50,7 @@
 
 Un árbol de habilidades como los de los juegos de rol, pero de la vida real: 142 habilidades en 14 partes del cuerpo y 263 conexiones entre ellas, cada una con su motivo. Los idiomas salen de la boca, la alfarería de la palma de la mano y el ajedrez del cerebro.
 
-Más allá de la hoja, treinta ramas del saber salen del cuerpo y viajan del papel viejo a un cielo pintado, donde cada una termina en una ascensión. Siete ya están escritas: [Derecho](#las-treinta-ramas), con 104 habilidades, [Computación](#computación), con 139, [Don de gentes](#don-de-gentes), con 120, [Salud](#salud), con 144, [Cuerpo](#cuerpo), con 170, [Lenguas](#lenguas), con 187, y [Psicología](#psicología), con 192. Otras seis ya empezaron, con oficios como la soldadura, la animación o el modelado 3D.
+Más allá de la hoja, treinta ramas del saber salen del cuerpo y viajan del papel viejo a un cielo pintado, donde cada una termina en una ascensión. Ocho ya están escritas: [Derecho](#las-treinta-ramas), con 104 habilidades, [Computación](#computación), con 139, [Don de gentes](#don-de-gentes), con 120, [Salud](#salud), con 144, [Cuerpo](#cuerpo), con 170, [Lenguas](#lenguas), con 187, [Psicología](#psicología), con 192, y [Filosofía](#filosofía), con 182. Otras seis ya empezaron, con oficios como la soldadura, la animación o el modelado 3D.
 
 ## Cómo se usa
 
@@ -216,7 +216,25 @@ Su ascensión es la Melancolía, que Durero grabó en 1514: una figura con alas 
 
 El mapa no diagnostica a nadie y no sustituye a un profesional. Las pruebas que tratan a alguien piden formación, y una terapia con evidencia discutida lo dice. Si tú o alguien cercano necesita ayuda hoy, [Find a Helpline](https://findahelpline.com/) reúne líneas de crisis por país.
 
-Para recorrer una rama llena, abre [`examples/irene.json`](examples/irene.json), [`examples/teo.json`](examples/teo.json), [`examples/nora.json`](examples/nora.json), [`examples/ciro.json`](examples/ciro.json), [`examples/vera.json`](examples/vera.json), [`examples/elio.json`](examples/elio.json) o [`examples/alma.json`](examples/alma.json) con *Opciones → Abrir datos*, después de guardar tu propio mapa.
+### Filosofía
+
+182 habilidades en 17 ramas más pequeñas, para quien lee, escribe, enseña o discute filosofía de cualquier tradición, y para quien nunca abrió un libro de ella y no puede dejar de preguntar por qué:
+
+| | |
+|---|---|
+| **Para todos** | Pensar bien · Vivir |
+| **Lo que se piensa** | El ser · El saber · Lógica y lenguaje · Ética · Política · Arte y belleza · Ciencia y mente · De Grecia al Renacimiento · Escuelas modernas · Asia · Islam, África y América |
+| **Qué haces con ello por otros** | El estudio · El aula · La plaza · El consejo |
+
+Encuentra su lugar quien da clases de lógica, y también quien pone una mesa para desconocidos en un café, se sienta en el comité de ética de un hospital, piensa con niños de seis años, traduce sánscrito, enseña en una cárcel, practica el estoicismo antes del desayuno o guarda los proverbios de su pueblo. Están Grecia y Alemania, y también China, India, Japón, Corea, el Tíbet, el islam, África, los Andes y los mexicas. La fe tendrá su propia rama, Religión; aquí es un argumento, a favor y en contra.
+
+<p align="center"><img src="docs/media/es/philosophy.jpg" width="820" alt="La rama de Filosofía con los nombres de sus habilidades, del papel a la izquierda al cielo a la derecha, donde brilla Diógenes"></p>
+
+Su ascensión es Diógenes, que vivía en una tinaja y buscaba a una persona honesta con una lámpara a plena luz del día, en la xilografía que Ugo da Carpi hizo hacia 1525. Su título es Escolarca, quien dirigía una escuela en la antigua Atenas. Ninguna condición pide un título ni una cátedra. Entre las ocho están ser Master en una pregunta y en un oficio, Practicante en cinco de las once ramas de lo que se piensa, Avanzado en buscar la mejor objeción a tus propias ideas, y un ejercicio de vivir que practicas, no que solo leíste.
+
+Ninguna prueba pregunta qué opinas, solo tus razones y el mejor argumento en contra. Dos personas que no coinciden sobre Dios, el mercado o la libertad pueden llegar al mismo lugar.
+
+Para recorrer una rama llena, abre [`examples/irene.json`](examples/irene.json), [`examples/teo.json`](examples/teo.json), [`examples/nora.json`](examples/nora.json), [`examples/ciro.json`](examples/ciro.json), [`examples/vera.json`](examples/vera.json), [`examples/elio.json`](examples/elio.json), [`examples/alma.json`](examples/alma.json) o [`examples/otto.json`](examples/otto.json) con *Opciones → Abrir datos*, después de guardar tu propio mapa.
 
 ### En Obsidian
 

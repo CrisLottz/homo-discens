@@ -7,6 +7,10 @@ What changed in Homo Discens, one entry per version, newest first. The commits a
 
 ## Unreleased
 
+## 0.11.1 · Feats for the living
+
+- About a hundred feats could not be marked by anyone: they took centuries, happened after death or belonged to another age (*"you found a community where people study and live, and it lasts for centuries"*). Each one now names something a person of today can live to see. A check keeps it that way (#51, #52).
+
 ## 0.11.0 · Philosophy
 
 - The eighth branch is Philosophy: 182 skills in 17 smaller branches and 408 connections, for whoever reads, writes, teaches or argues philosophy in any tradition, from China, India, Islam, Africa and the Americas to Greece and Germany, and for whoever never opened a book of it and can't stop asking why. No test asks what you think, only for your reasons and the best objection to them. Each skill has two people who did it. Its ascension is Diogenes, and its title Scholarch. The other 22 are being written (#27, #50).

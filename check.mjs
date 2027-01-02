@@ -72,6 +72,10 @@ for (const [id, branch] of Object.entries(BRANCHES)) {
     expect(Object.keys(people).every((s) => cast.includes(s)), say("people for a skill that isn't there"));
     for (const s of cast) { const two = people[s] ?? []; expect(two.length >= 2 && new Set(two.map((p) => p.url)).size === two.length, say(`${s} needs two real people`)); expect(two.length === (d.fieldTexts(id, "en").people[s] ?? []).length, say(`${s} has other people than in English`)); for (const p of two) expect(p.name && p.did?.length > 9 && p.did.length <= 110 && !p.did.endsWith("."), say(`${s}, ${p.name}: what they did, in 10 to 110 letters and with no full stop`)); }
     if (written(id)) expect(boughs.every((b) => mine.boughs[b]?.length === 2) && mine.title && mine.summit.length === branch.summit.length && mine.summit.every((s) => s.length === 2), say("boughs, title or conditions missing"));
+    // A feat is marked by whoever did it, so it has to happen while they are alive and today: not "centuries later", "you die for it" or "a monk like you" (#51).
+    const late = { en: /\b(?:centur(?:y|ies) (?:later|on)|(?:for|over) (?:a |\w+ )?(?:century|centuries|(?:a |\w+ )?(?:hundred|thousand) years)$|(?:hundred|thousand) years (?:later|ago)$|lasts? (?:for )?centuries|for generations$|forever|(?:and|you) die\b|after you (?:die|are gone)|(?:king|prince|monk|physician) like you)/i,
+      es: /(?:siglos? después|(?:durante|dura|más de) (?:\S+ )?(?:siglos?|mil años|cien años)$|mil años después|para siempre|\bmueres\b|al morir|ya no estás|(?:rey|príncipe|monje|médico) como tú)/i }[code];
+    for (const s of own) for (const feat of skills[s]?.feats ?? []) expect(!late?.test(feat), say(`nobody alive can mark this feat of ${s}: "${feat}"`));
     for (const f of figures) for (const text of [mine.title ?? "", ...Object.values(skills).flatMap((s) => [s.name, s.role, ...s.tests, ...s.feats])]) expect(!/[{}]/.test(d.forFigure(text, f)), say(`a brace is left in "${text}"`));
   }
   for (const rule of branch.summit ?? []) for (const [, x] of rule.matchAll(/([\w-]+):\d/g)) expect(ids.has(x) || leaves.has(x), `${id}: unknown skill ${x} in "${rule}"`);

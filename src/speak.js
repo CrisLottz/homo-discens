@@ -11,17 +11,18 @@ function tongue(home) { // ?lang=es in the address, what the person chose, the l
 }
 
 const forFigure = (text, figure) => text.replace(/\{([^{}/]*)\/([^{}]*)\}/g, (_, man, woman) => (figure === "mujer" ? woman : man));
-const TEXTS = {}; // each language, split once: skills[id] = [name, role, tests], links["a b"] = reason
+const TEXTS = {}; // each language, split once: skills[id] = [name, role, tests, feats], links["a b"] = reason, people[id] = who did it
 function texts(code) {
   return (TEXTS[code] ??= {
-    skills: Object.fromEntries(LANG[code].skills.trim().split("\n").filter(Boolean).map((line) => { const [id, name, role, tests] = line.split("|").map((t) => t.trim()); return [id, [name, role, tests.split(";").map((t) => t.trim())]]; })),
+    skills: Object.fromEntries(LANG[code].skills.trim().split("\n").filter(Boolean).map((line) => { const [id, name, role, tests, ...feats] = line.split("|").map((t) => t.trim()); return [id, [name, role, tests.split(";").map((t) => t.trim()), feats]]; })),
     links: Object.fromEntries(LANG[code].links.trim().split("\n").map((line) => { const [a, b, ...why] = line.split(" "); return [`${a} ${b}`, why.join(" ")]; })),
+    people: readPeople(LANG[code].people, code),
   });
 }
 function speak(code, figure) { // writes the texts of a language into the catalogue
   T = LANG[(TONGUE = code)];
-  const { skills, links } = texts(code), say = (text) => forFigure(text, figure);
-  for (const s of ALL) { const [name, role, tests] = skills[s.id]; Object.assign(s, { name: say(name), role: say(role), tests: tests.map(say) }); }
+  const { skills, links, people } = texts(code), say = (text) => forFigure(text, figure);
+  for (const s of ALL) { const [name, role, tests, feats] = skills[s.id]; Object.assign(s, { name: say(name), role: say(role), tests: tests.map(say), feats: feats.map(say), people: people[s.id] ?? [] }); }
   for (const c of ALL_LINKS) c.why = links[`${c.a} ${c.b}`];
   speakFields(code, figure);
   for (const r of REGIONS) [r.name, r.motto] = T.regions[r.id];

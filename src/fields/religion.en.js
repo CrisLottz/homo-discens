@@ -31,7 +31,6 @@ familia | One home, two beliefs | The one who sets the table for all | You go wi
 vocacion | The calling | The one who hears a call | You say what you feel you are here for, even if it changes; You tell a calling from the wish to please; You talk it over with someone who knows you and doesn't flatter you; You give up something good for it; You help others hear theirs, without choosing it for them | You leave a fortune or a career for what calls you | You follow your calling very young, and it changes the course of many
 mistica | Mystical experience | The one with no words for it | You tell of a moment when you felt part of everything; You read a mystic and notice what she repeats; You compare two, from different religions; You explain what science says of it, and what it can't reach; You write or guide something that brings others near that silence | You compare mystics of many traditions, and it becomes a classic | You describe the way within, and others walk it with your book
 oracion | Praying | The one who speaks inward | You know a prayer by heart, and what each line says; You pray, or meditate, for a month at the same hour; You explain the difference between asking, thanking and being still; You learn how another tradition prays, with its body and its hours; Others say a prayer of yours | Millions repeat a short prayer you wrote | You teach to pray among pots and pans, and people of many countries do so
-silencio | Silence | The one who turns it all off | You spend an hour without talking, reading or a screen; You keep a whole day of silence; You tell which noise shows up first inside you; You go on a retreat of several days, in any tradition; You look after a place where others can be still | Your life of silence sends thousands looking for theirs | You spend years in a cave, and tell what you learned there
 ayuno | Fasting | The one who knows how to stop | You fast for a day with a reason, and in health to do it; You tell a fast from a diet; You know who shouldn't fast, and never demand it; You explain three fasts: Ramadan, Yom Kippur and Lent; You turn what you don't eat into something for others | Your fast stops a fight or an injustice | You bring thousands together to fast for the hungry
 descanso | The day of rest | Keeper of the seventh day | You set aside a day without work, and keep it; You prepare the day before so as to do nothing; You turn off your phone until night; You explain where Saturday, Sunday and Friday come from; Your home rests with you for a whole year | You write that rest is a palace made of time | You give up a sure race rather than run on your holy day
 peregrinar | Pilgrimage | Pilgrim | You walk to a place that means something to you; You go several days on foot, with what fits on your back; You accept a stranger's help on the road; You know the great ones: Mecca, Santiago, Kumbh Mela, Shikoku; You look after a road, or those who pass | You walk across a continent for peace, with what you have on | You cross half the world for some sacred books, and bring them back
@@ -226,12 +225,11 @@ vocacion monasterio where some calls lead
 vocacion *psi-paraque a life that answers
 mistica cofradias the same thirst
 mistica *fil-interior the way within
-mistica silencio where it happens
+mistica *rel-silencio where it happens
 oracion salmos words to borrow
-oracion silencio when words run out
+oracion *rel-silencio when words run out
 oracion *poesia praying in verse
-silencio *meditacion sitting still
-silencio monasterio a house for it
+monasterio *rel-silencio a house for it
 ayuno pilares a month together
 ayuno *autocontrol saying no to yourself
 ayuno *nutricion knowing when not to
@@ -306,7 +304,7 @@ bautistas predicar the word at the centre
 pentecostal musicasacra praising out loud
 pentecostal iglesiasafricanas the spirit and the drum
 iglesiaspaz *gen-noviolencia no to every war
-iglesiaspaz silencio waiting without a preacher
+iglesiaspaz *rel-silencio waiting without a preacher
 restauracion mision two by two
 iglesiasafricanas rastafari Ethiopia in the distance
 iglesiasafricanas surafrica prophets and ancestors
@@ -566,7 +564,7 @@ memoria *ley-atrocidades so that it has a name`,
   also: `
 sagrado: the sacred, reverence, holy places, awe | fe: faith, my faith, talking about god, apologetics | dudar: doubting my faith, crisis of faith, religious doubt | convertirse: conversion, changing religion, converting
 salir: leaving religion, deconstruction of faith, ex mormon, ex jehovah's witness, leaving the church | vecino: world religions, other faiths, religious literacy | familia: interfaith marriage, interfaith family, mixed faith marriage | vocacion: religious calling, calling, religious vocation
-mistica: mysticism, spiritual experience, spirituality | oracion: prayer, praying, rosary, intercession | silencio: silent retreat, silence, contemplative prayer | ayuno: religious fasting, fasting, lent
+mistica: mysticism, spiritual experience, spirituality | oracion: prayer, praying, rosary, intercession | ayuno: religious fasting, fasting, lent
 descanso: day of rest, keeping the sabbath, digital sabbath | peregrinar: pilgrimage, camino de santiago, walking to a shrine | altar: home altar, household shrine, family altar | limosna: tithing, almsgiving, zakat, charity as a duty
 leer: bible study, scripture reading, reading the bible, daf yomi, bible, reading scripture daily | servir: serving the poor, church volunteering, soup kitchen at church | tora: torah, torah study, parashah, judaism, jewish | talmud: talmud, mishnah, gemara, yeshiva
 sabat: shabbat, passover, hanukkah, jewish holidays, seder | kosher: kosher, kashrut, kosher cooking, jewish cooking | cabala: kabbalah, zohar, jewish mysticism, tree of life | jasidismo: hasidism, hasidic tales, chabad
@@ -630,8 +628,6 @@ mistica | Teresa of Ávila | Described the soul as a castle of seven dwellings, 
 mistica | Evelyn Underhill | Wrote Mysticism, the book that opened the subject to ordinary readers
 oracion | Reinhold Niebuhr | Wrote the Serenity Prayer, which millions of recovering people repeat
 oracion | Brother Lawrence | A monastery cook who taught to pray while washing the pots
-silencio | Thomas Merton | A Trappist monk whose books sent many people looking for silence
-silencio | Tenzin Palmo | Spent twelve years in a cave in the Himalayas, three of them in strict retreat
 ayuno | Abdul Ghaffar Khan | A devout Muslim who led a nonviolent army of a hundred thousand Pashtuns
 ayuno | Cesar Chavez | Fasted for weeks to keep the farm workers' strike peaceful
 descanso | Abraham Joshua Heschel | Called the Sabbath a palace in time, and marched for civil rights

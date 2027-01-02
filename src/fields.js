@@ -3,51 +3,53 @@
 // gives them their place, src/fields/ holds the skills of each branch already written and src/plane.js paints it all.
 //
 //   id  x y where it leaves the plate  skill of the body it grows from
+// Every trunk grows from something any person does, whatever their job or their country, and leaves the plate on the side
+// of its part of the body: Mathematics from doing sums, Philosophy from wondering, Chemistry from making fire (#55).
 // The id is also the name of its picture in assets/ascensions/. They go counterclockwise from the top left corner.
 const FIELDS = `
 leyes -40 -40 derecho
 computacion -40 250 digital
-fisica -40 430 fisica
-musica -40 600 composicion
+musica -40 430 ritmo
+negocios -40 600 vender
 educacion -40 770 ensenar
-economia -40 940 inversion
+economia -40 940 finanzas
 politica -40 1110 liderazgo
-negocios -40 1290 emprender
-ingenieria -40 1500 mecanica
-oficios 560 1940 alfareria
-tierra 1060 1940 montana
-danza 2520 1940 tango
-cuerpo 3080 1940 surf
-cocina 3880 1520 cocina
-campo 3880 1300 animales
-letras 3880 1110 poesia
+fisica -40 1290 lanzar
+ingenieria -40 1500 herramientas
+oficios 560 1940 arreglar
+tierra 1060 1940 orientacion
+cuerpo 1480 1940 cue-caminar
+danza 2600 1940 bailar
+quimica 3880 1520 cue-fuego
+campo 3880 1300 huerto
+cocina 3880 1110 cocina
 demas 3880 930 gente
-religion 3880 750 autocontrol
-escena 3880 570 actuacion
-lenguas 3880 380 ingles
+religion 3880 750 meditacion
+lenguas 3880 570 otralengua
+escena 3880 380 narrar
 diseno 3560 -40 dibujo
-artes 3040 -40 pintura
-historia 2500 -40 historia
-filosofia 2190 -40 filosofia
-matematicas 1880 -40 matematicas
-psicologia 1570 -40 psicologia
-biologia 1260 -40 biologia
-salud 950 -40 auxilios
-quimica 640 -40 quimica
-astronomia 330 -40 astronomia
+astronomia 3040 -40 estrellas
+artes 2500 -40 mirar
+letras 2190 -40 leer
+psicologia 1880 -40 psi-habitos
+filosofia 1570 -40 fil-asombro
+matematicas 1260 -40 cuentas
+historia 950 -40 raices
+salud 640 -40 auxilios
+biologia 330 -40 plantas
 `.trim().split("\n").map((line) => { const [id, x, y, root] = line.split(" "); return { id, exit: [Number(x), Number(y)], root }; });
 const BRANCHES = {}; // the branches that have skills: src/fields/<id>.js, and <id>.<language>.js with their texts
 // A branch is written when it has a `summit`, the conditions of its ascension. Until then it may already hold trades that
 // left the sheet: `kept` lists the skills that grew on the body and keep the id they had, so nobody loses what they saved
 // (#10). They hang from the trunk, among the blank places, and need no boughs with a name, no kinds and no title.
 const written = (id) => !!BRANCHES[id]?.summit;
-// Some skills stay on the body because everybody looks for them there, and still belong to a bough: speaking French is a
-// language of the branch of Languages. `guests` lists them by bough. The ascension counts them like the ones of the branch,
-// and the panel shows them at the head of their bough. They have no feats, so they never make a Master.
+// Some skills of a branch are for anyone on Earth, such as Walking or Saying sorry: they live on the body and still belong to
+// a bough. `guests` lists them by bough. The ascension counts them like the ones of the branch, with their feats, and the
+// panel shows them at the head of their bough. What belongs to one country or asks for gear goes the other way (#55).
 const guestsOf = (field) => Object.entries(BRANCHES[field]?.guests ?? {}).flatMap(([bough, ids]) => ids.map((id) => ({ id, bough })));
 
 // ---------------------------------------------------------------- the skills of the branches
-// A branch skill works like one of the body: five tests, levels, connections. It also has two feats, and with the five
+// A branch skill works like one of the body: five tests, levels, connections. Both have two feats, and with the five
 // tests passed either of them makes it a Master.
 const LEAVES = [], LEAF_LINKS = [];
 function growBranches() { // once, when every branch file has been read

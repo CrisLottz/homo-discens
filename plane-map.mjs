@@ -36,7 +36,7 @@ for (let t = 0; t < 400; t++) for (const p of seats) for (const q of seats) { //
 const out = {}, grow = (f, i, turn = 1) => { // turn: how far it goes straight before it bends, over the usual
   const { c: [cx, cy], w, hh } = seats[i], [ex, ey] = f.exit, corner = ex < 0 && ey < 0, side = corner ? [-0.82, -0.57] : ex < 0 ? [-1, 0] : ex > 3840 ? [1, 0] : ey < 0 ? [0, -1] : [0, 1];
   const v = [O[0] - cx, O[1] - cy], cut = Math.min(Math.abs((w / 2 + 26) / v[0]), Math.abs((hh / 2 + 26) / v[1])), end = [cx + v[0] * cut, cy + v[1] * cut], L = dist(f.exit, end), l = Math.hypot(...v);
-  const way = turn * (isWritten(f.id) ? 0.4 : side[0] ? 0.26 * (0.3 + (0.7 * (1560 - ey)) / 1130) : side[1] > 0 && end[0] > ex ? 0.12 : 0.3), trunk = line([f.exit, [ex + side[0] * L * way, ey + side[1] * L * way], // the ones still to be written turn sooner, so they leave room for the others, and the lowest one first, so none crosses the next
+  const way = turn * (isWritten(f.id) ? 0.4 : side[0] ? 0.26 * (0.3 + (0.7 * (1560 - ey)) / 1130) : side[1] > 0 && end[0] > ex ? 0.12 : 0.3), fan = side[0] ? [side[0], corner ? side[1] : ((ey - 750) / 770) * 0.7] : [((ex - 1920) / 1640) * 0.7, side[1]], fl = Math.hypot(...fan), trunk = line([f.exit, [ex + (fan[0] / fl) * L * way, ey + (fan[1] / fl) * L * way], // the ones still to be written turn sooner, so they leave room for the others, and the lowest one first, so none crosses the next
     [end[0] + (v[0] / l) * L * 0.33, end[1] + (v[1] / l) * L * 0.33], end]);
   out[f.id] = { box: [cx - w / 2, cy - hh / 2, w, hh], side, trunk, total: trunk.len.at(-1), above: cy < O[1] && Math.abs(end[1] - (cy + hh / 2)) < 60 };
 };
@@ -70,12 +70,13 @@ const ribAt = (trunk, s0, s1, off) => {
 function layout(id) {
   const names = Object.keys(BRANCHES[id].boughs), { trunk, total } = out[id], count = (b) => LEAVES.filter((s) => s.field === id && s.bough === b).length, middle = names.slice(1, -1);
   const first = LEAVES.filter((s) => s.field === id && s.bough === names[0]).map(widest), crowded = (from) => first.some((w, i) => { // the trunk may still run close to its neighbours when it leaves the frame
-    const p = pointAt(trunk, from + 165 * i), side = i % 2 ? 1 : -1, b = box({ x: p.x - p.ty * 190 * side, y: p.y + p.tx * 190 * side, half: Math.max(R + 12, w * 6.9) }); return Object.entries(out).some(([k, o]) => k !== id && o.trunk.pts.some(([x, y]) => x > b[0] - 90 && x < b[2] + 90 && y > b[1] - 90 && y < b[3] + 90)); });
+    const p = pointAt(trunk, from + 165 * i), side = i % 2 ? 1 : -1, b = box({ x: p.x - p.ty * 190 * side, y: p.y + p.tx * 190 * side, half: Math.max(R + 12, w * 6.9) }); return Object.entries(out).some(([k, o]) => k !== id && ((o.nodes ?? []).some((m) => { const c = box(m); return c[0] < b[2] + 30 && c[2] > b[0] - 30 && c[1] < b[3] + 30 && c[3] > b[1] - 30; }) || o.trunk.pts.some(([x, y]) => x > b[0] - 90 && x < b[2] + 90 && y > b[1] - 90 && y < b[3] + 90))); });
   let from = 760; while (crowded(from) && from < total * 0.3) from += 40; if (from > 760) console.log(`${id}: its first bough starts at ${from}`);
   const to = from + 165 * (count(names[0]) - 1), z1 = total - 250, z0 = z1 - 205 * (count(names.at(-1)) - 1);
   const thin = (l) => l.pts.filter((_, i) => i % 3 === 0 || i === l.pts.length - 1), others = Object.entries(out).flatMap(([k, o]) => (k === id ? [] : [[thin(o.trunk), AWAY], ...Object.values(o.boughs ?? {}).map((l) => [thin(l), AWAY * 1.75])]));
   const clean = (l) => thin(l).every(([x, y], i, all) => (i < all.length * 0.2 ? others.every(([pts]) => pts.every((q) => dist(q, [x, y]) > 130)) : others.every(([pts, far]) => pts.every(([p, q]) => Math.abs(p - x) > far || Math.abs(q - y) > far || Math.hypot(p - x, q - y) > far)) && figures.every(([a, b, w, h]) => x < a - 330 || x > a + w + 330 || y < b - 330 || y > b + h + 460)));
-  for (let gap = 1300; gap >= 560; gap -= 20) {
+  const whole = Math.max(1300, Math.floor((2 * (z0 - 380 - from - 560)) / Math.max(1, middle.length - 1) / 20) * 20); // with this gap they fill the trunk, however long it is (#54)
+  for (let gap = whole; gap >= 560; gap -= gap > 1300 ? 60 : 20) {
     const edge = { 1: from + 560, "-1": from + 560 }, boughs = {}; let last = -1, before = 0;
     for (const b of middle) {
       const place = [-last, last].map((side) => { for (let s = Math.max(edge[side], before + gap * 0.32); s < z0 - 380; s += 60) for (const wide of [1, 0.84]) { const off = side * wide * (1400 + 480 * (s / total)), rib = ribAt(trunk, s, s + 1000 + count(b) * 32, off); if (clean(rib)) return { side, s, rib }; } return null; }).filter(Boolean).sort((a, c) => a.s - c.s)[0];

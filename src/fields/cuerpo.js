@@ -9,20 +9,15 @@
 // Dance is not here: it has a branch of its own. The risky disciplines ask for a guide, a partner or the right to turn back.
 BRANCHES.cuerpo = {
   prefix: "cue-",
+  kept: ["yoga", "pesas", "buceo", "apnea", "remo", "surf", "navegar", "tenis", "arco", "billar", "beisbol", "baloncesto", "boxeo", "jiujitsu", "esgrima", "escalada", "moto", "patinaje", "senderismo"],
   kinds: { base: ["tronco", "entreno", "temple"], matter: ["hierro", "pista", "acrobacia", "combate", "equipos", "raqueta", "agua", "nieve", "altura", "ruedas", "intemperie"],
     craft: ["banquillo", "estadio"] },
   boughs: {
     tronco: `
-caminar walking-boot
-movilidad knee-cap
-respirar wind-slap
-equilibrio stone-stack
-caer banana-peel
-levantar cardboard-box
-descanso sleeping-bag
 constancia alarm-clock
 pilates abdominal-armor
-patio leapfrog`,
+patio leapfrog
+yoga lotus-flower`,
     entreno: `
 plan 3d-stairs
 resistencia stone-path
@@ -51,7 +46,8 @@ culturismo muscle-up
 forzudos atlas
 rusas cannon-ball
 circuito rope-coil
-pulso forearm`,
+pulso forearm
+pesas weight-lifting-up`,
     pista: `
 velocidad sprint
 fondo running-shoe
@@ -75,10 +71,8 @@ aereos tree-swing
 contorsion snake
 cuerdafloja tightrope
 barra curling-vines
-porristas star-flag
-comba jumping-rope`,
+porristas star-flag`,
     combate: `
-defensa grab
 karate black-belt
 taekwondo high-kick
 judo foot-trip
@@ -91,7 +85,10 @@ aikido whirlwind
 kendo samurai-helmet
 capoeira tambourine
 pueblos bull-horns
-historica two-handed-sword`,
+historica two-handed-sword
+boxeo boxing-glove
+jiujitsu grapple
+esgrima crossed-swords`,
     equipos: `
 voleibol volleyball-ball
 sala soccer-field
@@ -105,7 +102,9 @@ criquet cricket-bat
 frisbee disc-golf-basket
 kabaddi encirclement
 silla basketball-basket
-ciegos caged-ball`,
+ciegos caged-ball
+beisbol baseball-bat
+baloncesto basketball-ball`,
     raqueta: `
 pingpong ping-pong-bat
 badminton shuttlecock
@@ -116,7 +115,10 @@ golf golf-flag
 bolos bowling-strike
 petanca striking-balls
 dardos dart
-tiro on-target`,
+tiro on-target
+tenis tennis-racket
+arco bow-arrow
+billar pool-triangle`,
     agua: `
 estilos swimfins
 abiertas waves
@@ -129,7 +131,12 @@ bravas raft
 regata small-fishing-sailboat
 windsurf sail
 submarina spearfishing
-olas wave-crest`,
+olas wave-crest
+buceo scuba-tanks
+apnea snorkel
+remo paddles
+surf wave-surfer
+navegar sailboat`,
     nieve: `
 esqui skier
 nordico skis
@@ -149,7 +156,8 @@ ochomiles summits
 parapente hang-glider
 paracaidismo falling
 planeador air-balloon
-piloto plane-pilot`,
+piloto plane-pilot
+escalada mountain-climbing`,
     ruedas: `
 ruta cycling
 mtb tire-tracks
@@ -160,18 +168,18 @@ patines roller-skate
 automovilismo checkered-flag
 motociclismo full-motorcycle-helmet
 sillaveloz cartwheel
-hipica horse-head`,
+hipica horse-head
+moto scooter
+patinaje skateboard`,
     intemperie: `
 carrera direction-signs
-nudos bowen-knot
-fuego small-fire
 rastreo deer-track
 espeleologia cave-entrance
 barranquismo waterfall
 travesias mountains
 rescate sniffing-dog
-tiempo sun-cloud
-expediciones polar-bear`,
+expediciones polar-bear
+senderismo hiking`,
     banquillo: `
 entrenador trophy-cup
 personal water-bottle
@@ -199,6 +207,7 @@ canchas high-grass
 dobles bright-explosion
 luchalibre luchador`,
   },
+  guests: { tronco: ["cue-caminar", "cue-movilidad", "cue-respirar", "cue-equilibrio", "cue-caer", "cue-levantar", "cue-descanso"], acrobacia: ["cue-comba"], combate: ["cue-defensa"], intemperie: ["cue-nudos", "cue-fuego", "cue-tiempo"] },
   // What the heraclid needs, in the order of en.summit and es.summit. The rules are explained in leyes.js. Nobody has to be
   // a champion: a teacher, a guide or a wheelchair racer can get there, and one who wins by cheating can't.
   summit: [

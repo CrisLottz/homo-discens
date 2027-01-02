@@ -355,6 +355,9 @@ restaurativa victimas reparar el daño
 restaurativa infancia jóvenes que delinquen
 fiscalia *debate sostener la acusación
 defensa *debate sostener la duda
+restaurativa *gen-disculpa reparar ante otros
+capacidad *gen-padres decidir con ellos
+paz *gen-vecinos cuando hablar no bastó
 `,
   also: `
 derecho: leyes, abogado, abogada, abogacia, licenciado en derecho, carrera de derecho, estudiante de derecho | teoria: filosofia del derecho, iusfilosofia | argumentacion: interpretacion juridica, hermeneutica | etica: deontologia, etica juridica | comparado: derecho extranjero | doctrina: profesor de derecho, docente de derecho, doctrinario, academico

@@ -19,7 +19,7 @@ const AREA = { // side of the body, centre of the area, and how much its width c
   cerebro: [-1, 700, 290, 0.3], oidos: [-1, 1000, 610, 0.3], hombros: [-1, 850, 790, 0.3], brazos: [-1, 850, 1010, 0.3], oficios: [-1, 850, 1280, 0.3], pies: [-1, 1000, 1660, 0.3],
   ojos: [1, 2900, 205, 0.3], boca: [1, 2900, 400, 0.3], pulmones: [1, 2950, 620, 0.3], corazon: [1, 3000, 800, 0.3], estomago: [1, 3000, 1020, 0.3], destreza: [1, 2950, 1230, 0.3], pelvis: [1, 2900, 1420, 0.3], piernas: [1, 2700, 1690, 0.3],
 };
-let seed = Number(process.argv[2] ?? 11); // another number gives another map
+let seed = Number(process.argv[2] ?? 23); // another number gives another map
 const rnd = () => { seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t ^= t + Math.imul(t ^ (t >>> 7), 61 | t); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
 
@@ -137,6 +137,6 @@ for (const r of REGIONS) {
   }
 }
 for (const [id, twin] of Object.entries(twinOf)) out[twin] = out[id];
-const row = ([k, v]) => ` ${k}: ${JSON.stringify(v)}`;
+const row = ([k, v]) => ` ${JSON.stringify(k)}: ${JSON.stringify(v)}`; // quoted: "cue-caminar" has a hyphen
 writeFileSync(new URL("src/layout.js", import.meta.url), `// Written by layout.mjs. HUBS: end of each trunk. PLACE: x, y, skill it hangs from (null = the trunk), depth.
 const HUBS = {\n${Object.entries(hub).map(row).join(",\n")}\n};\nconst PLACE = {\n${Object.entries(out).map(row).join(",\n")}\n};\n`);

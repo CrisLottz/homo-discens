@@ -20,13 +20,6 @@ BRANCHES.cuerpo.en = {
     ["The outstretched hand", "Teaching at Advanced, and First aid and Playing as a team at Practitioner"],
   ],
   skills: `
-caminar | Walking | Walker | You walk for half an hour without looking at your phone; You walk almost every day for a month; You walk 20 km in a day, and can still move the next one; You walk for several days in a row, from town to town; You take others walking, and the habit stays with them | You cross a country on foot | Thousands walk a path you traced or saved
-movilidad | Mobility | Loose Body | You squat all the way down with your heels on the floor; You touch the floor without bending your knees; You know which joint is stiff, and work on it every week for three months; You get back a movement you had lost to an injury or to the years; You teach others to gain mobility without hurting themselves | At 70 you do what many can't do at 30 | Thousands do a routine of yours every morning
-respirar | Breathing well | Good Bellows | You breathe with your belly and not with your shoulders; You bring your pulse down in two minutes just by breathing; You keep the rhythm of your breath while you run, swim or lift; You use your breath to get through pain, nerves or cold; You teach breathing, and know which techniques are dangerous and where | Hospitals, schools or teams use a breathing method of yours | Great athletes or singers learn to breathe with you
-equilibrio | Balance | Steady Foot | You stand on one foot for a minute; You stand on one foot for twenty seconds with your eyes closed; You walk along a long curb or a log without stepping off; You recover from a stumble without thinking, even when carrying something; You teach balance to someone who has already had a fall | You hold a balance the audience can't believe | With a program of yours, the older people of a city fall less
-caer | Falling safely | {Tomcat/Cat} | You fall backward without hitting your head or putting your hands down; You roll forward over both shoulders; You fall unhurt when someone pushes you or you really trip; You fall over and over in a sport, with no injuries; You teach children or older people how to fall | You walk away from a fall that would have killed anyone else | Schools or centers for older people adopt your way of teaching how to fall
-levantar | Posture and lifting | Healthy Back | You lift a box off the floor with your legs and not with your back; You spend the day in a chair or on your feet, and move before it hurts; You and someone else move a large piece of furniture without a scratch; You carry weight at work for years without an injury; You teach a team to lift, and fewer people miss work with a bad back | For days, you carry on your back what others move with machines | A tool or a rule of yours prevents thousands of back injuries
-descanso | Rest and recovery | Rested One | You sleep seven hours or more almost every night of a week; You leave one or two days of rest a week, and keep them; You notice when you are too tired, and lighten the load; You come out of a hard season neither injured nor fed up; You organize the recovery of other athletes | You compete at the highest level after 40 | Whole teams sleep and train differently because of what you showed
 constancia | Consistency | One Who Comes Back | You move three times a week for a month; You train on a day you didn't feel like it; You go a whole year without quitting; You come back after a long break, without rushing and without an injury; You have been at it for over ten years, and others started because of you | You go decades without missing a day, and your streak becomes famous | A challenge you started gets thousands moving every day
 pilates | Pilates | Steady Core | You engage your abdomen without holding your breath; You finish a mat class with good technique; You practice every week for six months; You work on the machines, and adapt each exercise; You teach classes, with training | Well-known dancers or athletes recover with you | You train teachers who open studios in several countries
 patio | Street games | {King/Queen} of the Playground | You play hopscotch, hide-and-seek and jump rope without being told the rules; You organize a game with whatever children are around, and no screens; You teach a game from your childhood, and they go on playing it without you; You know traditional games from several peoples; You set up days of games in schools or neighborhoods | A game you invented is played in playgrounds around the world | You save the games of your people from being forgotten
@@ -78,8 +71,6 @@ contorsion | Contortion | Contortionist | You push up into a bridge from the flo
 cuerdafloja | Tightrope and slackline | Funambulist | You stand on a slackline for ten seconds; You cross ten meters of slackline; You turn and sit down on it without falling off; You cross high up, with a harness; You perform or compete | You cross a wire where nobody had crossed | You hold the record for distance
 barra | Pole dance and pole sport | Firm Spin | You climb the pole and hold on with your legs; You link three spins; You go upside down without a kick; You do a figure with the strength of your arms alone; You compete or teach | You win a world championship | Your work changes how people look at the pole
 porristas | Cheerleading | Cheerleader | You do the jumps and the arms in time with the team; You lift someone or are lifted, with hands to catch you; You build a pyramid two people high; You compete with your team at national level; You compete at international level | You win a world championship | You create a team out of nothing, and it gets to the very top
-comba | Jump rope | Light Feet | You jump a hundred times in a row; You cross your arms and go on; You do a double: two turns in one jump; You jump inside two ropes at once, with others; You compete or teach | You hold a speed record | You take the rope to hundreds of schools
-defensa | Self-defense | Guard Up | You notice danger early, and leave; You set limits with your voice and your distance; You break free from a grip and run; You practice against someone who really resists; You teach others, and also tell them what doesn't work | Thousands of people learn to protect themselves with you | Someone is still alive because of what you taught them
 karate | Karate | Karateka | You do your first kata from memory; You spar with control, without hurting anyone; You earn your black belt; You compete at national level, or teach in your own dojo; You are a master, several dan up | You win a world championship | You found a style practiced in many countries
 taekwondo | Taekwondo | High Kick | You kick at chest height without losing your balance; You do a complete form; You earn your black belt; You compete at national level; You compete at international level | You win an Olympic or world medal | Your medal is your country's first
 judo | Judo | Judoka | You fall well: it is the first thing you learn; You throw someone who is moving; You earn your black belt; You compete at national level; You compete at international level | You win an Olympic or world gold | You open the doors of judo to those who couldn't get in
@@ -157,14 +148,11 @@ motociclismo | Motorcycle racing | Knee to the Asphalt | You take a course on a 
 sillaveloz | Wheelchair racing | Engine Arms | You push the racing chair in a straight line; You take the bends without losing your rhythm; You finish 10 km; You finish a marathon; You compete at international level | You win a great marathon or a Paralympic medal | A great race opens its wheelchair division because of you
 hipica | Equestrian sport | {Horseman/Horsewoman} | You saddle, mount and dismount safely; You trot and canter without pulling on the horse's mouth; You jump a low course without knocking down a rail; You compete in jumping, dressage, eventing or polo at national level; You compete at international level | You win an Olympic or world gold | You get to the top on a horse nobody wanted
 carrera | Orienteering | Map in Hand | You find every control on an easy course; You follow the map with your thumb, without stopping; You choose the fast route and not the straightest one; You compete at national level; You compete at international level | You win a world title | The sport grows in a country because you took it there
-nudos | Knots and ropes | Sailor's Hand | You tie a bowline and a clove hitch; You know which knot slips and which one holds; You tighten a rope for a tarp or a load; You build anchors that hold a person; You teach, or splice ropes | You invent a knot that others use | A book of yours on knots travels in many boats
-fuego | Making fire | Keeper of the Flame | You light a fire with a single match; You put it out completely, and leave the place as it was; You light it with wet wood; You make it by friction, with wood you found; You teach, and know when no fire should be lit | You bring back an old technique hardly anyone keeps | What you know about fire prevents great wildfires
 rastreo | Tracking | Tracker | You tell the tracks of a dog, a cat and a bird apart; You say where an animal was going, and roughly when; You follow a trail for a hundred meters; You find the animal, and it never knows; You teach, or work in conservation or rescue | You find someone they had been looking for for days | Science uses what you know, inherited from your people
 espeleologia | Caving | Light on the Helmet | You enter an easy cave with a guide, a helmet and two lights; You get through a squeeze without losing your calm; You go down a shaft on a rope, and climb back up; You draw the map of a cave; You explore new passages with your team | You reach a depth nobody had set foot in | You find something underground that changes what we knew
 barranquismo | Canyoning | Water and Rope | You go down a canyon with a guide; You rappel down a waterfall; You check the rain over the whole basin before you go in; You rig the descents for your group; You guide, with a certificate | You go down a canyon nobody had gone down | A region lives off the canyons you explored
 travesias | Long-distance hiking | Worn Sole | You carry everything you need in under ten kilos; You walk five days in a row sleeping outdoors; You plan two weeks of food and water; You finish a route of over 500 km; You finish one that takes several months | You finish the longest trails in the world, one after another | A trail you imagined crosses a country
 rescate | Mountain rescue | Rescuer | You know who to call and what to say if someone gets lost; You join a volunteer group; You take part in a search, at night or in bad weather; You bring an injured person down on a stretcher over rough ground; You lead an operation | You bring back alive someone everyone had given up on | Rescuers in many countries use a method or a device of yours
-tiempo | Reading the sky | Lookout | You recognize a storm cloud, and find shelter; You read a forecast, and say what it means for your valley; You follow the pressure and the wind for a day, and get it right; You decide whether a group goes out or stays; You write forecasts for the mountains, the sea or flying | A historic departure happens on the day you said | Everyone who goes to sea or to the hills uses a scale or a method of yours
 expediciones | Expeditions | Explorer | You draw up the gear list for a hard trip; You spend a week far from everything, and come back well; You get permits, money and equipment for an expedition; You cross a desert, a jungle or an ice field; You lead expeditions, and everyone comes back | You reach a place nobody had reached | Your people come back alive from a disaster because of how you led them
 entrenador | Coaching a team | Coach | You run a one-hour practice in which nobody stands around; You explain a correction without humiliating anyone; You coach a team for a season; You get your coaching certificate, and your team improves; You coach for a living | You win titles with several different generations | Half the sport now trains the way you do
 personal | Personal training | Voice at Your Side | You ask about injuries, fears and goals before you start; You teach an exercise in three different ways; You get certified, and train your first clients; You live off it, and your clients stay for years; You train other trainers | A champion says they got there thanks to you | A program of yours gets millions moving at home
@@ -190,53 +178,104 @@ dopaje | Anti-doping | Sealed Bottle | You explain why a substance is banned; Yo
 canchas | Groundskeeping | Groundskeeper | You paint the lines of a field straight; You mow, water and fill in the holes; You get a grass, clay, ice or hardwood surface ready for a match; You save a match after a storm; You are in charge of a stadium | Players say your field is the best in the world | Other countries copy your way of building or tending a field
 dobles | Stunt work | Stunt Double | You fall and fake a punch without hurting anyone or yourself; You rehearse a choreographed fight; You master a specialty: falls, fire, cars or horses; You work on film shoots with a safety team; You coordinate the stunts | You do the scene everyone remembers from a film | A safety system of yours protects other stunt performers
 luchalibre | Professional wrestling | Two Falls out of Three | You fall on the mat and get up; You learn holds and jumps while looking after the other one; You create your character, with its mask or its name; You wrestle for an audience; You live off wrestling | People who never watched wrestling know your character | A match of yours fills a stadium, and is still talked about
+yoga | Yoga | Yogi | You finish a class; You practice every week for three months; You hold inverted balances; You teach classes; You train other teachers | You train teachers who now teach in several countries | You still do hard postures past eighty
+pesas | Weight training | Athlete | You do the basic lifts with good technique; You train for six months without quitting; You bench press {your own body weight/half your body weight}; You bench press {1.25 times/three quarters of} your body weight; You compete in strength or bodybuilding | You deadlift {three times/twice} your weight | Thousands start training because of you
+buceo | Scuba diving | Diver | You snorkel with ease; You get the basic certification; You log 30 dives; You are a guide, or you dive in caves; You explore where nobody has been | You discover a wreck, a cave or a species | You make three thousand dives without an accident
+apnea | Freediving | Freediver | You hold your breath for a minute; You hold it for two minutes and go down 5 meters; You go down 15 meters with technique; You go down 30 meters; You compete | You go below a hundred meters on a single breath | You hold a national freediving record
+remo | Rowing | Rower | You row for half an hour with technique; You row 2 km at a good pace; You row in a crew; You race in regattas; You compete internationally | You row across an ocean | You win a medal at a world championship or the Games
+surf | Surfing | Surfer | You stand up in the white water; You catch a green wave; You turn and follow the face; You surf two-meter waves; You compete | You win a national or world championship | You take surfing to a place where nobody did it
+navegar | Sailing | Sailor | You help with a maneuver; You take the helm and trim the sails; You earn a skipper's license; You cross open sea; You sail around the world | You sail around the world | You cross an ocean alone
+tenis | Tennis | Tennis player | You keep a rally going for ten shots; You serve and play a set; You win matches at a club; You enter tournaments; You play professionally | You win a professional tournament | You are among the best hundred in the world
+arco | Archery | Archer | You shoot safely; You group your arrows at 18 meters; You compete at your club; You compete nationally; You compete internationally | You win an international medal | You hold a record for distance or aim
+billar | Pool | Pool player | You pot a ball you aimed at; You control where the cue ball stops; You clear the table in one turn; You win local tournaments; You play professionally | You win a national or world championship | You make a perfect break in a tournament
+beisbol | Baseball | Baseball player | You catch and throw with ease; You hit against a real pitcher; You play a season on a team; You play in a regional league; You play professionally | You pitch a perfect game, or a home run of yours wins a title | You enter your country's hall of fame
+baloncesto | Basketball | Basketball player | You dribble and shoot with technique; You play a full game; You play on a team with a coach; You play in a regional league; You play professionally | You play for your country, or in a top league | You sink the basket that wins a title
+boxeo | Boxing | Boxer | You keep your guard up and throw the basic punches; You string combinations together while moving your feet; You spar under control; You fight in an amateur tournament; You fight professionally | You win a national or world title | You win a medal at the Games
+jiujitsu | Jiu-jitsu | Grappler | You fall and get up without hurting yourself; You escape the basic positions; You earn the blue belt; You earn the purple belt or compete; You earn the black belt | You win a world or Pan American championship | Black belts from your academy teach in several countries
+esgrima | Fencing | Fencer | You master the guard and the lunge; You finish a bout; You compete at your club; You compete nationally; You compete internationally | You win a medal at a world championship or the Games | Champions come out of your club
+escalada | Climbing | Climber | You climb an easy route on a rope; You belay someone else; You lead climb on rock; You climb grade 7a; You open new routes | You climb a 9a route | You open routes on rock that thousands climb
+moto | Motorcycling | Biker | You start, brake and turn safely; You get your license; You take a long trip; You master rain, dirt and mountain roads; You race | You ride around the world | You win a national or international race
+patinaje | Skating | Skater | You move and stop without falling; You turn and skate backwards; You land a clean jump; You master ramps; You compete | You invent a trick that others learn | You win a national or world championship
+senderismo | Hiking | Explorer | You finish a half-day trail; You climb a volcano or a mountain on foot; You trek for several days with your own gear; You guide a group; You open new trails | You walk one of the world's great trails from end to end | You open a trail that thousands walk today
 `,
   links: `
-caminar travesias the same step, for months
-caminar marcha walking against the clock
-caminar *senderismo when the street ends
-caminar mayores the first exercise, and the last
-caminar *viajar a city is learned on foot
-caminar pasado before any sport, this
-movilidad pilates strong in the whole range
-movilidad *yoga the oldest stretching class
-movilidad contorsion the far end of flexible
-movilidad sentadilla heels down, hips low
-movilidad *sal-fisioterapia the joint that lost its range
-respirar *meditacion the breath as an anchor
-respirar *canto the same bellows
-respirar *apnea calm before going under
-respirar nervios the fastest way to slow down
-respirar estilos when to take air
-respirar *sal-respiratoria relearning how to breathe
-equilibrio cuerdafloja the same thing, higher up
-equilibrio taichi slow weight, from foot to foot
-equilibrio mayores what prevents the fall
-equilibrio *surf standing on something that moves
-equilibrio artistica ten centimeters of beam
-equilibrio *ciclismo what you never forget
-caer judo the first lesson
-caer parkour the roll that saves you
-caer dobles falling for a living
-caer *patinaje everyone starts on the floor
-caer mayores falling at eighty
-levantar muerto the same lift, with a barbell
-levantar *hogar the moving day
-levantar *sal-laboral the back that works all day
-levantar *cuidar lifting someone out of bed
-descanso *sal-sueno what the night repairs
-descanso plan the easy week is part of the plan
-descanso lesiones tired bodies break
+billar *fisica angles
+navegar *astronomia steering by the stars
+boxeo *ajedrez reading the rival
+boxeo *correr stamina
+senderismo *correr legs and lungs
+buceo *natacion safety in the water
+surf *natacion getting back to shore
+apnea *natacion air
+navegar *natacion losing your fear of the sea
+buceo apnea pressure
+apnea *meditacion slowing your pulse
+yoga *meditacion breathing
+yoga *calistenia body control
+arco *meditacion breathing before the release
+boxeo *autocontrol not fighting angry
+pesas *autocontrol constancy
+pesas *nutricion protein
+pesas *calistenia strength
+pesas remo back strength
+pesas jiujitsu grip strength
+boxeo jiujitsu combat
+boxeo *salsa footwork
+boxeo esgrima distance
+escalada *calistenia pull-ups
+escalada *montana rope and height
+remo navegar reading the water
+arco billar aim
+tenis beisbol hitting on time
+tenis esgrima reflexes
+beisbol *futbol teamwork
+moto *mecanica understanding the engine
+baloncesto *futbol reading the game
+moto *ciclismo balance
+patinaje surf balance
+patinaje *urbano the street
+moto *conducir reading traffic
+senderismo *montana altitude
+senderismo *acampar the backpack
+senderismo *orientacion not getting lost
+navegar *pesca the sea
+yoga *suelopelvico breathing and holding
+pesas *suelopelvico lifting without injury
+travesias *cue-caminar the same step, for months
+marcha *cue-caminar walking against the clock
+senderismo *cue-caminar when the street ends
+mayores *cue-caminar the first exercise, and the last
+pasado *cue-caminar before any sport, this
+pilates *cue-movilidad strong in the whole range
+yoga *cue-movilidad the oldest stretching class
+contorsion *cue-movilidad the far end of flexible
+sentadilla *cue-movilidad heels down, hips low
+apnea *cue-respirar calm before going under
+nervios *cue-respirar the fastest way to slow down
+estilos *cue-respirar when to take air
+cuerdafloja *cue-equilibrio the same thing, higher up
+taichi *cue-equilibrio slow weight, from foot to foot
+mayores *cue-equilibrio what prevents the fall
+surf *cue-equilibrio standing on something that moves
+artistica *cue-equilibrio ten centimeters of beam
+judo *cue-caer the first lesson
+parkour *cue-caer the roll that saves you
+dobles *cue-caer falling for a living
+patinaje *cue-caer everyone starts on the floor
+mayores *cue-caer falling at eighty
+muerto *cue-levantar the same lift, with a barbell
+plan *cue-descanso the easy week is part of the plan
+lesiones *cue-descanso tired bodies break
 constancia *autocontrol the days you don't feel like it
 constancia plan what is written gets done
-constancia *pesas the first six months
+constancia pesas the first six months
 constancia *diario one page, one session
 constancia aguante every day, and the last kilometer
 pilates grupo the class on the mat
 pilates *suelopelvico the deep muscles
 pilates lesiones where dancers recover
 patio *gen-juegos the rules everyone knows
-patio comba the song and the rope
+patio *cue-comba the song and the rope
 patio educacion recess is a lesson too
 patio *gen-abuelos the game your grandfather played
 patio *crianza an afternoon without screens
@@ -281,7 +320,7 @@ pasado lucha the sport on the walls of Egypt
 concentracion tiro between two heartbeats
 concentracion golf four hours, seventy swings
 concentracion *meditacion bringing the mind back
-concentracion *arco the breath before letting go
+concentracion arco the breath before letting go
 concentracion mental the routine before the shot
 aguante ultra kilometer eighty
 aguante abiertas cold, dark and swimming
@@ -309,14 +348,14 @@ equipo porristas the hands that catch you
 tactica *ajedrez three moves ahead
 tactica datos where the shots come from
 tactica americano a book of plays
-tactica *baloncesto the screen and the open man
+tactica baloncesto the screen and the open man
 tactica entrenador the change at half-time
 tactica curling chess on ice
-miedo *escalada looking down
+miedo escalada looking down
 miedo paracaidismo the open door
 miedo olas when the wall stands up
 miedo expediciones turning back is also a skill
-banca *pesas the lift everyone asks about
+banca pesas the lift everyone asks about
 banca potencia the second of the three
 banca culturismo the chest of the statue
 sentadilla potencia the first of the three
@@ -335,9 +374,9 @@ culturismo dopaje the shadow of the gym
 forzudos pueblos the stones of every village
 forzudos lanzar the caber and the shot
 rusas circuito one weight for everything
-rusas levantar hips, not back
+rusas *cue-levantar hips, not back
 circuito *calistenia bars, rings and floor
-circuito *remo the machine nobody likes
+circuito remo the machine nobody likes
 circuito grupo suffering together
 pulso *gen-hielo a table in any bar
 pulso bloque tendons that take years
@@ -355,19 +394,19 @@ maraton torneos forty thousand bibs
 maraton triatlon after the bike, this
 ultra trail a hundred kilometers of hills
 ultra travesias the trail in days, not months
-trail *senderismo the same path, running
+trail senderismo the same path, running
 trail *montana light, fast and without a tent
-trail tiempo the storm at the pass
-vallas *baloncesto rhythm, step, jump
+trail *cue-tiempo the storm at the pass
+vallas baloncesto rhythm, step, jump
 marcha arbitro the judge who watches the feet
 longitud combinadas the second event of the first day
 longitud parkour measuring the gap
-alto *baloncesto above the rim
+alto baloncesto above the rim
 garrocha artistica upside down in the air
 lanzar balonmano the arm comes last
-lanzar *beisbol from the ground to the hand
+lanzar beisbol from the ground to the hand
 combinadas triatlon one winner for several sports
-pino *yoga the pose on your head
+pino yoga the pose on your head
 pino *calistenia pushing the ground away
 pino suelo the round-off passes through it
 pino capoeira the world seen from below
@@ -380,41 +419,38 @@ ritmica figuras grace that gets a score
 suelo snowboard twists learned on a trampoline
 suelo porristas the tumbling line
 suelo dobles through the window
-parkour *patinaje the city as a playground
+parkour patinaje the city as a playground
 parkour kungfu what cinema taught the rooftops
 parkour *urbano the street has its own school
 aereos *actuacion a story in the air
 aereos barra strength that looks easy
-aereos nudos the knot that holds you
+aereos *cue-nudos the knot that holds you
 aereos cuerdafloja the same tent
-contorsion *yoga the back, and patience
+contorsion yoga the back, and patience
 contorsion sincronizada legs open above the water
 cuerdafloja pared the highline between two walls
 barra grupo the class that fills up
 barra *placer whose body is it
 porristas *gen-animar getting the stands going
-comba *boxeo the boxer's warm-up
-comba circuito fifty doubles, no rest
-comba educacion a rope costs almost nothing
-defensa *limites no is a complete sentence
-defensa *gen-violencia the danger that has a key
-defensa *jiujitsu getting up from the floor
-defensa *gen-calmar the fight that never starts
-defensa muaythai elbows at close range
+boxeo *cue-comba the boxer's warm-up
+circuito *cue-comba fifty doubles, no rest
+educacion *cue-comba a rope costs almost nothing
+jiujitsu *cue-defensa getting up from the floor
+muaythai *cue-defensa elbows at close range
 karate taekwondo cousins with different legs
 karate kungfu from China, through Okinawa
 karate *japones counting to ten on the mat
 taekwondo muaythai the kick, with other rules
-judo *jiujitsu the same grandfather
+judo jiujitsu the same grandfather
 judo lucha grips, with a jacket or without
 judo aikido using the other one's force
 lucha mma whoever takes down, decides
 lucha pueblos every people wrestles
 lucha luchalibre the real holds behind the show
-muaythai *boxeo the fists of the eight
+muaythai boxeo the fists of the eight
 muaythai mma knees in the clinch
-mma *jiujitsu the ground game
-mma *boxeo hands up
+mma jiujitsu the ground game
+mma boxeo hands up
 mma *sal-neurologia the blows that stay
 kungfu taichi hard and soft, one root
 kungfu *mandarin the names of the forms
@@ -423,8 +459,8 @@ taichi *sal-china the same idea of energy
 taichi mayores the park at seven
 taichi *meditacion stillness that moves
 aikido *gen-conflictos winning without hurting
-aikido caer rolling is half of it
-kendo *esgrima another sword, another courtesy
+aikido *cue-caer rolling is half of it
+kendo esgrima another sword, another courtesy
 kendo *japones shouting where you strike
 kendo historica the sword kept as a path
 capoeira *bateria the instrument leads the game
@@ -433,11 +469,11 @@ capoeira *urbano the circle and the battle
 capoeira *gen-noviolencia a fight disguised as a dance
 pueblos *gen-verbena the ring on the feast day
 pueblos patio before it was a sport
-historica *esgrima before it was a sport
+historica esgrima before it was a sport
 historica *historia manuals from 1400
 historica *dibujo figures from an old treatise
 voleibol takraw the same net, with feet
-voleibol *tenis the serve and the net
+voleibol tenis the serve and the net
 voleibol alto the jump at the net
 sala *futbol small court, quick feet
 sala porteria the keeper is the fifth player
@@ -450,96 +486,96 @@ rugby lucha shoulder, legs, ground
 rugby *gen-fiesta the third half
 americano preparador whoever is strong in January
 americano *sal-neurologia the head that takes the hits
-balonmano *baloncesto dribble, three steps, shoot
+balonmano baloncesto dribble, three steps, shoot
 hockey disco the same stick, on ice
 lacrosse pueblos games that belong to a people
 lacrosse *ley-consuetudinario a nation with its own team
-criquet *beisbol two bats, two cousins
+criquet beisbol two bats, two cousins
 criquet narracion five days to tell
 criquet golf reading the grass
 frisbee *futbol open space, with a disc
 frisbee golf the course with baskets
-kabaddi respirar one breath, one raid
+kabaddi *cue-respirar one breath, one raid
 kabaddi lucha holding on to the raider
-silla *baloncesto the same hoop, the same height
+silla baloncesto the same hoop, the same height
 silla adaptado the points on the court
 silla sillaveloz the chair is part of the body
 ciegos adaptado sight counts for nothing here
 ciegos *futbol a ball that rings
 ciegos *gen-discapacidad silence is a courtesy
 pingpong badminton wrist, not arm
-pingpong *tenis the table inside the house
+pingpong tenis the table inside the house
 pingpong *ley-internacional the match before the treaty
-badminton *tenis the net is higher here
+badminton tenis the net is higher here
 badminton velocidad the fastest thing hit with a racket
-padel *tenis the court closes in
+padel tenis the court closes in
 padel muro the wall plays too
 padel *gen-contactos half the deals of the city
 muro pueblos a wall in every village
-muro *tenis the other child of the hand
+muro tenis the other child of the hand
 takraw sala feet that never let it fall
 takraw taekwondo the leg above the head
 golf canchas the grass of the green
 golf *gen-contactos eighteen holes to talk
-bolos *billar angles and spin
+bolos billar angles and spin
 bolos petanca who gets closer, who knocks down
 petanca *gen-barrio the square at six
 petanca mayores the sport with no age
 petanca adaptado boccia, precision without legs
-petanca *billar touching one to move another
-dardos *arco the same line to the center
+petanca billar touching one to move another
+dardos arco the same line to the center
 dardos *gen-juegos the board in the bar
 dardos *matematicas 501, down to zero
 tiro nordico shooting out of breath
-tiro *arco the oldest aim
+tiro arco the oldest aim
 estilos *natacion one stroke is not enough
 estilos waterpolo head up, all game long
 estilos triatlon the first kilometer and a half
 estilos salvamento swimming with someone in tow
 abiertas *natacion no lane and no wall
-abiertas tiempo the tide decides
+abiertas *cue-tiempo the tide decides
 abiertas triatlon five hundred in one lake
 abiertas *viajar crossing from country to country
 waterpolo balonmano the same goal, without a floor
 clavados suelo the somersault that ends in water
 clavados miedo ten meters is very high
-sincronizada *apnea smiling without air
+sincronizada apnea smiling without air
 sincronizada *teoria speakers under the water
 salvamento *auxilios the breath you lend
 salvamento *sal-soporte thirty and two on the sand
-salvamento *surf reading the current
-kayak *remo one looks back, the other ahead
-kayak *navegar the sea from very low
+salvamento surf reading the current
+kayak remo one looks back, the other ahead
+kayak navegar the sea from very low
 kayak *pesca the quiet approach
 bravas kayak the roll that saves the day
 bravas guia the voice at the back of the raft
 bravas rescate the rope thrown in time
 bravas *ley-ambiental a river without a dam
-regata *navegar sailing against someone
+regata navegar sailing against someone
 regata tactica who has the right of way
-regata tiempo the wind on the left side of the course
-windsurf *surf the board that got a sail
+regata *cue-tiempo the wind on the left side of the course
+windsurf surf the board that got a sail
 windsurf parapente a wing in your hands
-windsurf *navegar the smallest sailboat
-submarina *apnea the wait on the bottom
+windsurf navegar the smallest sailboat
+submarina apnea the wait on the bottom
 submarina *pesca choosing the fish one by one
 submarina *cocina from the sea to the coals
-submarina *buceo the same sea, no tank
-olas *surf the day the others get out
-olas *apnea two waves on the head
+submarina buceo the same sea, no tank
+olas surf the day the others get out
+olas apnea two waves on the head
 olas salvamento the jet ski in the foam
 esqui snowboard two boards or one
 esqui travesia going up to earn it
-esqui *patinaje the edge that holds
+esqui patinaje the edge that holds
 nordico travesia the skins and the tracks
-snowboard *surf the frozen wave
-snowboard *patinaje the same tricks on snow
+snowboard surf the frozen wave
+snowboard patinaje the same tricks on snow
 saltos clavados seconds in the air, one landing
 saltos parapente the body as a wing
 saltos esqui when the run ends in the air
 travesia rescate fifteen minutes under the snow
 travesia *montana the summit in winter
-figuras *patinaje wheels change into blades
+figuras patinaje wheels change into blades
 figuras *salsa two people, one turn
 veloz patines they train on wheels in summer
 veloz velodromo the same legs, the same banking
@@ -548,19 +584,19 @@ trineo automovilismo the line through the curve
 trineo miedo headfirst at 130
 curling petanca getting close, on ice
 curling limpio calling your own foul
-bloque *escalada no rope, no height
+bloque escalada no rope, no height
 bloque *ajedrez they are called problems
 bloque equipo the hands behind you
-pared *escalada when one rope isn't enough
-pared nudos a night hanging from three points
+pared escalada when one rope isn't enough
+pared *cue-nudos a night hanging from three points
 pared hielo the wall in winter
 hielo *montana ice axe and crampons
 hielo barranquismo the same waterfall, in January
 ochomiles *montana above the last camp
 ochomiles *sal-expedicion the headache you must not ignore
 ochomiles guia those who carry the ropes
-ochomiles tiempo the two good days of May
-parapente tiempo the cloud that pulls you up
+ochomiles *cue-tiempo the two good days of May
+parapente *cue-tiempo the cloud that pulls you up
 parapente planeador circling in the same thermal
 paracaidismo piloto who takes you up
 paracaidismo parapente a canopy that learned to climb
@@ -579,44 +615,40 @@ mtb bmx jumps and small wheels
 mtb *mecanica a chain in the mud
 mtb trail the same trail, on foot
 velodromo esfuerzo one hour, alone, flat out
-bmx *patinaje the same ramp
+bmx patinaje the same ramp
 triatlon *ciclismo the long middle part
-patines *patinaje four wheels or a board
+patines patinaje four wheels or a board
 patines disco hockey without ice
 automovilismo *conducir the limit, on a closed road
 automovilismo motociclismo the same corner, on two wheels
 automovilismo *mecanica a race is won in the garage
 automovilismo *com-vehiculos two hundred sensors
-motociclismo *moto what isn't for the street
+motociclismo moto what isn't for the street
 sillaveloz material three wheels and a millimeter
 hipica *animales two athletes, one of them silent
-hipica equilibrio hands still, legs steady
+hipica *cue-equilibrio hands still, legs steady
 hipica dobles the fall from the horse
 carrera *orientacion the compass, running
 carrera trail choosing the hill or going around
 carrera *com-mapas a map drawn for running
-nudos *navegar every rope on board has a name
-nudos *escalada the figure eight
-nudos *acampar the tarp that survives the night
-fuego *supervivencia the first night
-fuego *acampar the circle everyone sits around
-fuego *parrilla coals, not flames
+navegar *cue-nudos every rope on board has a name
+escalada *cue-nudos the figure eight
 rastreo *animales who passed by last night
 rastreo rescate the broken branch
 rastreo *biologia a census without cages
 espeleologia barranquismo the river that went underground
-espeleologia *buceo the cave full of water
-espeleologia nudos a rope in the dark
+espeleologia buceo the cave full of water
+espeleologia *cue-nudos a rope in the dark
 espeleologia *paleontologia bones nobody had seen
 barranquismo *natacion the pool at the bottom
 barranquismo guia a wetsuit and good advice
-travesias *senderismo after the fifth day
+travesias senderismo after the fifth day
 travesias *acampar the house on your back
 travesias *diario the notebook in the pack
 rescate *sal-rescate the helicopter at the ridge
 rescate *gen-voluntarios those who get up at three
 rescate *montana going up when others come down
-tiempo *navegar the barometer drops
+navegar *cue-tiempo the barometer drops
 expediciones *supervivencia the plan for when the plan fails
 expediciones *proyectos two years of paperwork
 expediciones *geografia the white part of the map
@@ -643,8 +675,8 @@ mayores *sal-geriatria strength as a prescription
 mental *psicologia the mind of whoever competes
 mental *escuchar not only results
 material *carpinteria the board, the bat, the bow
-material *surf shaping foam
-material *tenis the tension of the strings
+material surf shaping foam
+material tenis the tension of the strings
 guia *gen-guia the city or the summit
 guia *auxilios hours from a hospital
 guia *montana someone else's first summit
@@ -659,7 +691,7 @@ arbitro *gen-calmar the captain who shouts
 arbitro educacion the whistle in the schoolyard
 datos *estadistica the average misleads
 datos *com-ciencia the model on the bench
-datos *beisbol where it all began
+datos beisbol where it all began
 narracion *oratoria ninety minutes without a script
 narracion *gen-presentar a voice for a crowd
 narracion prensa the live story and the next morning
@@ -688,10 +720,10 @@ dobles *cine the shot nobody forgets
 dobles *conducir the car that jumps
 luchalibre *actuacion the good, the bad and the mask
 luchalibre suelo flying from the third rope
-luchalibre *costura the mask is handmade`,
+luchalibre *costura the mask is handmade
+constancia *psi-habitos going to the gym`,
   also: `
-caminar: walk, walking every day, hiking in town | movilidad: flexibility, stretching, mobility work | respirar: breathwork, breathing exercises | equilibrio: balance training, proprioception
-caer: how to fall, breakfall | levantar: posture, lifting boxes, carrying loads, ergonomics | descanso: recovery, sleep and recovery | constancia: discipline, exercise habit
+constancia: discipline, exercise habit
 pilates: reformer pilates | patio: playground games, hopscotch, tag, marbles | plan: workout plan, periodization, training program | resistencia: cardio, endurance, aerobic fitness
 biomecanica: sports biomechanics, movement analysis | esfuerzo: sports science, exercise science | comer: sports nutrition, protein intake | lesiones: warm-up, prehab
 medir: fitness testing, workout log, personal records | pasado: sports history, ancient olympics | concentracion: concentration, mental focus | aguante: mental toughness, endurance of mind, resilience in sport
@@ -704,7 +736,7 @@ trail: trail running, mountain running, skyrunning | vallas: hurdles, steeplecha
 alto: high jumping, fosbury flop | garrocha: pole vaulting | lanzar: shot put, discus, javelin, hammer throw | combinadas: decathlon, heptathlon, combined events
 pino: handstands, hand balancing | artistica: gymnastics, balance beam, uneven bars | ritmica: rhythmic gymnast | suelo: tumbling, trampoline, acrobatics, backflip
 parkour: freerunning, free running | aereos: aerial silks, trapeze, aerial hoop, circus arts | contorsion: contortion act | cuerdafloja: tightrope, slackline, highline, tightrope walking
-barra: pole dance, pole dancing, pole fitness | porristas: cheer, cheerleader | comba: skipping rope, double dutch, rope skipping | defensa: self defence, krav maga
+barra: pole dance, pole dancing, pole fitness | porristas: cheer, cheerleader
 karate: shotokan, kyokushin | taekwondo: tae kwon do | judo: judoka | lucha: wrestling, freestyle wrestling, greco-roman wrestling
 muaythai: muay thai, kickboxing, thai boxing | mma: cage fighting, ufc | kungfu: wushu, wing chun, sanda, shaolin | taichi: tai chi chuan, taiji
 aikido: aikidoka | kendo: iaido, kenjutsu | capoeira: capoeira angola | pueblos: sumo, glima, sambo, pehlwani, oil wrestling
@@ -724,30 +756,28 @@ hielo: ice climber, mixed climbing | ochomiles: eight-thousanders, everest, high
 planeador: gliding, sailplane, hot air balloon, soaring | piloto: pilot, flying, private pilot, aviation | ruta: road bike, road racing, bike racing | mtb: mountain bike, downhill biking, enduro
 velodromo: fixed gear racing, velodrome | bmx: bmx freestyle, bike tricks | triatlon: ironman, triathlete, duathlon | patines: inline skating, roller derby, rollerblading, quad skates
 automovilismo: racing, karting, rally, formula 1, drifting, race driver, racing driver | motociclismo: motocross, motogp, trials riding, enduro motorcycle | sillaveloz: handcycling, wheelchair marathon | hipica: horse riding, show jumping, dressage, polo, eventing, horseback riding
-carrera: orienteering race, rogaining | nudos: rope work, tying knots, splicing, knots | fuego: campfire, bushcraft fire, fire starting | rastreo: animal tracks, reading tracks
+carrera: orienteering race, rogaining | rastreo: animal tracks, reading tracks
 espeleologia: spelunking, potholing, cave exploration | barranquismo: canyoneering, rappelling | travesias: thru-hiking, backpacking trip, trekking | rescate: search and rescue
-tiempo: weather forecasting, reading clouds, meteorology | expediciones: explorer, polar expedition, expedition leader | entrenador: coach, soccer coach, basketball coach, coaching | personal: personal trainer, fitness coach
+expediciones: explorer, polar expedition, expedition leader | entrenador: coach, soccer coach, basketball coach, coaching | personal: personal trainer, fitness coach
 preparador: strength coach, conditioning coach, athletic training | educacion: pe teacher, gym teacher | cantera: youth coach, kids soccer coach | grupo: aerobics, spinning class, zumba, fitness instructor
 adaptado: paralympic sport, special olympics, guide runner | mayores: senior fitness, exercise for seniors | mental: sports psychology, mental coach | material: racket stringing, surfboard shaping, frame building, ski tuning
 guia: mountain guide, rafting guide, dive guide, outdoor guide | olfato: talent scout, football scout | atleta: professional athlete, pro athlete, olympian | arbitro: referee, umpire, line judge
 datos: sabermetrics, sports data | narracion: sportscaster, play-by-play, commentator, announcer | prensa: sportswriter, sports photography, sports reporter | direccion: sporting director, general manager, sports marketing
 torneos: race director, tournament organizer, organizing a race | club: sports club, starting a club, running club | dopaje: doping control, drug testing in sport | canchas: greenkeeper, turf, sports field maintenance
-dobles: stuntman, stuntwoman, stunt performer, stage combat | luchalibre: wrestler show, wwe, pro wrestling, lucha libre`,
+dobles: stuntman, stuntwoman, stunt performer, stage combat | luchalibre: wrestler show, wwe, pro wrestling, lucha libre
+yoga: pilates
+pesas: gym, lift weights, weightlifting, lifting, go to the gym
+surf: surf
+navegar: sail
+arco: shoot a bow
+billar: billiards, snooker
+boxeo: box
+jiujitsu: jiu jitsu, bjj
+escalada: rock climbing, climb
+moto: motorcycle, motorcycles, motorbike, ride a motorcycle
+patinaje: skate, skateboarding, skateboard, ice skating, roller skating
+senderismo: hike, trekking`,
   people: `
-caminar | Grandma Gatewood | Walked the whole Appalachian Trail on her own at 67, in sneakers
-caminar | Peace Pilgrim | Walked more than 40,000 km across the United States for peace
-movilidad | Johanna Quaas | Was the oldest gymnast still competing, at 86
-movilidad | Moshé Feldenkrais | Hurt his knee, and created a method for relearning how to move
-respirar | F. Matthias Alexander | An actor who lost his voice, and found out how posture and breath bring it back
-respirar | Stig Severinsen | Held his breath for 22 minutes, and teaches others to breathe
-equilibrio | Bill Dan | Balances rough stones on top of each other, with nothing but patience
-equilibrio | Mary Tinetti | Showed that many falls in old age can be foreseen and prevented
-caer | Vesna Vulović | Survived the highest fall without a parachute: 10,160 meters
-caer | Juliane Koepcke | Fell 3,000 meters strapped to her seat, and walked out of the rainforest
-levantar | Lillian Moller Gilbreth | Studied how people move at work, so that it would tire them less
-levantar | Wojciech Jastrzębowski | Gave ergonomics its name in 1857: a science of work that wears nobody out
-descanso | Kelly Slater | Won at Pipeline a few days before turning 50
-descanso | Dara Torres | Won three Olympic silver medals in the pool at 41
 constancia | Ron Hill | Ran every single day for 52 years
 constancia | Cal Ripken Jr. | Played 2,632 baseball games in a row without missing one
 pilates | Joseph Pilates | Invented the method that carries his name, and called it Contrology
@@ -850,8 +880,6 @@ barra | Felix Cane | Won world titles in pole dance, and took it to Cirque du So
 barra | Oona Kivelä | Left gymnastics at 24, and became pole world champion four times
 porristas | Lawrence Herkimer | Gave his name to a jump, and patented the pom-pom
 porristas | Monica Aldama | Took a small-town college team to one national title after another
-defensa | Edith Garrud | Taught jujutsu to the suffragettes so that they could protect themselves
-defensa | Imi Lichtenfeld | Created krav maga from what worked in street fights
 karate | Gichin Funakoshi | Took karate from Okinawa to the rest of Japan
 karate | Sandra Sánchez | Won the first Olympic gold in women's kata, at 39
 taekwondo | Rohullah Nikpai | Won Afghanistan's first Olympic medal
@@ -1004,10 +1032,6 @@ hipica | Harry deLeyer | Bought a plow horse for 80 dollars, and won the great s
 hipica | Lis Hartel | Had polio, needed help to mount, and won two Olympic silvers in dressage
 carrera | Simone Niggli-Luder | Won more than twenty world titles in orienteering
 carrera | Björn Kjellström | Helped create a modern compass, and took orienteering to America
-nudos | Clifford Warren Ashley | Collected almost four thousand knots in a single book
-nudos | Karl Prusik | Invented the knot climbers use to go up a rope
-fuego | Ray Mears | Taught television audiences how the first peoples make fire
-fuego | Ötzi | Carried embers and tinder fungus over the Alps more than 5,000 years ago
 rastreo | Jim Corbett | Tracked man-eating tigers on foot, and then defended the tigers
 rastreo | Alexander Riley = Alexander Riley (tracker) | An Aboriginal tracker who found lost people for the Australian police
 espeleologia | Édouard-Alfred Martel | Explored hundreds of caves, and founded the science of caves
@@ -1018,8 +1042,6 @@ travesias | Jennifer Pharr Davis | Walked the whole Appalachian Trail in 46 days
 travesias | Benton MacKaye | Imagined the Appalachian Trail, and others helped him build it
 rescate | Hamish MacInnes | Designed a folding stretcher used in mountain rescue around the world
 rescate | Hermann Geiger | A pilot who landed on glaciers to bring injured climbers down
-tiempo | Francis Beaufort | Created the wind scale that sailors still use
-tiempo | Maureen Flavin Sweeney | Her weather readings from the coast of Ireland helped choose the date of D-Day
 expediciones | Ernest Shackleton | Lost his ship in the ice, and brought back alive every man who was on it
 expediciones | Ann Bancroft | The first woman to reach the North Pole by sled and on foot
 entrenador | Pat Summitt | Won eight titles, and every player who finished with her graduated
@@ -1072,8 +1094,44 @@ luchalibre | El Santo | Never took off his silver mask in public until the end o
 luchalibre | Mildred Burke | Champion for almost two decades, who first wrestled men at fairs
 takraw | Suebsak Phunsueb | Won gold at the Asian Games with Thailand, and then became an actor
 takraw | Pornchai Kaokaew | The striker of Thailand, who spins in the air to kick the ball over the net
-comba | Zorawar Singh = Zorawar Singh (jump-rope athlete) | Broke records jumping rope on roller skates
-comba | Ashrita Furman | Holds hundreds of odd records, several of them with a jump rope
 @ | Milo of Croton | Won the wrestling at Olympia six times, and went to war dressed as Heracles
-@ | Babe Didrikson Zaharias | Won Olympic medals in running, jumping and throwing, and then ten golf majors`,
+@ | Babe Didrikson Zaharias | Won Olympic medals in running, jumping and throwing, and then ten golf majors
+yoga | B. K. S. Iyengar | A sickly child who used belts and blocks so that anyone could do each posture
+yoga | Indra Devi | Opened a yoga studio in Hollywood in 1948, and began a new life in Argentina at 85
+pesas | Abbye Stockton = Abbye "Pudgy" Stockton | Lifted weights on Muscle Beach in the forties, and showed women that they could
+pesas | Reg Park | Won Mr. Universe three times, played Hercules, and made a boy called Schwarzenegger want to lift
+buceo | Jacques Cousteau | Helped invent the diving regulator, and showed the world the bottom of the sea
+buceo | Sylvia Earle | Walked on the sea floor at 381 meters, and has spent thousands of hours under water
+apnea | Natalia Molchanova | Took up freediving at forty, and set dozens of world records
+apnea | Herbert Nitsch | An airline pilot who, on days off, went deeper on one breath than anyone: 214 meters
+remo | Roz Savage | Left her office job, and rowed alone across three oceans
+remo | Ekaterina Karsten | Rowed in seven Olympic Games, and won two golds
+surf | Duke Kahanamoku | A Hawaiian swimmer with Olympic golds who taught the world to surf
+surf | Bethany Hamilton | Lost an arm to a shark at thirteen, and was back on her board a month later
+navegar | Joshua Slocum | Rebuilt an old oyster boat, and was the first to sail around the world alone
+navegar | Laura Dekker | Finished her voyage around the world alone at sixteen, after fighting in court to leave
+tenis | Serena Williams | Learned on the public courts of Compton, and won 23 Grand Slam singles titles
+tenis | Rafael Nadal | Right-handed for everything else, he plays with his left, and won Roland Garros 14 times
+arco | Kim Soo-nyung | Won two Olympic golds at seventeen, left to raise her children, and came back to win another
+arco | Matt Stutzman | Born without arms, he draws the bow with his feet, and won Paralympic gold
+billar | Efren Reyes | Grew up sleeping on the tables of his uncle's pool hall, and was called The Magician
+billar | Ronnie O'Sullivan | Cleared the table with the maximum score, 147, in just over five minutes
+beisbol | Dennis Martínez | Pitched a perfect game in 1991, years after overcoming alcohol: Nicaragua calls him El Presidente
+beisbol | Roberto Clemente | Reached 3,000 hits, and died taking aid to the victims of the earthquake in Nicaragua
+baloncesto | Michael Jordan | Was left out of his school's first team, and won six NBA titles
+baloncesto | Hortência Marcari | Took Brazil to the 1994 world title, and is in the Hall of Fame
+boxeo | Alexis Argüello | From a poor district of Nicaragua, he was world champion in three weight classes, and a gentleman
+boxeo | Claressa Shields | A girl from Flint who won two Olympic golds, and then titles in several weight classes
+jiujitsu | Hélio Gracie | Worked on judo's ground techniques until a smaller person could win with them
+jiujitsu | Roger Gracie | Beat almost everyone with the first choke a beginner learns
+esgrima | Edoardo Mangiarotti | A right-hander whose father made him fence with his left, and he won 13 Olympic medals
+esgrima | Bebe Vio = Beatrice Vio | Lost her arms and legs to meningitis, and won Paralympic gold in fencing
+escalada | Adam Ondra | Climbed the first route in the world graded 9c, in a cave in Norway
+escalada | Ashima Shiraishi | Began on a rock in Central Park at six, and at fourteen climbed what only men had
+moto | Bessie Stringfield | Crossed the United States alone on her motorcycle eight times, when many towns refused her a bed
+moto | Ted Simon | Rode around the world for four years in the seventies, and told it in Jupiter's Travels
+patinaje | Rodney Mullen | Alone in the garage of a farmhouse, he invented tricks that every skater knows
+patinaje | Tony Hawk | Landed the first 900 in a competition: two and a half turns in the air
+senderismo | Cheryl Strayed | Walked 1,100 miles of the Pacific Crest Trail alone, and wrote Wild
+senderismo | Earl Shaffer | Came back from the war, and was the first known to walk the whole Appalachian Trail in one go`,
 };

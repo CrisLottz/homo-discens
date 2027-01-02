@@ -48,9 +48,9 @@
 
 <p align="center"><em>The map of Irene, an invented jurist.</em></p>
 
-A skill tree like the ones in role-playing games, for real life: 142 skills in 14 parts of the body and 263 connections between them, each with its reason. Languages grow out of the mouth, pottery out of the palm of the hand, chess out of the brain.
+A skill tree like the ones in role-playing games, for real life: 158 skills in 14 parts of the body and 343 connections between them, each with its reason. On the sheet is what any person on Earth has at hand: saying sorry comes out of the mouth, fixing things out of the palm of the hand, wondering out of the brain. Anyone can begin, and becoming a Master takes years.
 
-Beyond the sheet, thirty branches of knowledge leave the body and travel from the old paper to a painted sky, where each one ends in an ascension. Nine are written: [Law](#the-thirty-branches), with 104 skills, [Computing](#computing), with 139, [People skills](#people-skills), with 120, [Health](#health), with 144, [the Body](#the-body), with 170, [Languages](#languages), with 187, [Psychology](#psychology), with 192, [Philosophy](#philosophy), with 182, and [Religion](#religion), with 179. Another six have begun, with trades such as welding, animation or 3D modeling.
+Beyond the sheet, thirty branches of knowledge grow from those skills, such as Mathematics from doing sums, and travel from the old paper to a painted sky, where each one ends in an ascension. Nine are written: [Law](#the-thirty-branches), with 104 skills, [Computing](#computing), with 142, [People skills](#people-skills), with 108, [Health](#health), with 144, [the Body](#the-body), with 177, [Languages](#languages), with 195, [Psychology](#psychology), with 190, [Philosophy](#philosophy), with 181, and [Religion](#religion), with 178. Another six have begun, with trades such as welding, animation or 3D modeling.
 
 ## Use it
 
@@ -78,8 +78,8 @@ To see a full map without filling in yours, download [`examples/bruno.json`](exa
 
 - **The part of the body** is the one that puts in the most: what you understand comes out of the brain, what you carry out of the shoulders, what you feed others out of the stomach.
 - **Near or far** says how many people do it, not how much it is worth. What nearly everyone has done grows next to the body, and what takes years or a teacher sits farther out.
-- **Inside the frame** is what anyone can learn in life, whatever their job: cooking, paperwork, using a computer.
-- **Outside the frame** are the trades and sciences, in thirty branches. Point at a sign and the part of the body it comes from lights up, with the whole way to it.
+- **Inside the frame** is what anyone can learn in life, whatever their job or their country: walking, telling a story, keeping accounts, learning another language.
+- **Outside the frame** is what belongs to one place, one taste or one trade, in thirty branches: each language, each sport, each science. Point at a sign and the part of the body it comes from lights up, with the whole way to it.
 
 The idea is older than the web. Renaissance scholars called the human being a little world, and the [Zodiac Man](https://en.wikipedia.org/wiki/Zodiac_Man) of their almanacs tied each part of the body to a sign of the sky.
 
@@ -87,17 +87,17 @@ The idea is older than the web. Renaissance scholars called the human being a li
 
 ### The thirty branches
 
-They go from Law, Health or Computing to Dance, Cooking or the Farm. Each one starts at a skill of the body, opens into smaller branches and ends in an engraving of the 15th to 19th century.
+They go from Law, Health or Computing to Dance, Cooking or the Farm. Each one starts at a general skill of the sheet, which comes out of a part of the body, then opens into smaller branches and ends in an engraving of the 15th to 19th century.
 
 ![The open plane: the sheet with the body at the centre, thirty branches leaving it, and a blue sky with gold stars, a sun and a moon around them](docs/media/plane.jpg)
 
-**Law is the first one:** 104 skills in 12 smaller branches, from legal theory to the bailiff's work, so whoever works with the law anywhere finds a place in it: codes, precedent, Islamic, Jewish, canon, Hindu and customary law; judges, prosecutors and public defenders, but also paralegals, court reporters, interpreters, notaries and mediators. The 24 still being written show their blank places and their ascension, and six of them already hold the trades that used to be on the sheet, each with its tests and its two feats.
+**Law is the first one:** 104 skills in 12 smaller branches, from legal theory to the bailiff's work, so whoever works with the law anywhere finds a place in it: codes, precedent, Islamic, Jewish, canon, Hindu and customary law; judges, prosecutors and public defenders, but also paralegals, court reporters, interpreters, notaries and mediators. The 21 still being written show their blank places and their ascension, and six of them already hold a few trades, each with its tests and its two feats. Another 48 skills, such as Guitar or Carpentry, wait on the sheet until the branch they belong to is written.
 
 ![The branch of Law with the names of its skills, from the paper on the right to the sky on the left, where Justice shines](docs/media/law.jpg)
 
-**Master.** Passing the five tests makes you an expert. Above that, each skill of a branch has two feats that roughly one in a hundred people of the trade have, such as freeing an innocent person who had already been convicted. One of the two is enough: the skill gets three stars and a golden glow. The skills of the body don't have feats yet.
+**Master.** Passing the five tests makes you an expert. Above that, each skill has two feats. In a branch, roughly one in a hundred people of the trade have them, such as freeing an innocent person who had already been convicted. On the sheet they need no trade, such as crossing a country on foot. One of the two is enough: the skill gets three stars and a golden glow. Only the 48 that wait for their branch have no feats yet.
 
-**It can be done.** Under its feats, each skill of a branch names two real people known for something like them: Grace Hopper under COBOL, Bass Reeves under Enforcement officer. So does the ascension of each written branch. Every name opens its article on Wikipedia, in your language when there is one.
+**It can be done.** Under its feats, each skill names two real people known for something like them: Grandma Gatewood under Walking, Grace Hopper under COBOL, Bass Reeves under Enforcement officer. So does the ascension of each written branch. Every name opens its article on Wikipedia, in your language when there is one.
 
 **The ascension.** The engraving at the end of a branch lights up when all its conditions are met at once, and gives a title that goes on your map. Justice has eight:
 
@@ -118,7 +118,7 @@ A great trial lawyer who never taught, or one who only knows criminal law, doesn
 
 ### Computing
 
-139 skills in 14 smaller branches, for whoever works with computers anywhere, with or without a degree:
+142 skills in 14 smaller branches, for whoever works with computers anywhere, with or without a degree:
 
 | | |
 |---|---|
@@ -134,7 +134,7 @@ Its ascension is the Book Wheel, drawn in 1588 to jump from one book to another 
 
 ### People skills
 
-120 skills in 13 smaller branches, for treating people well at home, on the street and at work. More than half of them are nobody's trade: a good friend, someone who apologizes or someone who visits prisoners can reach Master too.
+108 skills in 13 smaller branches, for treating people well at home, on the street and at work. Another 12 that anyone has at hand, such as Apologizing or Empathy, are on the sheet and count for it. More than half of them are nobody's trade: a good friend, someone who apologizes or someone who visits prisoners can reach Master too.
 
 | | |
 |---|---|
@@ -168,7 +168,7 @@ The map says what can be learned, and doesn't replace a doctor. Traditional medi
 
 ### The Body
 
-170 skills in 16 smaller branches, for whoever moves, competes, teaches or works in sport, and for whoever only wants to walk every day without pain:
+177 skills in 16 smaller branches, for whoever moves, competes, teaches or works in sport, and for whoever only wants to walk every day without pain:
 
 | | |
 |---|---|
@@ -184,7 +184,7 @@ Its ascension is the Farnese Hercules, resting on his club after his labours. No
 
 ### Languages
 
-187 skills in 20 smaller branches, for whoever learns, translates, interprets, teaches or saves a language, and for whoever only wants to understand their grandparents:
+195 skills in 20 smaller branches, for whoever learns, translates, interprets, teaches or saves a language, and for whoever only wants to understand their grandparents:
 
 | | |
 |---|---|
@@ -196,11 +196,11 @@ A conference interpreter finds a place in it, and so do those who translate the 
 
 ![The branch of Languages with the names of its skills, from the paper on the left to the sky on the right, where the Tower of Babel shines](docs/media/languages.jpg)
 
-Its ascension is the Tower of Babel, drawn in 1679 for a scholar who wanted to know where every language came from, and its title is Dragoman, the interpreter of the old courts and ports of the East. Collecting languages is not enough: among its eight conditions are being an Expert in two languages of different families, Practitioner in a third, Master of a trade that puts them at the service of others, and looking after your own. Your mother tongue counts as one of the two, and so do the languages of the body, such as French or Japanese. No condition asks to hear or to speak aloud, so a deaf teacher can reach it too.
+Its ascension is the Tower of Babel, drawn in 1679 for a scholar who wanted to know where every language came from, and its title is Dragoman, the interpreter of the old courts and ports of the East. Collecting languages is not enough: among its eight conditions are being an Expert in two languages of different families, Practitioner in a third, Master of a trade that puts them at the service of others, and looking after your own. Your mother tongue counts as one of the two. No condition asks to hear or to speak aloud, so a deaf teacher can reach it too.
 
 ### Psychology
 
-192 skills in 17 smaller branches, for whoever studies the mind, sees patients, does research or looks after a school, and for whoever only wants to understand themselves better:
+190 skills in 17 smaller branches, for whoever studies the mind, sees patients, does research or looks after a school, and for whoever only wants to understand themselves better:
 
 | | |
 |---|---|
@@ -210,7 +210,7 @@ Its ascension is the Tower of Babel, drawn in 1679 for a scholar who wanted to k
 
 A psychoanalyst finds a place in it, and so do those who measure memory in a laboratory, treat panic, guide a school, design a cockpit, accompany witnesses in a trial, sit with a village after an earthquake or heal as their people always have. Depression, autism or hearing voices are skills because there are people who live with them, people who stand by them and people who treat them, and the tests are for all three. Nearly all of the 54 [divisions of the American Psychological Association](https://www.apa.org/about/division) have a place here or next door: sport is in the Body, couples and families in People skills, and psychiatry and sleep in Health.
 
-<p align="center"><img src="docs/media/psychology.jpg" width="640" alt="The branch of Psychology with the names of its skills, from the paper at the bottom left to the sky at the top right, where Melancholy shines"></p>
+<p align="center"><img src="docs/media/psychology.jpg" width="760" alt="The branch of Psychology with the names of its skills, from the paper at the bottom left to the sky at the top right, where Melancholy shines"></p>
 
 Its ascension is Melancholy, engraved by Dürer in 1514: a figure with wings and every tool who can't move. Its title is Psychagogue, in Greek the guide of souls. A therapist, a researcher who never had patients, a school psychologist or someone who came back from psychosis and helps others back can reach it. Among its eight conditions are being Master of one field and of one trade, and Practitioner in four of the eight branches of what is studied. Nobody gets there without looking at themselves first, at what they feel and at their own biases, nor on faith alone: it also asks for reading a study with a critical eye.
 
@@ -218,7 +218,7 @@ The map diagnoses nobody and doesn't replace a professional. The tests that trea
 
 ### Philosophy
 
-182 skills in 17 smaller branches, for whoever reads, writes, teaches or argues philosophy in any tradition, and for whoever never opened a book of it and can't stop asking why:
+181 skills in 17 smaller branches, for whoever reads, writes, teaches or argues philosophy in any tradition, and for whoever never opened a book of it and can't stop asking why:
 
 | | |
 |---|---|
@@ -228,7 +228,7 @@ The map diagnoses nobody and doesn't replace a professional. The tests that trea
 
 A professor of logic finds a place in it, and so do those who keep a table for strangers in a cafe, sit on the ethics committee of a hospital, think with six-year-olds, translate Sanskrit, teach in a prison, practice Stoicism before breakfast or carry the proverbs of their people. Greece and Germany are there, and so are China, India, Japan, Korea, Tibet, Islam, Africa, the Andes and the Mexica. Faith itself has its own branch, [Religion](#religion); here it is an argument, for and against.
 
-<p align="center"><img src="docs/media/philosophy.jpg" width="820" alt="The branch of Philosophy with the names of its skills, from the paper on the left to the sky on the right, where Diogenes shines"></p>
+<p align="center"><img src="docs/media/philosophy.jpg" width="460" alt="The branch of Philosophy with the names of its skills, from the paper at the bottom to the sky at the top, where Diogenes shines"></p>
 
 Its ascension is Diogenes, who lived in a jar and looked for an honest person with a lamp in broad daylight, in the woodcut Ugo da Carpi made about 1525. Its title is Scholarch, the head of a school in ancient Athens. No condition asks for a degree or a chair. Among its eight are being Master of one question and of one trade, Practitioner in five of the eleven branches of what is thought about, Advanced in looking for the best objection to your own ideas, and one exercise of living that you practice, not just read about.
 
@@ -236,7 +236,7 @@ No test asks what you think, only for your reasons and the best case against the
 
 ### Religion
 
-179 skills in 18 smaller branches, for whoever prays, doubts, serves or studies in any tradition, for whoever left one, and for whoever never had any:
+178 skills in 18 smaller branches, for whoever prays, doubts, serves or studies in any tradition, for whoever left one, and for whoever never had any:
 
 | | |
 |---|---|
@@ -300,13 +300,13 @@ npm ci --prefix lint && npm run lint    # Obsidian's rules for plugins; only thi
 **To add a skill:**
 
 1. Write one line in `src/skills.js`: its id, how specialized it is (1 to 5) and its icon.
-2. Write its name, role, five tests someone can prove they did, and connections in **each** file of `src/lang/`.
+2. Write its name, role, five tests someone can prove they did, two feats, two real people and connections in **each** file of `src/lang/`.
 3. Put it in one topic of `src/questions.js`.
 4. Run `node icons.mjs <icons.json>` (from the npm package `@iconify-json/game-icons`), then `node layout.mjs` to find its place, and `npm run check`, which says what is missing.
 
 **To write a branch,** follow Law:
 
-1. `src/fields/leyes.js` holds its smaller branches, the id and icon of each skill, and the conditions of its ascension. A trade that grew on the body keeps the id it had (`kept`, in `computacion.js`), so nobody loses what they saved. A branch can start with a few skills and no conditions, like `musica.js`: the page shows it as being written until it has a `summit`. `leyes.en.js` and `leyes.es.js` hold the names, roles, tests, feats, connections and real people, and explain their format. `node scripts/check-people.mjs` asks Wikipedia whether their articles are still there.
+1. `src/fields/leyes.js` holds its smaller branches, the id and icon of each skill, and the conditions of its ascension. A skill that grew on the body and belongs to the branch moves to it with the id it had (`kept`) and leaves the `WAITING` list, so nobody loses what they saved. One that anyone has at hand stays on the sheet and still counts for the branch (`guests`). A branch can start with a few skills and no conditions, like `musica.js`: the page shows it as being written until it has a `summit`. `leyes.en.js` and `leyes.es.js` hold the names, roles, tests, feats, connections and real people, and explain their format. `node scripts/check-people.mjs` asks Wikipedia whether their articles are still there.
 2. Run `node icons.mjs <icons.json>` and `node plane-map.mjs`, which places the skills without names touching.
 3. Add to `check.mjs` who should reach the ascension and who shouldn't, and run `npm run check`.
 
@@ -314,7 +314,7 @@ npm ci --prefix lint && npm run lint    # Obsidian's rules for plugins; only thi
 
 ## How it works
 
-- **The interview** (`src/questions.js`) has 34 topics. Each has a probability of "yes" that moves with your answers through the connections between skills. It asks the topic worth most, guesses a skill when most of its neighbours are known, and stops when the rest is probably a "no". `src/quiz.js` draws it.
+- **The interview** (`src/questions.js`) has 40 topics. Each has a probability of "yes" that moves with your answers through the connections between skills. It asks the topic worth most, guesses a skill when most of its neighbours are known, and stops when the rest is probably a "no". `src/quiz.js` draws it.
 - **Your own skills** are matched with the catalogue first (other names, typing mistakes). The rest goes to the closest free place beside its part of the body, guessed from a few key words. English and Spanish names both work, whatever the language of the page.
 - **The map** (`src/app.js`) draws branches and connections on a canvas and skills in SVG. `src/filters.js` holds the filters and `src/figures.js` the engravings.
 - **The old sheet** (`src/sheet.js`) draws the stains, folds, chart frame, Vitruvian circle and square, wind rose and mirror writing. `tools/paper.py` makes the grain of the paper.

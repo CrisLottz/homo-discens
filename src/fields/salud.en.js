@@ -20,7 +20,6 @@ BRANCHES.salud.en = {
   ],
   skills: `
 signos | Vital signs | Steady Pulse | You take your own pulse, and count someone's breaths without them noticing; You take blood pressure and temperature well, and know which numbers are worrying; You interpret blood sugar and oxygen according to the person and the moment; You take them every day on a shift, and warn in time when one changes; You teach others to measure them, and notice when it's the device that is wrong | You notice a change nobody had seen, and the person comes through alive | A scale or a device of yours watches over the patients of many hospitals
-emergencia | Spotting an emergency | Watchful Eye | You recognize a heart attack and a stroke by their signs, and call for help at once; You tell a faint from a cardiac arrest, and a scare from a severe allergy; You know which signs can't wait until tomorrow in a baby, a pregnancy and an old person; You decide every day who needs help now, at work or as a volunteer; You train others with cases that looked like nothing | Several people are alive because of what you recognized in time | A campaign of yours gets people to the hospital sooner
 botiquin | Everyday medicines | Keeper of the Medicine Cabinet | You read the whole label: dose, times and expiry date; You know what everything in your medicine cabinet is for, and what must not be mixed; You explain why an antibiotic doesn't cure a cold, and never take one without a prescription; You manage for months the medicines of someone with several treatments, without a mistake; You teach carers or neighbors to use them safely | A package, a leaflet or an app of yours prevents mistakes in thousands of homes | A whole community stops self-medicating with something dangerous because of your work
 drogas | Drugs: effects and risks | Counselor without Sermons | You explain what alcohol, tobacco and caffeine do in the body; You tell stimulants, depressants, opioids and hallucinogens apart, and know which mixtures kill; You recognize an overdose, and know what to do until help arrives; You work or volunteer in prevention, and talk with facts instead of fear; You train schools, police forces or health centers | Overdose deaths fall somewhere because of a program of yours | A book or a study of yours changes how people talk about a drug
 chequeos | Prevention and checkups | One Step Ahead | You know which vaccines you have and which you are missing; You get the checkups your age and family history call for; You change a habit that was hurting you, and keep it up for a year; You explain when a checkup helps and when it only frightens; You organize prevention days, or keep track of a whole community | A screening test is offered to a whole country partly because of your work | Thousands of people drop a harmful habit with your method
@@ -163,19 +162,28 @@ sanitaria | Health inspection | Health Inspector | You keep raw and cooked apart
 hospital | Running a hospital | Hospital Director | You explain who does what in a hospital; You organize the shifts, and nothing is left uncovered; You manage the budget or the purchases of a service; You run a hospital or a clinic, and it improves; You hold one together in a crisis, with the staff on your side | You found a hospital that is still open | Your way of organizing a hospital is copied in other countries
 sistemas | Health systems | Architect of Health | You explain who pays in your country when someone gets sick; You compare two countries: how much they spend and how long they live; You work out whether a treatment is worth what it costs; You work in a ministry, an insurer or an international body; A reform of yours gives care to people who had none | A health system for everyone is born partly from you | Many countries decide with a measure or a study of yours
 divulgacion | Explaining health | Health Communicator | You explain a disease to your grandmother, and she repeats it right; You debunk a health hoax without humiliating whoever sent it; You cite your sources, and correct yourself when you're wrong; Thousands follow your advice, and you aren't secretly selling anything; Doctors and the media look for you in a crisis | You face the public in an epidemic, and people believe you | A book, a program or some data of yours changes what people believe
+parto | Birth support | Midwife | You know the stages of a pregnancy; You know when it is time to leave for the hospital; You support someone through their labor; You train as a doula or in nursing; You deliver babies | You deliver more than a thousand babies | A way of yours of attending births means fewer mothers or babies die
 `,
   links: `
-signos emergencia the number that raises the alarm
+parto *auxilios if the baby won't wait
+parto *fertilidad from cycle to birth
+parto *crianza the arrival
+parto *cuidar being there
+parto *suelopelvico recovering
+fisioterapia *cue-movilidad the joint that lost its range
+respiratoria *cue-respirar relearning how to breathe
+laboral *cue-levantar the back that works all day
+sueno *cue-descanso what the night repairs
+signos *sal-emergencia the number that raises the alarm
 signos enfermeria the round of every shift
 signos hipertension the silent number
 signos exploracion what comes before the stethoscope
 signos sepsis fever, fast heart, fast breath
 signos *auxilios is there a pulse, is there breath
-emergencia ictus face, arm, speech, time
-emergencia cardiologia the pain that goes down the arm
-emergencia despacho what you say in the first call
-emergencia alergologia the throat that closes
-emergencia *auxilios seeing it, then acting
+ictus *sal-emergencia face, arm, speech, time
+cardiologia *sal-emergencia the pain that goes down the arm
+despacho *sal-emergencia what you say in the first call
+alergologia *sal-emergencia the throat that closes
 botiquin boticario the person to ask
 botiquin farmacologia why every eight hours
 botiquin antibioticos the box you must not open on your own
@@ -406,7 +414,7 @@ ginecologia *saludsexual the test every few years
 ginecologia oncologia a cancer that can be erased
 obstetricia parteria the normal birth and the other one
 obstetricia ecografia the first picture
-parteria *parto who holds your hand
+parteria parto who holds your hand
 parteria tradicional the oldest trade of care
 parteria enfermeria two sister professions
 reproduccion *fertilidad knowing your own calendar
@@ -572,7 +580,7 @@ divulgacion *escritura the case told well
 divulgacion *digital the hoax in the family chat
 divulgacion vacunacion answering the fear`,
   also: `
-signos: blood pressure, pulse, temperature, vitals, taking blood pressure | emergencia: heart attack signs, warning signs | botiquin: medicine cabinet, over the counter medicines, medication | drogas: drugs, harm reduction, drug prevention
+signos: blood pressure, pulse, temperature, vitals, taking blood pressure | botiquin: medicine cabinet, over the counter medicines, medication | drogas: drugs, harm reduction, drug prevention
 chequeos: checkups, screening, preventive medicine | analisis: blood test, lab results | paciente: patient advocacy, living with an illness | medicina: doctor, physician, medical school
 anatomia: human anatomy, dissection | fisiologia: human physiology | histologia: tissues | patologia: pathophysiology
 farmacologia: how drugs work | microbiologia: bacteria, microbiology | inmunologia: immune system | genetica: genetics, genetic counseling
@@ -611,8 +619,6 @@ sanitaria: food safety, food inspector | hospital: hospital administration, hosp
   people: `
 signos | Scipione Riva-Rocci | Invented the cuff around the arm that still measures blood pressure
 signos | Carl Reinhold August Wunderlich | Measured the temperature of some 25,000 patients, and taught that fever is a sign
-emergencia | James B. Herrick | Described in 1912 how to recognize a heart attack in a living patient
-emergencia | Henry Heimlich | His maneuver against choking is taught all over the world
 botiquin | Earle Dickson | Invented the adhesive bandage for the cuts his wife got in the kitchen
 botiquin | James E. Burke | Took a poisoned medicine off every shelf, and brought it back in sealed bottles
 drogas | David Nutt | Ranked drugs by the harm they do, and alcohol came out near the top
@@ -898,5 +904,7 @@ divulgacion | Michael Mosley | Tested on his own body what he explained on telev
 medicina | Virginia Apgar | Her one-minute test has saved newborns all over the world
 medicina | Donald Henderson | Led the campaign that wiped out smallpox
 @ | Avicenna | Physician and philosopher: his Canon taught medicine for more than five hundred years
-@ | Florence Nightingale | Nurse, she changed hospitals with a lamp and with statistics`,
+@ | Florence Nightingale | Nurse, she changed hospitals with a lamp and with statistics
+parto | Justine Siegemund | Studied after a wrong diagnosis of her own, and wrote the first medical book in German by a woman
+parto | Penny Simkin | Helped found the great organization of doulas, who stay by the mother through the birth`,
 };

@@ -33,7 +33,6 @@ bilingue | Living in two languages | Bilingual | You switch languages depending 
 varios | Keeping several languages | Hyperpolyglot | You hold a conversation in three languages, your own included; You have a routine so none of them rusts; You start one close to another without mixing them; You converse in five languages of two families; You converse in eight, and bring back a forgotten one in a few weeks | You work every day in ten languages or more | Your head is studied to find out how so many languages fit in it
 refranes | Proverbs and idioms | Mouth full of proverbs | You use a saying from home at the right moment; You explain where an idiom comes from; You find the proverb that says the same in another language; You drop a foreign idiom into a chat, and it sounds natural; You collect the sayings of a town before they are lost | A line of yours becomes a proverb, and you hear it from strangers | Your collection of proverbs is the one everyone consults
 examenes | Language exams | Certified | You know your level, and what you can do with it; You prepare an official exam with samples and a clock; You pass one at an intermediate level; You pass the highest one of a language; You examine others by the same yardstick, and explain each mark | You pass the highest exam of three languages that aren't yours | A scale or an exam of yours measures students of many countries
-propia | Your own language | Owner of your language | You look up a word you have been using for years; You explain to a foreigner a rule you follow without thinking; You speak differently at a funeral, at a party and at an office; You stand up for the words of your region, and know where they aren't understood; They ask you what the right way to say it is, and you can answer "it depends" | A generation writes better because of your columns, classes or books | A grammar or a guide of yours is used in every country that speaks your language
 herencia | Your family's language | Grandchild of a language | You understand your elders in their language; You learn a song, a prayer or a recipe in it; You record someone of your family telling their life; You talk with your elders without slipping into the language of the street; Your children, nephews, nieces or students speak it with you | You leave the language that made you famous to write in your people's | A language hidden out of shame is spoken with pride because of your work
 fonetica | Phonetics | Phonetician | You notice what the tongue and the lips do in each sound; You tell a voiceless consonant from a voiced one with a hand on your throat; You transcribe a word you had never heard; You read a spectrogram; You describe the sounds of a language nobody had described | You find a sound the textbooks didn't have | Your ear or your instruments help a film, a trial or a hospital
 fonologia | Phonology | Phonologist | You find two words that differ in a single sound; You explain why a speaker can't hear a difference that another one hears; You write the rules of the sounds of your language; You analyze the tone or the stress of a language that isn't yours; You publish an analysis that others discuss | An idea of yours about sounds enters every textbook | With your analysis, a language without letters gets its alphabet
@@ -208,10 +207,36 @@ forense | Forensic linguistics | Language expert witness | You notice that two m
 toponimos | Place names | Toponymist | You find out what the name of your town means; You gather names of hills, rivers and neighborhoods that aren't on the map; You explain one everybody had wrong; You publish the names of a region with their history; An official map corrects a name because of your work | You travel a country to write down its names | A book of yours tells a whole country by its names
 pantalla | A language on the screen | Engineer of letters | You install the keyboard of another language, and write with its signs; You explain why a letter shows up as a little box; You make a keyboard, a font or a spell checker for a language that had none; You translate a program into a small language; Any phone can write it because of your work | You get the script of a people into Unicode | You give away a program with which millions write in their language
 oral | Collecting tales and songs | Collector | You record a tale only your family knew; You write it down as it was told, without fixing it; You compare three versions of the same tale; You publish a collection, with the name of who told each one; A community tells again what you collected | You save the voices that books looked down on | You explain how a poem is composed without writing it
+espanol | Spanish | Polyglot | You introduce yourself and ask for what you need; You hold a simple conversation; You work or study in Spanish; You negotiate and write with professional precision; You joke, argue and hint like a native | A book or a song of yours in Spanish is known all over the Americas and in Spain | You are elected to an academy of the language
+frances | French | Polyglot | You introduce yourself and ask for what you need; You read simple texts and follow a slow talk; You talk with a native for fifteen minutes; You work or study in French; You joke, argue and hint like a native | You win a prize for a book or a song in French | Thousands learn French with you
+italiano | Italian | Polyglot | You introduce yourself and ask for what you need; You read simple texts and follow a slow talk; You talk with a native for fifteen minutes; You work or study in Italian; You joke, argue and hint like a native | You win a prize for a book or a film in Italian | Thousands learn Italian with you
+portugues | Portuguese | Polyglot | You introduce yourself and ask for what you need; You read simple texts and follow a slow talk; You talk with a native for fifteen minutes; You work or study in Portuguese; You joke, argue and hint like a native | A book or a song of yours in Portuguese is known on both sides of the Atlantic | Thousands learn Portuguese with you
+ingles | English | Polyglot | You introduce yourself and ask for what you need; You hold a simple conversation; You work or study in English; You negotiate and write with professional precision; You joke, argue and hint like a native | A book, a script or a song of yours in English goes around the world | Thousands learn English with you
+aleman | German | Polyglot | You introduce yourself and ask for what you need; You read simple texts and follow a slow talk; You talk with a native for fifteen minutes; You work or study in German; You joke, argue and hint like a native | You win a prize for a book or a song in German | Thousands learn German with you
+mandarin | Mandarin | Polyglot | You introduce yourself with the right tones; You recognize 500 characters; You talk with a native for fifteen minutes; You work or study in Mandarin; You joke, argue and hint like a native | A Chinese-speaking country watches you act, sing or read the news in Mandarin | You translate or explain a great Chinese work, and people keep reading it
+japones | Japanese | Polyglot | You read hiragana and katakana; You recognize 500 kanji; You talk with a native for fifteen minutes; You work or study in Japanese; You joke, argue and hint like a native | You publish in Japanese, and Japan reads you | You translate or explain a great Japanese work, and people keep reading it
+senas | Sign language | Sign interpreter | You spell your name and say hello; You hold a simple conversation; You talk with a deaf person with no other help; You interpret for a living; You teach the language | You act, teach or read the news in sign, and a whole country sees it | You help a law recognize a sign language
 `,
   links: `
+mandarin *memoria characters
+japones *caligrafia strokes in order
+mandarin *escucha tones
+ingles aleman a common root
+ingles *viajar being understood anywhere
+ingles frances shared vocabulary
+frances italiano sister languages
+frances *cocina classic technique
+italiano portugues sister languages
+italiano *canto opera
+mandarin japones characters
+senas *actuacion speaking with the body
+senas *ensenar including everyone
+frances *viajar talking with people
+espanol ingles thousands of words from Latin
+espanol portugues sister languages
+espanol italiano sister languages
 empezar palabras the first hundred
-empezar *ingles where most people begin
+empezar ingles where most people begin
 empezar hablar from the first day
 empezar *viajar a trip is a good excuse
 empezar varios the second one is easier
@@ -242,8 +267,8 @@ inmersion *gen-recienllegados seen from the other side
 inmersion *gen-culturas the customs come with the words
 inmersion *viajar staying instead of passing by
 inmersion varios how the third one arrives
-bilingue *espanol one of the two
-bilingue *ingles the other one
+bilingue espanol one of the two
+bilingue ingles the other one
 bilingue crianza from the cradle
 bilingue interpretacion switching for others
 bilingue familia the bridge of the house
@@ -254,11 +279,10 @@ refranes *narrar a story in one line
 refranes *gen-abuelos they learned them first
 refranes oral collected the same way
 examenes ensenarlengua knowing what level each one has
-propia *espanol for those who grew up with it
-propia gramatica the rules you already follow
-propia ortografia how it is written
-propia *oratoria choosing the right word aloud
-propia politica caring for it
+espanol *len-propia for those who grew up with it
+gramatica *len-propia the rules you already follow
+ortografia *len-propia how it is written
+politica *len-propia caring for it
 herencia familia the elders of the house
 herencia *gen-abuelos they still speak it
 herencia revivir before it goes out
@@ -338,8 +362,8 @@ devanagari marati the same letters, another tongue
 devanagari sanscrito how it is printed today
 hangul coreano an afternoon well spent
 hangul crearletra one king did it
-hanzi *mandarin there is no way around them
-hanzi *japones borrowed long ago
+hanzi mandarin there is no way around them
+hanzi japones borrowed long ago
 hanzi *caligrafia the order of the strokes
 hanzi cantones the same signs, another voice
 hanzi *memoria thousands, one at a time
@@ -360,22 +384,22 @@ paleografia *historia the first source
 crearletra crearlengua the sound and its drawing
 crearletra pantalla so that it can be typed
 crearletra *dibujo signs drawn from nothing
-catalan *espanol neighbors for centuries
+catalan espanol neighbors for centuries
 catalan occitano the closest sister
-catalan *frances half a step away
-gallego *portugues the same root, one border
-gallego *espanol they share the street
-occitano *frances the other language of France
+catalan frances half a step away
+gallego portugues the same root, one border
+gallego espanol they share the street
+occitano frances the other language of France
 occitano poesia troubadours, first of all
 occitano *composicion verses made to be sung
 rumano latin Latin, far to the east
-rumano *italiano they half understand each other
+rumano italiano they half understand each other
 rumano bulgaro the article goes at the end
-ladino *espanol the Spanish of 1492
+ladino espanol the Spanish of 1492
 ladino hebreo the prayers and the letters
 ladino turco five centuries as neighbors
-neerlandes *aleman halfway to English
-neerlandes *ingles many words in common
+neerlandes aleman halfway to English
+neerlandes ingles many words in common
 neerlandes afrikaans its daughter in the south
 neerlandes papiamento in the schools of the island
 sueco noruego each speaks their own
@@ -386,7 +410,7 @@ noruego nordico what the sagas were told in
 danes islandes centuries of school in Danish
 islandes nordico it hardly changed
 afrikaans zulu neighbors in the same country
-yidis *aleman cousins, with other letters
+yidis aleman cousins, with other letters
 yidis hebreo the same letters
 yidis *humor a way of laughing at pain
 ruso ucraniano alike, and not the same
@@ -394,21 +418,21 @@ ruso bulgaro the old books in common
 ruso *ajedrez half of its books
 ucraniano polaco many words in common
 polaco checo they guess each other
-checo *aleman centuries together
+checo aleman centuries together
 serbocroata bulgaro neighbors to the south
 lituano polaco centuries in one country
 griego griegoantiguo three thousand years later
 griego turco the same sea, the same coffee
 griego cirilico the mother of its letters
-euskera *espanol not relatives, but neighbors
+euskera espanol not relatives, but neighbors
 euskera tipologia with no known family
 euskera *poesia verses made up on stage
 finlandes hungaro relatives very far apart
 finlandes oral a poem gathered on foot
-hungaro *aleman an empire in common
+hungaro aleman an empire in common
 hungaro turco words left by history
 irlandes gales Celtic cousins
-irlandes *ingles the one that covered it
+irlandes ingles the one that covered it
 irlandes politica street signs in two languages
 gales *canto choirs everywhere
 gales sagrada saved by a Bible
@@ -452,14 +476,14 @@ telugu *cine it fills the theaters
 telugu marati neighbors on the plateau
 malayalam leer libraries in every village
 nepali tibetano on both sides of the range
-coreano *japones similar grammar, other sounds
+coreano japones similar grammar, other sounds
 coreano *cine series that opened the door
 coreano *gen-cortesia respect inside the verb
-cantones *mandarin sisters, not twins
+cantones mandarin sisters, not twins
 cantones *cine the films of Hong Kong
 cantones *canto the tune obeys the tones
 vietnamita jemer the same distant family
-vietnamita *frances what was left behind
+vietnamita frances what was left behind
 vietnamita chinoclasico half of its old words
 tailandes jemer they lent each other words
 tailandes *cocina ordering with no pictures
@@ -471,12 +495,12 @@ mongol tibetano the same monasteries
 indonesio javanes the biggest neighbor
 indonesio tagalo cousins between islands
 indonesio arabe words that came with trade
-tagalo *espanol three centuries of loans
-tagalo *ingles both in one sentence
+tagalo espanol three centuries of loans
+tagalo ingles both in one sentence
 javanes sanscrito its old poems are full of it
 javanes *gen-cortesia two ways of saying everything
 malgache indonesio across a whole ocean
-malgache *frances the other one at school
+malgache frances the other one at school
 malgache *oratoria the art of the kabary
 maori hawaiano they still recognize each other
 maori samoano cousins of the same voyage
@@ -497,13 +521,13 @@ igbo pidgin what is spoken in between
 zulu *canto a choir at every party
 somali poesia a nation of poets
 somali arabe in the books of the mosque
-wolof *frances in the schools of Dakar
+wolof frances in the schools of Dakar
 wolof arabe the old Ajami letters
 lingala *salsa rumba went and came back
-lingala *frances the other one of Kinshasa
+lingala frances the other one of Kinshasa
 amazig crearletra letters from the desert
 amazig politica official after a long struggle
-nahuatl *espanol it gave it words like "tomate"
+nahuatl espanol it gave it words like "tomate"
 nahuatl maya neighbors in history
 nahuatl paleografia codices to read
 maya mayaclasico the voice behind the glyphs
@@ -511,14 +535,14 @@ maya kiche two sisters among thirty
 kiche interpretacion in clinics and trials
 kiche garifuna they share Guatemala
 quechua aimara centuries side by side
-quechua *espanol the Spanish of the Andes
+quechua espanol the Spanish of the Andes
 quechua *viento the music of the mountains
 aimara tipologia the future is behind
-guarani *espanol a whole country with both
-guarani *portugues on the other bank
-mapudungun *espanol two languages of Chile
+guarani espanol a whole country with both
+guarani portugues on the other bank
+mapudungun espanol two languages of Chile
 mapudungun politica hospitals that serve in it
-miskito *ingles loans that came by sea
+miskito ingles loans that came by sea
 miskito garifuna neighbors of the coast
 miskito escuela classes in one's own language
 navajo descifrar the code nobody broke
@@ -528,19 +552,19 @@ inuktitut crearletra signs that turn
 inuktitut *cue-hielo words for walking on it
 garifuna *bateria drums that lead the song
 garifuna divulgar an album says it better
-asl *senas one of many sign languages
+asl senas one of many sign languages
 asl lsf sisters across an ocean
 asl ensenas the first step
 lsf artesenas on the stages of Paris
-lsf *frances nothing to do with each other
-isn *senas the one born in a schoolyard
+lsf frances nothing to do with each other
+isn senas the one born in a schoolyard
 isn adquisicion children made it
 isn sorda a community that found itself
-internacional *senas leaving out what is local
+internacional senas leaving out what is local
 internacional sorda congresses and games
 tactiles *gen-discapacidad guide without pushing
-tactiles *senas signs that are touched
-sorda *senas its language
+tactiles senas signs that are touched
+sorda senas its language
 sorda politica the right to one's language
 sorda *gen-comunidades with its own at the front
 artesenas *actuacion with the whole body
@@ -548,10 +572,10 @@ artesenas *poesia rhymes that are seen
 silbo *viento air, tongue and fingers
 silbo fonetica a voice without a voice
 silbo *montana from hill to hill
-latin *italiano its daughter next door
+latin italiano its daughter next door
 latin *ley-romano the language of the Digest
 latin griegoantiguo they are learned together
-latin *espanol the grandmother
+latin espanol the grandmother
 latin *ley-canonico the church still writes in it
 griegoantiguo *filosofia Plato in his own words
 griegoantiguo sagrada the language of the Gospels
@@ -569,9 +593,9 @@ cuneiforme *historia the first letters and bills
 mayaclasico *astronomia dates and eclipses
 mayaclasico *historia kings with names again
 nordico anglosajon cousins on both sides of the sea
-anglosajon *ingles English before the French came
+anglosajon ingles English before the French came
 anglosajon poesia verses held up by alliteration
-chinoclasico *mandarin proverbs in four characters
+chinoclasico mandarin proverbs in four characters
 chinoclasico hanzi the same signs, 2,500 years ago
 chinoclasico *filosofia Confucius and Zhuangzi
 esperanto *gen-hospitalidad a couch in every country
@@ -588,14 +612,14 @@ elfico *narrar the stories came after
 crearlengua *narrar a people behind the words
 crearlengua fonologia choosing the sounds
 crearlengua gramatica someone has to decide it
-haitiano *frances the words, not the grammar
+haitiano frances the words, not the grammar
 haitiano escuela learning in one's own
 haitiano patois sisters of the Caribbean
-papiamento *portugues where many words come from
-papiamento *espanol the neighbor in front
-patois *ingles from the same words, another tongue
+papiamento portugues where many words come from
+papiamento espanol the neighbor in front
+patois ingles from the same words, another tongue
 patois *canto reggae sings in it
-pidgin *ingles its words, another rhythm
+pidgin ingles its words, another rhythm
 pidgin patois an ocean and a family
 pidgin *humor half of Nigeria laughs in it
 literaria *escritura writing someone else's book
@@ -623,11 +647,11 @@ doblaje *actuacion the voice behind the face
 doblaje acentoactor in the same studio
 doblaje canciones when the film sings
 comic *humor jokes that fit a balloon
-comic *japones from right to left
+comic japones from right to left
 comic *dibujo text and picture, one thing
 videojuegos *videojuegos playing it is part of the job
 videojuegos *com-localizacion the technical half
-videojuegos *japones many come from there
+videojuegos japones many come from there
 canciones *composicion the tune was there first
 canciones *canto trying it aloud
 terminologia diccionarios words by trade
@@ -635,8 +659,8 @@ terminologia *com-estandares agreeing on names
 maquina *com-lenguaje what is inside
 maquina *ia knowing its limits
 teoria *filosofia can anything be translated?
-interpretacion *ingles one language on each side
-interpretacion *espanol one language on each side
+interpretacion ingles one language on each side
+interpretacion espanol one language on each side
 interpretacion *escuchar not losing the thread
 interpretacion *memoria holding the sentence
 interpretacion consecutiva the notebook
@@ -664,7 +688,7 @@ tribunal forense words as evidence
 migrantes *ley-migratorio the interview that decides
 migrantes *gen-recienllegados the first friendly face
 migrantes *voluntariado almost always begins there
-ensenas *senas first, live among signers
+ensenas senas first, live among signers
 ensenas sorda knowing whose house it is
 ensenas simultanea with the hands
 ensenas *canto concerts in signs
@@ -728,7 +752,7 @@ oral *com-preservacion tapes that wear out`,
 empezar: learning a language, language learning, Duolingo, polyglot beginner, learning languages, new language | palabras: learning words, flashcards, Anki, spaced repetition | escucha: listening comprehension, understanding accents | acento: pronunciation, foreign accent, accent reduction, shadowing
 hablar: speaking a foreign language, conversation practice, language exchange | leer: reading in a foreign language, reading in the original, reading novels in the original | escribir: writing in a foreign language, writing in English | inmersion: language immersion, living abroad, exchange student
 bilingue: bilingualism, bilingual, code switching, Spanglish | varios: polyglot, multilingual, hyperpolyglot | refranes: proverbs, idioms, sayings | examenes: TOEFL, IELTS, DELE, DELF, JLPT, HSK, Cambridge exam
-propia: mother tongue, correct usage | herencia: heritage language, grandparents' language | fonetica: speech sounds, spectrograms, acoustic phonetics | fonologia: sound systems, phonemes
+herencia: heritage language, grandparents' language | fonetica: speech sounds, spectrograms, acoustic phonetics | fonologia: sound systems, phonemes
 gramatica: grammar rules, verb tenses, grammarian | sintaxis: sentence structure, generative grammar | semantica: meaning of words, lexical semantics | pragmatica: context and meaning, politeness theory
 etimologia: origin of words, word origins | historica: language change, Indo-European, reconstruction of languages | tipologia: linguistic typology, language families, linguistics | sociolinguistica: language and society
 dialectos: dialectology, regional speech, regional accents | adquisicion: language acquisition, first words, child language | corpus: corpora, word frequency, concordances | discurso: critical discourse analysis, media language
@@ -771,7 +795,9 @@ ensenas: ASL interpreter, sign interpreter | enlace: liaison interpreting, fixer
 alfabetizar: literacy, adult literacy, teaching reading | crianza: bilingual parenting, bilingual children | escuela: bilingual education, dual language, immersion school | cursos: course design, textbook writing, instructional materials, textbooks, writing textbooks
 acentoactor: dialect coaching, voice and speech for actors, elocution, dialect coach, accent coach | divulgar: language podcast, linguistics communicator | campo: language documentation, linguistic fieldwork | ultimos: endangered languages, dying languages
 diccionarios: lexicography, dictionary making, dictionaries, lexicographer | revivir: language revitalization, sleeping languages | politica: language policy, linguistic rights, minority languages | forense: authorship analysis, plagiarism detection
-toponimos: toponymy, street names, onomastics | pantalla: keyboard layouts, Unicode, font for a language | oral: folklore, oral tradition, oral history, folk tales`,
+toponimos: toponymy, street names, onomastics | pantalla: keyboard layouts, Unicode, font for a language | oral: folklore, oral tradition, oral history, folk tales
+mandarin: chinese
+senas: bsl, signing`,
   people: `
 empezar | Paul Pimsleur | Made a test of aptitude for languages, and the audio courses that bear his name
 empezar | Michel Thomas | Fought in the French Resistance, and later taught languages to celebrities in Beverly Hills
@@ -797,8 +823,6 @@ refranes | Wolfgang Mieder | Has spent his life studying where proverbs come fro
 refranes | Erasmus | Collected thousands of Greek and Latin sayings that we still repeat
 examenes | John Trim = John Trim (linguist) | Led the work behind the levels from A1 to C2
 examenes | Robert Lado | A pioneer in measuring how well someone knows a language
-propia | Andrés Bello | Wrote a grammar of Spanish for the use of Americans
-propia | Fernando Lázaro Carreter | Wrote for years on how the press uses Spanish, and those columns became a bestseller
 herencia | Ngũgĩ wa Thiong'o | Left English, which had made him famous, to write in his mother tongue, Gikuyu
 herencia | Nora Marks Dauenhauer | Wrote down and translated the speeches and stories of her Tlingit elders
 fonetica | Peter Ladefoged | Recorded endangered languages around the world, and advised on My Fair Lady
@@ -1148,5 +1172,23 @@ oral | Milman Parry | Recorded singers in Yugoslavia, and explained how Homer's 
 @ | Kató Lomb | One of the first simultaneous interpreters, who taught herself most of her sixteen languages
 @ | Giuseppe Gasparo Mezzofanti | A cardinal who, visitors said, spoke dozens of languages without leaving Italy
 interpretacion | Pavel Palazhchenko | Interpreted between Gorbachev and Reagan at the end of the Cold War
-interpretacion | La Malinche | Interpreted between Cortés and Moctezuma`,
+interpretacion | La Malinche | Interpreted between Cortés and Moctezuma
+espanol | Miguel de Cervantes | Wrote Don Quixote when he was almost sixty, and Spanish is called his language
+espanol | Elena Poniatowska | Born a princess in Paris, she learned Spanish from her nanny, and won the Cervantes Prize
+frances | Samuel Beckett | An Irishman who chose French in order to write without style, and wrote Waiting for Godot
+frances | Léopold Sédar Senghor | A poet and president of Senegal, and the first African in the French Academy
+italiano | Alessandro Manzoni | Rewrote The Betrothed in the speech of Florence, and helped give Italy one language
+italiano | Amara Lakhous | Born in Algiers, he writes his novels twice: in Arabic and in Italian
+portugues | Clarice Lispector | Arrived in Brazil from Ukraine as a baby, and wrote a Portuguese like nobody else's
+portugues | Fernando Pessoa | Went to school in English, and wrote in Portuguese under dozens of invented names
+ingles | Vladimir Nabokov | Wrote nine novels in Russian, then changed language, and wrote Lolita in English
+ingles | Phillis Wheatley | Taken from Africa as a child and enslaved, she published her poems in English at about twenty
+aleman | Elias Canetti | Learned German as a boy because his mother insisted, and writing in it he won the Nobel
+aleman | Franz Kafka | Wrote in Prague, at night after the office, the German that so many study today
+mandarin | Dashan | A Canadian who told jokes in Mandarin on television, before hundreds of millions
+mandarin | Lin Yutang | Wrote in Chinese and in English, and invented a typewriter for Chinese
+japones | Donald Keene | Took Japanese literature to the world for seventy years, and became a citizen of Japan at 89
+japones | Hideo Levy | An American who writes his novels in Japanese, one of the first Westerners to do it
+senas | Marlee Matlin | The first deaf performer to win an Oscar, and she thanked them in sign language
+senas | Nyle DiMarco | A deaf model who won America's Next Top Model, and uses his fame to defend sign languages`,
 };

@@ -20,13 +20,6 @@ BRANCHES.cuerpo.es = {
     ["La mano tendida", "Enseñar en Avanzado, y Primeros auxilios y Jugar en equipo en Practicante"],
   ],
   skills: `
-caminar | Caminar | Caminante | Caminas media hora sin mirar el teléfono; Caminas casi todos los días durante un mes; Haces 20 km a pie en un día, y al siguiente puedes andar; Caminas varios días seguidos, de pueblo en pueblo; Llevas a otros a caminar, y se les queda la costumbre | Cruzas un país a pie | Un camino que trazaste o salvaste lo caminan miles
-movilidad | Movilidad | Cuerpo suelto | Te agachas hasta abajo con los talones en el suelo; Tocas el suelo sin doblar las rodillas; Sabes qué articulación tienes rígida, y la trabajas cada semana durante tres meses; Recuperas un movimiento que habías perdido por una lesión o por los años; Enseñas a otros a ganar movilidad sin hacerse daño | Haces a los 70 años lo que muchos no pueden a los 30 | Una rutina tuya la hacen miles de personas cada mañana
-respirar | Respirar bien | Buen fuelle | Respiras con el vientre y no con los hombros; Bajas el pulso en dos minutos solo con respirar; Llevas el ritmo del aire mientras corres, nadas o cargas; Usas la respiración para aguantar el dolor, los nervios o el frío; Enseñas a respirar, y sabes qué técnicas son peligrosas y dónde | Un método tuyo de respiración se usa en hospitales, escuelas o equipos | Grandes atletas o cantantes aprenden a respirar contigo
-equilibrio | Equilibrio | Pie firme | Aguantas un minuto en un pie; Aguantas veinte segundos en un pie con los ojos cerrados; Caminas por un bordillo largo o un tronco sin bajarte; Te recuperas de un tropiezo sin pensarlo, también con peso encima; Enseñas equilibrio a quien ya se cayó una vez | Mantienes un equilibrio que el público no cree posible | Con un programa tuyo, los mayores de una ciudad se caen menos
-caer | Saber caer | {Gato/Gata} | Caes hacia atrás sin golpearte la cabeza ni poner las manos; Ruedas hacia delante por los dos lados; Caes sin daño cuando te empujan o tropiezas de verdad; Caes una y otra vez en un deporte, sin lesiones; Enseñas a caer a niños o a mayores | Una caída que habría matado a otro te deja caminando | Tu manera de enseñar a caer entra en escuelas o centros de mayores
-levantar | Postura y levantar carga | Espalda sana | Levantas una caja del suelo con las piernas y no con la espalda; Pasas el día en una silla o de pie, y te mueves antes de que duela; Mueves un mueble grande entre dos, sin golpes; Cargas peso durante años en tu trabajo sin lesionarte; Enseñas a un equipo a cargar, y hay menos bajas por la espalda | Llevas a la espalda, durante días, lo que otros mueven con máquinas | Una herramienta o una norma tuya evita miles de lesiones de espalda
-descanso | Descanso y recuperación | {Dueño/Dueña} de su descanso | Duermes siete horas o más casi todas las noches de una semana; Dejas uno o dos días de descanso por semana, y los respetas; Notas cuándo el cansancio ya es demasiado, y bajas la carga; Sales de una temporada dura sin lesión ni hastío; Organizas la recuperación de otros atletas | Compites al máximo nivel pasados los 40 | Equipos enteros duermen y entrenan distinto por lo que mostraste
 constancia | Constancia | Quien siempre vuelve | Te mueves tres veces por semana durante un mes; Entrenas un día que no tenías ganas; Cumples un año sin abandonar; Vuelves después de una pausa larga, sin prisa y sin lesión; Llevas más de diez años, y otros empezaron por ti | Pasas décadas sin faltar, y tu racha se hace conocida | Un reto que empezaste mueve a miles todos los días
 pilates | Pilates | Centro firme | Activas el abdomen sin aguantar el aire; Completas una clase en el suelo con buena técnica; Practicas cada semana durante seis meses; Trabajas con aparatos, y adaptas cada ejercicio; Das clases, con formación | Bailarines o atletas conocidos se recuperan contigo | Formas a profesores que abren estudios en varios países
 patio | Juegos de la calle | {Rey/Reina} del patio | Juegas a la rayuela, al escondite y a la cuerda sin que te expliquen las reglas; Organizas un juego con los niños que haya, sin pantallas; Enseñas un juego de tu infancia, y lo siguen jugando sin ti; Conoces juegos tradicionales de varios pueblos; Montas jornadas de juegos en escuelas o barrios | Un juego que inventaste se juega en patios de medio mundo | Salvas del olvido los juegos de tu pueblo
@@ -78,8 +71,6 @@ contorsion | Contorsión | Contorsionista | Haces el puente desde el suelo; Te a
 cuerdafloja | Cuerda floja | {Funámbulo/Funámbula} | Aguantas de pie diez segundos en una cinta floja; Cruzas diez metros de cinta; Giras y te sientas sobre ella sin bajarte; Cruzas en altura con arnés; Actúas o compites | Cruzas un cable donde nadie había cruzado | Tienes el récord de distancia
 barra | Barra vertical | Giro firme | Subes a la barra y te sostienes con las piernas; Enlazas tres giros; Te pones boca abajo sin impulso; Haces una figura solo con la fuerza de los brazos; Compites o das clases | Ganas un campeonato mundial | Tu trabajo cambia cómo se mira la barra
 porristas | Porrismo | Porrista | Haces los saltos y los brazos al ritmo del equipo; Subes a alguien o te subes tú, con manos que te cuidan; Haces una pirámide de dos alturas; Compites con tu equipo a nivel nacional; Compites a nivel internacional | Ganas un campeonato mundial | Creas un equipo de la nada, y llega a lo más alto
-comba | Saltar la cuerda | Pies ligeros | Saltas cien veces seguidas; Cruzas los brazos y sigues; Haces un doble: dos vueltas en un salto; Saltas entre dos cuerdas a la vez, con otros; Compites o enseñas | Tienes un récord de velocidad | Llevas la cuerda a cientos de escuelas
-defensa | Defensa personal | Guardia alta | Notas el peligro antes, y te vas; Pones límites con la voz y la distancia; Te sueltas de un agarre y sales corriendo; Practicas contra alguien que se resiste de verdad; Enseñas a otros, y les dices también qué no funciona | Miles de personas aprenden a protegerse contigo | Alguien sigue con vida por lo que le enseñaste
 karate | Karate | Karateca | Haces tu primer kata de memoria; Haces combate controlado sin lastimar a nadie; Consigues el cinturón negro; Compites a nivel nacional, o enseñas en tu propio dojo; Eres {maestro/maestra}, con varios danes | Ganas un campeonato mundial | Fundas un estilo que se practica en muchos países
 taekwondo | Taekwondo | Patada alta | Das una patada a la altura del pecho sin perder el equilibrio; Haces una forma completa; Consigues el cinturón negro; Compites a nivel nacional; Compites a nivel internacional | Ganas una medalla olímpica o mundial | Tu medalla es la primera de tu país
 judo | Judo | Judoca | Caes bien: es lo primero que se aprende; Proyectas a alguien que se mueve; Consigues el cinturón negro; Compites a nivel nacional; Compites a nivel internacional | Ganas un oro olímpico o mundial | Abres las puertas del judo a quien no podía entrar
@@ -157,14 +148,11 @@ motociclismo | Motociclismo | Rodilla al asfalto | Haces un curso en circuito, c
 sillaveloz | Carreras en silla de ruedas | Brazos de motor | Empujas la silla de carreras en línea recta; Tomas las curvas sin perder ritmo; Terminas 10 km; Terminas un maratón; Compites a nivel internacional | Ganas un gran maratón o una medalla paralímpica | Una gran carrera abre la categoría en silla por ti
 hipica | Hípica | {Jinete/Amazona} | Ensillas, montas y desmontas con seguridad; Vas al trote y al galope sin tirar de la boca del caballo; Saltas un recorrido bajo sin derribos; Compites en salto, doma, completo o polo a nivel nacional; Compites a nivel internacional | Ganas un oro olímpico o mundial | Llegas a lo más alto con un caballo que nadie quería
 carrera | Carreras de orientación | Mapa en mano | Encuentras todas las balizas de un recorrido fácil; Sigues el mapa con el dedo, sin pararte; Eliges la ruta rápida y no la más recta; Compites a nivel nacional; Compites a nivel internacional | Ganas un título mundial | El deporte crece en un país porque tú lo llevaste
-nudos | Nudos y cuerdas | Mano de marinero | Atas un as de guía y un ballestrinque; Sabes qué nudo resbala y cuál aguanta; Tensas una cuerda para una carpa o una carga; Haces anclajes que sostienen a una persona; Enseñas, o empalmas cuerdas | Inventas un nudo que otros usan | Un libro tuyo de nudos viaja en muchos barcos
-fuego | Hacer fuego | {Guardián/Guardiana} de la llama | Enciendes un fuego con un solo fósforo; Lo apagas del todo, y dejas el sitio como estaba; Lo enciendes con leña mojada; Lo haces por fricción, con madera del monte; Enseñas, y sabes cuándo no se debe encender | Rescatas una técnica antigua que casi nadie conserva | Un saber tuyo sobre el fuego evita grandes incendios
 rastreo | Rastreo | {Rastreador/Rastreadora} | Distingues las huellas de un perro, un gato y un ave; Dices hacia dónde iba un animal, y más o menos cuándo; Sigues un rastro durante cien metros; Encuentras al animal, y no se entera; Enseñas, o trabajas en conservación o rescate | Encuentras a alguien que llevaban días buscando | Tu saber, heredado de tu pueblo, se usa en la ciencia
 espeleologia | Espeleología | Luz de casco | Entras en una cueva fácil con guía, casco y dos luces; Pasas un paso estrecho sin perder la calma; Bajas un pozo con cuerda, y vuelves a subir; Dibujas el plano de una cueva; Exploras galerías nuevas con tu equipo | Llegas a una profundidad que nadie había pisado | Encuentras bajo tierra algo que cambia lo que sabíamos
 barranquismo | Barranquismo | Agua y cuerda | Bajas un barranco con guía; Rapelas en una cascada; Miras la lluvia de toda la cuenca antes de entrar; Equipas los descensos para tu grupo; Guías, con título | Bajas un cañón que nadie había bajado | Una región vive de los cañones que exploraste
 travesias | Travesías largas | Suela gastada | Llevas todo lo que necesitas en menos de diez kilos; Caminas cinco días seguidos durmiendo fuera; Planeas la comida y el agua de dos semanas; Terminas una ruta de más de 500 km; Terminas una de varios meses | Terminas las rutas más largas del mundo, una tras otra | Un sendero que imaginaste cruza un país
 rescate | Rescate en montaña | Rescatista | Sabes a quién llamar y qué decir si alguien se pierde; Te unes a un grupo voluntario; Participas en una búsqueda, de noche o con mal tiempo; Bajas a un herido en camilla por terreno difícil; Diriges una operación | Sacas con vida a quien todos daban por perdido | Un método o un equipo tuyo se usa en rescates de muchos países
-tiempo | Leer el cielo | Vigía | Reconoces una nube de tormenta, y buscas refugio; Lees un parte, y dices qué pasará en tu valle; Sigues la presión y el viento durante un día, y aciertas; Decides si un grupo sale o se queda; Haces partes para la montaña, el mar o el vuelo | Una salida histórica se hace el día que tú dijiste | Una escala o un método tuyo lo usan todos los que salen al mar o al monte
 expediciones | Expediciones | {Explorador/Exploradora} | Preparas la lista de material de un viaje difícil; Pasas una semana lejos de todo, y vuelves bien; Consigues permisos, dinero y equipo para una expedición; Cruzas un desierto, una selva o un hielo; Diriges expediciones, y todos vuelven | Llegas a donde nadie había llegado | Tu gente vuelve viva de un desastre por cómo la guiaste
 entrenador | Entrenar a un equipo | {Entrenador/Entrenadora} | Diriges un entreno de una hora sin que nadie se quede parado; Explicas una corrección sin humillar a nadie; Llevas un equipo durante una temporada; Sacas el título de tu deporte, y tu equipo mejora; Entrenas como profesional | Ganas títulos con varias generaciones distintas | Medio deporte entrena hoy como tú
 personal | Entrenamiento personal | Voz al lado | Preguntas por lesiones, miedos y metas antes de empezar; Enseñas un ejercicio de tres maneras distintas; Te certificas, y entrenas a tus primeros clientes; Vives de ello, y tus clientes se quedan años; Formas a otros entrenadores | Un campeón cuenta que llegó gracias a ti | Un programa tuyo mueve a millones desde su casa
@@ -190,53 +178,104 @@ dopaje | Control antidopaje | Frasco sellado | Explicas por qué se prohíbe una
 canchas | Cuidar la cancha | {Jardinero/Jardinera} de estadio | Pintas rectas las líneas de una cancha; Cortas, riegas y tapas los hoyos; Preparas para un partido una cancha de césped, tierra, hielo o parqué; Salvas un partido después de una tormenta; Estás a cargo de un estadio | Los jugadores dicen que tu cancha es la mejor del mundo | Tu manera de hacer o cuidar un campo se copia en otros países
 dobles | Dobles de riesgo | Doble de riesgo | Caes y finges un golpe sin lastimar ni lastimarte; Ensayas una pelea con coreografía; Dominas una especialidad: caídas, fuego, coches o caballos; Trabajas en rodajes con un equipo de seguridad; Coordinas las escenas de riesgo | Haces la escena que todos recuerdan de una película | Un sistema de seguridad tuyo protege a los demás dobles
 luchalibre | Lucha libre | Dos de tres caídas | Caes en la lona y te levantas; Aprendes llaves y saltos cuidando al otro; Creas tu personaje, con su máscara o su nombre; Luchas ante público; Vives de la lucha | Tu personaje lo conoce gente que nunca vio una lucha | Una pelea tuya llena un estadio, y se sigue contando
+yoga | Yoga | Yogui | Completas una clase; Practicas cada semana durante tres meses; Sostienes posturas de equilibrio invertidas; Das clases; Formas a otros profesores | Formas a profesores que hoy enseñan en varios países | Sigues haciendo posturas difíciles pasados los ochenta
+pesas | Pesas | Atleta | Haces los ejercicios básicos con buena técnica; Entrenas seis meses sin abandonar; Levantas {tu propio peso/la mitad de tu peso} en press de banca; Levantas {1.25 veces/tres cuartos de} tu peso en press de banca; Compites en fuerza o culturismo | Levantas {tres veces/el doble de} tu peso en peso muerto | Miles de personas empiezan a entrenar por ti
+buceo | Buceo | Buzo | Haces snorkel con soltura; Obtienes la certificación básica; Haces 30 inmersiones; Eres guía o buceas en cuevas; Exploras donde nadie ha bajado | Descubres un naufragio, una cueva o una especie | Haces tres mil inmersiones sin un accidente
+apnea | Apnea | Apneísta | Aguantas un minuto; Aguantas dos minutos y bajas 5 metros; Bajas 15 metros con técnica; Bajas 30 metros; Compites | Bajas a más de cien metros con una sola bocanada | Tienes un récord nacional de apnea
+remo | Remo | Remero | Remas media hora con técnica; Remas 2 km a buen ritmo; Remas en equipo; Compites en regatas; Compites a nivel internacional | Cruzas un océano a remo | Ganas una medalla en un mundial o en unos Juegos
+surf | Surf | Surfista | Te pones de pie en la espuma; Tomas una ola verde; Giras y sigues la pared; Surfeas olas de dos metros; Compites | Ganas un campeonato nacional o mundial | Llevas el surf a un lugar donde nadie lo practicaba
+navegar | Navegar a vela | Marinero | Ayudas en una maniobra; Llevas el timón y ajustas velas; Obtienes el título de patrón; Cruzas mar abierto; Das la vuelta al mundo | Das la vuelta al mundo a vela | Cruzas un océano {solo/sola}
+tenis | Tenis | Tenista | Mantienes diez golpes seguidos; Sacas y juegas un set; Ganas partidos en un club; Compites en torneos; Juegas como profesional | Ganas un torneo profesional | Estás entre los cien mejores del mundo
+arco | Tiro con arco | Arquero | Disparas con seguridad; Agrupas las flechas a 18 metros; Compites en tu club; Compites a nivel nacional; Compites a nivel internacional | Ganas una medalla internacional | Tienes un récord de distancia o de puntería
+billar | Billar | Billarista | Metes una bola que apuntaste; Controlas dónde queda la blanca; Limpias la mesa en un turno; Ganas torneos locales; Juegas como profesional | Ganas un campeonato nacional o mundial | Haces en un torneo una tacada perfecta
+beisbol | Béisbol | Beisbolista | Atrapas y lanzas con soltura; Bateas a un lanzador real; Juegas una temporada en un equipo; Juegas en una liga regional; Juegas como profesional | Lanzas un juego perfecto, o un jonrón tuyo da un título | Entras en el salón de la fama de tu país
+baloncesto | Baloncesto | Baloncestista | Botas y tiras con técnica; Juegas un partido completo; Juegas en un equipo con entrenador; Juegas en una liga regional; Juegas como profesional | Juegas con la selección de tu país, o en una liga de primera | Metes la canasta que da un título
+boxeo | Boxeo | Boxeador | Mantienes la guardia y lanzas los golpes básicos; Encadenas combinaciones moviendo los pies; Haces sparring con control; Peleas en un torneo amateur; Peleas como profesional | Ganas un título nacional o mundial | Ganas una medalla en unos Juegos
+jiujitsu | Jiu-jitsu | Luchador | Caes y te levantas sin hacerte daño; Escapas de las posiciones básicas; Obtienes el cinturón azul; Obtienes el cinturón morado o compites; Obtienes el cinturón negro | Ganas un campeonato mundial o panamericano | De tu academia salen cinturones negros que enseñan en varios países
+esgrima | Esgrima | Espadachín | Dominas la guardia y el fondo; Completas un asalto; Compites en tu club; Compites a nivel nacional; Compites a nivel internacional | Ganas una medalla en un mundial o en unos Juegos | De tu sala salen campeones
+escalada | Escalada | Escalador | Subes una vía fácil con cuerda; Aseguras a otro; Escalas en roca de primero; Escalas séptimo grado; Abres vías | Encadenas un 9a | Abres en roca vías que escalan miles de personas
+moto | Motocicleta | Motociclista | Arrancas, frenas y giras seguro; Sacas la licencia; Haces un viaje largo; Dominas lluvia, tierra y montaña; Compites | Das la vuelta al mundo en moto | Ganas una carrera nacional o internacional
+patinaje | Patinaje | Patinador | Avanzas y frenas sin caerte; Giras y vas hacia atrás; Haces un salto limpio; Dominas rampas; Compites | Inventas un truco que otros aprenden | Ganas un campeonato nacional o mundial
+senderismo | Senderismo | Explorador | Terminas una ruta de medio día; Subes un volcán o una montaña a pie; Haces una travesía de varios días con tu equipo; Guías a un grupo; Abres rutas nuevas | Completas de punta a punta uno de los grandes senderos del mundo | Abres un sendero que hoy caminan miles
 `,
   links: `
-caminar travesias el mismo paso, durante meses
-caminar marcha caminar contra el reloj
-caminar *senderismo cuando se acaba la calle
-caminar mayores el primer ejercicio y el último
-caminar *viajar una ciudad se aprende a pie
-caminar pasado antes que cualquier deporte
-movilidad pilates fuerza en todo el recorrido
-movilidad *yoga la clase más antigua de estiramientos
-movilidad contorsion el extremo de la flexibilidad
-movilidad sentadilla talones abajo, cadera baja
-movilidad *sal-fisioterapia la articulación que perdió recorrido
-respirar *meditacion la respiración como ancla
-respirar *canto el mismo fuelle
-respirar *apnea calma antes de sumergirse
-respirar nervios la forma más rápida de calmarse
-respirar estilos cuándo tomar aire
-respirar *sal-respiratoria volver a aprender a respirar
-equilibrio cuerdafloja lo mismo, pero en lo alto
-equilibrio taichi el peso, despacio, de un pie a otro
-equilibrio mayores lo que evita la caída
-equilibrio *surf de pie sobre algo que se mueve
-equilibrio artistica diez centímetros de barra
-equilibrio *ciclismo lo que nunca se olvida
-caer judo la primera lección
-caer parkour la voltereta que te salva
-caer dobles caerse de oficio
-caer *patinaje todos empiezan en el suelo
-caer mayores caerse a los ochenta
-levantar muerto el mismo gesto, con una barra
-levantar *hogar el día de la mudanza
-levantar *sal-laboral la espalda que trabaja todo el día
-levantar *cuidar levantar a alguien de la cama
-descanso *sal-sueno lo que la noche repara
-descanso plan la semana suave es parte del plan
-descanso lesiones el cuerpo cansado se rompe
+billar *fisica ángulos
+navegar *astronomia guiarse por estrellas
+boxeo *ajedrez leer al rival
+boxeo *correr fondo
+senderismo *correr piernas y aire
+buceo *natacion seguridad en el agua
+surf *natacion volver a la orilla
+apnea *natacion aire
+navegar *natacion perderle miedo al mar
+buceo apnea presión
+apnea *meditacion bajar el pulso
+yoga *meditacion respiración
+yoga *calistenia control del cuerpo
+arco *meditacion respirar antes de soltar
+boxeo *autocontrol no pelear enojado
+pesas *autocontrol constancia
+pesas *nutricion proteína
+pesas *calistenia fuerza
+pesas remo espalda
+pesas jiujitsu fuerza de agarre
+boxeo jiujitsu combate
+boxeo *salsa juego de pies
+boxeo esgrima distancia
+escalada *calistenia dominadas
+escalada *montana cuerda y altura
+remo navegar leer el agua
+arco billar puntería
+tenis beisbol golpear a tiempo
+tenis esgrima reflejos
+beisbol *futbol equipo
+moto *mecanica entender el motor
+baloncesto *futbol visión de juego
+moto *ciclismo equilibrio
+patinaje surf equilibrio
+patinaje *urbano la calle
+moto *conducir leer el tráfico
+senderismo *montana altura
+senderismo *acampar mochila
+senderismo *orientacion no perderse
+navegar *pesca mar
+yoga *suelopelvico respirar y sostener
+pesas *suelopelvico cargar sin lesión
+travesias *cue-caminar el mismo paso, durante meses
+marcha *cue-caminar caminar contra el reloj
+senderismo *cue-caminar cuando se acaba la calle
+mayores *cue-caminar el primer ejercicio y el último
+pasado *cue-caminar antes que cualquier deporte
+pilates *cue-movilidad fuerza en todo el recorrido
+yoga *cue-movilidad la clase más antigua de estiramientos
+contorsion *cue-movilidad el extremo de la flexibilidad
+sentadilla *cue-movilidad talones abajo, cadera baja
+apnea *cue-respirar calma antes de sumergirse
+nervios *cue-respirar la forma más rápida de calmarse
+estilos *cue-respirar cuándo tomar aire
+cuerdafloja *cue-equilibrio lo mismo, pero en lo alto
+taichi *cue-equilibrio el peso, despacio, de un pie a otro
+mayores *cue-equilibrio lo que evita la caída
+surf *cue-equilibrio de pie sobre algo que se mueve
+artistica *cue-equilibrio diez centímetros de barra
+judo *cue-caer la primera lección
+parkour *cue-caer la voltereta que te salva
+dobles *cue-caer caerse de oficio
+patinaje *cue-caer todos empiezan en el suelo
+mayores *cue-caer caerse a los ochenta
+muerto *cue-levantar el mismo gesto, con una barra
+plan *cue-descanso la semana suave es parte del plan
+lesiones *cue-descanso el cuerpo cansado se rompe
 constancia *autocontrol los días sin ganas
 constancia plan lo que se escribe se hace
-constancia *pesas los primeros seis meses
+constancia pesas los primeros seis meses
 constancia *diario una página, una sesión
 constancia aguante cada día y el último kilómetro
 pilates grupo la clase en la colchoneta
 pilates *suelopelvico los músculos profundos
 pilates lesiones donde se recuperan los bailarines
 patio *gen-juegos las reglas que todos conocen
-patio comba la canción y la cuerda
+patio *cue-comba la canción y la cuerda
 patio educacion el recreo también enseña
 patio *gen-abuelos el juego de tu abuelo
 patio *crianza una tarde sin pantallas
@@ -281,7 +320,7 @@ pasado lucha el deporte de los muros de Egipto
 concentracion tiro entre dos latidos
 concentracion golf cuatro horas, setenta golpes
 concentracion *meditacion traer de vuelta la mente
-concentracion *arco el aire antes de soltar
+concentracion arco el aire antes de soltar
 concentracion mental la rutina antes del tiro
 aguante ultra el kilómetro ochenta
 aguante abiertas frío, noche y nadar
@@ -309,14 +348,14 @@ equipo porristas las manos que te reciben
 tactica *ajedrez tres jugadas adelante
 tactica datos de dónde salen los tiros
 tactica americano un libro de jugadas
-tactica *baloncesto la pantalla y el hombre libre
+tactica baloncesto la pantalla y el hombre libre
 tactica entrenador el cambio del descanso
 tactica curling ajedrez sobre hielo
-miedo *escalada mirar abajo
+miedo escalada mirar abajo
 miedo paracaidismo la puerta abierta
 miedo olas cuando la pared se levanta
 miedo expediciones volverse también es saber
-banca *pesas el ejercicio por el que todos preguntan
+banca pesas el ejercicio por el que todos preguntan
 banca potencia el segundo de los tres
 banca culturismo el pecho de la estatua
 sentadilla potencia el primero de los tres
@@ -335,9 +374,9 @@ culturismo dopaje la sombra del gimnasio
 forzudos pueblos las piedras de cada pueblo
 forzudos lanzar el tronco y la bala
 rusas circuito una pesa para todo
-rusas levantar cadera, no espalda
+rusas *cue-levantar cadera, no espalda
 circuito *calistenia barras, anillas y suelo
-circuito *remo la máquina que nadie quiere
+circuito remo la máquina que nadie quiere
 circuito grupo sufrir en grupo
 pulso *gen-hielo una mesa en cualquier bar
 pulso bloque tendones que tardan años
@@ -355,19 +394,19 @@ maraton torneos cuarenta mil dorsales
 maraton triatlon después de la bici, esto
 ultra trail cien kilómetros de monte
 ultra travesias el sendero en días, no en meses
-trail *senderismo la misma senda, corriendo
+trail senderismo la misma senda, corriendo
 trail *montana ligero, rápido y sin tienda
-trail tiempo la tormenta en el collado
-vallas *baloncesto ritmo, paso, salto
+trail *cue-tiempo la tormenta en el collado
+vallas baloncesto ritmo, paso, salto
 marcha arbitro el juez que mira los pies
 longitud combinadas la segunda prueba del primer día
 longitud parkour medir el hueco
-alto *baloncesto por encima del aro
+alto baloncesto por encima del aro
 garrocha artistica boca abajo en el aire
 lanzar balonmano el brazo llega al final
-lanzar *beisbol del suelo a la mano
+lanzar beisbol del suelo a la mano
 combinadas triatlon un ganador para varios deportes
-pino *yoga la postura de cabeza
+pino yoga la postura de cabeza
 pino *calistenia empujar el suelo
 pino suelo la rondada pasa por ahí
 pino capoeira el mundo visto desde abajo
@@ -380,41 +419,38 @@ ritmica figuras la gracia con nota
 suelo snowboard giros que se aprenden en la cama elástica
 suelo porristas la fila de rondadas
 suelo dobles por la ventana
-parkour *patinaje la ciudad como parque
+parkour patinaje la ciudad como parque
 parkour kungfu lo que el cine enseñó en los tejados
 parkour *urbano la calle tiene su escuela
 aereos *actuacion una historia en el aire
 aereos barra fuerza que parece fácil
-aereos nudos el nudo que te sostiene
+aereos *cue-nudos el nudo que te sostiene
 aereos cuerdafloja la misma carpa
-contorsion *yoga la espalda y la paciencia
+contorsion yoga la espalda y la paciencia
 contorsion sincronizada piernas abiertas sobre el agua
 cuerdafloja pared la cinta entre dos paredes
 barra grupo la clase que se llena
 barra *placer de quién es el cuerpo
 porristas *gen-animar levantar a la grada
-comba *boxeo el calentamiento del boxeador
-comba circuito cincuenta dobles sin descanso
-comba educacion una cuerda cuesta casi nada
-defensa *limites no es una frase completa
-defensa *gen-violencia el peligro que tiene llave
-defensa *jiujitsu levantarse del suelo
-defensa *gen-calmar la pelea que no empieza
-defensa muaythai codos a corta distancia
+boxeo *cue-comba el calentamiento del boxeador
+circuito *cue-comba cincuenta dobles sin descanso
+educacion *cue-comba una cuerda cuesta casi nada
+jiujitsu *cue-defensa levantarse del suelo
+muaythai *cue-defensa codos a corta distancia
 karate taekwondo primos con otras piernas
 karate kungfu de China, pasando por Okinawa
 karate *japones contar hasta diez en el tatami
 taekwondo muaythai la patada, con otras reglas
-judo *jiujitsu el mismo abuelo
+judo jiujitsu el mismo abuelo
 judo lucha agarres, con chaqueta o sin ella
 judo aikido usar la fuerza del otro
 lucha mma quien derriba, decide
 lucha pueblos todos los pueblos luchan
 lucha luchalibre las llaves reales detrás del espectáculo
-muaythai *boxeo los puños de los ocho
+muaythai boxeo los puños de los ocho
 muaythai mma rodillas en el agarre
-mma *jiujitsu el juego en el suelo
-mma *boxeo manos arriba
+mma jiujitsu el juego en el suelo
+mma boxeo manos arriba
 mma *sal-neurologia los golpes que se quedan
 kungfu taichi duro y suave, una raíz
 kungfu *mandarin los nombres de las formas
@@ -423,8 +459,8 @@ taichi *sal-china la misma idea de energía
 taichi mayores el parque a las siete
 taichi *meditacion quietud que se mueve
 aikido *gen-conflictos ganar sin lastimar
-aikido caer rodar es la mitad
-kendo *esgrima otra espada, otra cortesía
+aikido *cue-caer rodar es la mitad
+kendo esgrima otra espada, otra cortesía
 kendo *japones gritar dónde golpeas
 kendo historica la espada como camino
 capoeira *bateria el instrumento manda en el juego
@@ -433,11 +469,11 @@ capoeira *urbano la rueda y la batalla
 capoeira *gen-noviolencia una lucha disfrazada de baile
 pueblos *gen-verbena el corro del día de fiesta
 pueblos patio antes de ser deporte
-historica *esgrima antes de ser deporte
+historica esgrima antes de ser deporte
 historica *historia manuales de 1400
 historica *dibujo figuras de un tratado antiguo
 voleibol takraw la misma red, con los pies
-voleibol *tenis el saque y la red
+voleibol tenis el saque y la red
 voleibol alto el salto en la red
 sala *futbol cancha chica, pies rápidos
 sala porteria el portero es el quinto
@@ -450,96 +486,96 @@ rugby lucha hombro, piernas, suelo
 rugby *gen-fiesta el tercer tiempo
 americano preparador quien llega fuerte en enero
 americano *sal-neurologia la cabeza que recibe los golpes
-balonmano *baloncesto bote, tres pasos, tiro
+balonmano baloncesto bote, tres pasos, tiro
 hockey disco el mismo palo, en hielo
 lacrosse pueblos juegos que son de un pueblo
 lacrosse *ley-consuetudinario una nación con su propio equipo
-criquet *beisbol dos bates, dos primos
+criquet beisbol dos bates, dos primos
 criquet narracion cinco días que contar
 criquet golf leer el pasto
 frisbee *futbol espacio libre, con un disco
 frisbee golf el campo con canastas
-kabaddi respirar un aire, un ataque
+kabaddi *cue-respirar un aire, un ataque
 kabaddi lucha sujetar a quien ataca
-silla *baloncesto el mismo aro, a la misma altura
+silla baloncesto el mismo aro, a la misma altura
 silla adaptado los puntos en la cancha
 silla sillaveloz la silla es parte del cuerpo
 ciegos adaptado aquí la vista no cuenta
 ciegos *futbol un balón que suena
 ciegos *gen-discapacidad el silencio es cortesía
 pingpong badminton muñeca, no brazo
-pingpong *tenis la mesa dentro de casa
+pingpong tenis la mesa dentro de casa
 pingpong *ley-internacional la partida antes del tratado
-badminton *tenis aquí la red es más alta
+badminton tenis aquí la red es más alta
 badminton velocidad lo más rápido que golpea una raqueta
-padel *tenis la cancha se encierra
+padel tenis la cancha se encierra
 padel muro la pared también juega
 padel *gen-contactos la mitad de los negocios de la ciudad
 muro pueblos una pared en cada pueblo
-muro *tenis el otro hijo de la mano
+muro tenis el otro hijo de la mano
 takraw sala pies que no la dejan caer
 takraw taekwondo la pierna sobre la cabeza
 golf canchas el pasto del green
 golf *gen-contactos dieciocho hoyos para hablar
-bolos *billar ángulos y efecto
+bolos billar ángulos y efecto
 bolos petanca quién arrima y quién derriba
 petanca *gen-barrio la plaza a las seis
 petanca mayores el deporte sin edad
 petanca adaptado boccia: precisión sin piernas
-petanca *billar tocar una para mover otra
-dardos *arco la misma línea al centro
+petanca billar tocar una para mover otra
+dardos arco la misma línea al centro
 dardos *gen-juegos el tablero del bar
 dardos *matematicas 501, hasta cero
 tiro nordico disparar sin aire
-tiro *arco la puntería más antigua
+tiro arco la puntería más antigua
 estilos *natacion un estilo no basta
 estilos waterpolo cabeza fuera todo el partido
 estilos triatlon el primer kilómetro y medio
 estilos salvamento nadar con alguien a cuestas
 abiertas *natacion sin carril y sin pared
-abiertas tiempo la marea decide
+abiertas *cue-tiempo la marea decide
 abiertas triatlon quinientos en un lago
 abiertas *viajar cruzar de un país a otro
 waterpolo balonmano la misma portería, sin suelo
 clavados suelo el mortal que acaba en agua
 clavados miedo diez metros es muy alto
-sincronizada *apnea sonreír sin aire
+sincronizada apnea sonreír sin aire
 sincronizada *teoria altavoces bajo el agua
 salvamento *auxilios el aire que prestas
 salvamento *sal-soporte treinta y dos en la arena
-salvamento *surf leer la corriente
-kayak *remo uno mira atrás y otro adelante
-kayak *navegar el mar desde muy abajo
+salvamento surf leer la corriente
+kayak remo uno mira atrás y otro adelante
+kayak navegar el mar desde muy abajo
 kayak *pesca llegar en silencio
 bravas kayak el giro que salva el día
 bravas guia la voz al fondo de la balsa
 bravas rescate la cuerda a tiempo
 bravas *ley-ambiental un río sin presa
-regata *navegar navegar contra alguien
+regata navegar navegar contra alguien
 regata tactica quién tiene el paso
-regata tiempo el viento del lado izquierdo
-windsurf *surf la tabla que ganó una vela
+regata *cue-tiempo el viento del lado izquierdo
+windsurf surf la tabla que ganó una vela
 windsurf parapente un ala en las manos
-windsurf *navegar el velero más pequeño
-submarina *apnea la espera en el fondo
+windsurf navegar el velero más pequeño
+submarina apnea la espera en el fondo
 submarina *pesca elegir el pez de uno en uno
 submarina *cocina del mar a las brasas
-submarina *buceo el mismo mar, sin botella
-olas *surf el día que los demás salen
-olas *apnea dos olas en la cabeza
+submarina buceo el mismo mar, sin botella
+olas surf el día que los demás salen
+olas apnea dos olas en la cabeza
 olas salvamento la moto de agua en la espuma
 esqui snowboard dos tablas o una
 esqui travesia subir para ganársela
-esqui *patinaje el canto que aguanta
+esqui patinaje el canto que aguanta
 nordico travesia las pieles y las huellas
-snowboard *surf la ola congelada
-snowboard *patinaje los mismos trucos en la nieve
+snowboard surf la ola congelada
+snowboard patinaje los mismos trucos en la nieve
 saltos clavados segundos en el aire, una caída
 saltos parapente el cuerpo como ala
 saltos esqui cuando la pista acaba en el aire
 travesia rescate quince minutos bajo la nieve
 travesia *montana la cumbre en invierno
-figuras *patinaje las ruedas se vuelven cuchillas
+figuras patinaje las ruedas se vuelven cuchillas
 figuras *salsa dos personas, un giro
 veloz patines en verano entrenan con ruedas
 veloz velodromo las mismas piernas, la misma curva
@@ -548,19 +584,19 @@ trineo automovilismo la trazada en la curva
 trineo miedo de cabeza a 130
 curling petanca arrimar, sobre hielo
 curling limpio cantar tu propia falta
-bloque *escalada sin cuerda y sin altura
+bloque escalada sin cuerda y sin altura
 bloque *ajedrez se llaman problemas
 bloque equipo las manos detrás de ti
-pared *escalada cuando no alcanza una cuerda
-pared nudos una noche colgando de tres puntos
+pared escalada cuando no alcanza una cuerda
+pared *cue-nudos una noche colgando de tres puntos
 pared hielo la pared en invierno
 hielo *montana piolet y crampones
 hielo barranquismo la misma cascada, en enero
 ochomiles *montana más arriba del último campo
 ochomiles *sal-expedicion el dolor de cabeza que no se ignora
 ochomiles guia quienes llevan las cuerdas
-ochomiles tiempo los dos días buenos de mayo
-parapente tiempo la nube que te aspira
+ochomiles *cue-tiempo los dos días buenos de mayo
+parapente *cue-tiempo la nube que te aspira
 parapente planeador girar en la misma térmica
 paracaidismo piloto quien te sube
 paracaidismo parapente una vela que aprendió a subir
@@ -579,44 +615,40 @@ mtb bmx saltos y ruedas chicas
 mtb *mecanica una cadena en el barro
 mtb trail la misma senda, a pie
 velodromo esfuerzo una hora, en solitario, a tope
-bmx *patinaje la misma rampa
+bmx patinaje la misma rampa
 triatlon *ciclismo la larga parte del medio
-patines *patinaje cuatro ruedas o una tabla
+patines patinaje cuatro ruedas o una tabla
 patines disco hockey sin hielo
 automovilismo *conducir el límite, con la calle cerrada
 automovilismo motociclismo la misma curva, en dos ruedas
 automovilismo *mecanica la carrera se gana en el taller
 automovilismo *com-vehiculos doscientos sensores
-motociclismo *moto lo que no es para la calle
+motociclismo moto lo que no es para la calle
 sillaveloz material tres ruedas y un milímetro
 hipica *animales dos atletas, uno no habla
-hipica equilibrio manos quietas, piernas firmes
+hipica *cue-equilibrio manos quietas, piernas firmes
 hipica dobles la caída del caballo
 carrera *orientacion la brújula, corriendo
 carrera trail subir la loma o rodearla
 carrera *com-mapas un mapa hecho para correr
-nudos *navegar cada cabo a bordo tiene nombre
-nudos *escalada el ocho
-nudos *acampar la lona que aguanta la noche
-fuego *supervivencia la primera noche
-fuego *acampar el círculo donde todos se sientan
-fuego *parrilla brasas, no llamas
+navegar *cue-nudos cada cabo a bordo tiene nombre
+escalada *cue-nudos el ocho
 rastreo *animales quién pasó anoche
 rastreo rescate la rama rota
 rastreo *biologia un censo sin jaulas
 espeleologia barranquismo el río que se metió bajo tierra
-espeleologia *buceo la cueva llena de agua
-espeleologia nudos una cuerda a oscuras
+espeleologia buceo la cueva llena de agua
+espeleologia *cue-nudos una cuerda a oscuras
 espeleologia *paleontologia huesos que nadie había visto
 barranquismo *natacion la poza de abajo
 barranquismo guia un neopreno y buen consejo
-travesias *senderismo después del quinto día
+travesias senderismo después del quinto día
 travesias *acampar la casa a la espalda
 travesias *diario el cuaderno en la mochila
 rescate *sal-rescate el helicóptero en la cresta
 rescate *gen-voluntarios quienes se levantan a las tres
 rescate *montana subir cuando los demás bajan
-tiempo *navegar baja el barómetro
+navegar *cue-tiempo baja el barómetro
 expediciones *supervivencia el plan para cuando falle el plan
 expediciones *proyectos dos años de papeles
 expediciones *geografia la parte blanca del mapa
@@ -643,8 +675,8 @@ mayores *sal-geriatria la fuerza como receta
 mental *psicologia la mente de quien compite
 mental *escuchar no solo resultados
 material *carpinteria la tabla, el bate, el arco
-material *surf dar forma a la espuma
-material *tenis la tensión de las cuerdas
+material surf dar forma a la espuma
+material tenis la tensión de las cuerdas
 guia *gen-guia la ciudad o la cumbre
 guia *auxilios a horas de un hospital
 guia *montana la primera cumbre de otro
@@ -659,7 +691,7 @@ arbitro *gen-calmar el capitán que grita
 arbitro educacion el silbato del patio
 datos *estadistica el promedio engaña
 datos *com-ciencia el modelo en el banquillo
-datos *beisbol donde empezó todo
+datos beisbol donde empezó todo
 narracion *oratoria noventa minutos sin guion
 narracion *gen-presentar una voz para una multitud
 narracion prensa lo vivo y la mañana siguiente
@@ -688,10 +720,10 @@ dobles *cine la toma que nadie olvida
 dobles *conducir el coche que salta
 luchalibre *actuacion rudos, técnicos y máscara
 luchalibre suelo volar desde la tercera cuerda
-luchalibre *costura la máscara se cose a mano`,
+luchalibre *costura la máscara se cose a mano
+constancia *psi-habitos ir al gimnasio`,
   also: `
-caminar: caminata, andar, salir a caminar | movilidad: flexibilidad, estiramientos, estirar | respirar: respiracion, ejercicios de respiracion | equilibrio: propiocepcion, entrenar el equilibrio
-caer: caidas, aprender a caer | levantar: postura, cargar peso, ergonomia | descanso: recuperacion, dormir bien | constancia: disciplina, habito de ejercicio, ser constante
+constancia: disciplina, habito de ejercicio, ser constante
 pilates: pilates reformer | patio: rayuela, escondite, juegos tradicionales, canicas | plan: rutina de entrenamiento, periodizacion, plan de entrenamiento | resistencia: cardio, resistencia aerobica
 biomecanica: analisis del movimiento | esfuerzo: ciencias del deporte, ciencias del ejercicio | comer: nutricion deportiva, proteina | lesiones: calentamiento, calentar
 medir: registro de entrenamiento, marcas personales | pasado: historia de los juegos olimpicos | concentracion: enfocarse, estar en la zona | aguante: fortaleza mental, resistencia mental
@@ -704,7 +736,7 @@ trail: trail running, trail | vallas: 110 vallas, 3000 obstaculos | marcha: marc
 alto: salto alto | garrocha: salto con pertiga, pertiga | lanzar: bala, disco, jabalina, martillo | combinadas: decatlon, heptatlon, pruebas combinadas
 pino: vertical de manos, hacer el pino, pararse de manos | artistica: gimnasia, barra de equilibrio, barras asimetricas | ritmica: gimnasta ritmica | suelo: acrobacias, cama elastica, mortal atras, trampolin
 parkour: freerunning | aereos: telas aereas, acrobacia aerea, trapecio, aro aereo | contorsion: contorsionismo | cuerdafloja: slackline, funambulismo, highline
-barra: pole dance, baile en barra | porristas: cheerleading, animadora | comba: comba, brincar la cuerda, cuerda | defensa: autodefensa, krav maga
+barra: pole dance, baile en barra | porristas: cheerleading, animadora
 karate: shotokan, kyokushin | taekwondo: tae kwon do | judo: judoka | lucha: lucha grecorromana, lucha libre olimpica, lucha
 muaythai: muay thai, kickboxing, boxeo tailandes | mma: mma, ufc | kungfu: wushu, wing chun, sanda, shaolin | taichi: tai chi, chi kung
 aikido: aikidoka | kendo: iaido, kenjutsu | capoeira: capoeira angola | pueblos: sumo, lucha leonesa, lucha canaria, sambo, glima
@@ -724,30 +756,29 @@ hielo: escalar cascadas de hielo, escalada mixta | ochomiles: everest, himalayis
 planeador: vuelo sin motor, globo aerostatico, vuelo a vela, globo | piloto: piloto aviador, volar aviones, pilotar, aviacion, piloto, avioneta | ruta: bici de ruta, ciclismo profesional | mtb: mtb, montanbike, descenso en bici, bici de montana, bicicleta de montana
 velodromo: velodromo, keirin | bmx: bmx freestyle, trucos en bici | triatlon: ironman, triatleta, duatlon | patines: patinaje en linea, roller derby, patines en linea, rollers
 automovilismo: carreras de autos, karting, rally, formula 1, carreras de coches, piloto de carreras | motociclismo: motocross, motogp, carreras de motos | sillaveloz: handbike, atletismo en silla de ruedas | hipica: equitacion, montar a caballo, doma, salto ecuestre, polo
-carrera: carrera de orientacion | nudos: hacer nudos, cabuyeria, nudos | fuego: fogata, encender fuego, hoguera | rastreo: huellas, seguir huellas
+carrera: carrera de orientacion | rastreo: huellas, seguir huellas
 espeleologia: explorar cuevas, cuevas | barranquismo: canonismo, rapel, canyoning | travesias: trekking, caminata de varios dias, mochila de travesia | rescate: busqueda y rescate
-tiempo: leer las nubes, pronostico del tiempo, meteorologia | expediciones: explorador, expedicion polar | entrenador: director tecnico, dt, entrenador de futbol, ser entrenador, entrenador, entrenadora | personal: personal trainer, entrenador personal
+expediciones: explorador, expedicion polar | entrenador: director tecnico, dt, entrenador de futbol, ser entrenador, entrenador, entrenadora | personal: personal trainer, entrenador personal
 preparador: preparador fisico | educacion: profesor de educacion fisica, profe de deportes | cantera: entrenador infantil, escuela de futbol, categorias inferiores | grupo: aerobicos, spinning, zumba, instructor de fitness
 adaptado: deporte paralimpico, olimpiadas especiales, atleta guia | mayores: gimnasia para mayores, ejercicio para adultos mayores | mental: psicologia deportiva, psicologo deportivo, entrenador mental | material: encordar raquetas, hacer tablas, hacer bicicletas
 guia: guia de montana, guia de rafting, guia de buceo | olfato: ojeador, cazatalentos, scouting | atleta: deportista, deportista profesional, atleta profesional, seleccion nacional | arbitro: arbitro, arbitra, juez de linea, arbitrar
 datos: sabermetria, estadistica deportiva | narracion: narrador deportivo, relator, comentarista | prensa: periodista deportivo, fotografia deportiva, cronista | direccion: gestion deportiva, director deportivo, gerente deportivo
 torneos: organizar una carrera, organizar un torneo | club: club deportivo, fundar un club, club de corredores | dopaje: antidopaje, doping | canchas: mantenimiento de canchas, cesped deportivo, greenkeeper
-dobles: doble de accion, especialista de cine, combate escenico | luchalibre: wwe, luchador enmascarado, lucha libre mexicana`,
+dobles: doble de accion, especialista de cine, combate escenico | luchalibre: wwe, luchador enmascarado, lucha libre mexicana
+yoga: pilates
+pesas: gimnasio, gym, levantar pesas, ir al gimnasio
+surf: surfear
+navegar: navegar, velero
+arco: arqueria
+beisbol: baseball
+baloncesto: basquet, basket, basquetbol
+boxeo: boxear, box
+jiujitsu: jiu jitsu
+escalada: escalar, escalar en roca
+moto: manejar moto, motos
+patinaje: patinar, skate, skateboard
+senderismo: caminar en la montana, trekking, hacer senderismo`,
   people: `
-caminar | Grandma Gatewood = en:Grandma Gatewood | Recorrió sola el sendero de los Apalaches a los 67 años, en zapatillas
-caminar | Peace Pilgrim = en:Peace Pilgrim | Caminó más de 40.000 km por Estados Unidos en favor de la paz
-movilidad | Johanna Quaas | Fue la gimnasta en activo de más edad, a los 86 años
-movilidad | Moshé Feldenkrais | Se lesionó la rodilla, y creó un método para volver a aprender a moverse
-respirar | F. Matthias Alexander = en:F. Matthias Alexander | Un actor que perdió la voz, y descubrió cómo la devuelven la postura y el aire
-respirar | Stig Severinsen = en:Stig Severinsen | Aguantó 22 minutos sin respirar, y enseña a respirar a otros
-equilibrio | Bill Dan = en:Bill Dan | Pone piedras en equilibrio una sobre otra, sin nada más que paciencia
-equilibrio | Mary Tinetti = en:Mary Tinetti | Mostró que muchas caídas de los mayores se pueden prever y evitar
-caer | Vesna Vulović | Sobrevivió a la caída más alta sin paracaídas: 10.160 metros
-caer | Juliane Koepcke | Cayó 3.000 metros atada a su asiento, y salió caminando de la selva
-levantar | Lillian Moller Gilbreth | Estudió cómo nos movemos al trabajar, para que canse menos
-levantar | Wojciech Jastrzębowski | Le puso nombre a la ergonomía en 1857: una ciencia para trabajar sin desgastarse
-descanso | Kelly Slater | Ganó en Pipeline pocos días antes de cumplir 50 años
-descanso | Dara Torres | Ganó tres platas olímpicas en la piscina a los 41 años
 constancia | Ron Hill | Corrió todos los días durante 52 años
 constancia | Cal Ripken Jr. = Cal Ripken, Jr. | Jugó 2.632 partidos de béisbol seguidos sin faltar a uno
 pilates | Joseph Pilates = Joseph Hubertus Pilates | Inventó el método que lleva su nombre, y lo llamó Contrología
@@ -850,8 +881,6 @@ barra | Felix Cane = en:Felix Cane | Ganó títulos mundiales de barra, y la lle
 barra | Oona Kivelä = en:Oona Kivelä | Dejó la gimnasia a los 24 años, y fue cuatro veces campeona mundial de barra
 porristas | Lawrence Herkimer = en:Lawrence Herkimer | Dio su nombre a un salto, y patentó el pompón
 porristas | Monica Aldama | Llevó al equipo de un pueblo pequeño a un título nacional tras otro
-defensa | Edith Garrud | Enseñó jujutsu a las sufragistas para que pudieran protegerse
-defensa | Imi Lichtenfeld | Creó el krav maga con lo que funcionaba en las peleas de la calle
 karate | Gichin Funakoshi | Llevó el karate de Okinawa al resto de Japón
 karate | Sandra Sánchez | Ganó el primer oro olímpico de kata femenino, a los 39 años
 taekwondo | Rohullah Nikpai | Ganó la primera medalla olímpica de Afganistán
@@ -1004,10 +1033,6 @@ hipica | Harry deLeyer = en:Harry deLeyer | Compró un caballo de arado por 80 d
 hipica | Lis Hartel | Tuvo polio, necesitaba ayuda para montar, y ganó dos platas olímpicas de doma
 carrera | Simone Niggli-Luder = en:Simone Niggli-Luder | Ganó más de veinte títulos mundiales de orientación
 carrera | Björn Kjellström = en:Björn Kjellström | Ayudó a crear una brújula moderna, y llevó la orientación a América
-nudos | Clifford Warren Ashley = en:Clifford Warren Ashley | Reunió casi cuatro mil nudos en un solo libro
-nudos | Karl Prusik = en:Karl Prusik | Inventó el nudo con el que los escaladores suben por una cuerda
-fuego | Ray Mears | Enseñó en televisión cómo hacen fuego los pueblos que nunca lo olvidaron
-fuego | Ötzi | Llevaba brasas y hongo yesquero por los Alpes hace más de 5.000 años
 rastreo | Jim Corbett | Rastreaba a pie tigres que mataban personas, y después defendió a los tigres
 rastreo | Alexander Riley = en:Alexander Riley (tracker) | Un rastreador aborigen que encontró a personas perdidas para la policía australiana
 espeleologia | Édouard-Alfred Martel | Exploró cientos de cuevas, y fundó la ciencia que las estudia
@@ -1018,8 +1043,6 @@ travesias | Jennifer Pharr Davis = en:Jennifer Pharr Davis | Recorrió el sender
 travesias | Benton MacKaye = en:Benton MacKaye | Imaginó el sendero de los Apalaches, y otros le ayudaron a hacerlo
 rescate | Hamish MacInnes | Diseñó una camilla plegable que se usa en rescates de todo el mundo
 rescate | Hermann Geiger = en:Hermann Geiger | Un piloto que aterrizaba en glaciares para bajar a escaladores heridos
-tiempo | Francis Beaufort | Creó la escala del viento que aún usan los marinos
-tiempo | Maureen Flavin Sweeney = en:Maureen Flavin Sweeney | Sus mediciones en la costa de Irlanda ayudaron a elegir la fecha del Día D
 expediciones | Ernest Shackleton | Perdió su barco en el hielo, y devolvió con vida a todos los que iban en él
 expediciones | Ann Bancroft | La primera mujer que llegó al Polo Norte en trineo y a pie
 entrenador | Pat Summitt | Ganó ocho títulos, y todas las jugadoras que terminaron con ella se graduaron
@@ -1072,8 +1095,44 @@ luchalibre | El Santo | Nunca se quitó en público la máscara plateada hasta e
 luchalibre | Mildred Burke | Campeona durante casi dos décadas, que empezó luchando contra hombres en ferias
 takraw | Suebsak Phunsueb = en:Suebsak Phunsueb | Ganó el oro de los Juegos Asiáticos con Tailandia, y después fue actor
 takraw | Pornchai Kaokaew = en:Pornchai Kaokaew | El rematador de Tailandia, que gira en el aire para patear el balón sobre la red
-comba | Zorawar Singh = en:Zorawar Singh (jump-rope athlete) | Batió récords saltando la cuerda con patines puestos
-comba | Ashrita Furman = en:Ashrita Furman | Tiene cientos de récords raros, varios con la cuerda de saltar
 @ | Milón de Crotona | Ganó seis veces la lucha en Olimpia, y fue a la guerra vestido de Heracles
-@ | Babe Didrikson Zaharias = Babe Zaharias | Ganó medallas olímpicas en carrera, salto y lanzamiento, y después diez grandes del golf`,
+@ | Babe Didrikson Zaharias = Babe Zaharias | Ganó medallas olímpicas en carrera, salto y lanzamiento, y después diez grandes del golf
+yoga | B. K. S. Iyengar | Niño enfermizo que usó cintas y bloques para que cualquiera pudiera hacer cada postura
+yoga | Indra Devi | Abrió una escuela de yoga en Hollywood en 1948, y empezó de nuevo en Argentina a los 85 años
+pesas | Abbye Stockton = en:Abbye "Pudgy" Stockton | Levantó pesas en Muscle Beach en los años cuarenta, y mostró a las mujeres que podían
+pesas | Reg Park | Ganó tres veces el Míster Universo, hizo de Hércules, e inspiró a un muchacho: Schwarzenegger
+buceo | Jacques Cousteau | Ayudó a inventar el regulador de buceo, y le enseñó al mundo el fondo del mar
+buceo | Sylvia Earle | Caminó por el fondo del mar a 381 metros, y ha pasado miles de horas bajo el agua
+apnea | Natalia Molchánova | Empezó en la apnea a los cuarenta años, y batió decenas de récords mundiales
+apnea | Herbert Nitsch | Piloto de avión que, en sus días libres, bajó más que nadie con una bocanada: 214 metros
+remo | Roz Savage = en:Roz Savage | Dejó su trabajo de oficina, y cruzó a remo y sola tres océanos
+remo | Yekaterina Karsten | Remó en siete Juegos Olímpicos, y ganó dos oros
+surf | Duke Kahanamoku | Nadador hawaiano con oros olímpicos que le enseñó al mundo a surfear
+surf | Bethany Hamilton | Perdió un brazo por un tiburón a los trece años, y un mes después volvió a la tabla
+navegar | Joshua Slocum | Reconstruyó un viejo barco ostrero, y fue el primero en dar la vuelta al mundo a vela solo
+navegar | Laura Dekker | Terminó a los dieciséis años la vuelta al mundo sola, después de pelear en los tribunales para salir
+tenis | Serena Williams | Aprendió en las canchas públicas de Compton, y ganó 23 títulos individuales de Grand Slam
+tenis | Rafael Nadal | Es diestro para todo lo demás, juega con la zurda, y ganó Roland Garros 14 veces
+arco | Kim Soo-Nyung | Ganó dos oros olímpicos a los diecisiete, lo dejó para criar a sus hijos, y volvió a ganar otro
+arco | Matt Stutzman | Nació sin brazos, tensa el arco con los pies, y ganó un oro paralímpico
+billar | Efrén Reyes | Creció durmiendo en las mesas del billar de su tío, y lo llamaron El Mago
+billar | Ronnie O'Sullivan | Limpió la mesa con la puntuación máxima, 147, en poco más de cinco minutos
+beisbol | Dennis Martínez | Lanzó un juego perfecto en 1991, años después de dejar el alcohol; en Nicaragua es El Presidente
+beisbol | Roberto Clemente | Llegó a 3.000 imparables, y murió llevando ayuda a las víctimas del terremoto de Nicaragua
+baloncesto | Michael Jordan | No entró en el primer equipo de su escuela, y ganó seis títulos de la NBA
+baloncesto | Hortência Marcari | Llevó a Brasil al título mundial de 1994, y está en el Salón de la Fama
+boxeo | Alexis Argüello | De un barrio pobre de Nicaragua, fue campeón mundial en tres categorías, y un caballero
+boxeo | Claressa Shields | Una muchacha de Flint que ganó dos oros olímpicos, y después títulos en varias categorías
+jiujitsu | Hélio Gracie | Trabajó las técnicas de suelo del judo hasta que alguien más débil pudiera ganar con ellas
+jiujitsu | Roger Gracie | Le ganó a casi todos con el primer estrangulamiento que aprende un principiante
+esgrima | Edoardo Mangiarotti | Diestro al que su padre hizo tirar con la zurda, y ganó 13 medallas olímpicas
+esgrima | Bebe Vio = Beatrice Vio | Perdió brazos y piernas por una meningitis, y ganó el oro paralímpico en esgrima
+escalada | Adam Ondra | Escaló la primera vía de grado 9c del mundo, en una cueva de Noruega
+escalada | Ashima Shiraishi | Empezó en una roca de Central Park a los seis años, y a los catorce escaló lo que solo habían hecho hombres
+moto | Bessie Stringfield | Cruzó sola Estados Unidos en moto ocho veces, cuando muchos pueblos le negaban una cama
+moto | Ted Simon | Dio la vuelta al mundo en moto durante cuatro años, y lo contó en Los viajes de Júpiter
+patinaje | Rodney Mullen | Solo en el garaje de una casa de campo, inventó trucos que conoce todo patinador
+patinaje | Tony Hawk | Clavó el primer 900 en una competición: dos vueltas y media en el aire
+senderismo | Cheryl Strayed | Caminó sola 1.770 km del sendero del Pacífico, y lo contó en Salvaje
+senderismo | Earl Shaffer = en:Earl Shaffer | Volvió de la guerra, y fue el primero que recorrió de una vez el sendero de los Apalaches`,
 };

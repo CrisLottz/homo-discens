@@ -50,7 +50,7 @@
     for (const t of TOPICS) if (["si", "antes", "no"].includes(data.quiz?.answers?.[t.id])) out.quiz.answers[t.id] = data.quiz.answers[t.id];
     for (const { id } of ALL) if (typeof data.quiz?.guesses?.[id] === "boolean") out.quiz.guesses[id] = data.quiz.guesses[id];
     for (const id of [...ALL.map((s) => s.id), ...out.own.map((o) => o.id), ...LEAVES.map((s) => s.id)]) { // the skills of the other figure too, so changing it loses nothing
-      const s = data.skills?.[id], feats = LEAF[id] ? doneFeats(s) : [];
+      const s = data.skills?.[id], feats = LEAF[id] || !(WAITING.includes(id) || id.startsWith("mia-")) ? doneFeats(s) : [];
       if (s) out.skills[id] = { ...scored(passedTests(s)), rusty: !!s.rusty, unsure: !!s.unsure, why: String(s.why ?? "").slice(0, 400), ...(feats.length && { feats, when: String(s.when ?? "").slice(0, STORY) }) };
     }
     return out;
@@ -58,7 +58,7 @@
   const get = (id) => state.skills[id] ?? { level: 0 };
   const known = (id) => get(id).level > 0;
   const rusted = (id) => known(id) && !!get(id).rusty;
-  const master = (id) => isMaster(get(id)); // the five tests and a feat: only the skills of the branches have feats
+  const master = (id) => isMaster(get(id)); // the five tests and a feat: the skills still waiting for their branch and the person's own ones have none
   const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* not available */ } };
   const figure = () => FIGURES[state.figure];
   const old = () => state.sheet === "papel"; // sepia on old paper, or bone on black
@@ -248,6 +248,8 @@
     if (ICONS[s.id]) el("path", { d: ICONS[s.id] }, el("g", { class: "icon", transform: "translate(-21 -21) scale(.082)" }, m));
     else el("text", { class: "icon initial", y: 15 }, m).textContent = s.name[0]; // an own skill gets its initial, like a drop cap
     let d = ""; for (let i = 0; i < 48; i++) { const a = (i / 48) * Math.PI * 2, r0 = R + 11, r1 = R + (i % 4 ? 15 : 20); d += `M${f(r0 * Math.cos(a))} ${f(r0 * Math.sin(a))}L${f(r1 * Math.cos(a))} ${f(r1 * Math.sin(a))}`; }
+    const shine = el("g", { class: "shine" }); [26, 20, 14].forEach((r) => el("circle", { r: R + r }, shine)); m.prepend(shine); // a Master shines and wears three stars, as on the open plane
+    const crown = el("g", { class: "crown" }, m); [-0.62, 0, 0.62].forEach((a) => { const g = el("g", { transform: `translate(${f((R + 9) * Math.sin(a))} ${f(-(R + 9) * Math.cos(a))})` }, crown); el("path", { d: "M0-13l3.5 8.2 8.9.8-6.7 5.9 2 8.7L0 6l-7.7 4.6 2-8.7-6.7-5.9 8.9-.8z" }, g); });
     const ticks = el("path", { class: "ticks", d }, m), label = el("text", { y: R + 10 }, m);
     twoRows(s.name).forEach((t) => (el("tspan", { class: "name", x: 0, dy: "1em" }, label).textContent = t));
     const sub = el("tspan", { class: "sub", x: 0, dy: "1.1em" }, label);
@@ -308,16 +310,16 @@
   }
   const rebuild = () => { adopt(); shape(); apply(); refresh(); persist(); };
 
-  const levelText = (id) => { const name = LEVELS[get(id).level]; return rusted(id) ? T.ui.rustyLevel(name) : name; };
+  const levelText = (id) => { const name = master(id) ? T.plane.master : LEVELS[get(id).level]; return rusted(id) ? T.ui.rustyLevel(name) : name; };
   const note = (id) => (filter.view === "alcance" && sieve.pass.has(id) ? T.ui.linked(reach(id)) : tag(id));
-  const tag = (id) => (rusted(id) ? T.ui.rusty : known(id) ? LEVELS[get(id).level] : ""); // under the name; the ring already shows the level
+  const tag = (id) => (rusted(id) ? T.ui.rusty : known(id) ? levelText(id) : ""); // under the name; the ring already shows the level
   function refresh() { // everything that depends on the levels
     for (const s of SKILLS) {
       const v = get(s.id), p = parts[s.id];
-      p.g.classList.toggle("on", known(s.id)); p.g.classList.toggle("rusty", rusted(s.id));
+      p.g.classList.toggle("on", known(s.id)); p.g.classList.toggle("rusty", rusted(s.id)); p.g.classList.toggle("master", master(s.id));
       p.dot.setAttribute("r", 6 + v.level * 1.7);
       p.segs.forEach((seg, i) => seg.classList.toggle("on", i < v.level));
-      p.ticks.style.display = v.level === 5 ? "" : "none"; p.ask.style.display = v.unsure ? "" : "none";
+      p.ticks.style.display = v.level === 5 && !master(s.id) ? "" : "none"; p.ask.style.display = v.unsure ? "" : "none";
       p.g.setAttribute("aria-label", `${s.name}: ${levelText(s.id)}`);
     }
     for (const r of REGIONS) {
@@ -522,7 +524,7 @@
   }
   const away = (on) => { $("back").hidden = !on; document.body.classList.toggle("away", on); };
   $("back").onclick = () => { close(); activate(null); away(false); trail = null; fly(home()); };
-  const sky = () => { return below([plane.WHOLE[0] - 700, plane.WHOLE[1], plane.WHOLE[2] + 700, plane.WHOLE[3] + 330], 1); }, least = () => Math.min(home().k, sky().k) * 0.8;
+  const sky = () => { return below([plane.WHOLE[0] - 700, plane.WHOLE[1], plane.WHOLE[2] + 700, plane.WHOLE[3] + PLANE.RX * 0.045], 1); }, least = () => Math.min(home().k, sky().k) * 0.8;
   function zoom(factor, px, py) {
     cancelAnimationFrame(flight);
     const k = Math.min(3, Math.max(least(), cam.k * factor)), r = k / cam.k;
@@ -534,7 +536,7 @@
   let outside = null, glance = null, aimed = null, trail = null, ray = null; // glance and aimed: the skill and the ascension under the mouse; ray: the branch whose sign or row is
   function shine(id) { if (id === ray) return; ray = id; stale = true; if (!region) light(id ? exits.find(({ f }) => f.id === id).part : null); repaint(); }
   const plane = makePlane({ repaint: () => { stale = true; repaint(); }, old, known, rusted, master, levelText: (id) => levelText(id), testsOf: (id) => passedTests(get(id)), level: (id) => get(id).level, dim: (id) => sieve.on && !sieve.pass.has(id), risen: (id) => ascent(id).lit, about: (id) => branches.about(id), wider: () => wider, veins: () => exits, calm: () => calm.matches });
-  const branches = makeBranches({ h, get, known, rusted, master, skillOf, ties, ascent, levelText: (id) => levelText(id), regionName: (id) => regionOf[id].name, figure: () => state.figure, reason: (v) => reason(v), select: (id) => select(id), visit, shine, close, mark, image: branchImage,
+  const branches = makeBranches({ h, get, known, rusted, master, skillOf, ties, ascent, setTests: (id, tests, key) => setTests(id, tests, undefined, key), levelText: (id) => levelText(id), regionName: (id) => regionOf[id].name, figure: () => state.figure, reason: (v) => reason(v), select: (id) => select(id), visit, shine, close, mark, image: branchImage,
     when: (id, text) => { state.skills[id].when = text; persist(); }, part: (text, kind, id) => h("button", { className: "part", textContent: text, onclick: () => visit(kind, id, false) }) });
   const showing = (key) => branches.draw($("panel"), outside, key);
   function aim(kind, id) { // where the camera goes for each page of the panel
@@ -560,8 +562,10 @@
   let trip = 0; // a click, a drag or the wheel ends the trip under way
   function mark(id, what, key) { // a test, a feat or its rust. The stars appear first and then, if it was the last thing missing, the ascension
     const { tests: _, ...v } = get(id), was = master(id), tests = what.tests ?? passedTests(get(id)), feats = what.feats ?? doneFeats(v), next = { ...v, ...scored(tests), unsure: false, rusty: tests.length > 0 && (what.rusty ?? !!v.rusty), why: v.why ?? "" };
-    if (feats.length) Object.assign(next, { feats, when: v.when ?? "" }); else { delete next.feats; delete next.when; } if (tests.length || feats.length) state.skills[id] = next; else delete state.skills[id];
-    persist(); if (!was && master(id)) { plane.pop(id); hint(T.plane.mastered(skillOf(id).name)); } sift(); survey(); $("plate2").textContent = summary(); filters?.draw(); if (outside) showing(key); repaint();
+    if (feats.length) Object.assign(next, { feats, when: v.when ?? "" }); else { delete next.feats; delete next.when; } if (tests.length || feats.length || base.skills[id]) state.skills[id] = next; else delete state.skills[id]; // what the built-in profile has stays, at zero, or it would come back
+    persist(); const top = !was && master(id); if (top) hint(T.plane.mastered(skillOf(id).name));
+    if (byId[id]) { refresh(); if (selected === id) panel(key); if (top && !calm.matches) parts[id].g.querySelectorAll(".crown path").forEach((p, i) => p.animate([{ transform: "scale(0)" }, { transform: "scale(1.9)", offset: 0.6 }, { transform: "scale(1)" }], { duration: 420, delay: 200 + i * 160, fill: "backwards", easing: "ease-out" })); return; }
+    if (top) plane.pop(id); sift(); survey(); $("plate2").textContent = summary(); filters?.draw(); if (outside) showing(key); repaint();
   }
   $("open").onclick = () => { trip++; close(); activate(null); trail = null; away(true); fly(sky(), 1300); };
   $("branches").onclick = () => { trip++; visit("menu"); }; $("guide").onclick = () => { trip++; $("options").parentNode.removeAttribute("open"); visit("guide"); };
@@ -686,25 +690,19 @@
     if (!selected) return;
     parts[selected].g.classList.remove("sel"); selected = null; $("panel").classList.remove("open"); relate(null); repaint();
   }
-  function panel() {
-    const s = byId[selected], v = get(s.id), done = passedTests(v), next = TESTS.find((n) => !done.includes(n)), rusty = rusted(s.id), p = $("panel");
+  function panel(key) { // key: the box that keeps the focus
+    const s = byId[selected], v = get(s.id), rusty = rusted(s.id), p = $("panel"), able = s.feats?.length > 0;
     p.classList.toggle("rusty-on", rusty);
-    const tests = s.tests.map((t, i) => {
-      const b = h("button", { className: "test" + (i + 1 === next ? " next" : "") }, h("i", { textContent: "✓" }), h("span", { textContent: t }));
-      b.setAttribute("role", "checkbox"); b.setAttribute("aria-checked", done.includes(i + 1));
-      b.onclick = () => { setTests(s.id, toggled(done, i + 1)); p.querySelectorAll(".test")[i].focus(); };
-      return h("li", {}, b);
-    });
     const links = [...kin[s.id]].sort((a, b) => get(b[0]).level - get(a[0]).level).map(([o, { why }]) =>
       h("li", {}, h("button", { className: rusted(o) ? "rusty" : known(o) ? "on" : "", onclick: () => select(o) }, h("i"), h("b", { textContent: byId[o].name }), h("span", { textContent: `${why[0].toUpperCase()}${why.slice(1)}. ${regionOf[byId[o].region].name}` }))));
     const x = h("button", { className: "close", textContent: "×", onclick: close }); x.setAttribute("aria-label", T.ui.close);
     p.replaceChildren(...[x,
       h("p", { className: "part", textContent: `${regionOf[s.region].name}. ${regionOf[s.region].motto}` }), h("h2", { textContent: s.name }),
-      h("p", { className: "level" + (rusty ? " rusty" : v.level ? "" : " off"), textContent: levelText(s.id) + (v.level ? `. ${T.ui.ofFive(v.level)}` : "") }),
+      h("p", { className: "level" + (rusty ? " rusty" : v.level ? "" : " off"), textContent: levelText(s.id) + (v.level && !master(s.id) ? `. ${T.ui.ofFive(v.level)}` : "") }, master(s.id) && branches.stars(3, "stars")),
       s.rank && h("p", { className: "dim", textContent: T.plane.ranks[s.rank - 1] }), v.why && reason(v),
-      h("h3", { textContent: T.ui.mark }), h("ol", {}, ...tests),
-      v.level > 0 && h("button", { className: "btn", textContent: rusty ? T.ui.again : T.ui.dropped, onclick: () => { state.skills[s.id] = { ...v, rusty: !rusty }; persist(); refresh(); panel(); } }),
-      (links.length > 0 || isOwn(s.id)) && h("h3", { className: "gap", textContent: T.ui.linkedTo }), h("ul", { className: "kin-list" }, ...links), ...branches.inPlate(s.id), ...(isOwn(s.id) ? ownTools(s) : [])].filter(Boolean));
+      ...branches.tests(s.id), ...(able ? branches.feats(s.id, T.plane.rareHere) : []), WAITING.includes(s.id) && h("p", { className: "dim", textContent: T.plane.waits }),
+      v.level > 0 && h("button", { className: "btn", textContent: rusty ? T.ui.again : T.ui.dropped, onclick: () => mark(s.id, { rusty: !rusty }) }),
+      (links.length > 0 || isOwn(s.id)) && h("h3", { className: "gap", textContent: T.ui.linkedTo }), h("ul", { className: "kin-list" }, ...links), ...branches.inPlate(s.id), ...(isOwn(s.id) ? ownTools(s) : [])].filter(Boolean)); if (key) p.querySelector(`[data-key="${key}"]`)?.focus({ preventScroll: true });
   }
   const reason = (v) => { const n = h("p", { className: "why" + (v.unsure ? " unsure" : ""), textContent: v.why }); n.dataset.note = T.ui.unsure; return n; };
   function ownTools(s) { // an own skill can be connected by hand and removed
@@ -713,12 +711,9 @@
     field.onchange = () => { const o = findSkill(field.value, SKILLS); if (!o || o === s.id) return void (field.value = ""); mine.links.push(o); rebuild(); select(s.id); };
     return [field, names, h("button", { className: "link", textContent: T.ui.remove, onclick: () => { close(); state.own = state.own.filter((o) => o !== mine); delete state.skills[s.id]; rebuild(); } })];
   }
-  function setTests(id, tests, rusty = !!get(id).rusty) {
-    if (LEAF[id]) return mark(id, { tests, rusty });
-    const { tests: _, ...v } = get(id), up = tests.length > v.level;
-    state.skills[id] = { ...v, ...scored(tests), unsure: false, rusty: tests.length > 0 && rusty };
-    persist(); refresh(); if (selected) panel();
-    if (up && !calm.matches) parts[id].g.querySelector(".halo").animate([{ stroke: GOLD, transform: "scale(.9)", opacity: 1 }, { stroke: GOLD, transform: "scale(2)", opacity: 0 }], { duration: 650, easing: "ease-out" });
+  function setTests(id, tests, rusty = !!get(id).rusty, key = null) {
+    const up = byId[id] && tests.length > get(id).level, was = master(id); mark(id, { tests, rusty }, key);
+    if (up && was === master(id) && !calm.matches) parts[id].g.querySelector(".halo").animate([{ stroke: GOLD, transform: "scale(.9)", opacity: 1 }, { stroke: GOLD, transform: "scale(2)", opacity: 0 }], { duration: 650, easing: "ease-out" });
   }
 
   // ------------------------------------------------------------------ files
@@ -815,7 +810,7 @@
     whole: () => { goal = {}; topic = null; close(); activate(null); away(false); fly(home()); },
   });
   const whole2 = () => { close(); activate(null); away(false); fly(home()); };
-  filters = makeFilters({ h, box: $("sieve"), filter: () => filter, change, matches, everything, look: (id) => { away(true); fly(aim("field", id), 700); }, levelText: (id) => branches.status(id), reach, rusted, known, select, whole: whole2, hasOwn: () => state.own.length > 0 });
+  filters = makeFilters({ h, box: $("sieve"), filter: () => filter, change, matches, everything, look: (id) => { away(true); fly(aim("field", id), 700); }, levelText, reach, rusted, known, select, whole: whole2, hasOwn: () => state.own.length > 0 });
   const free = () => Object.assign(filter, NO_FILTER());
   const shut = () => document.querySelector("details[open]")?.removeAttribute("open");
   $("ask").onclick = $("ask2").onclick = () => { shut(); filters.close(); free(); change(); quiz.start(); }; // the interview needs the whole map

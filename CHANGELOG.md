@@ -7,6 +7,16 @@ What changed in Homo Discens, one entry per version, newest first. The commits a
 
 ## Unreleased
 
+## 0.13.0 · What anyone has at hand
+
+- **The sheet holds what any person on Earth has at hand,** and the farther a skill is from the body, the more specific it is. 50 skills came to it, such as walking, looking closely, saying sorry, asking for help, caring for your parents, doing sums, reading, making fire, other languages or wondering. 34 went to their branch, such as Spanish, Japanese, tennis, surfing or boxing. Another 48, such as guitar or carpentry, wait on the sheet until their branch is written. Nobody loses a level: every skill keeps its id (#55, #58).
+- **Every branch grows from a general skill,** and that skill from a part of the body: Mathematics from doing sums, Philosophy from wondering, Chemistry from making fire, the Body from walking, Languages from other languages (#55, #58).
+- **The skills of the sheet can reach Master:** each one has two feats, three stars with a glow, and two people who did it, with their story on Wikipedia. They need no trade: anyone can begin, and few get to the end (#25, #55, #58).
+- On the open plane the smaller branches spread along their whole trunk, each branch fans out from the sheet, and the names at the bottom are no longer cut (#54, #58).
+- A Master on the open plane has its level under the name, and a rusty one no longer says *undefined, rusty* (#56, #58).
+- On a map built into the page, a skill of a branch that is unmarked stays unmarked when the page opens again (#57, #58).
+- The interview has 40 topics, with questions about what you feel, how you move, what you read and what you can tell of the countryside (#55, #58).
+
 ## 0.12.0 · Religion
 
 - The ninth branch is Religion: 179 skills in 18 smaller branches and 361 connections, for whoever prays, doubts, serves or studies in any tradition of any continent, for whoever left one and for whoever never had any, with the myths of old and the sciences that study all of it. No test asks to believe, nor to stop believing. Each skill has two people who did it. Its ascension is Saint Michael, and its title Hierophant. The other 21 are being written (#27, #53).

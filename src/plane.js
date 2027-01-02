@@ -118,7 +118,7 @@ function makePlane(app) {
       const hit = [[0, E + 8], [0, -E - 10 - tall], [1, -tall / 2], [-1, -tall / 2]].find((t) => free(at(...t))); if (!hit) return; labels.push(at(...hit)); dx = hit[0] * (half + E + 14); dy = hit[1] - E - 8;
     }
     rows.forEach((t, i) => say(t, n.x + dx, n.y + dy + E + 9 + (i + 1) * size, text(size, true), on || mine ? "fg" : "nameOff"));
-    const under = why || (master ? (rusty ? T.ui.rustyLevel(T.ui.master) : T.ui.master) : on ? app.levelText(id) : ""); if (under && (k > 0.36 || master || why)) say(under, n.x + dx, n.y + dy + E + 7 + (rows.length + 1) * size, (why ? "italic " : "") + text(size * 0.84), why ? "fg" : rusty ? "rustyText" : "knownText");
+    const under = why || (on ? app.levelText(id) : ""); if (under && (k > 0.36 || master || why)) say(under, n.x + dx, n.y + dy + E + 7 + (rows.length + 1) * size, (why ? "italic " : "") + text(size * 0.84), why ? "fg" : rusty ? "rustyText" : "knownText");
   }
   function branch(t, line, name, bed, box) { // from afar one stroke is enough
     if (k < 0.16) { ctx.lineCap = "round"; ctx.lineWidth = Math.max(t.w, 1.6 / k); ctx.strokeStyle = fade(line, name); ctx.stroke(t.middle); }

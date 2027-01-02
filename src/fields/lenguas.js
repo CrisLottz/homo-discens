@@ -7,11 +7,11 @@
 // one of the other names (`also`) of the one that is. "craft": what people do with languages: translate on paper or out
 // loud, teach, and keep them from being lost. Legal translation, software and speech in machines are in other branches.
 //
-// The nine languages of the mouth stay on the body, where everybody looks for them, and also belong here: `guests` says
-// to which bough. They count for the ascension like the ones of the branch, but having no feats they never make a Master.
+// The nine languages that grew on the mouth until 0.12.0 are here with the id they had: Spanish is at hand for who was born
+// in Lima, not in Yakutsk. On the body stay the two that any person has (#55): their own language and Other languages.
 BRANCHES.lenguas = {
   prefix: "len-",
-  kept: ["interpretacion"],
+  kept: ["interpretacion", "espanol", "frances", "italiano", "portugues", "ingles", "aleman", "mandarin", "japones", "senas"],
   kinds: { base: ["metodo", "estructura", "signos"], matter: ["latinas", "germanicas", "eslavas", "solas", "oriente", "india", "asia", "mar", "africa", "america", "manos", "antiguas", "nuevas"],
     craft: ["pagina", "cabina", "aula", "archivo"] },
   boughs: {
@@ -28,7 +28,6 @@ bilingue duality-mask
 varios juggling-clubs
 refranes wisdom
 examenes achievement
-propia oak
 herencia tree-roots`,
     estructura: `
 fonetica resonance
@@ -64,7 +63,11 @@ catalan shut-rose
 gallego scallop
 occitano cigale
 rumano linden-leaf
-ladino lit-candelabra`,
+ladino lit-candelabra
+espanol spain
+frances conversation
+italiano coliseum
+portugues brazil-flag`,
     germanicas: `
 neerlandes windmill
 sueco birch-trees
@@ -72,7 +75,9 @@ noruego viking-church
 danes mermaid
 islandes iceland
 afrikaans south-africa
-yidis goat`,
+yidis goat
+ingles talk
+aleman castle`,
     eslavas: `
 ruso saint-basil-cathedral
 ucraniano sunflower
@@ -115,7 +120,9 @@ tailandes jasmine
 jemer cambodia
 birmano harp
 tibetano prayer-beads
-mongol mongolia`,
+mongol mongolia
+mandarin pagoda
+japones shinto-shrine`,
     mar: `
 indonesio smoking-volcano
 tagalo jeep
@@ -155,7 +162,8 @@ internacional truce
 tactiles palm
 sorda ceiling-light
 artesenas double-face-mask
-silbo hills`,
+silbo hills
+senas hand`,
     antiguas: `
 latin aqueduct
 griegoantiguo greek-sphinx
@@ -223,7 +231,7 @@ toponimos direction-sign
 pantalla pc
 oral audio-cassette`,
   },
-  guests: { latinas: ["espanol", "frances", "italiano", "portugues"], germanicas: ["ingles", "aleman"], asia: ["mandarin", "japones"], manos: ["senas"] },
+  guests: { metodo: ["len-propia"] },
   // What the dragoman needs, in the order of en.summit and es.summit. The rules are explained in leyes.js. One's own language
   // is one of the two. No condition asks to hear or to speak aloud, so that a deaf teacher gets there too, and one who
   // collects languages and never puts them to work for others doesn't.

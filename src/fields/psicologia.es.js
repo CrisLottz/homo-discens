@@ -21,12 +21,9 @@ BRANCHES.psicologia.es = {
     ["La mano", "Escuchar y Empatía en Avanzado, y Enseñar en Practicante"],
   ],
   skills: `
-emociones | Nombrar lo que sientes | {Traductor/Traductora} de sí | Dices algo más exacto que "bien" o "mal"; Notas en qué parte del cuerpo se te pone una emoción; Distingues la rabia de la pena que hay debajo; Le cuentas a alguien lo que sientes en el momento, sin culparlo; Ayudas a un niño o a un amigo a ponerle nombre a lo suyo | Un mapa tuyo de las emociones cuelga en aulas y consultas | Miles de escuelas enseñan a nombrar emociones con tu método
 pensamientos | Revisar lo que piensas | Juez de sus ideas | Escribes un pensamiento que te amarga, tal como suena; Buscas la prueba a favor y la prueba en contra; Reconoces tus trampas de siempre, como leer la mente o esperar lo peor; Cambias "siempre" y "nunca" por lo que de verdad pasó; Lo haces en caliente, a mitad de un mal día | Un libro tuyo ayuda a millones a discutir con sus propios pensamientos | Una frase tuya sobre cómo pensar la repiten terapeutas y pacientes
 sesgos | Tus sesgos | Cazador{/a} de trampas propias | Cuentas una vez en que recordaste solo lo que te daba la razón; Buscas a propósito el dato que te contradice; Apuestas cuán {seguro/segura} estás, y luego miras si acertaste; Cambias de opinión en público, y dices por qué; Montas tus decisiones para que un sesgo no las arruine | Descubres una trampa de la mente, y entra en el habla de todos | Una prueba tuya muestra a millones un prejuicio que no sabían que tenían
-habitos | Hábitos | {Jardinero/Jardinera} de rutinas | Encuentras qué dispara una costumbre tuya; Pegas una costumbre nueva a otra que ya tienes; La haces tan pequeña que no puedes fallar; La mantienes seis meses, y vuelves después de un tropiezo; Dejas una que llevabas años queriendo dejar | Tu cuaderno de virtudes o de hábitos lo copian miles | Miles cambian sus rutinas con un método tuyo de pasos pequeños
 postergar | Dejar de postergar | Quien empieza | Cuentas de qué huyes cuando dejas algo para después; Empiezas con cinco minutos, aunque no tengas ganas; Partes una tarea que asusta en pasos que no asustan; Terminas algo grande antes de la fecha; Ayudas a otra persona a empezar sin regañarla | Una pregunta tuya pone a trabajar a millones | Cuentas tu propia lucha con las tareas, y millones se reconocen
-estres | Llevar el estrés | {Domador/Domadora} de cargas | Reconoces tus primeras señales, antes de explotar; Separas lo que puedes cambiar de lo que no; Dices que no a algo, y descansas sin culpa; Atraviesas una temporada dura sin descuidar el sueño ni a los tuyos; Cambias de raíz lo que te cargaba | Muestras que el estrés depende de cómo juzgas lo que pasa | Explicas al mundo por qué a una cebra no le dan úlceras
 enojo | Usar bien el enojo | Dueño{/a} de su fuego | Te vas a caminar antes de decir lo que no se borra; Cuentas qué límite tuyo pisaron; Dices "estoy {enojado/enojada}" con voz normal, y pides algo concreto; Vuelves a hablar del asunto cuando ya pasó; Usas esa fuerza para cambiar algo injusto | Un libro tuyo enseña a usar el enojo sin hacer daño | Demuestras que gritar no desahoga: enciende
 miedos | Enfrentar un miedo | Quien va aunque tiemble | Dices en voz alta a qué le tienes miedo; Distingues un peligro de una alarma falsa; Haces una lista, de lo que asusta poco a lo que asusta mucho; Haces lo primero de la lista hasta que aburre; Haces lo último, y ya no manda en tu vida | Pasas de no poder hablar a que un país entero te escuche | Un libro tuyo empuja a millones a hacerlo con miedo y todo
 trato | Tratarte bien | {Amigo/Amiga} de sí | Notas con qué voz te hablas cuando te equivocas; Te dices lo que le dirías a un amigo; Aceptas un elogio sin rebajarlo; Reconoces un error sin convertirlo en quien eres; Cuentas un fracaso tuyo sin esconderlo ni castigarte | Demuestras que tratarse bien ayuda más que exigirse | Un libro tuyo pone la autoestima en boca de todos
@@ -213,27 +210,30 @@ politica | Psicología política | Quien estudia al que vota | Explicas por qué
 multitudes | Multitudes | Quien no teme a la masa | Cuentas una vez en que hiciste algo porque todos lo hacían; Explicas por qué la gente en un desastre suele ayudarse; Distingues una multitud de una turba; Asesoras un concierto, un estadio o una marcha; Pruebas con datos que un trato distinto evita la violencia | Escribes sobre las masas un libro que leyeron médicos y tiranos | Divides a la gente por una tontería, y toma partido
 ambiental | Psicología ambiental | Quien mira las paredes | Cuentas cómo te cambia el ánimo un lugar; Mides a qué distancia se sienta la gente que no se conoce; Muestras qué hace un árbol en la ventana de quien trabaja; Asesoras un hospital, una escuela o una plaza; Tu estudio cambia cómo se construye | Unas sillas movidas de sitio hacen hablar a unos ancianos | Explicas por qué la naturaleza descansa la atención
 sectas | Salir de una secta | Quien deja una luz | Explicas por qué gente lista entra en un grupo así; Reconoces las señales de control: dinero, sueño, familia; Mantienes el contacto con quien entró, sin discutir; Atiendes a quien sale, con formación; Investigas o testificas sobre cómo se controla a la gente | Entrevistas a miles que salieron, y declaras en juicios | Describes en ocho puntos cómo se somete una mente
+psicologia | Psicología | Psicólogo | Explicas tres sesgos y los reconoces en ti; Lees a sus autores principales; Interpretas un test o un estudio con sus límites; Ejerces con formación clínica o investigas; Tu trabajo cambia cómo se trata algo | Un estudio tuyo entra en los manuales | Un tratamiento o un programa tuyo ayuda a miles
 `,
   links: `
-emociones emocion lo que dice la ciencia de ellas
-emociones *gen-lenguaje la cara lo cuenta
-emociones enojo la más ruidosa
-emociones *poesia cuando ninguna palabra alcanza
+psicologia *estadistica experimentos
+psicologia *escuchar entender al otro
+psicologia *vender por qué compra la gente
+psicologia *autocontrol conocer tus impulsos
+psicologia *crianza etapas del niño
+psicologia *diario ver tus patrones
+psicologia *gen-pedir la terapia también es pedir
+emocion *psi-emociones lo que dice la ciencia de ellas
+enojo *psi-emociones la más ruidosa
 pensamientos tcc lo mismo, con terapeuta
 pensamientos sesgos las ideas también hacen trampa
 pensamientos *filosofia los estoicos lo hicieron antes
 sesgos razonar de los tuyos a los de todos
 sesgos *inversion lo que más dinero cuesta
-habitos condicionar se repite lo que trae premio
-habitos *autocontrol con menos fuerza de voluntad
-habitos *cue-constancia ir al gimnasio
-habitos conducta lo mismo, medido
-postergar habitos cinco minutos al día
+condicionar *psi-habitos se repite lo que trae premio
+conducta *psi-habitos lo mismo, medido
+postergar *psi-habitos cinco minutos al día
 postergar *proyectos acabar lo que se empieza
 postergar *escritura la página en blanco
-estres alarma lo que pasa por dentro
-estres agotamiento cuando no para
-estres *meditacion diez minutos de silencio
+alarma *psi-estres lo que pasa por dentro
+agotamiento *psi-estres cuando no para
 enojo *limites ¿cuál te pisaron?
 enojo *gen-conflictos entre dos ya es un conflicto
 miedos exposicion lo mismo, con ayuda
@@ -555,7 +555,7 @@ exposicion *com-inmersiva con unas gafas puestas
 exposicion trauma volver al recuerdo
 conducta autismo muy discutido
 activacion *cue-caminar por ejemplo, un paseo
-activacion habitos uno al día
+activacion *psi-habitos uno al día
 aceptacion plena notar sin pelear
 aceptacion paraque lo que te importa
 dialectica plena la primera de sus habilidades
@@ -607,7 +607,7 @@ vocacional *gen-seleccion desde el otro lado
 vocacional orientador el último año de escuela
 temprana *sal-fisioterapia los primeros pasos
 temprana ninos con toda la familia
-socioemocional emociones ponerle nombre
+socioemocional *psi-emociones ponerle nombre
 socioemocional *gen-acoso antes de que empiece
 inclusion *len-ensenas una clase en señas
 inclusion intelectual en la misma aula
@@ -664,8 +664,8 @@ ambiental *huerto las manos en la tierra
 sectas *gen-soledad a quién buscan
 sectas *gen-persuadir sin permiso`,
   also: `
-emociones: emociones, nombrar emociones, conciencia emocional, alexitimia, rueda de las emociones, gestion emocional | pensamientos: pensamientos negativos, darle vueltas a todo, distorsiones cognitivas, rumiar | sesgos: sesgos cognitivos, sesgo de confirmacion, prejuicios | habitos: crear habitos, dejar malos habitos, dejar un vicio, rutinas, habitos atomicos
-postergar: procrastinacion, procrastinar, dejar todo para despues, gestion del tiempo | estres: estres, manejo del estres, manejar el estres, gestion del estres | enojo: manejo de la ira, controlar la ira, controlar el enojo, rabia | miedos: superar miedos, vencer el miedo, panico escenico, valentia
+pensamientos: pensamientos negativos, darle vueltas a todo, distorsiones cognitivas, rumiar | sesgos: sesgos cognitivos, sesgo de confirmacion, prejuicios
+postergar: procrastinacion, procrastinar, dejar todo para despues, gestion del tiempo | enojo: manejo de la ira, controlar la ira, controlar el enojo, rabia | miedos: superar miedos, vencer el miedo, panico escenico, valentia
 trato: autoestima, autocompasion, autocuidado, amor propio | paraque: proposito de vida, sentido de la vida, ikigai, proposito | tuhistoria: infancia, patrones familiares, nino interior, autoconocimiento, conocerse a uno mismo | suenos: suenos lucidos, diario de suenos, pesadillas
 decidir: toma de decisiones, tomar decisiones, indecision | terapia: ir al psicologo, ir a terapia, estar en terapia, hacer terapia | bienestar: bienestar emocional, gratitud, salud mental, cuidar la mente | solas: introspeccion, vivir solo, comer solo
 pasado: historia de la psicologia | etica: etica profesional, secreto profesional, consentimiento informado, confidencialidad | estudio: lectura critica de estudios, leer articulos cientificos de psicologia | numeros: psicoestadistica, estadistica para psicologia, spss, valor p, analisis factorial
@@ -711,20 +711,15 @@ riesgos: riesgos psicosociales, estres laboral, salud mental laboral | consumo: 
 trafico: psicologia vial, seguridad vial, psicotecnico | dinero: compras compulsivas, mentalidad del dinero, terapia financiera | forense: psicologo forense, psicologa forense, perito psicologo, poligrafo, detector de mentiras | testigo: falsos recuerdos, psicologia del testimonio, rueda de reconocimiento
 perfiles: perfilador criminal, perfilacion criminal, asesinos en serie | victimas: victimologia, apoyo a victimas, mujeres maltratadas | prision: psicologia penitenciaria, reinsercion | policial: psicologo policial, psicologa policial
 militar: psicologo militar, psicologa militar | custodia: divorcio con hijos, evaluacion de custodia, hijos del divorcio | primeros: psicologia de emergencias, psicologia de desastres, intervencion en crisis | comunitaria: psicologo comunitario, trabajo comunitario
-politica: polarizacion, comportamiento del votante, psicologia del voto | multitudes: psicologia de las masas, efecto manada, comportamiento de rebano | ambiental: espacio personal, proxemica, naturaleza y mente | sectas: sectas, secta, manipulacion mental, lavado de cerebro, secta destructiva`,
+politica: polarizacion, comportamiento del votante, psicologia del voto | multitudes: psicologia de las masas, efecto manada, comportamiento de rebano | ambiental: espacio personal, proxemica, naturaleza y mente | sectas: sectas, secta, manipulacion mental, lavado de cerebro, secta destructiva
+psicologia: terapia, psicologo, psicologa`,
   people: `
-emociones | Robert Plutchik | Dibujó la rueda de las emociones, con sus colores y sus opuestos
-emociones | Marc Brackett = en:Marc Brackett | Llevó a miles de escuelas un método para nombrar emociones
 pensamientos | David D. Burns | Escribió Sentirse bien, que muchos terapeutas dan a leer a sus pacientes
 pensamientos | Epicteto | Nació esclavo, y enseñó que no nos perturban las cosas, sino lo que juzgamos de ellas
 sesgos | Daniel Kahneman | Trazó con Amos Tversky los atajos de la mente, y ganó el Nobel de Economía
 sesgos | Mahzarin Banaji | Ayudó a crear la prueba que deja a cualquiera mirar sus prejuicios ocultos
-habitos | Benjamin Franklin | Llevaba la cuenta de trece virtudes en un librito, una por semana
-habitos | B. J. Fogg = en:B. J. Fogg | Enseña a cambiar con hábitos tan pequeños que no piden fuerza de voluntad
 postergar | Alan Lakein = en:Alan Lakein | Escribió un libro para tomar el control del tiempo, con una pregunta: qué vale la pena hacer ahora
 postergar | Douglas Adams | Decía que le encantaba el zumbido de las fechas límite al pasar, y aun así acabó sus libros
-estres | Richard Lazarus | Dijo que el estrés depende de cómo juzgamos lo que pasa y lo que podemos hacer
-estres | Robert Sapolsky | Estudió babuinos en Kenia durante décadas para saber qué hace el estrés en un cuerpo
 enojo | Harriet Lerner = en:Harriet Lerner | Escribió La danza de la ira, para mujeres a las que enseñaron a tragársela
 enojo | Carol Tavris = en:Carol Tavris | Cuestionó con estudios la idea de que soltar la rabia la hace desaparecer
 miedos | Maya Angelou | De niña pasó casi cinco años sin hablar, y fue después una de las voces de su país
@@ -1098,5 +1093,7 @@ ambiental | Rachel and Stephen Kaplan = en:Rachel and Stephen Kaplan | Estudiaro
 sectas | Margaret Singer = en:Margaret Singer | Atendió y entrevistó a miles de personas que habían salido de sectas
 sectas | Robert Jay Lifton = en:Robert Jay Lifton | Entrevistó a quienes pasaron por la reforma del pensamiento en China, y describió cómo funciona
 @ | William James | Tardó doce años en escribir los Principios de psicología, y unió la mente, el cuerpo y la vida
-@ | Mary Whiton Calkins | Harvard le negó el doctorado que había ganado, y presidió la psicología de Estados Unidos`,
+@ | Mary Whiton Calkins | Harvard le negó el doctorado que había ganado, y presidió la psicología de Estados Unidos
+psicologia | Wilhelm Wundt | Abrió en Leipzig, en 1879, el primer laboratorio para estudiar la mente
+psicologia | Kenneth y Mamie Clark = en:Kenneth and Mamie Clark | Su prueba con muñecas ayudó a terminar con la segregación en las escuelas de Estados Unidos`,
 };

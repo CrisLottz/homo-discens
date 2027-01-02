@@ -29,7 +29,6 @@ vocacion trumpet
 mistica rear-aura`,
     camino: `
 oracion nun-face
-silencio silence
 ayuno sliced-bread
 descanso pillow
 peregrinar pilgrim-hat
@@ -215,6 +214,7 @@ periodista bird-twitter
 museo egyptian-urns
 memoria menhir`,
   },
+  guests: { camino: ["rel-silencio"] },
   // What the hierophant needs, in the order of en.summit and es.summit. The rules are explained in leyes.js. No condition asks
   // for a faith, an office or a degree. But nobody gets there knowing only their own: a neighbour's faith has to be understood,
   // doubt has to be honest, one practice has to be lived for years, and the last condition is the pair of scales of Saint Michael.

@@ -50,7 +50,7 @@
 
 A skill tree like the ones in role-playing games, for real life: 142 skills in 14 parts of the body and 263 connections between them, each with its reason. Languages grow out of the mouth, pottery out of the palm of the hand, chess out of the brain.
 
-Beyond the sheet, thirty branches of knowledge leave the body and travel from the old paper to a painted sky, where each one ends in an ascension. Eight are written: [Law](#the-thirty-branches), with 104 skills, [Computing](#computing), with 139, [People skills](#people-skills), with 120, [Health](#health), with 144, [the Body](#the-body), with 170, [Languages](#languages), with 187, [Psychology](#psychology), with 192, and [Philosophy](#philosophy), with 182. Another six have begun, with trades such as welding, animation or 3D modeling.
+Beyond the sheet, thirty branches of knowledge leave the body and travel from the old paper to a painted sky, where each one ends in an ascension. Nine are written: [Law](#the-thirty-branches), with 104 skills, [Computing](#computing), with 139, [People skills](#people-skills), with 120, [Health](#health), with 144, [the Body](#the-body), with 170, [Languages](#languages), with 187, [Psychology](#psychology), with 192, [Philosophy](#philosophy), with 182, and [Religion](#religion), with 179. Another six have begun, with trades such as welding, animation or 3D modeling.
 
 ## Use it
 
@@ -226,7 +226,7 @@ The map diagnoses nobody and doesn't replace a professional. The tests that trea
 | **What is thought about** | Being · Knowing · Logic and language · Ethics · Politics · Art and beauty · Science and mind · From Greece to the Renaissance · Modern schools · Asia · Islam, Africa and the Americas |
 | **What you do with it for others** | The study · The classroom · The square · Advice |
 
-A professor of logic finds a place in it, and so do those who keep a table for strangers in a cafe, sit on the ethics committee of a hospital, think with six-year-olds, translate Sanskrit, teach in a prison, practice Stoicism before breakfast or carry the proverbs of their people. Greece and Germany are there, and so are China, India, Japan, Korea, Tibet, Islam, Africa, the Andes and the Mexica. Faith itself will have its own branch, Religion; here it is an argument, for and against.
+A professor of logic finds a place in it, and so do those who keep a table for strangers in a cafe, sit on the ethics committee of a hospital, think with six-year-olds, translate Sanskrit, teach in a prison, practice Stoicism before breakfast or carry the proverbs of their people. Greece and Germany are there, and so are China, India, Japan, Korea, Tibet, Islam, Africa, the Andes and the Mexica. Faith itself has its own branch, [Religion](#religion); here it is an argument, for and against.
 
 <p align="center"><img src="docs/media/philosophy.jpg" width="820" alt="The branch of Philosophy with the names of its skills, from the paper on the left to the sky on the right, where Diogenes shines"></p>
 
@@ -234,7 +234,25 @@ Its ascension is Diogenes, who lived in a jar and looked for an honest person wi
 
 No test asks what you think, only for your reasons and the best case against them. Two people who disagree about God, the market or free will can reach the same place.
 
-To look around with a full branch, open [`examples/irene.json`](examples/irene.json), [`examples/teo.json`](examples/teo.json), [`examples/nora.json`](examples/nora.json), [`examples/ciro.json`](examples/ciro.json), [`examples/vera.json`](examples/vera.json), [`examples/elio.json`](examples/elio.json), [`examples/alma.json`](examples/alma.json) or [`examples/otto.json`](examples/otto.json) with *Options → Open data*, after saving your own map.
+### Religion
+
+179 skills in 18 smaller branches, for whoever prays, doubts, serves or studies in any tradition, for whoever left one, and for whoever never had any:
+
+| | |
+|---|---|
+| **For everyone** | Believing and doubting · The practice |
+| **What is believed, or studied** | Judaism · The Bible · Christianity · Islam · India · Buddhism · East and North Asia · Africa and its diaspora · The Americas and Oceania · Myths · Other ways · Studying religion |
+| **What you do for others** | The temple · Standing by · Sacred art · The meeting |
+
+A parish priest finds a place in it, and so do those who memorize the Quran, sit with the dying in a hospital, ring the bells of a village, look after an altar of the orishas, grind maize for the Day of the Dead, paint icons, read the tarot, study why people believe or are atheists. Zeus, Odin and Isis are there too, with those who tell them today.
+
+**No test asks you to believe, nor to stop believing.** A monk, a scholar and an atheist can all reach Master, each by their own road. A tradition closed to outsiders is told through those who keep it, and sometimes the test is to know what isn't yours to tell. What historians or believers dispute says so.
+
+<p align="center"><img src="docs/media/religion.jpg" width="640" alt="The branch of Religion with the names of its skills, from the paper at the top left to the sky at the bottom right, where Saint Michael shines"></p>
+
+Its ascension is Saint Michael, whom Martin Schongauer engraved about 1475 with his foot on the dragon. Its title is Hierophant, who showed the sacred things to those who came to Eleusis. No condition asks for a faith, an office or a degree. Among the eight are being Master of one tradition and of one service, Expert in one practice, Practitioner in five of the twelve branches of what is believed or studied, and Advanced both in understanding another's faith and in doubting: nobody gets there knowing only their own.
+
+To look around with a full branch, open [`examples/irene.json`](examples/irene.json), [`examples/teo.json`](examples/teo.json), [`examples/nora.json`](examples/nora.json), [`examples/ciro.json`](examples/ciro.json), [`examples/vera.json`](examples/vera.json), [`examples/elio.json`](examples/elio.json), [`examples/alma.json`](examples/alma.json), [`examples/otto.json`](examples/otto.json) or [`examples/salma.json`](examples/salma.json) with *Options → Open data*, after saving your own map.
 
 ### In Obsidian
 

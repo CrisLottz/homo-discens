@@ -7,6 +7,11 @@ What changed in Homo Discens, one entry per version, newest first. The commits a
 
 ## Unreleased
 
+## 0.12.0 · Religion
+
+- The ninth branch is Religion: 179 skills in 18 smaller branches and 361 connections, for whoever prays, doubts, serves or studies in any tradition of any continent, for whoever left one and for whoever never had any, with the myths of old and the sciences that study all of it. No test asks to believe, nor to stop believing. Each skill has two people who did it. Its ascension is Saint Michael, and its title Hierophant. The other 21 are being written (#27, #53).
+- When you add what is missing in your own words, *prayer*, *Islam*, *Greek mythology*, *tarot* or *gospel* now go to their own skill of Religion, and *buddhism* goes there instead of Philosophy (#53).
+
 ## 0.11.1 · Feats for the living
 
 - About a hundred feats could not be marked by anyone: they took centuries, happened after death or belonged to another age (*"you found a community where people study and live, and it lasts for centuries"*). Each one now names something a person of today can live to see. A check keeps it that way (#51, #52).

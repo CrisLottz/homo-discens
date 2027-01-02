@@ -1,0 +1,395 @@
+{
+  "name": "Salma",
+  "figure": "mujer",
+  "sheet": "papel",
+  "cover": true,
+  "skills": {
+    "filosofia": {
+      "level": 3
+    },
+    "escritura": {
+      "level": 3
+    },
+    "ensenar": {
+      "level": 5
+    },
+    "escuchar": {
+      "level": 5
+    },
+    "historia": {
+      "level": 4
+    },
+    "oratoria": {
+      "level": 4
+    },
+    "meditacion": {
+      "level": 4
+    },
+    "canto": {
+      "level": 3,
+      "rusty": true
+    },
+    "cocina": {
+      "level": 4
+    },
+    "panaderia": {
+      "level": 3
+    },
+    "amistad": {
+      "level": 5
+    },
+    "pareja": {
+      "level": 4
+    },
+    "senderismo": {
+      "level": 3
+    },
+    "caligrafia": {
+      "level": 3
+    },
+    "ingles": {
+      "level": 4
+    },
+    "autocontrol": {
+      "level": 4
+    },
+    "huerto": {
+      "level": 2
+    },
+    "cine": {
+      "level": 3
+    },
+    "humor": {
+      "level": 3
+    },
+    "diario": {
+      "level": 3
+    },
+    "debate": {
+      "level": 3
+    },
+    "natacion": {
+      "level": 2
+    },
+    "viajar": {
+      "level": 4
+    },
+    "rel-sagrado": {
+      "level": 5
+    },
+    "rel-fe": {
+      "level": 4
+    },
+    "rel-dudar": {
+      "level": 4
+    },
+    "rel-convertirse": {
+      "level": 3
+    },
+    "rel-salir": {
+      "level": 3
+    },
+    "rel-vecino": {
+      "level": 5
+    },
+    "rel-familia": {
+      "level": 5
+    },
+    "rel-vocacion": {
+      "level": 3
+    },
+    "rel-mistica": {
+      "level": 4
+    },
+    "rel-oracion": {
+      "level": 5
+    },
+    "rel-silencio": {
+      "level": 4
+    },
+    "rel-ayuno": {
+      "level": 5
+    },
+    "rel-descanso": {
+      "level": 3
+    },
+    "rel-peregrinar": {
+      "level": 3
+    },
+    "rel-altar": {
+      "level": 2
+    },
+    "rel-limosna": {
+      "level": 4
+    },
+    "rel-leer": {
+      "level": 4
+    },
+    "rel-servir": {
+      "level": 5
+    },
+    "rel-tora": {
+      "level": 3
+    },
+    "rel-talmud": {
+      "level": 2
+    },
+    "rel-sabat": {
+      "level": 3
+    },
+    "rel-kosher": {
+      "level": 3
+    },
+    "rel-genesis": {
+      "level": 4
+    },
+    "rel-profetas": {
+      "level": 3
+    },
+    "rel-salmos": {
+      "level": 3
+    },
+    "rel-job": {
+      "level": 3
+    },
+    "rel-evangelios": {
+      "level": 4
+    },
+    "rel-jesus": {
+      "level": 3
+    },
+    "rel-primeros": {
+      "level": 2
+    },
+    "rel-catolica": {
+      "level": 3
+    },
+    "rel-ortodoxa": {
+      "level": 2
+    },
+    "rel-reforma": {
+      "level": 2
+    },
+    "rel-santos": {
+      "level": 3
+    },
+    "rel-maria": {
+      "level": 4
+    },
+    "rel-coran": {
+      "level": 5
+    },
+    "rel-recitar": {
+      "level": 4
+    },
+    "rel-hadiz": {
+      "level": 4
+    },
+    "rel-mahoma": {
+      "level": 4
+    },
+    "rel-pilares": {
+      "level": 5
+    },
+    "rel-chiies": {
+      "level": 3
+    },
+    "rel-cofradias": {
+      "level": 5,
+      "feats": [
+        2
+      ],
+      "when": "Our kitchen has served dinner every Thursday for twenty-two years. Nobody is asked what they believe, only whether they want more."
+    },
+    "rel-saria": {
+      "level": 3
+    },
+    "rel-reformaislam": {
+      "level": 4
+    },
+    "rel-gita": {
+      "level": 2
+    },
+    "rel-bhakti": {
+      "level": 3
+    },
+    "rel-puja": {
+      "level": 2
+    },
+    "rel-sijismo": {
+      "level": 4
+    },
+    "rel-buda": {
+      "level": 3
+    },
+    "rel-zazen": {
+      "level": 3
+    },
+    "rel-tierrapura": {
+      "level": 1
+    },
+    "rel-comprometido": {
+      "level": 2
+    },
+    "rel-shinto": {
+      "level": 1
+    },
+    "rel-ancestros": {
+      "level": 2
+    },
+    "rel-ifa": {
+      "level": 1
+    },
+    "rel-candomble": {
+      "level": 2
+    },
+    "rel-popolvuh": {
+      "level": 2
+    },
+    "rel-pachamama": {
+      "level": 2
+    },
+    "rel-muertos": {
+      "level": 4
+    },
+    "rel-comparada": {
+      "level": 3
+    },
+    "rel-origenes": {
+      "level": 4
+    },
+    "rel-embaucador": {
+      "level": 3
+    },
+    "rel-olimpo": {
+      "level": 3
+    },
+    "rel-nordicos": {
+      "level": 2
+    },
+    "rel-egipto": {
+      "level": 3
+    },
+    "rel-mesopotamia": {
+      "level": 2
+    },
+    "rel-ateismo": {
+      "level": 3
+    },
+    "rel-agnosticismo": {
+      "level": 3
+    },
+    "rel-humanismo": {
+      "level": 3
+    },
+    "rel-pocos": {
+      "level": 3
+    },
+    "rel-bahai": {
+      "level": 3
+    },
+    "rel-tarot": {
+      "level": 1
+    },
+    "rel-astrologia": {
+      "level": 1
+    },
+    "rel-historiareligiones": {
+      "level": 5
+    },
+    "rel-socirel": {
+      "level": 3
+    },
+    "rel-antrorel": {
+      "level": 4
+    },
+    "rel-psirel": {
+      "level": 2
+    },
+    "rel-arqueologia": {
+      "level": 1
+    },
+    "rel-cienciafe": {
+      "level": 3
+    },
+    "rel-laicidad": {
+      "level": 4
+    },
+    "rel-mujeres": {
+      "level": 5
+    },
+    "rel-fundamentalismo": {
+      "level": 4
+    },
+    "rel-predicar": {
+      "level": 2
+    },
+    "rel-liturgia": {
+      "level": 3
+    },
+    "rel-musicasacra": {
+      "level": 3
+    },
+    "rel-bodas": {
+      "level": 2
+    },
+    "rel-funerales": {
+      "level": 3
+    },
+    "rel-iniciacion": {
+      "level": 2
+    },
+    "rel-comunidad": {
+      "level": 4
+    },
+    "rel-guiaespiritual": {
+      "level": 2
+    },
+    "rel-hospitales": {
+      "level": 3
+    },
+    "rel-carceles": {
+      "level": 2
+    },
+    "rel-refugio": {
+      "level": 4
+    },
+    "rel-escriba": {
+      "level": 2
+    },
+    "rel-mandalas": {
+      "level": 2
+    },
+    "rel-iluminar": {
+      "level": 1
+    },
+    "rel-teologia": {
+      "level": 3
+    },
+    "rel-profesor": {
+      "level": 5,
+      "feats": [
+        2
+      ],
+      "when": "A radio programme with a family of another faith each week. In the last one the guests were the neighbours from upstairs."
+    },
+    "rel-interreligioso": {
+      "level": 5
+    },
+    "rel-paces": {
+      "level": 4
+    },
+    "rel-libertad": {
+      "level": 3
+    },
+    "rel-periodista": {
+      "level": 1
+    },
+    "rel-museo": {
+      "level": 3
+    },
+    "rel-memoria": {
+      "level": 4
+    }
+  }
+}

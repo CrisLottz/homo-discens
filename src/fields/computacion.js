@@ -8,7 +8,7 @@ BRANCHES.computacion = {
   prefix: "com-",
   // These grew on the body until 0.4.0 and moved here, because they are trades. They keep the id they had, so nobody
   // loses what they saved (#10). What everyone needs of them stayed on the body as `digital`.
-  kept: ["programacion", "datos", "ia", "redes", "sistemas", "nube", "seguridad"],
+  kept: ["programacion", "datos", "ia", "redes", "sistemas", "nube", "seguridad", "mecanografia", "videojuegos", "reparacion"],
   kinds: { base: ["tronco", "maquina"], matter: ["pantalla", "datos", "inteligencia", "cosas", "redes", "calculo", "mundos", "empresa"], craft: ["taller", "guardia", "muralla", "gente"] },
   boughs: {
     tronco: `
@@ -18,7 +18,8 @@ teoria infinity
 versiones split-arrows
 terminal tron-arrow
 depuracion ladybug
-etica all-seeing-eye`,
+etica all-seeing-eye
+mecanografia keyboard`,
     maquina: `
 arquitectura microchip
 chips logic-gate-nand
@@ -99,7 +100,8 @@ inmersiva steampunk-goggles
 audio speaker
 emulacion game-console
 arte fireflake
-letras ink-swirl`,
+letras ink-swirl
+videojuegos gamepad`,
     empresa: `
 erp jigsaw-box
 clientes face-to-face
@@ -135,7 +137,8 @@ monitoreo radar-sweep
 respaldos backup
 virtualizacion matryoshka-dolls
 centros thermometer-cold
-servicios desk-lamp`,
+servicios desk-lamp
+reparacion auto-repair`,
     muralla: `
 seguridad cog-lock
 intrusion lockpicks

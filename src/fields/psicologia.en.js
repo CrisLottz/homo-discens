@@ -21,12 +21,9 @@ BRANCHES.psicologia.en = {
     ["The hand", "Listening and Empathy at Advanced, and Teaching at Practitioner"],
   ],
   skills: `
-emociones | Naming what you feel | Your own translator | You say something more exact than "fine" or "bad"; You notice where in the body an emotion lands; You tell anger from the sorrow underneath; You tell someone what you feel as it happens, without blaming them; You help a child or a friend put a name to theirs | A map of emotions you drew hangs in classrooms and clinics | Thousands of schools teach how to name emotions with your method
 pensamientos | Checking what you think | Judge of your ideas | You write down a thought that sours your day, just as it sounds; You look for the evidence for it and against it; You know your usual traps, such as mind reading or expecting the worst; You trade "always" and "never" for what really happened; You do it in the heat of a bad day | A book of yours helps millions argue with their own thoughts | A line of yours about how to think is repeated by therapists and patients
 sesgos | Your biases | Hunter of your own traps | You tell of a time you only remembered what proved you right; You go looking for the fact that contradicts you; You bet on how sure you are, then check whether you were right; You change your mind in public, and say why; You set up your decisions so a bias can't ruin them | You find a trap of the mind, and it enters everyday speech | A test of yours shows millions a prejudice they didn't know they had
-habitos | Habits | Gardener of routines | You find what triggers a habit of yours; You tie a new habit to one you already have; You make it so small you can't fail; You keep it for six months, and come back after a slip; You drop one you had wanted to drop for years | Your notebook of virtues or habits is copied by thousands | Thousands change their routines with your method of small steps
 postergar | Beating procrastination | The one who starts | You say what you are running from when you put something off; You start with five minutes, even without wanting to; You split a scary task into steps that aren't; You finish something big before its date; You help someone else start without scolding them | A question of yours gets millions down to work | You tell of your own fight with tasks, and millions see themselves
-estres | Handling stress | Tamer of loads | You know your first signs, before you blow up; You sort what you can change from what you can't; You say no to something, and rest without guilt; You get through a hard season without neglecting sleep or your people; You change what was weighing on you at the root | You show that stress depends on how you judge what happens | You explain to the world why zebras don't get ulcers
 enojo | Using anger well | Keeper of your fire | You go for a walk before saying what can't be unsaid; You say which limit of yours was crossed; You say "I'm angry" in a normal voice, and ask for something concrete; You come back to the matter once it has passed; You use that force to change something unfair | A book of yours teaches how to use anger without doing harm | You show that shouting is no relief: it fans the fire
 miedos | Facing a fear | The one who goes trembling | You say out loud what you are afraid of; You tell a danger from a false alarm; You make a list, from what scares you a little to what scares you a lot; You do the first thing on it until it's boring; You do the last one, and it no longer runs your life | You go from being unable to speak to having a whole country listen | A book of yours pushes millions to do it, fear and all
 trato | Being kind to yourself | Your own friend | You notice the voice you use on yourself when you slip; You tell yourself what you'd tell a friend; You take a compliment without shrinking it; You own a mistake without turning it into who you are; You tell of a failure of yours without hiding it or punishing yourself | You prove that being kind to oneself helps more than being harsh | A book of yours gets everyone talking about self-esteem
@@ -213,27 +210,30 @@ politica | Political psychology | The one who studies the voter | You explain wh
 multitudes | Crowds | The one who doesn't fear the mass | You tell of a time you did something because everyone did; You explain why people in a disaster usually help each other; You tell a crowd from a mob; You advise a concert, a stadium or a march; You prove with data that different treatment prevents violence | You write a book on crowds that doctors and tyrants read | You split people into groups by a trifle, and they take sides
 ambiental | Environmental psychology | The one who looks at the walls | You tell how a place changes your mood; You measure how far apart strangers sit; You show what a tree in the window does for someone at work; You advise a hospital, a school or a square; Your study changes how things are built | A few chairs moved around get old people talking | You explain why nature rests our attention
 sectas | Leaving a cult | The one who leaves a light on | You explain why clever people join a group like that; You recognize the signs of control: money, sleep, family; You keep in touch with someone who joined, without arguing; You care for those who leave, trained; You study or testify about how people are controlled | You interview thousands who left, and testify at trials | You describe in eight points how a mind is subdued
+psicologia | Psychology | Psychologist | You explain three biases and spot them in yourself; You read its main authors; You interpret a test or a study, limits included; You practice with clinical training, or do research; Your work changes how something is treated | A study of yours gets into the textbooks | A treatment or a program of yours helps thousands
 `,
   links: `
-emociones emocion what science says of them
-emociones *gen-lenguaje the face gives it away
-emociones enojo the loudest one
-emociones *poesia when no word will do
+psicologia *estadistica experiments
+psicologia *escuchar understanding the other
+psicologia *vender why people buy
+psicologia *autocontrol knowing your impulses
+psicologia *crianza the stages of childhood
+psicologia *diario seeing your patterns
+psicologia *gen-pedir therapy is asking too
+emocion *psi-emociones what science says of them
+enojo *psi-emociones the loudest one
 pensamientos tcc the same thing, with a therapist
 pensamientos sesgos thoughts have their tricks
 pensamientos *filosofia the Stoics did it first
 sesgos razonar from yours to everyone's
 sesgos *inversion what costs the most money
-habitos condicionar what gets a prize is repeated
-habitos *autocontrol with less willpower
-habitos *cue-constancia going to the gym
-habitos conducta the same thing, measured
-postergar habitos five minutes a day
+condicionar *psi-habitos what gets a prize is repeated
+conducta *psi-habitos the same thing, measured
+postergar *psi-habitos five minutes a day
 postergar *proyectos finishing what you start
 postergar *escritura the blank page
-estres alarma what goes on inside
-estres agotamiento when it doesn't stop
-estres *meditacion ten minutes of silence
+alarma *psi-estres what goes on inside
+agotamiento *psi-estres when it doesn't stop
 enojo *limites which one was crossed?
 enojo *gen-conflictos with two people it's a conflict
 miedos exposicion the same thing, with help
@@ -555,7 +555,7 @@ exposicion *com-inmersiva with a headset on
 exposicion trauma going back to the memory
 conducta autismo much argued about
 activacion *cue-caminar for example, a walk
-activacion habitos one a day
+activacion *psi-habitos one a day
 aceptacion plena noticing without a fight
 aceptacion paraque what matters to you
 dialectica plena the first of its skills
@@ -607,7 +607,7 @@ vocacional *gen-seleccion from the other side
 vocacional orientador the last year of school
 temprana *sal-fisioterapia the first steps
 temprana ninos with the whole family
-socioemocional emociones giving it a name
+socioemocional *psi-emociones giving it a name
 socioemocional *gen-acoso before it starts
 inclusion *len-ensenas a class in sign language
 inclusion intelectual in the same classroom
@@ -664,8 +664,8 @@ ambiental *huerto the hands in the soil
 sectas *gen-soledad who they look for
 sectas *gen-persuadir without permission`,
   also: `
-emociones: emotions, naming emotions, emotional awareness, alexithymia, wheel of emotions | pensamientos: negative thoughts, overthinking, cognitive distortions, rumination | sesgos: cognitive biases, confirmation bias, implicit bias, noticing my biases | habitos: building habits, breaking bad habits, quitting a bad habit, routines, atomic habits
-postergar: procrastination, procrastinating, time management, pomodoro | estres: stress, stress management, coping, managing stress | enojo: anger management, controlling my temper, rage | miedos: overcoming fears, stage fright, courage
+pensamientos: negative thoughts, overthinking, cognitive distortions, rumination | sesgos: cognitive biases, confirmation bias, implicit bias, noticing my biases
+postergar: procrastination, procrastinating, time management, pomodoro | enojo: anger management, controlling my temper, rage | miedos: overcoming fears, stage fright, courage
 trato: self-esteem, self-compassion, self-care, self-acceptance | paraque: purpose, meaning of life, ikigai, sense of purpose | tuhistoria: childhood, family patterns, inner child, self-knowledge | suenos: lucid dreams, dream journal, nightmares, lucid dreaming
 decidir: decision making, making decisions, hard choices | terapia: being in therapy, seeing a therapist, seeing a psychologist, going to a psychologist | bienestar: mental well-being, gratitude, mental health care, happiness habits | solas: solitude, introspection, living alone, eating alone
 pasado: history of psychology | etica: psychology ethics, confidentiality, informed consent, professional secrecy | estudio: critical reading of studies, reading psychology papers | numeros: psychological statistics, SPSS, p value, effect size, factor analysis
@@ -711,20 +711,15 @@ riesgos: psychosocial risks, job strain, mental health in the workplace | consum
 trafico: road safety psychology, driver assessment | dinero: compulsive shopping, money mindset, financial therapy | forense: forensic psychologist, expert witness psychology, lie detection, polygraph | testigo: false memories, eyewitness testimony, police lineup
 perfiles: profiler, criminal profile, serial killers | victimas: victimology, victim support, battered women | prision: correctional psychology, offender rehabilitation | policial: police psychologist, crisis intervention training
 militar: army psychologist, combat psychology | custodia: child custody evaluation, divorce and children | primeros: PFA, emergency psychology, crisis psychology | comunitaria: community psychologist, neighborhood work
-politica: polarization, propaganda psychology, voter behavior | multitudes: crowd psychology, mob mentality, herd behavior | ambiental: restorative environments, personal space | sectas: cults, mind control, cult deprogramming, exit counseling`,
+politica: polarization, propaganda psychology, voter behavior | multitudes: crowd psychology, mob mentality, herd behavior | ambiental: restorative environments, personal space | sectas: cults, mind control, cult deprogramming, exit counseling
+psicologia: therapy, psychologist`,
   people: `
-emociones | Robert Plutchik | Drew the wheel of emotions, with its colors and its opposites
-emociones | Marc Brackett | Took a method for naming emotions to thousands of schools
 pensamientos | David D. Burns | Wrote Feeling Good, which many therapists give their patients to read
 pensamientos | Epictetus | Born a slave, he taught that it isn't things that upset us but our judgments of them
 sesgos | Daniel Kahneman | Mapped the shortcuts of the mind with Amos Tversky, and won the Nobel in economics
 sesgos | Mahzarin Banaji | Helped create the test that lets anyone look at their hidden biases
-habitos | Benjamin Franklin | Tracked thirteen virtues in a little book, one week at a time
-habitos | B. J. Fogg | Teaches how to change with habits so tiny they need no willpower
 postergar | Alan Lakein | Wrote a book on getting control of your time, with one question: what is worth doing right now?
 postergar | Douglas Adams | Loved the whooshing noise deadlines make as they go by, and still finished his books
-estres | Richard Lazarus | Said that stress depends on how we judge what happens and what we can do about it
-estres | Robert Sapolsky | Studied baboons in Kenya for decades to learn what stress does to a body
 enojo | Harriet Lerner | Wrote The Dance of Anger, for women who had been taught to swallow it
 enojo | Carol Tavris | Questioned with studies the idea that letting anger out makes it go away
 miedos | Maya Angelou | Went almost five years without speaking as a child, and became a voice of her country
@@ -1098,5 +1093,7 @@ ambiental | Rachel and Stephen Kaplan | Studied together why being in nature res
 sectas | Margaret Singer | Counseled and interviewed thousands of people who had left cults
 sectas | Robert Jay Lifton | Interviewed people who had gone through thought reform in China, and described how it works
 @ | William James | Wrote for twelve years The Principles of Psychology, and joined mind, body and life
-@ | Mary Whiton Calkins | Harvard refused her the doctorate she had earned, and she presided over American psychology`,
+@ | Mary Whiton Calkins | Harvard refused her the doctorate she had earned, and she presided over American psychology
+psicologia | Wilhelm Wundt | Opened in Leipzig, in 1879, the first laboratory for studying the mind
+psicologia | Kenneth and Mamie Clark | Their test with dolls helped end segregation in the schools of the United States`,
 };

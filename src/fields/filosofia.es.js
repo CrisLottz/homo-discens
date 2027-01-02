@@ -21,7 +21,6 @@ BRANCHES.filosofia.es = {
     ["La lámpara", "Pensar en diálogo en Avanzado, y Escritura y Enseñar en Practicante"],
   ],
   skills: `
-asombro | Asombrarse | Quien pregunta por qué | Preguntas el porqué de algo que todos dan por hecho; Aguantas una pregunta sin respuesta sin inventarte una; Escribes diez preguntas que no se buscan en internet; Haces que otros se paren ante algo de todos los días; Una pregunta tuya ocupa a otros durante años | Una pregunta tuya de una línea hace discutir a filósofos de varios países | Un libro tuyo hace que millones vuelvan a preguntar como niños
 definir | Definir bien | Afilador{/a} de palabras | Dices qué quieres decir con una palabra antes de discutirla; Encuentras un caso que rompe una definición; Separas dos cosas que casi todos confunden; Notas que una pelea era solo por una palabra; Una distinción tuya la usan otros para aclararse | Dos conceptos tuyos ordenan un debate que llevaba años enredado | Escribes un libro entero sobre una palabra grosera, y era en serio
 argumento | Armar un argumento | {Arquitecto/Arquitecta} de razones | Dices una conclusión y las razones que la sostienen; Encuentras la premisa que alguien no dijo; Distingues un argumento que no cierra de uno con una premisa falsa; Dibujas el esqueleto de un texto largo; Construyes uno propio que aguanta a los expertos | La forma que le diste a los argumentos se dibuja en aulas de todo el mundo | Un manual tuyo enseña a razonar en cientos de aulas
 falacias | Cazar falacias | {Sabueso/Sabuesa} de trampas | Reconoces un ataque a la persona en vez de a la idea; Explicas por qué "todos lo hacen" no prueba nada; Encuentras una en un anuncio o un discurso; Señalas una tuya antes que los demás; Enseñas a verlas sin usarlas de garrote | Haces reír con las trampas de los políticos, y se aprende lógica | Una tetera tuya en órbita explica a quién le toca probar
@@ -31,7 +30,6 @@ mentales | Experimentos mentales | {Inventor/Inventora} de mundos | Cuentas el t
 leer | Leer a un filósofo | {Lector/Lectora} de a poco | Lees una página difícil tres veces, y la tercera dice algo; Resumes un capítulo con tus palabras; Terminas una obra entera, y no un resumen; Lees con el contexto de su época y otra traducción; Otros entienden un texto oscuro por tu lectura | Lees tan despacio un libro famoso que parece otro | Tu comentario es el que se recomienda para leer el original
 dialogo | Pensar en diálogo | {Partero/Partera} de ideas | Haces una pregunta que ayuda a otro a pensar; Esperas a que termine, y repites lo que entendiste; Sigues la conversación adonde lleve, aunque pierdas; Conduces un diálogo donde nadie gana y todos aprenden; Creas un método de diálogo que otros usan | Un método tuyo para pensar en grupo viaja por el mundo | Sientas a la mesa a científicos y sabios que no se hablaban
 porescrito | Pensar por escrito | Quien se aclara escribiendo | Escribes una página para saber qué piensas; Borras la frase bonita que no decía nada; Dices algo difícil con palabras de todos los días; Corriges un texto hasta que no sobra una línea; Tu manera de escribir ideas crea escuela | Miles de papeles sueltos tuyos forman un libro que no terminaste | Escribes filosofía con tal gracia que te dan el Nobel de Literatura
-cambiar | Cambiar de idea | Quien se deja convencer | Cuentas la última vez que una razón te movió; Dices "me equivoqué" sin un "pero"; Distingues ceder por cansancio de ceder por razones; Abandonas algo que defendiste en público; Cambias de rumbo una obra entera por honestidad | Dejas de creer en tu obra famosa, y empiezas otra | Pierdes la fe que te daba de comer, y lo dices
 examen | Examinar tu vida | Testigo de sí | Repasas el día antes de dormir, sin castigarte; Dices qué valoras, y miras en qué se te va el tiempo; Le pides a alguien que te quiera que te diga la verdad; Cambias algo importante por lo que viste; Tu examen ayuda a otros a hacer el suyo | Cuentas tu vida a fondo, y naces como género literario | Las notas que te escribes a ti {mismo/misma} acaban en un libro que acompaña a miles
 buenavida | La buena vida | Quien sabe qué le basta | Dices qué es para ti vivir bien, en tres frases; Distingues lo que te gusta de lo que te hace bien; Comparas dos respuestas antiguas con la tuya; Ordenas tu semana según lo que dices que importa; Tu respuesta ayuda a vivir a otros | Preguntas qué puede hacer y ser una persona, y los países miden otra cosa | Un libro tuyo consuela desde una celda a quien espera la muerte
 sencillez | Vivir con poco | Quien viaja ligero | Regalas algo que no usas hace un año; Pasas una semana comprando solo comida; Distingues necesitar, querer y presumir; Eliges ganar menos para tener tiempo; Vives así años, sin sermonear a nadie | Renuncias a una fortuna, y te haces maestro de escuela | Caminas miles de kilómetros con lo que llevas puesto
@@ -203,11 +201,17 @@ eticaempresa | Ética de la empresa | Quien pregunta a quién afecta | Nombras a
 politicas | Filosofía para gobernar | Quien afina una ley | Lees una ley buscando qué idea de justicia esconde; Explicas a un político la mejor razón del contrario; Trabajas con economistas y médicos sin darles sermones; Redactas un informe que cabe en dos páginas; Tu consejo se nota en la vida de la gente | Un gobierno te pregunta cuánto riesgo es demasiado, y te hace caso | Presides la comisión que aconseja a un presidente sobre la vida
 ontologias | Filosofía para las máquinas | Quien ordena los conceptos | Dibujas qué tipos de cosas hay en un negocio, y cómo se relacionan; Encuentras dos sistemas que llaman igual a cosas distintas; Explicas la diferencia entre ser una persona y ser un cliente; Haces una ontología que usan los programadores; La tuya se vuelve norma internacional | Una lista tuya de lo que hay se vuelve norma internacional | Creas el método con el que otros limpian sus conceptos
 escuela | Fundar una escuela | Quien abre un jardín | Reúnes a un grupo fijo que lee y conversa; Le das reglas, un lugar y una hora; Invitas a gente que no piensa como tú; La escuela sigue un año sin que tú empujes cada día; Sale gente que funda las suyas | Fundas una comunidad donde se estudia y se vive, y de ella salen otras | Dejas la universidad por los pueblos, y montas escuelas de campesinos
+filosofia | Filosofía | Filósofo | Explicas la idea central de tres filósofos; Lees una obra original completa; Defiendes una postura y su mejor objeción; Publicas ensayos que otros discuten; Creas una idea que lleva tu nombre | Una idea tuya se enseña en universidades de varios países | Un libro tuyo de filosofía lo leen quienes nunca habían leído otro
 `,
   links: `
-asombro ninos nadie lo hace mejor
-asombro existir la primera pregunta
-asombro *gen-preguntar preguntar bien
+filosofia *historia de dónde vienen las ideas
+filosofia *debate argumentos
+filosofia *escritura pensar por escrito
+filosofia *meditacion observar la mente
+filosofia *psicologia qué es una persona
+filosofia *gen-preguntar el método más viejo
+ninos *fil-asombro nadie lo hace mejor
+existir *fil-asombro la primera pregunta
 definir argumento primero las palabras, luego las razones
 definir significado qué es una palabra
 definir ontologias lo mismo, para máquinas
@@ -219,7 +223,7 @@ falacias pensarclase se enseña desde la escuela
 falacias *psi-sesgos las trampas de la mente
 falacias *psi-razonar cómo razonamos de verdad
 objecion articulo los revisores la van a encontrar
-objecion cambiar si es buena, te mueves
+objecion *fil-cambiar si es buena, te mueves
 objecion *gen-critica darla sin herir
 dudar escepticos los primeros maestros de la duda
 dudar creer cuánto, y por qué
@@ -238,8 +242,7 @@ dialogo *escuchar la mitad es esto
 porescrito ensayo cuando otros lo pueden leer
 porescrito *diario cada noche, para uno
 porescrito *escritura el mismo oficio
-cambiar relativismo cambiar no es renunciar a la verdad
-cambiar *gen-recibir oírlo de otro
+relativismo *fil-cambiar cambiar no es renunciar a la verdad
 examen estoicos su ejercicio de la noche
 examen interior lo mismo, ante Dios
 examen *psi-paraque para qué vives
@@ -614,9 +617,9 @@ ontologias *com-bases lo que se guarda
 ontologias *com-integracion que los sistemas se entiendan
 escuela *gen-clubes cada semana, los mismos`,
   also: `
-asombro: hacer grandes preguntas, hacerme preguntas, curiosidad por todo | definir: definir terminos, analisis conceptual, hacer distinciones | argumento: pensamiento critico, construir argumentos, premisas y conclusiones, mapas de argumentos | falacias: falacias logicas, hombre de paja, falacia
+definir: definir terminos, analisis conceptual, hacer distinciones | argumento: pensamiento critico, construir argumentos, premisas y conclusiones, mapas de argumentos | falacias: falacias logicas, hombre de paja, falacia
 objecion: abogado del diablo, contraargumentos, objeciones | dudar: duda metodica, cuestionar todo, duda cartesiana | mentales: dilema del tranvia, problema del tranvia, experimento mental | leer: leer filosofia, libros de filosofia, leer a los clasicos
-dialogo: socrates, metodo socratico, mayeutica, dialogo socratico | porescrito: escribir para pensar, cuaderno de ideas | cambiar: mente abierta, admitir que me equivoque, apertura mental | examen: examen de conciencia, conocete a ti mismo, marco aurelio
+dialogo: socrates, metodo socratico, mayeutica, dialogo socratico | porescrito: escribir para pensar, cuaderno de ideas | examen: examen de conciencia, conocete a ti mismo, marco aurelio
 buenavida: eudaimonia, arte de vivir, vida buena | sencillez: minimalismo, vida sencilla, simplicidad voluntaria, vivir con poco | suerte: amor fati, aceptar el destino, suerte moral | morir: memento mori, filosofia de la muerte, pensar en la muerte
 dilemas: dilemas morales, dilemas eticos, decisiones dificiles | coherencia: integridad, coherencia, vivir segun mis principios | contemplar: contemplacion, ocio, no hacer nada, vida lenta | cosmopolita: cosmopolitismo, ciudadano del mundo, ciudadania global
 existir: ontologia, metafisica, el ser | nada: la nada, el vacio, por que hay algo y no nada | tiempo: naturaleza del tiempo, presentismo, eternalismo, filosofia del tiempo | causa: causalidad, determinismo
@@ -661,8 +664,6 @@ novela: novela filosofica, ficcion filosofica | humor: acertijos logicos, chiste
 comite: comite de bioetica, etica clinica, comite de etica | eticaia: etica de la inteligencia artificial, etica de la ia, etica de los algoritmos, ia responsable | eticaempresa: etica empresarial, etica de los negocios, responsabilidad social | politicas: etica y politicas publicas, asesor de gobierno
 ontologias: ontologia formal, ontologias informaticas, representacion del conocimiento | escuela: circulo de lectura, escuela de filosofia, seminario propio`,
   people: `
-asombro | Jostein Gaarder | Contó la historia de la filosofía como un misterio para una niña en El mundo de Sofía
-asombro | Bryan Magee | Llevó a grandes filósofos a la televisión británica, y los hizo hablar claro
 definir | Isaiah Berlin | Separó la libertad de que nadie te frene y la de gobernarte
 definir | Harry G. Frankfurt | Se preguntó muy en serio en qué se distingue la charlatanería de la mentira
 argumento | Stephen Toulmin | Mostró las partes de un argumento de cada día, de la afirmación a la réplica
@@ -681,8 +682,6 @@ dialogo | Leonard Nelson = en:Leonard Nelson | Convirtió las preguntas de Sócr
 dialogo | David Bohm | Físico que propuso una manera de hablar en grupo sin defender posiciones
 porescrito | Blaise Pascal | Dejó cientos de notas sueltas que se volvieron los Pensamientos
 porescrito | Henri Bergson | Escribió sobre el tiempo y la vida tan bien que ganó el Nobel de Literatura
-cambiar | Antony Flew | Tras cincuenta años defendiendo el ateísmo, dijo que las pruebas lo habían hecho cambiar
-cambiar | Frank Jackson | Inventó a Mary, la científica del color, contra el materialismo, y luego cambió de bando
 examen | Marco Aurelio | Emperador que se escribía de noche a sí mismo sobre cómo ser mejor hombre
 examen | Pierre Hadot | Mostró que para los antiguos la filosofía era una manera de vivir, con sus ejercicios
 buenavida | Boecio | Escribió La consolación de la filosofía en prisión, a la espera de su ejecución
@@ -1026,5 +1025,7 @@ ontologias | Nicola Guarino = en:Nicola Guarino | Llevó la ontología de los fi
 escuela | Pitágoras | Fundó en Crotona una comunidad que compartía sus bienes y una manera de vivir
 escuela | Liang Shuming | Dejó la universidad para reconstruir los pueblos de China con escuelas
 @ | Diógenes de Sinope | Vivió en una tinaja, buscó a un hombre honesto con una lámpara y se llamó ciudadano del mundo
-@ | Hipatia | Enseñó filosofía y astronomía en Alejandría a alumnos de toda fe`,
+@ | Hipatia | Enseñó filosofía y astronomía en Alejandría a alumnos de toda fe
+filosofia | Simone de Beauvoir | Preguntó en El segundo sexo qué es una mujer, y le cambió la vida a quien lo leyó
+filosofia | Will Durant | Enseñó filosofía en una escuela de obreros, y de ahí salió un libro que leyó todo el mundo`,
 };

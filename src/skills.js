@@ -1,9 +1,12 @@
 // The catalogue: which skills exist, where they grow and with which icon. It holds nothing about any person.
 // What a person reads (names, tests, reasons) is in src/lang/, one file per language.
 //
-// This is the sheet: what anyone can learn in life, whatever their job. Trades and sciences go on outside the frame, in
-// the branches of src/fields/, even while their branch is being written (`kept`, in fields.js, is how a trade leaves the
-// sheet with the id it has). A skill grows out of the part of the body that puts in the most.
+// This is the sheet: what any person on Earth has at hand, whatever their job, their country or their money: walking,
+// telling a story, saying sorry, keeping accounts. It is easy to begin and still takes years to master. What belongs to
+// one place or one taste (Japanese, tennis, scuba diving), the trades and the sciences go on outside the frame, in the
+// branches of src/fields/. Each branch grows from one of these skills, so everything comes out of a part of the body (#55).
+// A skill that moves keeps its id: `kept` and `guests`, in fields.js, say how. A skill grows out of the part of the body
+// that puts in the most.
 //
 // Each line of a part of the body is a skill:
 //   id  how specialized it is  icon (game-icons.net)  [who it belongs to]
@@ -13,19 +16,32 @@
 // Who: a skill of one figure says "hombre" or "mujer=twin". Twins share a place on the map, one in each figure.
 const REGIONS = "cerebro ojos oidos boca hombros pulmones corazon estomago brazos oficios destreza pelvis piernas pies".split(" ").map((id) => ({ id }));
 
+// These 48 are more of a country, a taste or a trade than of anyone: they are only here until their branch is written. Then
+// they go to it with the id they have, they get their two feats and their people, and a general skill takes their place.
+const WAITING = ("historia matematicas ajedrez estadistica cubo economia inversion biologia botanica paleontologia astronomia " +
+  "fisica quimica cine video actuacion magia malabares pintura arte caligrafia alfareria modelismo interiores " +
+  "guitarra piano bateria bajo teoria violin composicion viento proyectos emprender poesia cafe reposteria " +
+  "cocteleria fermentacion fontaneria electricidad carpinteria mecanica impresion3d salsa urbano tango montana ").trim().split(" ");
+
 const CATALOGUE = {
   cerebro: `
 memoria 1 brainstorm
 historia 1 ancient-columns
 geografia 1 globe
 digital 1 computing
-psicologia 2 inner-self
+cuentas 1 pouch-with-beads
+gen-preguntar 1 uncertainty
+fil-asombro 1 star-struck
+psi-habitos 1 recycle
 matematicas 2 abacus
 economia 2 chart
 auxilios 2 first-aid-kit
-filosofia 2 philosopher-bust
 biologia 2 dna1
 ajedrez 2 chess-knight
+raices 2 beech
+plantas 2 fern
+fil-cambiar 2 divert
+sal-emergencia 2 distress-signal
 derecho 3 gavel
 botanica 3 ginkgo-leaf
 astronomia 3 ringed-planet
@@ -38,17 +54,25 @@ paleontologia 4 ammonite-fossil`,
 cine 1 film-projector
 estilo 1 bow-tie
 fotografia 1 photo-camera
+leer 1 open-book
+mirar 1 tired-eye
+gen-lenguaje 1 hand-ok
 dibujo 2 pencil
 interiores 2 sofa
 video 2 film-strip
+estrellas 2 ursa-major
+cue-tiempo 2 sun-cloud
 pintura 3 palette
 arte 3 mona-lisa
-caligrafia 3 fountain-pen`,
+caligrafia 3 zigzag-hieroglyph`,
 
   oidos: `
 escucha 1 headphones
+ritmo 1 metronome
+rel-silencio 1 silence
 guitarra 2 guitar
 piano 2 piano-keys
+instrumento 2 xylophone
 bateria 3 drum-kit
 bajo 3 guitar-bass-head
 teoria 3 musical-score
@@ -56,50 +80,52 @@ violin 4 violin
 composicion 4 musical-notes`,
 
   boca: `
-espanol 1 spain
-ingles 1 talk
 narrar 1 campfire
 humor 1 clown
+otralengua 1 tower-bridge
+gen-conversacion 1 chat-bubble
+gen-agradecer 1 glowing-hands
+gen-disculpa 1 kneeling
+gen-pedir 1 life-jacket
 oratoria 2 public-speaker
 debate 2 discussion
-frances 3 conversation
-portugues 3 brazil-flag
-italiano 3 coliseum
-aleman 3 castle
-actuacion 3 drama-masks
-mandarin 4 pagoda
-japones 4 shinto-shrine
-senas 4 hand`,
+len-propia 2 oak
+actuacion 3 drama-masks`,
 
   hombros: `
 hogar 1 house-keys
 finanzas 1 piggy-bank
+gen-vecinos 1 house
 crianza 2 baby-bottle
 buenpadre 2 family-house hombre
 buenamadre 2 nested-hearts mujer=buenpadre
 ensenar 2 teacher
 vender 2 shop
 negociar 2 shaking-hands
+gen-padres 2 old-king
 liderazgo 3 rally-the-troops
 voluntariado 3 hearts
 inversion 3 profit
+cuidar 3 hand-bandage
 proyectos 4 checklist
 emprender 4 rocket`,
 
   pulmones: `
 correr 1 run
 natacion 1 pool-dive
+cue-respirar 1 wind-slap
+cue-descanso 1 sleeping-bag
 canto 2 microphone
-yoga 2 lotus-flower
 meditacion 2 lotus
-viento 4 saxophone
-buceo 4 scuba-tanks
-apnea 5 snorkel`,
+psi-estres 2 tension-snowflake
+viento 4 saxophone`,
 
   corazon: `
 amistad 1 meeple-group
 pareja 1 lovers
 escuchar 1 human-ear
+psi-emociones 1 heart-drop
+gen-empatia 1 heart-inside
 gente 2 glass-celebration
 limites 2 stop-sign
 autocontrol 2 candle-flame
@@ -108,48 +134,49 @@ feminidad 2 female mujer=masculinidad
 caballerosidad 2 mounted-knight hombre
 sororidad 2 linked-rings mujer=caballerosidad
 animales 2 sitting-dog
-cuidar 3 hand-bandage
+gen-perdonar 2 breaking-chain
+gen-duelo 2 grave-flowers
 diario 3 quill-ink
 poesia 4 feather`,
 
   estomago: `
 cocina 1 cooking-pot
+gen-mesa 1 table
 parrilla 2 barbecue
 cafe 2 coffee-cup
 nutricion 2 fruit-bowl
 reposteria 2 cake-slice
+conservar 2 cloth-jar
+cue-fuego 2 small-fire
 panaderia 3 bread
 huerto 3 plant-watering
 cocteleria 3 martini
 fermentacion 4 mason-jar`,
 
   brazos: `
-pesas 1 weight-lifting-up
+lanzar 1 baseball-glove
+trepar 1 koala
+cue-levantar 1 cardboard-box
 calistenia 2 biceps
-tenis 2 tennis-racket
-beisbol 3 baseball-bat
-boxeo 3 boxing-glove
-escalada 4 mountain-climbing
-jiujitsu 4 grapple
-remo 4 paddles
-arco 5 bow-arrow
-esgrima 5 crossed-swords`,
+cue-defensa 3 grab`,
 
   oficios: `
 costura 1 sewing-machine
+arreglar 1 tinker
+herramientas 1 claw-hammer
 fontaneria 2 pipes
 electricidad 2 electrical-socket
 mecanica 2 monkey-wrench
+tejer 2 yarn
+cue-nudos 2 bowen-knot
 carpinteria 3 hand-saw
-reparacion 3 auto-repair
 escritura 4 scroll-quill
 alfareria 4 painted-pottery
 impresion3d 4 cubes`,
 
   destreza: `
-videojuegos 1 gamepad
-mecanografia 1 keyboard
-billar 2 pool-triangle
+letra 1 fountain-pen
+jugar 1 backgammon
 cubo 3 companion-cube
 magia 3 card-ace-spades
 malabares 4 juggler
@@ -162,30 +189,29 @@ hablarsexo 2 talk
 saludsexual 2 healing-shield
 placer 2 lotus-flower
 fertilidad 3 moon-orbit
-suelopelvico 4 pelvis-bone
-parto 5 stork-delivery`,
+suelopelvico 4 pelvis-bone`,
 
   piernas: `
 conducir 1 car-wheel
 ciclismo 1 dutch-bike
+bailar 1 ballerina-shoes
+cue-equilibrio 1 stone-stack
+cue-comba 1 jumping-rope
 futbol 2 soccer-ball
 salsa 2 maracas
-baloncesto 2 basketball-ball
-moto 3 scooter
-patinaje 3 skateboard
+cue-movilidad 2 knee-cap
 urbano 3 converse-shoe
-tango 4 rose
-surf 5 wave-surfer`,
+tango 4 rose`,
 
   pies: `
 viajar 1 light-backpack
-senderismo 2 hiking
+cue-caminar 1 walking-boot
 acampar 2 camping-tent
 orientacion 2 compass
+cue-caer 2 banana-peel
 pesca 3 fishing-pole
 supervivencia 4 flint-spark
-montana 5 mountaintop
-navegar 5 sailboat`,
+montana 5 mountaintop`,
 };
 
 const ALL = Object.entries(CATALOGUE).flatMap(([region, block]) => block.trim().split("\n").map((line) => {

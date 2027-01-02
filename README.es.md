@@ -48,9 +48,9 @@
 
 <p align="center"><em>El mapa de Irene, una jurista inventada.</em></p>
 
-Un árbol de habilidades como los de los juegos de rol, pero de la vida real: 142 habilidades en 14 partes del cuerpo y 263 conexiones entre ellas, cada una con su motivo. Los idiomas salen de la boca, la alfarería de la palma de la mano y el ajedrez del cerebro.
+Un árbol de habilidades como los de los juegos de rol, pero de la vida real: 158 habilidades en 14 partes del cuerpo y 343 conexiones entre ellas, cada una con su motivo. En la hoja está lo que cualquier persona de la Tierra tiene a mano: pedir perdón sale de la boca, arreglar cosas de la palma de la mano y asombrarse del cerebro. Empezar puede cualquiera, y llegar a Master cuesta años.
 
-Más allá de la hoja, treinta ramas del saber salen del cuerpo y viajan del papel viejo a un cielo pintado, donde cada una termina en una ascensión. Nueve ya están escritas: [Derecho](#las-treinta-ramas), con 104 habilidades, [Computación](#computación), con 139, [Don de gentes](#don-de-gentes), con 120, [Salud](#salud), con 144, [Cuerpo](#cuerpo), con 170, [Lenguas](#lenguas), con 187, [Psicología](#psicología), con 192, [Filosofía](#filosofía), con 182, y [Religión](#religión), con 179. Otras seis ya empezaron, con oficios como la soldadura, la animación o el modelado 3D.
+Más allá de la hoja, treinta ramas del saber salen de esas habilidades, como las Matemáticas de hacer cuentas, y viajan del papel viejo a un cielo pintado, donde cada una termina en una ascensión. Nueve ya están escritas: [Derecho](#las-treinta-ramas), con 104 habilidades, [Computación](#computación), con 142, [Don de gentes](#don-de-gentes), con 108, [Salud](#salud), con 144, [Cuerpo](#cuerpo), con 177, [Lenguas](#lenguas), con 195, [Psicología](#psicología), con 190, [Filosofía](#filosofía), con 181, y [Religión](#religión), con 178. Otras seis ya empezaron, con oficios como la soldadura, la animación o el modelado 3D.
 
 ## Cómo se usa
 
@@ -78,8 +78,8 @@ Para ver un mapa lleno sin llenar el tuyo, descarga [`examples/bruno.es.json`](e
 
 - **La parte del cuerpo** es la que más pone: lo que entiendes sale del cerebro, lo que cargas sale de los hombros y lo que das de comer sale del estómago.
 - **Cerca o lejos** dice cuánta gente lo hace, no cuánto vale. Lo que casi todos hemos hecho crece pegado al cuerpo, y lo que pide años o un maestro queda más lejos.
-- **Dentro del marco** está lo que cualquiera puede aprender en la vida, trabaje en lo que trabaje: cocinar, hacer un trámite, usar una computadora.
-- **Fuera del marco** están los oficios y las ciencias, en treinta ramas. Señala un letrero y se enciende la parte del cuerpo de la que sale, con todo el camino.
+- **Dentro del marco** está lo que cualquiera puede aprender en la vida, trabaje en lo que trabaje y viva donde viva: caminar, contar una historia, llevar sus cuentas, aprender otra lengua.
+- **Fuera del marco** está lo que es de un lugar, de un gusto o de un oficio, en treinta ramas: cada idioma, cada deporte, cada ciencia. Señala un letrero y se enciende la parte del cuerpo de la que sale, con todo el camino.
 
 La idea es más vieja que la web. Los sabios del Renacimiento llamaban al ser humano un mundo pequeño, y el [Hombre Zodiaco](https://en.wikipedia.org/wiki/Zodiac_Man) de sus almanaques unía cada parte del cuerpo a un signo del cielo.
 
@@ -87,17 +87,17 @@ La idea es más vieja que la web. Los sabios del Renacimiento llamaban al ser hu
 
 ### Las treinta ramas
 
-Van desde Derecho, Salud o Computación hasta Danza, Cocina o Campo. Cada una empieza en una habilidad del cuerpo, se abre en ramas más pequeñas y termina en un grabado de los siglos XV a XIX.
+Van desde Derecho, Salud o Computación hasta Danza, Cocina o Campo. Cada una empieza en una habilidad general de la hoja, que sale de una parte del cuerpo, se abre en ramas más pequeñas y termina en un grabado de los siglos XV a XIX.
 
 ![El plano abierto: la hoja con el cuerpo en el centro, treinta ramas que salen de ella y un cielo azul con estrellas doradas, un sol y una luna alrededor](docs/media/es/plane.jpg)
 
-**Derecho es la primera:** 104 habilidades en 12 ramas más pequeñas, de la teoría del derecho al trabajo del alguacil, para que quien se dedique a las leyes en cualquier país encuentre su lugar: códigos, precedentes, derecho islámico, judío, canónico, hindú y consuetudinario; jueces, fiscales y defensores públicos, pero también asistentes legales, estenógrafos, intérpretes, notarios y mediadores. Las 24 que faltan muestran sus lugares en blanco y su ascensión, y seis de ellas ya tienen los oficios que antes estaban en la hoja, cada uno con sus pruebas y sus dos hazañas.
+**Derecho es la primera:** 104 habilidades en 12 ramas más pequeñas, de la teoría del derecho al trabajo del alguacil, para que quien se dedique a las leyes en cualquier país encuentre su lugar: códigos, precedentes, derecho islámico, judío, canónico, hindú y consuetudinario; jueces, fiscales y defensores públicos, pero también asistentes legales, estenógrafos, intérpretes, notarios y mediadores. Las 21 que faltan muestran sus lugares en blanco y su ascensión, y seis de ellas ya tienen unos pocos oficios, cada uno con sus pruebas y sus dos hazañas. Otras 48 habilidades, como la guitarra o la carpintería, esperan en la hoja hasta que se escriba la rama a la que pertenecen.
 
 ![La rama de Derecho con los nombres de sus habilidades, del papel a la derecha al cielo a la izquierda, donde brilla la Justicia](docs/media/es/law.jpg)
 
-**Master.** Pasar las cinco pruebas te hace experto. Por encima, cada habilidad de una rama tiene dos hazañas que tiene más o menos una de cada cien personas del oficio, como liberar a una persona inocente que ya estaba condenada. Basta una de las dos: la habilidad gana tres estrellas y un brillo dorado. Las habilidades del cuerpo todavía no tienen hazañas.
+**Master.** Pasar las cinco pruebas te hace experto. Por encima, cada habilidad tiene dos hazañas. En una rama las tiene más o menos una de cada cien personas del oficio, como liberar a una persona inocente que ya estaba condenada. En la hoja no piden ningún oficio, como cruzar un país a pie. Basta una de las dos: la habilidad gana tres estrellas y un brillo dorado. Solo las 48 que esperan su rama no tienen hazañas todavía.
 
-**Sí es posible.** Debajo de sus hazañas, cada habilidad de una rama nombra a dos personas reales conocidas por algo parecido: Grace Hopper en COBOL, Bass Reeves en Alguacil y ejecución. También lo hace la ascensión de cada rama escrita. Cada nombre abre su artículo de Wikipedia, en tu idioma cuando existe.
+**Sí es posible.** Debajo de sus hazañas, cada habilidad nombra a dos personas reales conocidas por algo parecido: Grandma Gatewood en Caminar, Grace Hopper en COBOL, Bass Reeves en Alguacil y ejecución. También lo hace la ascensión de cada rama escrita. Cada nombre abre su artículo de Wikipedia, en tu idioma cuando existe.
 
 **La ascensión.** El grabado del final de una rama se enciende cuando se cumplen todas sus condiciones a la vez, y da un título que aparece en tu mapa. La Justicia tiene ocho:
 
@@ -118,7 +118,7 @@ Un gran litigante que nunca enseñó, o alguien que solo sabe de derecho penal, 
 
 ### Computación
 
-139 habilidades en 14 ramas más pequeñas, para quien trabaje con computadoras en cualquier país, con o sin título:
+142 habilidades en 14 ramas más pequeñas, para quien trabaje con computadoras en cualquier país, con o sin título:
 
 | | |
 |---|---|
@@ -134,7 +134,7 @@ Su ascensión es la Rueda de Libros, dibujada en 1588 para saltar de un libro a 
 
 ### Don de gentes
 
-120 habilidades en 13 ramas más pequeñas, para tratar bien a la gente en casa, en la calle y en el trabajo. Más de la mitad no son oficio de nadie: también llega a Master un buen amigo, quien sabe pedir perdón o quien visita a los presos.
+108 habilidades en 13 ramas más pequeñas, para tratar bien a la gente en casa, en la calle y en el trabajo. Otras 12 que cualquiera tiene a mano, como pedir perdón o tener empatía, están en la hoja y cuentan para ella. Más de la mitad no son oficio de nadie: también llega a Master un buen amigo, quien sabe pedir perdón o quien visita a los presos.
 
 | | |
 |---|---|
@@ -168,7 +168,7 @@ El mapa dice qué se puede aprender, y no sustituye a un médico. Las medicinas 
 
 ### Cuerpo
 
-170 habilidades en 16 ramas más pequeñas, para quien se mueve, compite, enseña o trabaja en el deporte, y para quien solo quiere caminar todos los días sin que le duela nada:
+177 habilidades en 16 ramas más pequeñas, para quien se mueve, compite, enseña o trabaja en el deporte, y para quien solo quiere caminar todos los días sin que le duela nada:
 
 | | |
 |---|---|
@@ -184,7 +184,7 @@ Su ascensión es el Hércules Farnesio, que descansa sobre su maza después de s
 
 ### Lenguas
 
-187 habilidades en 20 ramas más pequeñas, para quien aprende, traduce, interpreta, enseña o salva una lengua, y para quien solo quiere entender a sus abuelos:
+195 habilidades en 20 ramas más pequeñas, para quien aprende, traduce, interpreta, enseña o salva una lengua, y para quien solo quiere entender a sus abuelos:
 
 | | |
 |---|---|
@@ -196,11 +196,11 @@ Encuentra su lugar quien interpreta en congresos, y también quien traduce a sus
 
 ![La rama de Lenguas con los nombres de sus habilidades, del papel a la izquierda al cielo a la derecha, donde brilla la Torre de Babel](docs/media/es/languages.jpg)
 
-Su ascensión es la Torre de Babel, dibujada en 1679 para un sabio que quería saber de dónde venían todas las lenguas, y su título es Dragomán, el intérprete de las antiguas cortes y puertos de Oriente. No basta con coleccionar idiomas: entre sus ocho condiciones están ser Experto en dos lenguas de familias distintas, Practicante en una tercera, Master en un oficio que las ponga al servicio de otros, y cuidar la propia. Tu lengua materna cuenta como una de las dos, y también las del cuerpo, como el francés o el japonés. Ninguna condición pide oír ni hablar en voz alta, así que también llega una profesora sorda.
+Su ascensión es la Torre de Babel, dibujada en 1679 para un sabio que quería saber de dónde venían todas las lenguas, y su título es Dragomán, el intérprete de las antiguas cortes y puertos de Oriente. No basta con coleccionar idiomas: entre sus ocho condiciones están ser Experto en dos lenguas de familias distintas, Practicante en una tercera, Master en un oficio que las ponga al servicio de otros, y cuidar la propia. Tu lengua materna cuenta como una de las dos. Ninguna condición pide oír ni hablar en voz alta, así que también llega una profesora sorda.
 
 ### Psicología
 
-192 habilidades en 17 ramas más pequeñas, para quien estudia la mente, atiende pacientes, investiga o cuida una escuela, y para quien solo quiere entenderse mejor:
+190 habilidades en 17 ramas más pequeñas, para quien estudia la mente, atiende pacientes, investiga o cuida una escuela, y para quien solo quiere entenderse mejor:
 
 | | |
 |---|---|
@@ -210,7 +210,7 @@ Su ascensión es la Torre de Babel, dibujada en 1679 para un sabio que quería s
 
 Encuentra su lugar quien psicoanaliza, y también quien mide la memoria en un laboratorio, trata el pánico, orienta una escuela, diseña una cabina de avión, acompaña a testigos en un juicio, se sienta con un pueblo después de un terremoto o cura como siempre lo hizo su gente. La depresión, el autismo o escuchar voces son habilidades porque hay quien vive con ellas, quien acompaña y quien las trata, y las pruebas son para los tres. Casi todas las 54 [divisiones de la Asociación Estadounidense de Psicología](https://www.apa.org/about/division) tienen su lugar aquí o al lado: el deporte está en Cuerpo, la pareja y la familia en Don de gentes, y la psiquiatría y el sueño en Salud.
 
-<p align="center"><img src="docs/media/es/psychology.jpg" width="640" alt="La rama de Psicología con los nombres de sus habilidades, del papel abajo a la izquierda al cielo arriba a la derecha, donde brilla la Melancolía"></p>
+<p align="center"><img src="docs/media/es/psychology.jpg" width="760" alt="La rama de Psicología con los nombres de sus habilidades, del papel abajo a la izquierda al cielo arriba a la derecha, donde brilla la Melancolía"></p>
 
 Su ascensión es la Melancolía, que Durero grabó en 1514: una figura con alas y todas las herramientas que no puede moverse. Su título es Psicagogo, en griego el guía de las almas. Puede llegar una terapeuta, un investigador que nunca tuvo pacientes, la psicóloga de una escuela o quien volvió de una psicosis y ayuda a otros a volver. Entre sus ocho condiciones están ser Master en una materia y en un oficio, y Practicante en cuatro de las ocho ramas de lo que se estudia. Nadie llega sin mirarse antes, lo que siente y sus propios sesgos, ni solo con fe: también pide leer un estudio con ojo crítico.
 
@@ -218,7 +218,7 @@ El mapa no diagnostica a nadie y no sustituye a un profesional. Las pruebas que 
 
 ### Filosofía
 
-182 habilidades en 17 ramas más pequeñas, para quien lee, escribe, enseña o discute filosofía de cualquier tradición, y para quien nunca abrió un libro de ella y no puede dejar de preguntar por qué:
+181 habilidades en 17 ramas más pequeñas, para quien lee, escribe, enseña o discute filosofía de cualquier tradición, y para quien nunca abrió un libro de ella y no puede dejar de preguntar por qué:
 
 | | |
 |---|---|
@@ -228,7 +228,7 @@ El mapa no diagnostica a nadie y no sustituye a un profesional. Las pruebas que 
 
 Encuentra su lugar quien da clases de lógica, y también quien pone una mesa para desconocidos en un café, se sienta en el comité de ética de un hospital, piensa con niños de seis años, traduce sánscrito, enseña en una cárcel, practica el estoicismo antes del desayuno o guarda los proverbios de su pueblo. Están Grecia y Alemania, y también China, India, Japón, Corea, el Tíbet, el islam, África, los Andes y los mexicas. La fe tiene su propia rama, [Religión](#religión); aquí es un argumento, a favor y en contra.
 
-<p align="center"><img src="docs/media/es/philosophy.jpg" width="820" alt="La rama de Filosofía con los nombres de sus habilidades, del papel a la izquierda al cielo a la derecha, donde brilla Diógenes"></p>
+<p align="center"><img src="docs/media/es/philosophy.jpg" width="460" alt="La rama de Filosofía con los nombres de sus habilidades, del papel abajo al cielo arriba, donde brilla Diógenes"></p>
 
 Su ascensión es Diógenes, que vivía en una tinaja y buscaba a una persona honesta con una lámpara a plena luz del día, en la xilografía que Ugo da Carpi hizo hacia 1525. Su título es Escolarca, quien dirigía una escuela en la antigua Atenas. Ninguna condición pide un título ni una cátedra. Entre las ocho están ser Master en una pregunta y en un oficio, Practicante en cinco de las once ramas de lo que se piensa, Avanzado en buscar la mejor objeción a tus propias ideas, y un ejercicio de vivir que practicas, no que solo leíste.
 
@@ -236,7 +236,7 @@ Ninguna prueba pregunta qué opinas, solo tus razones y el mejor argumento en co
 
 ### Religión
 
-179 habilidades en 18 ramas más pequeñas, para quien reza, duda, sirve o estudia en cualquier tradición, para quien dejó una y para quien nunca tuvo ninguna:
+178 habilidades en 18 ramas más pequeñas, para quien reza, duda, sirve o estudia en cualquier tradición, para quien dejó una y para quien nunca tuvo ninguna:
 
 | | |
 |---|---|
@@ -300,13 +300,13 @@ npm ci --prefix lint && npm run lint    # las reglas de Obsidian para plugins; s
 **Para añadir una habilidad:**
 
 1. Escribe una línea en `src/skills.js`: su id, qué tan especializada es (de 1 a 5) y su icono.
-2. Escribe su nombre, su papel, cinco pruebas que alguien pueda demostrar y sus conexiones en **cada** archivo de `src/lang/`.
+2. Escribe su nombre, su papel, cinco pruebas que alguien pueda demostrar, dos hazañas, dos personas reales y sus conexiones en **cada** archivo de `src/lang/`.
 3. Ponla en un tema de `src/questions.js`.
 4. Ejecuta `node icons.mjs <icons.json>` (del paquete npm `@iconify-json/game-icons`), luego `node layout.mjs` para buscarle sitio, y `npm run check`, que dice lo que falta.
 
 **Para escribir una rama,** sigue la de Derecho:
 
-1. `src/fields/leyes.js` tiene sus ramas pequeñas, el id y el icono de cada habilidad y las condiciones de su ascensión. Un oficio que crecía en el cuerpo conserva el id que tenía (`kept`, en `computacion.js`), para que nadie pierda lo que guardó. Una rama puede empezar con pocas habilidades y sin condiciones, como `musica.js`: la página la muestra por escribir hasta que tenga un `summit`. `leyes.en.js` y `leyes.es.js` tienen los nombres, papeles, pruebas, hazañas, conexiones y personas reales, y explican su formato. `node scripts/check-people.mjs` le pregunta a Wikipedia si sus artículos siguen ahí.
+1. `src/fields/leyes.js` tiene sus ramas pequeñas, el id y el icono de cada habilidad y las condiciones de su ascensión. Una habilidad que crecía en el cuerpo y es de la rama se muda a ella con el id que tenía (`kept`) y sale de la lista `WAITING`, para que nadie pierda lo que guardó. La que cualquiera tiene a mano se queda en la hoja y también cuenta para la rama (`guests`). Una rama puede empezar con pocas habilidades y sin condiciones, como `musica.js`: la página la muestra por escribir hasta que tenga un `summit`. `leyes.en.js` y `leyes.es.js` tienen los nombres, papeles, pruebas, hazañas, conexiones y personas reales, y explican su formato. `node scripts/check-people.mjs` le pregunta a Wikipedia si sus artículos siguen ahí.
 2. Ejecuta `node icons.mjs <icons.json>` y `node plane-map.mjs`, que coloca las habilidades sin que los nombres se toquen.
 3. Añade a `check.mjs` quién debería llegar a la ascensión y quién no, y ejecuta `npm run check`.
 
@@ -314,7 +314,7 @@ npm ci --prefix lint && npm run lint    # las reglas de Obsidian para plugins; s
 
 ## Cómo funciona
 
-- **La entrevista** (`src/questions.js`) tiene 34 temas. Cada uno tiene una probabilidad de "sí" que se mueve con tus respuestas a través de las conexiones entre habilidades. Pregunta el tema que más vale, adivina una habilidad cuando ya sabes casi todas sus vecinas y se detiene cuando lo que queda es probablemente un "no". `src/quiz.js` la dibuja.
+- **La entrevista** (`src/questions.js`) tiene 40 temas. Cada uno tiene una probabilidad de "sí" que se mueve con tus respuestas a través de las conexiones entre habilidades. Pregunta el tema que más vale, adivina una habilidad cuando ya sabes casi todas sus vecinas y se detiene cuando lo que queda es probablemente un "no". `src/quiz.js` la dibuja.
 - **Tus propias habilidades** se comparan primero con el catálogo (otros nombres, errores al teclear). Lo demás va al sitio libre más cercano junto a su parte del cuerpo, que se deduce de unas pocas palabras clave. Valen los nombres en español y en inglés, sea cual sea el idioma de la página.
 - **El mapa** (`src/app.js`) dibuja ramas y conexiones en un canvas y las habilidades en SVG. `src/filters.js` tiene los filtros y `src/figures.js` los grabados.
 - **La hoja vieja** (`src/sheet.js`) dibuja las manchas, los dobleces, el marco de carta náutica, el círculo y el cuadrado de Vitruvio, la rosa de los vientos y la escritura en espejo. `tools/paper.py` hace el grano del papel.

@@ -21,7 +21,6 @@ BRANCHES.filosofia.en = {
     ["The lamp", "Thinking in dialogue at Advanced, and Writing and Teaching at Practitioner"],
   ],
   skills: `
-asombro | Wondering | The one who asks why | You ask the reason for something everyone takes for granted; You bear a question without an answer, and don't make one up; You write ten questions that can't be looked up; You make others stop before something ordinary; A question of yours keeps others busy for years | A one-line question of yours sets philosophers of several countries arguing | A book of yours makes millions ask again like children
 definir | Defining well | Sharpener of words | You say what you mean by a word before arguing about it; You find a case that breaks a definition; You separate two things nearly everyone confuses; You notice that a fight was only about a word; Others use a distinction of yours to get clear | Two concepts of yours put order in a debate that had been tangled for years | You write a whole book about a rude word, and you meant it
 argumento | Building an argument | Architect of reasons | You state a conclusion and the reasons that hold it up; You find the premise somebody left out; You tell an argument that doesn't follow from one with a false premise; You draw the skeleton of a long text; You build one of your own that stands up to experts | The shape you gave to arguments is drawn in classrooms everywhere | A textbook of yours teaches reasoning in hundreds of classrooms
 falacias | Spotting fallacies | Hound of bad reasons | You recognize an attack on the person instead of the idea; You explain why "everyone does it" proves nothing; You find one in an ad or a speech; You point out one of yours before others do; You teach people to see them without using them as a club | You make people laugh at politicians' tricks, and they learn logic | A teapot of yours in orbit shows who has to prove what
@@ -31,7 +30,6 @@ mentales | Thought experiments | Inventor of worlds | You tell the trolley probl
 leer | Reading a philosopher | Reader by small steps | You read a hard page three times, and the third one says something; You sum up a chapter in your own words; You finish a whole work, and not a summary; You read it with its time in mind and a second translation; Others understand a dark text through your reading | You read a famous book so slowly that it seems another one | Your commentary is the one recommended for reading the original
 dialogo | Thinking in dialogue | Midwife of ideas | You ask a question that helps another person think; You wait for them to finish, and repeat what you understood; You follow the talk where it leads, even if you lose; You lead a dialogue where nobody wins and everyone learns; You create a method of dialogue others use | A method of yours for thinking together travels the world | You bring to one table scientists and sages who didn't talk
 porescrito | Thinking in writing | The one who gets clear by writing | You write a page to find out what you think; You delete the pretty sentence that said nothing; You say something hard in everyday words; You revise a text until no line is spare; Your way of writing ideas is imitated | Loose papers of yours become a book you never finished | You write philosophy with such grace that you win the Nobel in Literature
-cambiar | Changing your mind | The one who can be convinced | You tell of the last time a reason moved you; You say "I was wrong" without a "but"; You tell giving in from weariness from giving in to reasons; You give up something you defended in public; You change the course of your whole work out of honesty | You stop believing in your famous work, and begin another | You lose the faith that fed you, and say so
 examen | Examining your life | Witness of yourself | You go over the day before sleeping, without punishing yourself; You say what you value, and look at where your time goes; You ask someone who loves you for the truth; You change something important because of what you saw; Your examination helps others with theirs | You tell your life to its depths, and a genre is born | The notes you write to yourself end up in a book that keeps thousands company
 buenavida | The good life | The one who knows what is enough | You say in three sentences what living well is for you; You tell what you like from what does you good; You compare two ancient answers with yours; You arrange your week by what you say matters; Your answer helps others live | You ask what a person can do and be, and countries measure something else | From a cell, a book of yours consoles those who await death
 sencillez | Living with little | The one who travels light | You give away something you haven't used for a year; You spend a week buying only food; You tell needing from wanting and from showing off; You choose to earn less to have time; You live this way for years without preaching | You give up a fortune, and become a village teacher | You walk thousands of miles with what you have on
@@ -203,11 +201,17 @@ eticaempresa | Business ethics | The one who asks who is affected | You name eve
 politicas | Philosophy for governing | The one who fine-tunes a law | You read a law looking for the idea of justice it hides; You explain to a politician the other side's best reason; You work with economists and doctors without preaching; You draft a report that fits on two pages; Your advice is noticed in people's lives | A government asks you how much risk is too much, and listens | You chair the commission that advises a president on life
 ontologias | Philosophy for machines | The one who orders concepts | You draw what kinds of things a business has, and how they relate; You find two systems that call different things by one name; You explain the difference between being a person and being a customer; You make an ontology programmers use; Yours becomes an international standard | A list of yours of what there is becomes an international standard | You create the method with which others clean up their concepts
 escuela | Founding a school | The one who opens a garden | You gather a steady group that reads and talks; You give it rules, a place and a time; You invite people who don't think like you; The school goes on for a year without your pushing every day; People leave it to found their own | You found a community where people study and live, and others grow out of it | You leave the university for the villages, and set up schools for peasants
+filosofia | Philosophy | Philosopher | You explain the central idea of three philosophers; You read a whole original work; You defend a position and its best objection; You publish essays that others discuss; You create an idea that bears your name | An idea of yours is taught in universities of several countries | A philosophy book of yours is read by people who had never read one
 `,
   links: `
-asombro ninos nobody does it better
-asombro existir the first question
-asombro *gen-preguntar asking well
+filosofia *historia where ideas come from
+filosofia *debate arguments
+filosofia *escritura thinking on paper
+filosofia *meditacion watching the mind
+filosofia *psicologia what a person is
+filosofia *gen-preguntar the oldest method
+ninos *fil-asombro nobody does it better
+existir *fil-asombro the first question
 definir argumento words first, reasons after
 definir significado what a word is
 definir ontologias the same, for machines
@@ -219,7 +223,7 @@ falacias pensarclase taught from school on
 falacias *psi-sesgos the traps of the mind
 falacias *psi-razonar how we really reason
 objecion articulo referees will find it anyway
-objecion cambiar if it's good, you move
+objecion *fil-cambiar if it's good, you move
 objecion *gen-critica giving it without wounding
 dudar escepticos the first masters of doubt
 dudar creer how much, and why
@@ -238,8 +242,7 @@ dialogo *escuchar half of it is this
 porescrito ensayo when others may read it
 porescrito *diario every night, for oneself
 porescrito *escritura the same craft
-cambiar relativismo changing isn't giving up on truth
-cambiar *gen-recibir hearing it from another
+relativismo *fil-cambiar changing isn't giving up on truth
 examen estoicos their evening exercise
 examen interior the same, in front of God
 examen *psi-paraque what you live for
@@ -614,9 +617,9 @@ ontologias *com-bases what gets stored
 ontologias *com-integracion so that systems agree
 escuela *gen-clubes every week, the same people`,
   also: `
-asombro: asking big questions, wonder, curiosity about everything | definir: defining terms, conceptual analysis, drawing distinctions | argumento: critical thinking, argument mapping, building arguments, premises and conclusions, toulmin | falacias: fallacies, logical fallacies, ad hominem, straw man
+definir: defining terms, conceptual analysis, drawing distinctions | argumento: critical thinking, argument mapping, building arguments, premises and conclusions, toulmin | falacias: fallacies, logical fallacies, ad hominem, straw man
 objecion: steelmanning, devils advocate, counterarguments, steel man | dudar: descartes, methodical doubt, questioning everything, cartesian doubt | mentales: thought experiments, trolley problem, violinist argument | leer: reading philosophy, reading the classics, philosophy books
-dialogo: socrates, socratic method, socratic dialogue, maieutics | porescrito: writing to think, thinking on paper, philosophical notebook | cambiar: admitting i was wrong, open mindedness, being open minded | examen: self examination, know thyself, examined life, marcus aurelius meditations
+dialogo: socrates, socratic method, socratic dialogue, maieutics | porescrito: writing to think, thinking on paper, philosophical notebook | examen: self examination, know thyself, examined life, marcus aurelius meditations
 buenavida: eudaimonia, art of living, what makes a good life | sencillez: minimalism, voluntary simplicity, living simply, frugal living | suerte: amor fati, acceptance of fate, moral luck | morir: philosophy of death, memento mori, thinking about mortality
 dilemas: moral dilemmas, ethical dilemmas, hard choices | coherencia: integrity, living by my principles, walking the talk | contemplar: contemplation, leisure, doing nothing, slow living | cosmopolita: cosmopolitanism, world citizen, global citizenship
 existir: ontology, metaphysics, being | nada: nothingness, the void, why is there something rather than nothing | tiempo: philosophy of time, presentism, eternalism, nature of time | causa: causation, causality, determinism
@@ -661,8 +664,6 @@ novela: philosophical novel, novel of ideas, philosophical fiction | humor: logi
 comite: ethics committee, hospital ethics, clinical ethics, bioethics committee | eticaia: ai ethics, ethics of ai, algorithmic ethics, responsible ai | eticaempresa: business ethics, corporate ethics, stakeholder theory | politicas: ethics in public policy, policy advice, philosophy and public policy
 ontologias: formal ontology, knowledge representation, owl ontology | escuela: founding a school of thought, reading circle, philosophy school`,
   people: `
-asombro | Jostein Gaarder | Told the history of philosophy as a mystery for a girl in Sophie's World
-asombro | Bryan Magee | Brought great philosophers to British television, and made them speak plainly
 definir | Isaiah Berlin | Told apart the liberty of not being stopped and that of ruling oneself
 definir | Harry Frankfurt | Asked in all seriousness how bullshit differs from lying
 argumento | Stephen Toulmin | Showed the parts of an everyday argument, from the claim to its rebuttal
@@ -681,8 +682,6 @@ dialogo | Leonard Nelson | Turned Socrates' questions into a method for groups t
 dialogo | David Bohm | A physicist who proposed a way of talking in groups without defending positions
 porescrito | Blaise Pascal | Left hundreds of loose notes that became the Pensées
 porescrito | Henri Bergson | Wrote about time and life so well that he won the Nobel Prize in Literature
-cambiar | Antony Flew | After fifty years defending atheism, he said the evidence had changed his mind
-cambiar | Frank Cameron Jackson | Invented Mary the color scientist against materialism, and later changed sides
 examen | Marcus Aurelius | An emperor who wrote to himself at night about how to be a better man
 examen | Pierre Hadot | Showed that for the ancients philosophy was a way of living, with its exercises
 buenavida | Boethius | Wrote The Consolation of Philosophy in prison, awaiting execution
@@ -1026,5 +1025,7 @@ ontologias | Nicola Guarino | Brought philosophers' ontology to information syst
 escuela | Pythagoras | Founded in Croton a community that shared its goods and a way of living
 escuela | Liang Shuming | Left the university to rebuild China's villages through schools
 @ | Diogenes | Lived in a jar, looked for an honest man with a lamp, and called himself a citizen of the world
-@ | Hypatia | Taught philosophy and astronomy in Alexandria to pupils of every faith`,
+@ | Hypatia | Taught philosophy and astronomy in Alexandria to pupils of every faith
+filosofia | Simone de Beauvoir | Asked in The Second Sex what a woman is, and changed the life of whoever read it
+filosofia | Will Durant | Taught philosophy in a school for workers, and the book that came of it was a bestseller`,
 };

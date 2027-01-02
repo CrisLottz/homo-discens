@@ -8,12 +8,11 @@
 // four ask for what the trials say too. None of this is advice: it is a map of what can be learned.
 BRANCHES.salud = {
   prefix: "sal-",
-  kept: ["medicina"],
+  kept: ["medicina", "parto"],
   kinds: { base: ["tronco", "ciencias", "juicio"], matter: ["organos", "cabeza", "sentidos", "huesos", "defensas", "edades"], craft: ["cabecera", "urgencia", "quirofano", "examen", "movimiento", "remedios", "todos"] },
   boughs: {
     tronco: `
 signos thermometer-hot
-emergencia distress-signal
 botiquin medicine-pills
 drogas pill
 chequeos health-increase
@@ -96,7 +95,8 @@ obstetricia embryo
 parteria new-born
 reproduccion egg-clutch
 geriatria armchair
-paliativos lantern-flame`,
+paliativos lantern-flame
+parto stork-delivery`,
     cabecera: `
 familiar shiny-apple
 interna look-at
@@ -172,6 +172,7 @@ hospital hospital
 sistemas life-bar
 divulgacion inspiration`,
   },
+  guests: { tronco: ["sal-emergencia"] },
   // What the archiater needs, in the order of en.summit and es.summit. The rules are explained in leyes.js. Any trade of
   // care can get there: a nurse, a dentist, a pharmacist or a doctor.
   summit: [

@@ -31,7 +31,6 @@ familia | Una casa, dos creencias | Quien pone la mesa para todos | Acompañas a
 vocacion | La vocación | Quien oye que lo llaman | Dices para qué sientes que estás aquí, aunque cambie; Distingues un llamado de las ganas de agradar; Lo hablas con alguien que te conoce y no te halaga; Renuncias a algo bueno por ello; Ayudas a otros a oír la suya, sin elegirla por ellos | Dejas una fortuna o una carrera por lo que te llama | Sigues tu llamado muy joven, y cambia el rumbo de muchos
 mistica | La experiencia mística | Quien no halla palabras | Cuentas un momento en que te sentiste parte de todo; Lees a una mística y notas lo que repite; Comparas dos, de religiones distintas; Explicas qué dice la ciencia de ello, y qué no alcanza a decir; Escribes o guías algo que acerca a otros a ese silencio | Comparas a místicos de muchas tradiciones, y se vuelve un clásico | Describes el camino de adentro, y otros lo recorren con tu libro
 oracion | Rezar | Quien habla hacia dentro | Conoces de memoria una oración, y qué dice cada línea; Rezas, o meditas, un mes a la misma hora; Explicas la diferencia entre pedir, agradecer y callar; Aprendes cómo reza otra tradición, con su cuerpo y sus horas; Una oración tuya la dicen otros | Una oración de doce líneas que escribiste la repiten millones | Enseñas a rezar entre ollas y platos, y lo hace gente de muchos países
-silencio | El silencio | Quien apaga todo | Pasas una hora sin hablar, sin leer y sin pantalla; Haces un día entero de silencio; Cuentas qué ruido aparece primero dentro de ti; Haces un retiro de varios días, en la tradición que sea; Cuidas un lugar donde otros pueden callar | Tu vida de silencio hace que miles busquen el suyo | Pasas años en una cueva, y cuentas lo que aprendiste allí
 ayuno | Ayunar | Quien sabe parar | Ayunas un día con un motivo, y con salud para hacerlo; Distingues un ayuno de una dieta; Sabes quién no debe ayunar, y nunca se lo exiges; Explicas tres ayunos: Ramadán, Yom Kipur y Cuaresma; Conviertes lo que no comes en algo para otros | Tu ayuno detiene una pelea o una injusticia | Juntas a miles para ayunar por quien tiene hambre
 descanso | El día de descanso | Guardián del séptimo día | Apartas un día sin trabajo, y lo cumples; Preparas la víspera para no hacer nada; Apagas el teléfono hasta la noche; Explicas de dónde vienen el sábado, el domingo y el viernes; Tu casa descansa contigo un año entero | Escribes que el descanso es un palacio hecho de tiempo | Pierdes una carrera segura por no correr en tu día santo
 peregrinar | Peregrinar | {Peregrino/Peregrina} | Caminas hasta un lugar que significa algo para ti; Haces varios días a pie, con lo que cabe en la espalda; Aceptas la ayuda de un desconocido en el camino; Conoces los grandes: La Meca, Santiago, Kumbh Mela, Shikoku; Cuidas un camino, o a los que pasan | Cruzas un continente a pie por la paz, con lo puesto | Cruzas medio mundo por unos libros sagrados, y vuelves con ellos
@@ -226,12 +225,11 @@ vocacion monasterio adonde llevan algunas llamadas
 vocacion *psi-paraque una vida que responde
 mistica cofradias la misma sed
 mistica *fil-interior el camino de adentro
-mistica silencio donde ocurre
+mistica *rel-silencio donde ocurre
 oracion salmos palabras prestadas
-oracion silencio cuando se acaban las palabras
+oracion *rel-silencio cuando se acaban las palabras
 oracion *poesia rezar en verso
-silencio *meditacion sentarse quieto
-silencio monasterio una casa para él
+monasterio *rel-silencio una casa para él
 ayuno pilares un mes juntos
 ayuno *autocontrol decirte que no
 ayuno *nutricion saber cuándo no
@@ -306,7 +304,7 @@ bautistas predicar la palabra en el centro
 pentecostal musicasacra alabar en voz alta
 pentecostal iglesiasafricanas el espíritu y el tambor
 iglesiaspaz *gen-noviolencia no a toda guerra
-iglesiaspaz silencio esperar sin predicador
+iglesiaspaz *rel-silencio esperar sin predicador
 restauracion mision de dos en dos
 iglesiasafricanas rastafari Etiopía a lo lejos
 iglesiasafricanas surafrica profetas y antepasados
@@ -566,7 +564,7 @@ memoria *ley-atrocidades para que tenga nombre`,
   also: `
 sagrado: sagrado, reverencia, lugares sagrados | fe: fe, mi fe, hablar de dios, apologetica, testimonio de fe | dudar: dudar de mi fe, crisis de fe, dudas religiosas | convertirse: conversion religiosa, cambiar de religion, convertirme
 salir: dejar la religion, dejar la iglesia, exmormon, ex testigo de jehova, deconstruir mi fe | vecino: religiones del mundo, otras religiones, entender otras religiones | familia: matrimonio mixto religioso, pareja de otra religion, familia de dos religiones | vocacion: vocacion religiosa, llamado de dios, discernimiento vocacional
-mistica: misticismo, mistica, experiencia espiritual, espiritualidad | oracion: rezar, orar, oracion, rosario | silencio: retiro de silencio, silencio, oracion contemplativa | ayuno: ayunar, ayuno religioso, cuaresma
+mistica: misticismo, mistica, experiencia espiritual, espiritualidad | oracion: rezar, orar, oracion, rosario | ayuno: ayunar, ayuno religioso, cuaresma
 descanso: dia de descanso, guardar el domingo, dia del senor | peregrinar: peregrinacion, camino de santiago, peregrinar, romeria | altar: altar en casa, altar familiar | limosna: diezmo, limosna, zakat, ofrenda
 leer: estudio biblico, leer la biblia, lectio divina, leer la escritura, biblia, leer la biblia cada dia | servir: servir a los pobres, pastoral social, obras de misericordia | tora: tora, estudiar tora, parasha, judaismo, judio, judia | talmud: talmud, misna, guemara, yeshiva
 sabat: shabat, sabat, pesaj, januca, fiestas judias | kosher: kosher, kashrut, cocina kosher, cocina judia | cabala: cabala, zohar, mistica judia, arbol de la vida | jasidismo: jasidismo, cuentos jasidicos, jabad
@@ -630,8 +628,6 @@ mistica | Teresa de Jesús | Describió el alma como un castillo de siete morada
 mistica | Evelyn Underhill = en:Evelyn Underhill | Escribió La mística, el libro que abrió el tema a cualquier lector
 oracion | Reinhold Niebuhr | Escribió la oración de la serenidad, que repiten millones de personas en recuperación
 oracion | Brother Lawrence = en:Brother Lawrence | Cocinero de un monasterio que enseñó a rezar mientras lavaba las ollas
-silencio | Thomas Merton | Monje trapense cuyos libros llevaron a muchos a buscar el silencio
-silencio | Tenzin Palmo | Pasó doce años en una cueva del Himalaya, tres de ellos en retiro estricto
 ayuno | Khan Abdul Ghaffar Khan | Musulmán devoto que dirigió un ejército no violento de miles de pastunes
 ayuno | César Chávez | Ayunó semanas para que la huelga de los campesinos siguiera siendo pacífica
 descanso | Abraham Joshua Heschel | Llamó al sábado un palacio en el tiempo, y marchó por los derechos civiles

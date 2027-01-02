@@ -24,16 +24,30 @@ for (const id of inTopics) expect(ids.has(id) || LEAVES.some((s) => s.id === id)
 for (const [name, f] of Object.entries(FIGURES)) for (const r of REGIONS) expect(f.anchors[r.id] && f.zones[r.id], `${name}: no ${r.id}`);
 
 // ---- languages: the same keys, skills, links and topics in each one
+// A feat is marked by whoever did it, so it has to happen while they are alive and today: not "centuries later", "you die for it" or "a monk like you" (#51).
+const LATE = { en: /\b(?:centur(?:y|ies) (?:later|on)|(?:for|over) (?:a |\w+ )?(?:century|centuries|(?:a |\w+ )?(?:hundred|thousand) years)$|(?:hundred|thousand) years (?:later|ago)$|lasts? (?:for )?centuries|for generations$|forever|(?:and|you) die\b|after you (?:die|are gone)|(?:king|prince|monk|physician) like you)/i,
+  es: /(?:siglos? después|(?:durante|dura|más de) (?:\S+ )?(?:siglos?|mil años|cien años)$|mil años después|para siempre|\bmueres\b|al morir|ya no estás|(?:rey|príncipe|monje|médico) como tú)/i };
+// Real people: what they did in 10 to 110 letters and with no full stop, each with an article of their own, and as many in every language.
+function cast(two, english, say) {
+  expect(two.length >= 2 && new Set(two.map((p) => p.url)).size === two.length, say("needs two real people")); expect(two.length === english.length, say("has other people than in English"));
+  for (const p of two) expect(p.name && p.did?.length > 9 && p.did.length <= 110 && !p.did.endsWith("."), say(`${p.name}: what they did, in 10 to 110 letters and with no full stop`));
+}
 const shape = (v) => (Array.isArray(v) ? `[${v.length}]` : v && typeof v === "object" && !(v instanceof RegExp) ? `{${Object.keys(v).sort().map((k) => k + shape(v[k])).join()}}` : typeof v);
 for (const [code, lang] of Object.entries(LANG)) {
-  const { skills, links } = d.texts(code), say = (what) => `${code}: ${what}`;
+  const { skills, links, people } = d.texts(code), say = (what) => `${code}: ${what}`;
   for (const part of Object.keys(LANG.en)) if (!["hints", "small", "joints"].includes(part)) expect(shape(lang[part]) === shape(LANG.en[part]), say(`"${part}" doesn't have the keys of the English one`));
   expect(Object.keys(skills).length === ids.size, say("not as many skills as the catalogue"));
   for (const id of ids) { const [name, role, tests] = skills[id] ?? []; expect(name && role && tests?.length === 5 && tests.every(Boolean), say(`${id} needs a name, a role and five tests`)); }
+  // A skill of the body has feats and people, like the ones of the branches. Only the ones on their way to a branch not yet written can wait for it.
+  for (const id of ids) { const feats = skills[id]?.[3] ?? [], two = people[id] ?? [], waits = d.WAITING.includes(id);
+    expect(waits ? !feats.length && !two.length : feats.length === 2 && feats.every(Boolean), say(`${id} needs two feats${waits ? " only when its branch is written" : ""}`)); if (waits) continue;
+    cast(two, d.texts("en").people[id] ?? [], (what) => say(`${id}, ${what}`)); for (const feat of feats) expect(!LATE[code]?.test(feat), say(`nobody alive can mark this feat of ${id}: "${feat}"`));
+    for (const f of figures) expect(d.forFigure(skills[id][0], f).length <= 34, say(`the name of ${id} is too long for the map`)); }
+  expect(Object.keys(people).every((id) => ids.has(id)), say("people for a skill that isn't on the body"));
   for (const { a, b } of ALL_LINKS) expect(links[`${a} ${b}`], say(`no reason for ${a} ${b}`));
   expect(Object.keys(links).length === ALL_LINKS.length, say("a connection that is not in English"));
   for (const t of TOPICS) expect(lang.topics[t.id], say(`no question for ${t.id}`));
-  for (const f of figures) for (const text of [...Object.values(skills).flat(2), ...Object.values(lang.topics)]) expect(!/[{}]/.test(d.forFigure(text, f)), say(`a brace is left in "${text}"`));
+  for (const f of figures) for (const text of [...Object.values(skills).flat(2).filter(Boolean), ...Object.values(lang.topics)]) expect(!/[{}]/.test(d.forFigure(text, f)), say(`a brace is left in "${text}"`));
 }
 for (const file of [...readdirSync(new URL("src/", import.meta.url)), ...readdirSync(new URL("src/fields/", import.meta.url)).map((n) => "fields/" + n)].filter((n) => /^[^.]+\.js$/.test(n))) // no sentence outside src/lang/ and the texts of src/fields/
   expect(!/[áéíóúñ¿¡]/i.test(readFileSync(new URL("src/" + file, import.meta.url), "utf8")), `src/${file}: text that belongs in src/lang/`);
@@ -68,22 +82,20 @@ for (const [id, branch] of Object.entries(BRANCHES)) {
     expect(Object.keys(links).sort().join() === [...en].sort().join() && Object.values(links).every(Boolean), say("not the same connections"));
     expect(Object.keys(also).every((s) => own.includes(s)), say("other names for a skill that isn't there"));
     // Real people: two for each skill and, in a branch already written, two more for its ascension.
-    const cast = [...own, ...(written(id) ? ["@"] : [])];
-    expect(Object.keys(people).every((s) => cast.includes(s)), say("people for a skill that isn't there"));
-    for (const s of cast) { const two = people[s] ?? []; expect(two.length >= 2 && new Set(two.map((p) => p.url)).size === two.length, say(`${s} needs two real people`)); expect(two.length === (d.fieldTexts(id, "en").people[s] ?? []).length, say(`${s} has other people than in English`)); for (const p of two) expect(p.name && p.did?.length > 9 && p.did.length <= 110 && !p.did.endsWith("."), say(`${s}, ${p.name}: what they did, in 10 to 110 letters and with no full stop`)); }
+    const famous = [...own, ...(written(id) ? ["@"] : [])];
+    expect(Object.keys(people).every((s) => famous.includes(s)), say("people for a skill that isn't there"));
+    for (const s of famous) cast(people[s] ?? [], d.fieldTexts(id, "en").people[s] ?? [], (what) => say(`${s}, ${what}`));
     if (written(id)) expect(boughs.every((b) => mine.boughs[b]?.length === 2) && mine.title && mine.summit.length === branch.summit.length && mine.summit.every((s) => s.length === 2), say("boughs, title or conditions missing"));
-    // A feat is marked by whoever did it, so it has to happen while they are alive and today: not "centuries later", "you die for it" or "a monk like you" (#51).
-    const late = { en: /\b(?:centur(?:y|ies) (?:later|on)|(?:for|over) (?:a |\w+ )?(?:century|centuries|(?:a |\w+ )?(?:hundred|thousand) years)$|(?:hundred|thousand) years (?:later|ago)$|lasts? (?:for )?centuries|for generations$|forever|(?:and|you) die\b|after you (?:die|are gone)|(?:king|prince|monk|physician) like you)/i,
-      es: /(?:siglos? después|(?:durante|dura|más de) (?:\S+ )?(?:siglos?|mil años|cien años)$|mil años después|para siempre|\bmueres\b|al morir|ya no estás|(?:rey|príncipe|monje|médico) como tú)/i }[code];
-    for (const s of own) for (const feat of skills[s]?.feats ?? []) expect(!late?.test(feat), say(`nobody alive can mark this feat of ${s}: "${feat}"`));
+    for (const s of own) for (const feat of skills[s]?.feats ?? []) expect(!LATE[code]?.test(feat), say(`nobody alive can mark this feat of ${s}: "${feat}"`));
     for (const f of figures) for (const text of [mine.title ?? "", ...Object.values(skills).flatMap((s) => [s.name, s.role, ...s.tests, ...s.feats])]) expect(!/[{}]/.test(d.forFigure(text, f)), say(`a brace is left in "${text}"`));
   }
   for (const rule of branch.summit ?? []) for (const [, x] of rule.matchAll(/([\w-]+):\d/g)) expect(ids.has(x) || leaves.has(x), `${id}: unknown skill ${x} in "${rule}"`);
 }
 
-// ---- the ascensions: who reaches each one and who doesn't. `5*` is Master, `5-` is rusty and `*skill` grows on the body or in another branch
+// ---- the ascensions: who reaches each one and who doesn't. `5*` is Master, `5-` is rusty and `*skill` grows on the body or in another branch.
+// The guests of a branch live on the body with its prefix, so here they are called like the rest: `descanso` is cue-descanso
 function ascend(field, people) {
-  const idOf = Object.fromEntries(LEAVES.filter((s) => s.field === field).map((s) => [s.key, s.id]));
+  const idOf = Object.fromEntries([...LEAVES.filter((s) => s.field === field).map((s) => [s.key, s.id]), ...Object.values(BRANCHES[field].guests ?? {}).flat().map((id) => [id.replace(BRANCHES[field].prefix, ""), id])]);
   for (const [who, reaches, text] of people) {
     const map = Object.fromEntries([...text.matchAll(/(\*?)([a-z-]+) (\d)(\*?)(-?)/g)].map(([, plate, key, n, feat, old]) => { expect(plate ? ids.has(key) || leaves.has(key) : idOf[key], `${field}, ${who}: unknown skill ${key}`); return [plate ? key : idOf[key], { level: Number(n), ...(feat && { feats: [1] }), rusty: !!old }]; }));
     const steps = climb(field, (id) => map[id]), lit = steps.every((s) => s.ok);
@@ -291,11 +303,11 @@ for (const r of REGIONS) {
 
 // ---- free text
 for (const [code, cases] of Object.entries({
-  en: [["I play the ukulele, I speak Frisian", "+Ukulele@oidos +Frisian@boca"], ["drive, Sewing and cooking", "conducir costura cocina"], ["guitr, photograpy", "guitarra fotografia"], ["knitting\nI can dance bachata", "+Knitting@destreza +Dance bachata@piernas"], ["GUITAR; guitar", "guitarra"],
+  en: [["I play the ukulele, I speak Frisian", "+Ukulele@oidos +Frisian@boca"], ["drive, Sewing and cooking", "conducir costura cocina"], ["guitr, photograpy", "guitarra fotografia"], ["knitting\nI can dance bachata", "tejer +Dance bachata@piernas"], ["GUITAR; guitar", "guitarra"],
     ["play the guitar", "guitarra"], ["I like origami", "+Origami@destreza"], ["  ,, .", ""], ["japanese cooking", "+Japanese cooking@estomago"], ["play chess", "ajedrez"], ["I'm good at math", "matematicas"], ["cocinar", "cocina"], ["biking, hiking", "ciclismo senderismo"], ["salt and pepper", "+Salt and pepper@cerebro"],
     ["judaism; greek mythology, tarot", "rel-tora rel-olimpo rel-tarot"], ["bible study, atheism", "rel-leer rel-ateismo"], ["stoicism, kant", "fil-estoicos fil-critica"], ["free will; philosophy of mind", "fil-libertad fil-mentecuerpo"], ["ai ethics, formal logic", "fil-eticaia fil-simbolica"], ["philosophy, zen", "filosofia fil-zen"], ["salt, pepper", "+Salt@cerebro +Pepper@cerebro"], ["criminal law, divorce lawyer, notary", "ley-penal ley-familia ley-notaria"], ["contracts", "derecho"], ["law; privacy", "ley-derecho ley-datos"], ["python, sql", "programacion datos"], ["pentesting, kubernetes", "com-intrusion com-contenedores"], ["excel; cobol", "com-hojas com-central"], ["help desk, make games", "com-soporte com-juegos"], ["computers", "digital"], ["nurse, dentist; acupuncture", "sal-enfermeria sal-odontologia sal-china"], ["blood pressure, midwife", "sal-signos sal-parteria"], ["first aid, blender", "auxilios modelado"], ["welding, graphic design", "soldadura diseno"], ["judo, rock climbing; scuba diving", "cue-judo escalada buceo"], ["bench press, personal trainer", "cue-banca cue-personal"], ["phone repair", "com-tecnico"], ["I speak Russian; ancient Greek, Swahili", "len-ruso len-griegoantiguo len-suajili"], ["translate, court interpreter; French", "len-literaria len-tribunal frances"], ["sign language, ASL", "senas len-asl"], ["paralegal, court reporter", "ley-asistencia ley-estenografia"], ["psychologist; shyness, ADHD", "psicologia psi-timidez psi-tdah"], ["CBT, Jung; suicide prevention", "psi-tcc psi-jung psi-suicidio"], ["parenting, family therapy; couples counseling", "crianza gen-familia"]],
   es: [["toco ukelele, hablo frisón", "+Ukelele@oidos +Frisón@boca"], ["manejar, Coser y cocinar", "conducir costura cocina"], ["ajedres", "ajedrez"], ["corte y confección", "+Corte y confección@cerebro"],
-    ["Sé tejer\nsé bailar bachata", "+Tejer@destreza salsa"], ["GUITARRA; guitarra", "guitarra"], ["toco la guitarra", "guitarra"], ["me gusta el origami", "+Origami@destreza"], ["  ,, .", ""], ["cocina japonesa", "+Cocina japonesa@estomago"], ["jugar ajedrez", "ajedrez"], ["cooking", "cocina"],
+    ["Sé tejer\nsé bailar bachata", "tejer salsa"], ["GUITARRA; guitarra", "guitarra"], ["toco la guitarra", "guitarra"], ["me gusta el origami", "+Origami@destreza"], ["  ,, .", ""], ["cocina japonesa", "+Cocina japonesa@estomago"], ["jugar ajedrez", "ajedrez"], ["cooking", "cocina"],
     ["cristianismo; mitología griega, astrología", "rel-reforma rel-olimpo rel-astrologia"], ["rezar, dia de muertos", "rel-oracion rel-muertos"], ["estoicismo, nietzsche", "fil-estoicos fil-nietzsche"], ["libre albedrio; filosofia de la mente", "fil-libertad fil-mentecuerpo"], ["filosofía, lógica formal", "filosofia fil-simbolica"], ["filosofia nahuatl, filosofia para niños", "fil-nahuatl fil-ninos"], ["derecho penal, abogada de familia", "ley-penal ley-familia"], ["contratos", "derecho"], ["derecho; notario", "ley-derecho ley-notaria"], ["criminal law", "ley-penal"], ["juez, fiscal", "ley-judicatura ley-fiscalia"], ["programar, bases de datos", "programacion datos"], ["hacking etico", "com-intrusion"], ["soporte tecnico; excel", "com-soporte com-hojas"], ["hacer videojuegos", "com-juegos"], ["enfermera, dentista; acupuntura", "sal-enfermeria sal-odontologia sal-china"], ["tomar la presion, partera", "sal-signos sal-parteria"], ["leer radiografias", "sal-radiologia"], ["usar la computadora", "digital"], ["inteligencia artificial, redes", "ia redes"], ["rcp; soldar", "auxilios soldadura"], ["judo, escalar en roca; triatlon", "cue-judo escalada cue-triatlon"], ["press de banca, entrenadora personal", "cue-banca cue-personal"], ["hablo ruso; latin, holandes", "len-ruso len-latin len-neerlandes"], ["traducir, interprete medico; ingles", "len-literaria len-clinica ingles"], ["subtitular; ortografia", "len-subtitulos len-ortografia"], ["psicologa; timidez, tdah", "psicologia psi-timidez psi-tdah"], ["tcc, jung; prevencion del suicidio", "psi-tcc psi-jung psi-suicidio"], ["duelo, neurociencia; procrastinar", "gen-duelo psi-neurociencia psi-postergar"], ["producir musica, vinos", "produccion cata"]],
 })) {
   d.speak(code, "hombre");

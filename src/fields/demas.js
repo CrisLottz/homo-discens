@@ -10,19 +10,11 @@ BRANCHES.demas = {
   kinds: { base: ["tronco", "palabra"], matter: ["tuyos", "lado", "extranos", "dolor", "ocasiones"], craft: ["grupo", "paz", "servicio", "cuidado", "estudio", "causa"] },
   boughs: {
     tronco: `
-conversacion chat-bubble
-empatia heart-inside
-preguntar uncertainty
-lenguaje hand-ok
 confianza hand-grip
 franqueza glass-heart
 nombres person
 cortesia top-hat`,
     palabra: `
-agradecer glowing-hands
-disculpa kneeling
-perdonar breaking-chain
-pedir life-jacket
 elogiar thumb-up
 critica thumb-down
 recibir elf-ear
@@ -33,7 +25,6 @@ despedida exit-door`,
     tuyos: `
 hijo seedling
 hermanos two-shadows
-padres old-king
 abuelos cuckoo-clock
 matrimonio big-diamond-ring
 distancia opposite-hearts
@@ -43,7 +34,6 @@ adopcion bird-house
 amistades three-friends`,
     lado: `
 casa bunk-beds
-vecinos house
 companeros coffee-mug
 jefe meeple-king
 cargo captain-hat-profile
@@ -62,7 +52,6 @@ distinto yin-yang
 recienllegados rolling-suitcase
 hospitalidad hobbit-door`,
     dolor: `
-duelo grave-flowers
 final candle-light
 crisis phone
 adicciones broken-bottle
@@ -74,7 +63,6 @@ presos cage
 hambre hot-meal`,
     ocasiones: `
 fiesta party-popper
-mesa table
 regalo present
 boda engagement-ring
 ceremonia candles
@@ -143,6 +131,7 @@ cooperacion parachute
 mutua honeycomb
 empresasocial plant-seed`,
   },
+  guests: { tronco: ["gen-conversacion", "gen-empatia", "gen-preguntar", "gen-lenguaje"], palabra: ["gen-agradecer", "gen-disculpa", "gen-perdonar", "gen-pedir"], tuyos: ["gen-padres"], lado: ["gen-vecinos"], dolor: ["gen-duelo"], ocasiones: ["gen-mesa"] },
   // What the paladin needs, in the order of en.summit and es.summit. The rules are explained in leyes.js.
   summit: [
     "level gen-conversacion:5",

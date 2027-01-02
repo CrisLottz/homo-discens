@@ -168,6 +168,103 @@
     },
     "buenpadre": {
       "level": 1
+    },
+    "mirar": {
+      "level": 3
+    },
+    "letra": {
+      "level": 2
+    },
+    "gen-mesa": {
+      "level": 2
+    },
+    "otralengua": {
+      "level": 2
+    },
+    "plantas": {
+      "level": 3
+    },
+    "estrellas": {
+      "level": 1
+    },
+    "cue-nudos": {
+      "level": 3
+    },
+    "cue-fuego": {
+      "level": 2
+    },
+    "arreglar": {
+      "level": 2
+    },
+    "herramientas": {
+      "level": 3
+    },
+    "leer": {
+      "level": 2
+    },
+    "cuentas": {
+      "level": 2
+    },
+    "raices": {
+      "level": 1
+    },
+    "conservar": {
+      "level": 1
+    },
+    "trepar": {
+      "level": 3
+    },
+    "cue-equilibrio": {
+      "level": 2
+    },
+    "bailar": {
+      "level": 1
+    },
+    "gen-vecinos": {
+      "level": 1
+    },
+    "gen-disculpa": {
+      "level": 1
+    },
+    "gen-agradecer": {
+      "level": 2
+    },
+    "cue-tiempo": {
+      "level": 2
+    },
+    "ritmo": {
+      "level": 1
+    },
+    "tejer": {
+      "level": 1
+    },
+    "fil-asombro": {
+      "level": 2
+    },
+    "lanzar": {
+      "level": 1
+    },
+    "jugar": {
+      "level": 1
+    },
+    "cue-respirar": {
+      "level": 2
+    },
+    "cue-defensa": {
+      "level": 1
+    },
+    "sal-emergencia": {
+      "level": 1
+    },
+    "gen-padres": {
+      "level": 1
+    },
+    "cue-caminar": {
+      "level": 5,
+      "feats": [
+        1
+      ],
+      "when": "From one border to the other, 41 days with the tent on my back."
     }
   },
   "own": [

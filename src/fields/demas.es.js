@@ -19,19 +19,10 @@ BRANCHES.demas.es = {
     ["La capa", "Escuchar en Avanzado, y Poner límites y Voluntariado en Practicante"],
   ],
   skills: `
-conversacion | Conversación | {Conversador/Conversadora} | Charlas un rato con alguien sin mirar el teléfono; Pasas de hablar del clima a algo que a los dos les importa; Recuerdas lo que alguien te contó y semanas después le preguntas cómo le fue; Sostienes una conversación difícil sin cambiar de tema ni levantar la voz; La gente sale de hablar contigo viendo distinto algo suyo | Miles de personas siguen tus conversaciones, en un programa o en un escenario | Tus conversaciones se publican, y otros aprenden de ellas
-empatia | Empatía | {Empático/Empática} | Nombras lo que siente alguien, y te dice que sí, que es eso; Explicas las razones de alguien que te cae mal, y esa persona las firmaría; Notas que alguien está mal antes de que lo diga, y aciertas; Cambias una decisión porque entendiste a quién le dolía; Acompañas a diario el dolor de otros sin hundirte con ellos | Enseñas a médicos, policías o maestros a ponerse en el lugar del otro, y se mide que tratan mejor | Una obra tuya hace que miles entiendan a gente a la que no miraban
-preguntar | Hacer preguntas | {Curioso/Curiosa} | Haces una pregunta que no se responde con sí o no; Te quedas en silencio después de preguntar, y la otra persona sigue; Haces tres preguntas seguidas sobre lo que dijo el otro, y ninguna es sobre ti; Preguntas algo incómodo sin que nadie se ofenda; Una pregunta tuya hace que alguien cambie de rumbo | Un cuestionario o una forma de preguntar tuya se usa en todo un oficio | Una pregunta tuya abre un asunto que nadie se había atrevido a tocar
-lenguaje | Lenguaje corporal | {Lector/Lectora} de gestos | Notas cuándo alguien quiere irse, y lo dejas ir; Saludas, te sientas y miras de forma que el otro se relaja; Te das cuenta de lo que dice tu cuerpo cuando te enojas, y lo cambias; Sabes qué gestos significan otra cosa en otra cultura; Explicas por qué un gesto solo no prueba que alguien miente | Actores, negociadores o terapeutas entrenan contigo | Otros estudios citan el tuyo sobre los gestos
 confianza | Ganarse la confianza | Persona de palabra | Llegas a la hora y cumples algo pequeño que prometiste; Guardas un secreto durante años; Dices "me equivoqué" antes de que te descubran; Alguien te deja sus llaves, su dinero o el cuidado de sus hijos; Recuperas la confianza de alguien a quien le fallaste | Dos partes enfrentadas te confían a ti lo que las dos se disputan | Toda una ciudad o un país te cree cuando no le cree a nadie más
 franqueza | Franqueza con tacto | {Sincero/Sincera} | Dices que no sin inventar una excusa; Cuentas lo que te molestó el mismo día, hablando de ti y no del otro; Le dices a un amigo una verdad que no quería oír, y siguen siendo amigos; Le dices a alguien con poder sobre ti lo que nadie se atreve; La gente te busca porque contigo sabe a qué atenerse | Denuncias algo grave con tu nombre, y cambia | Tu manera de decirse las cosas se adopta en empresas o escuelas
 nombres | Recordar a la gente | Memoria de todos | Te aprendes los nombres de las diez personas de una reunión; Recuerdas el cumpleaños de tus amigos sin que te avise el teléfono; Saludas por su nombre a alguien que viste una sola vez hace un año; Sabes el nombre y algo de la vida de cada persona de tu trabajo o tu escuela; Presentas a dos desconocidos contando de cada uno lo justo para que quieran hablar | Llamas por su nombre a mil personas | Subes al podio de un campeonato de memoria de nombres y caras
 cortesia | Cortesía | Persona cortés | Saludas, das las gracias y pides las cosas por favor a quien te atiende; Cedes el paso, el asiento o el turno sin que te lo pidan; Tratas igual a quien limpia que a quien manda; Haces sentir bien a alguien que acaba de meter la pata; Tus modales siguen ahí cuando el otro pierde los suyos | Una escuela, una empresa o una ciudad se trata mejor por algo que empezaste | Escribes sobre el buen trato, y miles te siguen
-
-agradecer | Dar las gracias | {Agradecido/Agradecida} | Das las gracias diciendo exactamente por qué; Le escribes una carta a alguien que te marcó; Le agradeces en persona a un maestro, un médico o un vecino de hace años; Apuntas cada semana lo que agradeces, durante un año; En tu familia o tu trabajo se dan las gracias porque tú empezaste | Das las gracias a una persona distinta cada día durante un año | Consigues que se reconozca en público a gente a la que nadie había dado las gracias
-disculpa | Pedir perdón | Penitente | Pides perdón sin decir "pero"; Dices qué hiciste, a quién dañó y qué vas a cambiar; Reparas el daño, y no solo lo lamentas; Le pides perdón a alguien con menos poder que tú, como un hijo o un empleado; Lo que hiciste no se repite, y quien lo sufrió lo confirma años después | Pides perdón en nombre de una institución, y las víctimas lo aceptan | Una disculpa pública tuya hace que otros reparen lo suyo
-perdonar | Perdonar | Quien suelta la carga | Dejas pasar un roce sin cobrarlo después; Explicas por qué perdonar no es lo mismo que volver a confiar; Perdonas a alguien que nunca te pidió perdón; Te perdonas algo que cargabas desde hace años; Hablas en paz de quien te hizo el mayor daño de tu vida | Perdonas un daño enorme, y contarlo ayuda a otros | Acompañas a víctimas y culpables que deciden hablarse
-pedir | Pedir ayuda | {Compañero/Compañera} de cordada | Preguntas algo que todos creen que ya sabes; Pides un favor concreto, y dejas fácil que te digan que no; Le cuentas a alguien que la estás pasando mal; Buscas a un profesional cuando ya no puedes {solo/sola}; Pides ayuda para otros sin vergüenza, y la consigues | Cuentas en público cómo pediste ayuda, y mucha gente la busca por ti | Creas un lugar donde pedir ayuda es normal, y otros lo copian
 elogiar | Elogiar | {Admirador/Admiradora} | Elogias a alguien por algo que hizo, y no por cómo se ve; Dices algo bueno de alguien que no está presente; Elogias a un rival, y lo dices en serio; Por un elogio tuyo alguien sigue con lo que iba a dejar; Se sabe que un elogio tuyo vale, porque no los regalas | Das a conocer a alguien que nadie miraba, y hoy se le reconoce | Creas un premio o una costumbre que saca a la luz a gente invisible
 critica | Dar una crítica | {Crítico/Crítica} leal | Criticas lo que alguien hizo, y no lo que es; La das en privado, pronto y con un ejemplo; Preguntas antes si la quiere, y sabes callar si no; Una crítica tuya mejora un trabajo, y su autor te lo agradece; La gente te enseña lo suyo antes que a nadie | Artistas o científicos reconocidos no publican sin que lo veas | Tu manera de revisar un trabajo se usa fuera de tu equipo
 recibir | Recibir críticas | Oído abierto | Escuchas una crítica entera sin defenderte; Das las gracias por una que te dolió; Separas lo que es cierto de lo que solo es cruel; Le pides a quien más sabe que te diga qué está mal; Cambias algo de fondo porque te lo señalaron, y se nota | Rehaces una obra o una carrera después de un rechazo público, y sale mejor | Publicas tus propios errores para que otros aprendan
@@ -39,10 +30,8 @@ noticias | Dar malas noticias | {Mensajero/Mensajera} | Das una mala noticia en 
 consolar | Consolar | Paño de lágrimas | Te quedas al lado de quien llora sin decirle que no llore; Ofreces algo concreto, como comida, compañía o llevarlo a casa; Vuelves a llamar al mes, cuando ya no llama nadie; Consuelas a un niño, a un anciano y a un desconocido, a cada uno a su manera; Te llaman a ti cuando pasa lo peor | Gente que no conoces lee tus palabras en sus peores días | Formas a quienes consuelan en hospitales, funerarias o desastres
 persuadir | Persuadir | {Orador/Oradora} de plaza | Convences a alguien con una razón suya, y no tuya; Reconoces cuándo te manipulan, y lo nombras; Cambias de opinión en público cuando el otro tiene razón; Convences a un grupo que llegó en contra; Te niegas a convencer a alguien de algo que le haría daño, aunque te convenga | Una campaña tuya cambia una costumbre de miles de personas, y se puede medir | Un libro tuyo es de los que se leen para aprender a convencer con honradez
 despedida | Saber despedirse | Quien sabe irse | Te vas de una reunión despidiéndote, y sin dar veinte vueltas; Despides a alguien que se muda, y sabe cuánto lo quieres; Dejas un trabajo con todo en orden para quien sigue; Cierras una etapa o una relación diciendo lo que había que decir; Dejas un cargo cuando todos querían que siguieras | Lo que fundaste sigue bien años después de que te fuiste | Tu despedida se recuerda como un ejemplo
-
 hijo | Ser {buen hijo/buena hija} | {Hijo/Hija} | Llamas a tus padres, o a quienes te criaron, sin que haga falta nada; Les preguntas por su vida antes de ti, y la escribes o la grabas; Les pones un límite sin dejar de quererlos; Aceptas lo que no supieron darte, y hablas de ello en paz; Les das algo grande, y no lo cobras nunca | Rescatas la historia de tus padres en un libro, una película o un archivo que otros buscan | Fundas en su memoria algo que ayuda a otras familias
 hermanos | Hermanos | {Hermano/Hermana} | Haces las paces con tu hermano o hermana sin que nadie los obligue; Guardas un secreto suyo; Vas a lo que le importa, aunque quede lejos; Se reparten una carga de la familia sin llevar la cuenta; Siguen unidos después de una herencia, una distancia o una gran pelea | Crean juntos algo que se conoce lejos de su casa | Le das algo que le cambia la vida, como un riñón o unos estudios
-padres | Cuidar a tus padres | Bastón de sus padres | Acompañas a uno de tus padres al médico y entiendes lo que le dicen; Hablan de dinero, de la casa y de salud antes de que haya una urgencia; Te haces cargo de un trámite o un gasto suyo cada mes; Los cuidas cuando ya no pueden solos, y repartes la carga; Les cuidas la dignidad hasta el final, y también te cuidas tú | Lo que aprendiste se vuelve un libro, una guía o un grupo que sostiene a miles de cuidadores | Consigues un derecho nuevo para quienes cuidan a su familia
 abuelos | Abuelos y nietos | {Abuelo/Abuela} | Pasas una tarde con un abuelo o un nieto haciendo algo que les gusta a los dos; Aprendes o enseñas una receta, un oficio o una canción de la familia; Conoces la historia de tres generaciones de tu familia; Estás en la semana normal, y no solo en las fiestas; Toda la familia acude a ti | Crías a un nieto cuando sus padres no pueden, y sale adelante | Buscas durante años a alguien que falta en tu familia, y lo encuentras
 matrimonio | Matrimonio y vida en común | {Compañero/Compañera} de vida | Hablan de dinero, de hijos y de lo que creen antes de comprometerse; Discuten sin insultos y sin amenazar con irse; Reparten la casa de una forma que a los dos les parece justa; Cruzan juntos una crisis grande y salen más unidos; Cumplen veinticinco años juntos, y los dos volverían a elegirse | Hacen entre los dos una obra que ninguno habría hecho solo | Cumplen cincuenta años juntos, y otras parejas van a pedirles consejo
 distancia | Amor a distancia | {Ulises/Penélope} | Acuerdan cada cuánto hablan, y los dos lo cumplen; Hacen algo a la vez en dos ciudades, como una película o una cena; Cruzas muchos kilómetros para un fin de semana juntos; Pasan un año separados, y la relación sigue creciendo; Cierran la distancia, y la vida juntos funciona | Sostienen su relación durante años de guerra, cárcel o exilio | Sus cartas se publican, y otros se reconocen en ellas
@@ -50,9 +39,7 @@ ruptura | Rupturas y divorcio | Fénix | Terminas una relación en persona y con
 reconstituida | Familias ensambladas | {Padrastro/Madrastra} | Conoces a los hijos de tu pareja sin querer reemplazar a nadie; Acuerdas con tu pareja quién pone las reglas; Tratas bien al otro padre o a la otra madre, aunque cueste; Un hijo que no es tuyo te busca cuando algo va mal; La familia celebra junta, con todas sus partes | Alguien que criaste sin ser hijo tuyo llega lejos, y cuenta lo que le diste | Un libro o un grupo tuyo orienta a familias como la tuya
 adopcion | Acogida y adopción | {Padre/Madre} de corazón | Explicas la diferencia entre acoger y adoptar en tu país; Pasas la formación y la evaluación para acoger; Acoges a un niño, y cuidas el lazo con su familia si le hace bien; Le hablas de su origen con la verdad, según su edad; Acompañas a otras familias que empiezan | Das casa a decenas de niños a lo largo de tu vida | Encuentran familia niños que nadie adoptaba, por su edad o por una enfermedad
 amistades | Amistades de toda la vida | {Amigo/Amiga} de siempre | Buscas a un amigo sin motivo; Estás cuando le va mal, y también cuando le va mejor que a ti; Haces un amigo de otra edad, otro oficio u otro país; Conservas una amistad más de diez años, con mudanzas y cambios; Tienes amigos que vendrían a las tres de la mañana, y ya lo han hecho | Una amistad tuya da una obra o una causa que se recuerda | El mismo grupo de amigos se reúne contigo durante cuarenta años
-
 casa | Compartir casa | {Compañero/Compañera} de casa | Lavas lo que ensucias sin que te lo digan; Acuerdan por escrito gastos, ruido y visitas; Hablas de un roce antes de que se vuelva una guerra de notas en la cocina; Vives un año con alguien muy distinto, y quedan bien; Haces de una casa compartida un hogar al que todos quieren volver | Fundas una casa o una comunidad donde viven bien decenas de personas | Residencias, cooperativas o monasterios viven con unas reglas que escribiste
-vecinos | Vecinos | {Buen vecino/Buena vecina} | Te sabes los nombres de quienes viven al lado; Prestas algo, o cuidas una casa, una planta o un perro; Hablas de un ruido con quien lo hace antes de quejarte a nadie; Ayudas a un vecino mayor o enfermo sin que te lo pida; Si pasa algo en tu calle, llaman a tu puerta | Proteges a tus vecinos cuando hacerlo te pone en peligro | Una costumbre que empezaste en tu calle se repite en otras ciudades
 companeros | Compañeros de trabajo | Colega | Das el crédito a quien hizo el trabajo; Le cuentas a quien llega lo que a ti nadie te dijo; Cortas un chisme con educación, y no lo repites; Cubres a alguien en un mal momento sin que tenga que rogar; Colegas de antes te recomiendan o quieren volver a trabajar contigo | Formas con alguien una pareja de trabajo que cambia tu oficio | Arriesgas algo tuyo por tus compañeros, y se cuenta como ejemplo
 jefe | Tratar con el jefe | Mano derecha | Preguntas qué espera de ti, y lo dejan por escrito; Llevas un problema con dos soluciones; Avisas de una mala noticia antes de que se entere por otro; Negocias tu sueldo, tu horario o tu carga con datos; Le dices que se equivoca, te escucha y siguen trabajando bien | Eres la mano derecha de alguien que hace historia, y se reconoce tu parte | Lo que escribes o enseñas ayuda a miles a trabajar con quien los dirige
 cargo | Tener gente a cargo | {Jefe/Jefa} | Te reúnes a solas con cada persona de tu equipo, con regularidad; Explicas qué es un buen trabajo antes de pedirlo; Corriges a alguien a tiempo, y mejora; Haces crecer a alguien hasta que te supera; Años después dicen que fuiste {el mejor jefe/la mejor jefa} que tuvieron | Quienes trabajan contigo ponen el lugar entre los mejores del país para trabajar | Tu forma de tratar a la gente se enseña en las escuelas de dirección
@@ -61,7 +48,6 @@ contactos | Red de contactos | {Conector/Conectora} | Te presentas en dos frases
 clubes | Clubes y asociaciones | {Socio/Socia} | Te unes a un club o una asociación, y vuelves; Te encargas de algo pequeño que nadie quería; Organizas una actividad a la que va gente nueva; Sirves en la directiva, con las cuentas claras; Dejas la asociación más unida de lo que estaba | Fundas un club que abre en otras ciudades o países | Una asociación que diriges consigue algo para toda una ciudad
 barrio | Vida de barrio | Alma del barrio | Vas a una reunión del barrio, y escuchas; Consigues que arreglen algo, como una luz, un bache o un parque; Reúnes a los vecinos para limpiar, sembrar o celebrar; Diriges la junta, el comité o la casa comunal; El barrio vive mejor, y la gente dice que empezó contigo | Salvas un barrio que iban a derribar, o revives uno abandonado | Tu manera de organizar un barrio se estudia y se copia
 dificil | Gente difícil | {Domador/Domadora} de leones | Respiras antes de responder a alguien que te provoca; Distingues a quien tiene un mal día de quien abusa; Pones un límite claro, y lo sostienes; Trabajas bien con alguien a quien nadie aguanta; Sabes cuándo alejarte, y lo haces sin guerra | Sacas lo mejor de un genio insoportable, y la obra existe por eso | Un libro o un taller tuyo enseña a miles a tratar con gente difícil
-
 hielo | Hablar con desconocidos | Rompehielos | Saludas a alguien que no conoces en una fila o un autobús; Empiezas una charla con algo del lugar, y no con una frase ensayada; Te das cuenta de que la otra persona no quiere hablar, y la dejas; Entras {solo/sola} a una fiesta donde no conoces a nadie, y sales con un contacto; Un desconocido te cuenta su vida en un viaje | Reúnes las historias de cientos de desconocidos, y el público las sigue | Un proyecto tuyo pone a hablar a gente que nunca se habría cruzado
 culturas | Trato entre culturas | Puente entre culturas | Aprendes a saludar y a agradecer como en otra cultura; Descubres una costumbre tuya que a otros les parece rara; Comes, rezas o celebras como {invitado/invitada} en una casa de otra cultura; Vives o trabajas meses entre gente de otro país; Resuelves un malentendido porque entiendes a las dos culturas | Un pueblo que no es el tuyo te reconoce como uno de los suyos | Un libro tuyo es la guía para que dos culturas se entiendan
 enlinea | Trato en línea | Internauta | Relees un mensaje enojado antes de mandarlo, y lo cambias; Sales de una discusión sin tener la última palabra; Defiendes a alguien a quien atacan, sin atacar tú; Haces en internet una amistad de años; Cuidas un espacio donde la gente se trata bien | Media red usa una norma de convivencia o una idea tuya | Una comunidad en línea que cuidas ayuda a cientos de miles
@@ -70,8 +56,6 @@ discapacidad | Discapacidad y trato | {Aliado/Aliada} | Le hablas a la persona, 
 distinto | Convivir con quien piensa distinto | {Adversario/Adversaria} leal | Escuchas hasta el final una idea que detestas; La explicas de forma que quien la defiende dice que sí, que es eso; Comes con alguien que vota o cree lo contrario, y no hay pelea; Trabajas en algo común con un adversario; En tu familia o tu grupo se puede hablar de todo porque tú cuidas la mesa | Una amistad tuya con un adversario se conoce, y otros aprenden de ella | Alguien deja el odio después de años de hablar contigo
 recienllegados | Acoger a quien llega | {Padrino/Madrina} | Te sientas con quien acaba de llegar a la escuela, el trabajo o el barrio; Le explicas lo que nadie dice, como el autobús o los saludos; Acompañas a un migrante o refugiado a un trámite o una clase; Apoyas a una familia durante todo su primer año; Quienes acogiste acogen ahora a otros | Cientos de personas que huían están a salvo por ti | Otras ciudades copian tu programa de acogida
 hospitalidad | Hospitalidad | {Posadero/Posadera} | Ofreces algo de beber a quien entra en tu casa; Preparas un sofá o un cuarto para que alguien duerma bien; Recibes a alguien que no esperabas, y no nota el apuro; Hospedas a viajeros, y se van siendo amigos; Tu casa se conoce como el lugar donde siempre cabe uno más | Abres una casa que recibe gratis a quien lo necesita durante años | Una red de hospitalidad que creaste tiene gente en muchos países
-
-duelo | Acompañar el duelo | {Compañero/Compañera} de duelo | Vas al velorio o al entierro, aunque no sepas qué decir; Dices el nombre de quien murió, y dejas que te hablen de esa persona; Acompañas la primera fecha importante después de la muerte, como un cumpleaños; Llevas un grupo de duelo, o te formas para eso; Reconoces cuándo un duelo necesita a un profesional, y lo acercas | Un libro o una obra tuya acompaña a miles en su duelo | Hospitales, escuelas o leyes tratan mejor a quien pierde a alguien por algo que hiciste
 final | Acompañar a quien muere | {Compañero/Compañera} del final | Visitas a alguien que está por morir, y no finges que no pasa nada; Le preguntas qué quiere y qué le da miedo; Cumples un último deseo, grande o pequeño; Acompañas en cuidados paliativos, por oficio o como voluntariado; Ayudas a una familia a despedirse en paz | Fundas un lugar donde la gente muere sin dolor y acompañada | La medicina trata mejor a quien muere por algo que descubriste o escribiste
 crisis | Crisis y líneas de ayuda | Voz en la línea | Tienes a mano el número de ayuda de tu país, y lo compartes; Le preguntas sin rodeos a alguien si piensa en quitarse la vida, y te quedas; No prometes guardar ese secreto, y lo llevas con quien puede ayudar; Te formas y atiendes una línea o un centro de crisis; Formas o supervisas a quienes atienden | Creas un servicio que atiende a miles de personas en crisis | Un método tuyo de prevención salva vidas, y se puede medir
 adicciones | Acompañar una adicción | {Compañero/Compañera} de recuperación | Aprendes que es una enfermedad, y dejas de discutir de quién es la culpa; Le dices a alguien lo que ves, sin insultos y en un momento tranquilo; Dejas de tapar las consecuencias sin dejar de querer a la persona; La acompañas a un grupo o a un tratamiento, y otra vez si recae; Trabajas o sirves durante años con gente en recuperación | Miles dejan una adicción con un programa o un tratamiento tuyo | Creas un grupo para las familias, y se abre en otras ciudades
@@ -81,9 +65,7 @@ sinhogar | Trabajo de calle | {Educador/Educadora} de calle | Saludas y pregunta
 desastre | Ayuda en desastres | Brigadista | Tienes en casa agua, linterna y un plan, y tu familia lo conoce; Donas lo que hace falta, y no lo que te sobra; Te formas con un cuerpo de rescate o de ayuda; Trabajas en un desastre real, a las órdenes de un equipo; Coordinas un albergue, una cocina o una brigada en plena emergencia | Diriges la ayuda en un desastre que deja a miles sin casa | Un sistema tuyo de alerta o de ayuda salva vidas en otros países
 presos | Visitar presos | {Visitador/Visitadora} de prisiones | Le escribes a una persona presa; Visitas una cárcel, y tratas por su nombre a quien está dentro; Llevas libros, clases, deporte o música; Ayudas a alguien que sale a encontrar trabajo y techo; Vas durante años, y te respetan presos y guardias | Las cárceles de un país mejoran por algo que hiciste | Con un programa tuyo vuelve menos gente a prisión, y se puede medir
 hambre | Dar de comer | Quien reparte el pan | Compartes tu comida con alguien que no tiene; Cocinas para veinte personas en un comedor, una iglesia o una olla común; Rescatas comida buena que iban a tirar; Organizas un comedor o un banco de alimentos que abre cada semana; En tu barrio o tu escuela nadie se queda sin comer por tu trabajo | Un comedor o un banco de alimentos tuyo sirve un millón de comidas | Miles de niños comen en la escuela por un programa que creaste
-
 fiesta | Dar una fiesta | {Rey/Reina} de la fiesta | Invitas a gente a tu casa, y todos se van contentos; Presentas a quienes no se conocen, y se quedan hablando; Calculas bien comida, bebida, música y vecinos; Salvas una fiesta que se estaba apagando; Tus fiestas se esperan todo el año | Una fiesta tuya se vuelve una cita de toda la ciudad | Se sigue hablando de una fiesta tuya muchos años después
-mesa | Reunir a la mesa | Cabeza de mesa | Reúnes a cinco personas a comer sin teléfonos; Sientas a cada quien junto a la persona indicada; Das de comer a alguien con otra dieta o fe sin que se sienta raro; Mantienes durante años una comida que se repite cada semana o cada mes; En tu mesa nacen amistades, trabajos o reconciliaciones | En tu mesa se reúne la gente que cambia un arte o una ciencia | Una costumbre tuya de comer en compañía se extiende a otras ciudades
 regalo | Regalar | {Rey mago/Reina maga} | Regalas algo que la otra persona mencionó hace meses; Haces un regalo con tus manos; Recibes un regalo que no te gusta, y agradeces el gesto; Regalas sin que se sepa que fuiste tú; Alguien conserva un regalo tuyo veinte años después | Un regalo tuyo le cambia la vida a alguien que no conoces | Miles siguen una tradición de regalos que empezaste
 boda | Bodas | {Organizador/Organizadora} de bodas | Ayudas a preparar una boda, y sabes qué quieren los novios; Haces un presupuesto, una lista y un horario que se cumplen; Resuelves un desastre del día sin que los novios se enteren; Organizas bodas para otros, y te recomiendan; Planeas una boda de dos culturas o dos credos, y las dos familias se sienten en casa | Las bodas que organizas salen en la prensa y marcan estilo | Llevas más de quinientas bodas
 ceremonia | Oficiar ceremonias | Celebrante | Lees unas palabras en una ceremonia de tu familia; Preparas una ceremonia escuchando primero la historia de cada persona; Oficias una boda, una bienvenida o un funeral; Oficias a menudo para gente de credos distintos o de ninguno; Inventas un rito para algo que no lo tenía, y la gente lo siente suyo | Oficias una ceremonia que sigue todo un país | Otros repiten cada año una ceremonia que creaste
@@ -92,7 +74,6 @@ etiqueta | Etiqueta | {Árbitro/Árbitra} de las formas | Sabes qué ponerte y c
 brindis | Brindis y homenajes | {Maestro/Maestra} de brindis | Brindas en una mesa en menos de un minuto; Cuentas una anécdota que honra a alguien sin avergonzarlo; Dices unas palabras en una boda, un retiro o un funeral, y la gente ríe y llora; Te piden a ti las palabras en los días importantes; Quien no conoció a la persona la echa de menos al oírte | Un homenaje tuyo se cita muchos años después | Escribes las palabras con que otros despiden o celebran a alguien, y un país las recuerda
 juegos | Juegos en grupo | {Director/Directora} de juego | Explicas un juego en cinco minutos, y todos lo entienden; Eliges el juego que le va al grupo; Consigues que jueguen los tímidos y los que odian perder; Diriges una partida de rol, un torneo o una noche de juegos que se repite; Inventas un juego, y otros grupos lo juegan | Un juego tuyo se publica y se juega en varios países | Miles siguen las partidas que diriges
 verbena | Fiestas del pueblo | {Mayordomo/Mayordoma} de la fiesta | Vas a la fiesta de tu pueblo o tu barrio, y conoces su historia; Ayudas a montar, cocinar, bailar o limpiar; Te encargas de una parte, como la música, la comida o el desfile; Diriges la fiesta un año, con sus permisos, sus cuentas y sus peleas; Los jóvenes toman el relevo porque tú los metiste | Una fiesta que creaste o salvaste atrae a gente de todo el país | La fiesta que cuidas se declara patrimonio
-
 facilitar | Facilitar reuniones | {Facilitador/Facilitadora} | Empiezas y terminas a la hora, con un tema claro; Haces hablar a quien no ha dicho nada; Cierras con quién hace qué y para cuándo; Llevas a un grupo dividido hasta algo que todos pueden aceptar; Te llaman de fuera cuando un grupo está atascado | Grupos de muchos países se reúnen con un método tuyo | Facilitas un acuerdo entre cientos de personas, o entre varios países
 moderar | Moderar debates | {Moderador/Moderadora} | Das a cada parte el mismo tiempo; Cortas a quien se alarga, y no se ofende; Moderas una mesa con público y preguntas; Repreguntas cuando alguien esquiva la respuesta; Las dos partes dicen que fuiste {justo/justa} | Moderas un debate que sigue todo un país | Un programa de debate que diriges dura más de diez años
 entrevistar | Entrevistar | {Entrevistador/Entrevistadora} | Preparas la entrevista leyendo todo sobre la persona; Grabas a alguien de tu familia contando su vida; Dejas el guion cuando la respuesta es mejor que la pregunta; Haces entrevistas como parte de tu trabajo, o las publicas; Alguien que nunca habla acepta hablar contigo | Una entrevista tuya cambia lo que se sabía de alguien | Un archivo o una universidad conserva tus entrevistas
@@ -102,7 +83,6 @@ animar | Animación y campamentos | {Animador/Animadora} | Enseñas una canción
 voluntarios | Coordinar voluntarios | {Coordinador/Coordinadora} | Das a cada persona una tarea que sabe y quiere hacer; Recibes a alguien nuevo, y sabe qué hacer el primer día; Agradeces y cuidas a la gente para que vuelva; Coordinas a más de cien personas en una jornada; Los voluntarios se organizan sin ti porque formaste a quienes los guían | Mueves a miles de voluntarios a la vez | Un programa de voluntariado tuyo funciona en otros países
 comunidades | Crear comunidades | {Fundador/Fundadora} | Reúnes a diez personas con un interés común, más de una vez; Escribes reglas cortas, y las haces cumplir con amabilidad; Alguien organiza algo sin que se lo pidas; La comunidad pasa de cien personas, y la gente se conoce; Dejas de dirigirla, y sigue viva | Una comunidad que fundaste pasa de cien mil personas | Cientos de grupos se organizan con tu modelo
 eventos | Organizar eventos | {Productor/Productora} de eventos | Organizas una feria, una charla o un cumpleaños con lista y horario; Consigues sala, permisos, seguro y presupuesto; Llevas un evento de cien personas, y empieza a la hora; Produces eventos como oficio; Tienes un plan para lluvia, apagón y ausencias, y lo has usado | Produces un evento de más de diez mil personas | Un festival o una conferencia que creaste es la cita de todo un campo
-
 calmar | Calmar a alguien alterado | {Apaciguador/Apaciguadora} | Bajas la voz y das espacio cuando alguien grita; Repites lo que dice, y se da cuenta de que lo escuchas; Sabes cuándo irte y pedir ayuda; Calmas situaciones tensas en tu trabajo, como un hospital, una escuela o un bar; Formas a otros para que nadie termine herido | Policías, hospitales o escuelas entrenan con tu método | Alguien que iba a hacer daño se detiene porque le hablaste
 conflictos | Resolver conflictos | {Pacificador/Pacificadora} | Separas lo que alguien pide de lo que necesita; Escuchas a cada parte por separado sin tomar partido; Arreglas una pelea entre amigos o familiares, y dura; Resuelves a menudo conflictos de equipos, vecinos o escuelas; Enseñas a otros a resolverlos sin ti | Un conflicto de muchos años termina porque tú lo trabajaste | Un libro o un método tuyo para resolver conflictos se enseña en muchos países
 rehenes | Negociación en crisis | {Negociador/Negociadora} | Explicas por qué se gana tiempo en vez de ganar la discusión; Practicas la escucha activa en simulacros, y te evalúan; Pasas la formación de un equipo de negociación; Negocias en casos reales de encierro, secuestro o amenaza; Diriges el equipo, y la gente sale viva | Consigues la libertad de rehenes en un caso que sigue el mundo | Tu método se enseña a negociadores de otros países
@@ -112,7 +92,6 @@ noviolencia | Acción no violenta | Resistente {pacífico/pacífica} | Explicas 
 pandillas | Paz en las calles | {Mediador/Mediadora} de calle | Conoces por su nombre a los jóvenes de tu barrio; Les ofreces algo mejor que hacer, como un equipo, un taller o un trabajo; Hablas con alguien que quiere vengarse, y espera; Trabajas en la calle con pandillas o con quien sale de prisión; Grupos enemigos respetan una tregua que ayudaste a acordar | Las muertes bajan donde trabajas, y se puede medir | Otras ciudades copian tu programa
 defender | Dar la cara por otros | Portavoz | Dices "eso no está bien" cuando se burlan de alguien; Acompañas a alguien a reclamar lo que le toca; Cuentas un caso injusto, con su permiso, y alguien responde; Representas a compañeros, inquilinos, pacientes o alumnos; Quienes defendiste hablan ahora por sí mismos | Arriesgas tu carrera o tu seguridad por otros, y se salvan | Un grupo sin voz entra donde se decide gracias a ti
 policia | Policía de barrio | Agente de barrio | Conoces a los policías de tu zona, y sabes cuándo llamarlos; Participas en una junta de seguridad del barrio; Pasas la formación de policía; Patrullas a pie, y la gente te cuenta las cosas antes de que pasen; Diriges una unidad que usa menos la fuerza y resuelve más | Donde diriges bajan a la vez los delitos y las quejas, y se puede medir | Tu reforma de la policía se estudia en otros países
-
 mesero | Servir mesas | {Mesero/Mesera} | Llevas tres platos sin derramar nada; Recuerdas el pedido de una mesa de seis; Llevas una sala llena, y nadie siente prisa; Vives de ello, y los clientes piden tu mesa; Sabes lo que falta en una mesa antes de que levanten la mano | Diriges la sala de un restaurante con los máximos reconocimientos | Ganas un campeonato nacional de servicio
 hotel | Hotelería | {Hotelero/Hotelera} | Recibes a un huésped con buena cara después de diez horas de pie; Resuelves una reserva perdida sin echarle la culpa a nadie; Dejas una habitación impecable en media hora; Diriges un turno, una recepción o un hotel pequeño; Los huéspedes vuelven por la gente, y no por la piscina | Diriges un hotel que está entre los mejores del mundo | Los hoteles copian una forma de recibir que inventaste
 cliente | Atención al cliente | {Asesor/Asesora} de servicio | Atiendes a alguien enojado, y se va tranquilo; Explicas un problema técnico sin hacer sentir tonto a nadie; Admites un error de la empresa, y lo arreglas; Atiendes a diario, y los clientes te buscan por tu nombre; Cambias algo en la empresa porque escuchaste mil quejas | Una empresa es conocida por su trato, y es cosa tuya | Un libro o una norma tuya cambia cómo atienden muchas empresas
@@ -123,7 +102,6 @@ seleccion | Selección y recursos humanos | {Reclutador/Reclutadora} | Escribes 
 asistente | Asistencia de dirección | Asistente de dirección | Llevas la agenda de otra persona sin que choque nada; Separas lo urgente de lo que solo hace ruido; Preparas un viaje completo, con plan B; Asistes a alguien durante años, y confía en ti a ciegas; Dejas todo tan claro que otro puede cubrirte | Sostienes el trabajo de alguien que marca su época | Los papeles o la obra de esa persona se conservan gracias a ti
 casamentero | Presentar parejas | {Casamentero/Casamentera} | Presentas a dos personas solteras, y se caen bien; Preguntas a cada una qué busca antes de presentarlas; Una pareja que presentaste sigue junta un año después; Lo haces a menudo, con discreción y sin presionar; Vas a la boda de una pareja que presentaste | Más de cien matrimonios empezaron contigo | Millones usan un servicio tuyo para conocerse
 publicas | Relaciones públicas | Relacionista | Escribes un comunicado que se entiende en el primer párrafo; Consigues que un medio cuente la historia de tu escuela, tu club o tu negocio; Reconoces en público un error de tu organización, y la gente lo valora; Llevas la comunicación de una organización; Te niegas a mentir por un cliente, y se lo dices | Llevas la comunicación de una crisis que después se estudia como ejemplo | Una campaña tuya gana un premio internacional
-
 social | Trabajo social | {Trabajador/Trabajadora} social | Sabes qué ayudas hay en tu zona y cómo se piden; Visitas un hogar y escuchas antes de llenar el formulario; Te titulas o te acreditas en trabajo social; Llevas casos reales de niños, mayores o familias, con un plan; Una familia sale adelante, y ya no te necesita | Un servicio que creaste pasa a ser parte del Estado | Un libro o un método tuyo forma a trabajadores sociales de otros países
 mayores | Cuidado de mayores | {Cuidador/Cuidadora} de mayores | Ayudas a alguien a levantarse, bañarse o comer sin quitarle lo que puede hacer; Reconoces una caída, una confusión o una tristeza que no son "cosas de la edad"; Acompañas a alguien con demencia sin corregirlo a cada momento; Cuidas a mayores como oficio, con formación; Diriges un lugar donde los mayores deciden cómo es su día | Las residencias de un país cambian por un modelo tuyo | Miles de cuidadores aprenden tu manera de tratar la demencia
 infancia | Cuidado infantil | {Niñero/Niñera} | Cuidas a un niño una tarde, y sus padres vuelven a llamarte; Cambias, alimentas y duermes a un bebé; Sabes qué hacer si un niño se atraganta o se cae; Cuidas niños como oficio, en casas o en guarderías; Notas a tiempo que un niño necesita ayuda, y hablas con su familia | Una guardería o una red tuya cuida a miles de niños | Se cuida distinto a los bebés de otros países por lo que descubriste
@@ -132,7 +110,6 @@ asistencia | Asistencia personal | Asistente personal | Preguntas cómo quiere l
 coaching | Coaching | Coach | Ayudas a alguien a convertir un deseo en una meta con fecha; Preguntas más de lo que aconsejas; Distingues cuándo alguien necesita terapia, y no coaching; Te certificas, y tus clientes avanzan; Dejas ir a un cliente porque ya no te necesita | Líderes o atletas de primer nivel cuentan que los entrenaste | Coaches de todo el mundo usan un libro o un modelo tuyo
 pares | Apoyo entre iguales | {Compañero/Compañera} de camino | Cuentas tu historia para que otro no se sienta solo; Vas a un grupo de apoyo, y escuchas; Acompañas a alguien que empieza el camino que tú ya hiciste; Coordinas un grupo que se reúne cada semana; Trabajas en ello, en salud, adicciones o prisiones | Un grupo que empezaste se abre en cientos de lugares | Hospitales o gobiernos contratan a quienes ya pasaron por eso gracias a ti
 familia | Terapia de pareja y familia | Terapeuta familiar | Escuchas a una pareja sin ponerte de un lado; Dibujas el mapa de una familia, con sus alianzas y sus silencios; Te titulas y te acreditas para atender; Atiendes a parejas y familias, con supervisión; Reconoces cuándo hay violencia, y no los atiendes juntos | Una técnica tuya se enseña en las escuelas de terapia | Un estudio tuyo cambia lo que se sabe de por qué duran las parejas
-
 sociologia | Sociología | {Sociólogo/Socióloga} | Explicas algo de tu vida por la sociedad, y no solo por tu carácter; Lees a un clásico y lo discutes con un caso de hoy; Haces una investigación pequeña con datos o entrevistas; Te gradúas, e investigas o enseñas; Un estudio tuyo cambia una política o una creencia | Un concepto tuyo entra en los manuales | Un libro tuyo lo leen también quienes no son sociólogos
 antropologia | Antropología | {Antropólogo/Antropóloga} | Describes una costumbre de tu casa como si fueras de fuera; Explicas una práctica que te chocaba con las razones de quien la vive; Pasas semanas con una comunidad, con su permiso, y escribes lo que aprendiste; Te gradúas, e investigas, enseñas o trabajas en ello; La comunidad que estudiaste reconoce su vida en tu texto | Un libro tuyo sobre un pueblo se lee en universidades de otros países | Tu trabajo ayuda a un pueblo a defender su lengua, su tierra o su memoria
 campo | Trabajo de campo | {Etnógrafo/Etnógrafa} | Tomas notas de lo que ves, y aparte de lo que crees; Pides permiso, y explicas para qué preguntas; Vuelves varias veces, y la gente deja de actuar para ti; Haces entrevistas y observación para un estudio real; Te quedas un año o más, y aprendes a vivir allí | Cuentas desde dentro la vida de un grupo que nadie había escuchado | Tus notas y grabaciones quedan en un archivo que la comunidad usa
@@ -142,7 +119,6 @@ encuestas | Encuestas y opinión pública | {Encuestador/Encuestadora} | Escribe
 demografia | Demografía | {Demógrafo/Demógrafa} | Lees una pirámide de población y dices qué viene; Explicas por qué baja la natalidad en casi todo el mundo; Calculas la esperanza de vida o la migración de un lugar; Trabajas con censos, registros o proyecciones; Un gobierno planea escuelas, pensiones u hospitales con tus números | Cuentas a una población que nadie había contado | Tu forma de mostrar los datos cambia lo que la gente cree del mundo
 comunicacion | Ciencias de la comunicación | {Comunicólogo/Comunicóloga} | Explicas cómo cambia un mismo hecho según quién lo cuenta; Sigues un rumor hasta su origen; Comparas cómo trataron una noticia varios medios; Investigas o enseñas comunicación; Una campaña de salud o de paz funciona mejor por tu estudio | Una teoría tuya se enseña en las escuelas de comunicación | Los medios tratan distinto un tema por un estudio tuyo
 criminologia | Criminología | {Criminólogo/Criminóloga} | Distingues el miedo al delito de los delitos que hay; Explicas una causa del delito con datos, y no con caras; Analizas dónde y cuándo ocurre un delito en tu ciudad; Investigas, asesoras o trabajas en prevención; Una medida tuya baja un delito sin llenar las cárceles | Una teoría tuya se enseña en todo el mundo | Un programa de prevención tuyo se prueba con datos en varias ciudades
-
 donar | Donar | {Filántropo/Filántropa} | Das algo de dinero o de tiempo a una causa que investigaste; Donas cada mes durante un año, aunque sea poco; Das sin decírselo a nadie; Das la décima parte de lo que ganas, o su equivalente en tiempo; Preguntas a quienes reciben si les sirvió, y cambias lo que haces | Das en vida la mayor parte de lo que tienes | Una escuela, una biblioteca o un hospital existe por lo que diste
 sangre | Donar sangre y órganos | Donante | Donas sangre una vez, o acompañas a alguien a donar; Te registras como donante, y se lo dices a tu familia; Donas sangre o plaquetas varias veces al año; Ayudas a organizar una jornada de donación; Un grupo entero dona cada año porque tú lo empezaste | Donas en vida un riñón, parte del hígado o médula | Donas sangre o plasma más de cien veces
 fondos | Recaudar fondos | {Recaudador/Recaudadora} | Pides dinero para una causa en persona, sin rodeos; Organizas una rifa, una venta o una carrera, y rindes cuentas; Cuentas una historia verdadera, y la gente dona; Consigues subvenciones, socios o grandes donantes para una organización; Rechazas un dinero que habría comprado la causa | Reúnes un millón de dólares, o su equivalente, para una causa | Miles repiten cada año una campaña que inventaste
@@ -152,27 +128,21 @@ cooperacion | Ayuda humanitaria | Cooperante | Explicas por qué mandar ropa vie
 mutua | Ayuda mutua y cooperativas | Cooperativista | Entras en un trueque o en una caja de ahorro entre vecinos; Cuidas algo que es de todos, como un huerto, un pozo o unas herramientas; Organizas una compra en común, un fondo o un banco de tiempo; Trabajas o decides en una cooperativa, con un voto por persona; La cooperativa pasa una crisis sin dejar a nadie atrás | Una cooperativa que fundaste da trabajo o casa a miles | Tu modelo de ayuda mutua se copia en otros países
 empresasocial | Empresa social | {Emprendedor/Emprendedora} social | Encuentras un problema de tu comunidad, y hablas con quienes lo viven; Pruebas una solución pequeña que la gente paga o sostiene; Ganas lo bastante para no depender de donaciones; Das trabajo digno a gente que nadie contrataba; Mides lo que cambia, y corriges lo que no funciona | Tu empresa social llega a un millón de personas | Otros países copian tu modelo`,
   links: `
-conversacion empatia oír lo que no se dice
-conversacion preguntar la pregunta que la abre
-conversacion lenguaje la mitad no lleva palabras
-conversacion cortesia el primer minuto
-conversacion hielo lo mismo, sin conocer a nadie
-conversacion franqueza llegar al tema
-conversacion *gente por donde empieza todo
-conversacion *narrar tener algo que contar
-empatia confianza sentirse entendido
-empatia lenguaje leer una cara
-empatia consolar saber qué necesita
-empatia calmar ponerle nombre al enojo
-empatia *escuchar su práctica diaria
-preguntar entrevistar el oficio de preguntar
-preguntar coaching preguntar en vez de decir
-preguntar mentoria ¿tú qué quieres?
-preguntar encuestas una palabra cambia la respuesta
-preguntar *filosofia el método más viejo
-lenguaje culturas el mismo gesto, otro sentido
+violencia *cue-defensa el peligro que tiene llave
+calmar *cue-defensa la pelea que no empieza
+cortesia *gen-conversacion el primer minuto
+hielo *gen-conversacion lo mismo, sin conocer a nadie
+franqueza *gen-conversacion llegar al tema
+confianza *gen-empatia sentirse entendido
+consolar *gen-empatia saber qué necesita
+calmar *gen-empatia ponerle nombre al enojo
+entrevistar *gen-preguntar el oficio de preguntar
+coaching *gen-preguntar preguntar en vez de decir
+mentoria *gen-preguntar ¿tú qué quieres?
+encuestas *gen-preguntar una palabra cambia la respuesta
+culturas *gen-lenguaje el mismo gesto, otro sentido
 confianza franqueza nada escondido
-confianza disculpa cómo se repara
+confianza *gen-disculpa cómo se repara
 confianza jefe pocas sorpresas
 confianza asistente llaves y secretos
 franqueza critica la verdad, con cuidado
@@ -183,19 +153,15 @@ nombres *memoria caras y nombres
 cortesia etiqueta de la amabilidad a la norma
 cortesia cliente por favor y gracias
 cortesia *estilo el respeto también se nota en cómo te vistes
-agradecer elogiar decir lo bueno
-agradecer cartas una carta años después
-agradecer regalo con algo en la mano
-agradecer *diario una línea al día
-disculpa perdonar las dos mitades
-disculpa recibir admitir que te equivocas
-disculpa *ley-restaurativa reparar ante otros
-perdonar hijo lo que no supieron dar
-perdonar hermanos una vieja pelea
-perdonar presos más que su peor acto
-pedir pares alguien que ya pasó por eso
-pedir crisis la llamada que salva
-pedir *psicologia la terapia también es pedir
+elogiar *gen-agradecer decir lo bueno
+cartas *gen-agradecer una carta años después
+regalo *gen-agradecer con algo en la mano
+recibir *gen-disculpa admitir que te equivocas
+hijo *gen-perdonar lo que no supieron dar
+hermanos *gen-perdonar una vieja pelea
+presos *gen-perdonar más que su peor acto
+pares *gen-pedir alguien que ya pasó por eso
+crisis *gen-pedir la llamada que salva
 elogiar critica las dos caras de la verdad
 elogiar brindis elogiar en público
 critica recibir dar y recibir
@@ -204,25 +170,23 @@ recibir jefe sin defenderte
 noticias consolar quedarse después
 noticias final lo que la familia necesita saber
 noticias seleccion un despido con dignidad
-consolar duelo los días más duros
+consolar *gen-duelo los días más duros
 consolar *amistad estar
 persuadir publicas convencer a muchos
 persuadir activismo una firma más
 persuadir *vender sin trucos
 persuadir *oratoria desde la tribuna
 persuadir psicosocial por qué cedemos
-despedida duelo el último adiós
+despedida *gen-duelo el último adiós
 despedida ruptura cerrar bien
 despedida distancia en el aeropuerto
-hijo padres se cambian los papeles
+hijo *gen-padres se cambian los papeles
 hijo abuelos el hilo de tres generaciones
 hijo entrevistar su vida antes de ti
-hermanos padres repartir la carga
+hermanos *gen-padres repartir la carga
 hermanos *ley-sucesiones la prueba de la herencia
-padres mayores cuando el cariño no alcanza
-padres final hasta el final
-padres *cuidar medicinas y citas
-padres *ley-capacidad decidir con ellos
+mayores *gen-padres cuando el cariño no alcanza
+final *gen-padres hasta el final
 abuelos ninos tiempo sin prisa
 abuelos *cocina la receta de la familia
 matrimonio *pareja del amor a una vida
@@ -241,13 +205,12 @@ adopcion infancia brazos mientras esperan
 adopcion *ley-infancia la firma del juez
 adopcion social la visita previa
 amistades *amistad la misma, años después
-amistades mesa la mesa de siempre
-casa vecinos pared con pared
+amistades *gen-mesa la mesa de siempre
+casa *gen-vecinos pared con pared
 casa *hogar ¿a quién le toca?
 casa mutua vivienda en común
-vecinos barrio de la puerta a la cuadra
-vecinos soledad el timbre que nadie toca
-vecinos *ley-paz cuando hablar no bastó
+barrio *gen-vecinos de la puerta a la cuadra
+soledad *gen-vecinos el timbre que nadie toca
 companeros equipo de colegas a equipo
 companeros defender dar la cara por alguien
 jefe asistente mano derecha
@@ -296,10 +259,10 @@ distinto *debate discutir sin romperse
 recienllegados *ley-migratorio los papeles
 recienllegados hospitalidad una cama para esta noche
 hospitalidad hotel la casa que cobra
-hospitalidad mesa cabe uno más
+hospitalidad *gen-mesa cabe uno más
 hospitalidad *cocina lo que hay en la olla
-duelo final antes y después
-duelo ceremonia el funeral
+final *gen-duelo antes y después
+ceremonia *gen-duelo el funeral
 final *cuidar sin dolor
 final *ley-salud la última voluntad
 crisis psicosocial lo que enseñaron los datos
@@ -325,8 +288,8 @@ hambre *cocina para veinte
 fiesta juegos ¿a qué jugamos?
 fiesta *cocteleria lo que se sirve
 fiesta eventos de la sala al salón
-mesa mesero la sala y la casa
-mesa etiqueta cuál tenedor
+mesero *gen-mesa la sala y la casa
+etiqueta *gen-mesa cuál tenedor
 regalo donar dar sin vuelta
 regalo antropologia por qué regalamos
 boda ceremonia el sí
@@ -421,23 +384,23 @@ ong cooperacion sobre el terreno
 ong empresasocial sin depender de regalos
 cooperacion *ley-humanos hasta en la guerra
 mutua empresasocial empresa con otras reglas
-empresasocial *emprender ¿para qué?`,
+empresasocial *emprender ¿para qué?
+recibir *fil-cambiar oírlo de otro`,
   also: `
-conversacion: charlar, platicar, hablar, don de gentes, habilidades sociales | empatia: compasion, inteligencia emocional | preguntar: curiosidad, preguntas abiertas | lenguaje: comunicacion no verbal, gestos
 confianza: cumplir, palabra, lealtad | franqueza: asertividad, honestidad | nombres: aprenderse nombres, caras | cortesia: modales, buena educacion
-agradecer: gratitud, agradecimiento | disculpa: disculparse, disculpas | perdonar: perdon, soltar | elogiar: halagos, reconocimiento, cumplidos
+elogiar: halagos, reconocimiento, cumplidos
 critica: retroalimentacion, feedback | recibir: recibir retroalimentacion | noticias: despedir a alguien | consolar: dar animo, apoyo emocional
 persuadir: convencer, influencia, persuasion | despedida: adios, renunciar bien | hijo: hijo, hija, padres | hermanos: hermano, hermana
-padres: cuidar a papa, cuidar a mama | abuelos: abuela, abuelo, nietos | matrimonio: esposo, esposa, casarse, convivencia | distancia: relacion a distancia, novios a distancia
+abuelos: abuela, abuelo, nietos | matrimonio: esposo, esposa, casarse, convivencia | distancia: relacion a distancia, novios a distancia
 ruptura: divorcio, separacion, terminar | reconstituida: padrastro, madrastra, hijastros | adopcion: adoptar, familia de acogida | amistades: mejor amigo, mejor amiga, amigos
-casa: companeros de piso, roomies, piso compartido | vecinos: vecina, vecindario | companeros: colegas, trabajo en equipo | jefe: patron, jefa
+casa: companeros de piso, roomies, piso compartido | companeros: colegas, trabajo en equipo | jefe: patron, jefa
 cargo: supervisar, gerente, encargado | mentoria: mentor, tutor | contactos: networking, conexiones | clubes: rotarios, club de leones, gremio
 barrio: junta vecinal, comite de barrio | dificil: gente toxica, narcisistas | hielo: romper el hielo, hablar con desconocidos | culturas: interculturalidad, multicultural
 enlinea: netiqueta, foros, redes sociales | ninos: ninas, peques | discapacidad: inclusion, personas con discapacidad | distinto: tolerancia, polarizacion
-recienllegados: refugiados, migrantes, inmigrantes | hospitalidad: huespedes, anfitrion, recibir invitados | duelo: duelo, luto, velorio, perdida | final: cuidados paliativos, hospicio, doula
+recienllegados: refugiados, migrantes, inmigrantes | hospitalidad: huespedes, anfitrion, recibir invitados | final: cuidados paliativos, hospicio, doula
 crisis: linea de crisis, telefono de la esperanza | adicciones: adiccion, alcoholismo, sobriedad | violencia: violencia domestica, violencia de genero, casa de acogida | soledad: soledad, aislamiento, visitar ancianos
 sinhogar: personas sin hogar, situacion de calle | desastre: emergencias, cruz roja, terremoto | presos: carcel, pastoral penitenciaria | hambre: banco de alimentos, comedor social
-fiesta: fiestas, reuniones | mesa: cenas, sobremesa | regalo: regalos, obsequios | boda: casamiento, wedding planner
+fiesta: fiestas, reuniones | regalo: regalos, obsequios | boda: casamiento, wedding planner
 ceremonia: funeral, ritos, celebrante | cartas: correspondencia, amigos por carta | etiqueta: modales en la mesa | brindis: discurso, elogio funebre, brindar
 juegos: juegos de mesa, rol, calabozos y dragones | verbena: carnaval, feria, fiestas patronales | facilitar: reuniones, talleres, facilitacion | moderar: panel, moderacion
 entrevistar: entrevistas, historia oral | presentar: presentador, animador de eventos | equipo: trabajo en equipo, liderar un equipo | animar: scouts, colonias, campamento de verano
@@ -452,16 +415,8 @@ pares: grupo de apoyo, alcoholicos anonimos | familia: consejeria matrimonial, t
 campo: etnografia, observacion participante | psicosocial: conformidad, influencia social | vinculos: redes sociales, sociograma | encuestas: sondeos, encuesta
 demografia: poblacion, censo | comunicacion: medios de comunicacion, periodismo | criminologia: prevencion del delito | donar: caridad, donacion, filantropia
 sangre: donacion de sangre, donacion de organos | fondos: subvenciones, colecta | ong: fundacion, asociacion civil | activismo: protesta, campana
-cooperacion: cooperacion internacional, ayuda al desarrollo | mutua: cooperativismo, minga, tequio | empresasocial: negocio social, microcredito | pedir: buscar ayuda, terapia`,
+cooperacion: cooperacion internacional, ayuda al desarrollo | mutua: cooperativismo, minga, tequio | empresasocial: negocio social, microcredito`,
   people: `
-conversacion | Samuel Johnson | Su amigo Boswell anotó sus conversaciones, y todavía se leen
-conversacion | Terry Gross = en:Terry Gross | Conversa en la radio con miles de invitados desde los años setenta
-empatia | Carl Rogers | Puso la empatía en el centro de la terapia
-empatia | Mary Gordon = en:Mary Gordon (child advocate) | Lleva un bebé al aula para que los niños aprendan empatía
-preguntar | Sócrates | Enseñaba preguntando, y no dejó nada escrito
-preguntar | Larry King | Hizo preguntas cortas y sencillas en decenas de miles de entrevistas
-lenguaje | Paul Ekman | Catalogó cada movimiento de la cara y lo que dice
-lenguaje | Marcel Marceau | Contó historias enteras sin una palabra durante sesenta años
 confianza | Walter Cronkite | Lo llamaban el hombre más confiable de su país, por contar las noticias como eran
 confianza | Marco Atilio Régulo | Según la tradición, volvió con sus captores porque había dado su palabra
 franqueza | Diógenes de Sinope | Alejandro Magno le preguntó qué quería, y le contestó que no le tapara el sol
@@ -470,14 +425,6 @@ nombres | Harry Lorayne | Aprendía los nombres de todo el público mientras ent
 nombres | Dominic O'Brien | Ocho veces campeón mundial de memoria
 cortesia | Baltasar Castiglione | Escribió el libro con el que toda Europa aprendió modales
 cortesia | Giovanni della Casa | En italiano los buenos modales todavía se llaman como su libro, "galateo"
-agradecer | David Steindl-Rast = en:David Steindl-Rast | Monje que ha dedicado su vida a enseñar a agradecer
-agradecer | Sarah Josepha Hale | Escribió cartas durante años hasta que su país tuvo un día para dar las gracias
-disculpa | Willy Brandt | Se arrodilló en Varsovia ante el monumento al gueto
-disculpa | Kevin Rudd | Pidió perdón en el Parlamento a los niños aborígenes separados de sus familias
-perdonar | Eva Mozes Kor | Sobrevivió a Auschwitz de niña, y perdonó en público
-perdonar | Immaculée Ilibagiza | Se escondió tres meses del genocidio de Ruanda, y perdonó a quienes mataron a su familia
-pedir | Betty Ford | Contó a su país su adicción, y miles pidieron ayuda después de ella
-pedir | Amanda Palmer | Pagó un disco pidiéndoselo a su público, y escribió sobre cómo pedir
 elogiar | Robert Schumann | "Quítense el sombrero, señores: un genio", escribió de un Chopin casi desconocido
 elogiar | Godfrey Harold Hardy | Reconoció el genio de Ramanujan en la carta de un desconocido
 critica | Maxwell Perkins | El editor que les decía a Fitzgerald, Hemingway y Wolfe qué fallaba
@@ -496,8 +443,6 @@ hijo | Art Spiegelman | Dibujó en Maus cómo su padre sobrevivió a Auschwitz
 hijo | Héctor Abad Faciolince | Escribió El olvido que seremos para que no se olvide a su padre asesinado
 hermanos | Theo van Gogh = Theo van Gogh (marchante de arte) | Sostuvo a su hermano Vincent toda la vida, y creyó en sus cuadros
 hermanos | Ronald Herrick = Richard Herrick | Le dio un riñón a su gemelo Richard en el primer trasplante que salió bien
-padres | Rosalynn Carter | Fundó un instituto para quienes cuidan a su familia
-padres | Annie Ernaux | Escribió sobre los últimos años de su madre con alzhéimer
 abuelos | Estela de Carlotto | Buscó a su nieto robado durante 36 años, y lo encontró
 abuelos | Madelyn Dunham = en:Madelyn Dunham | Crio a su nieto, que llegó a presidente de Estados Unidos
 matrimonio | Jimmy Carter | Estuvo 77 años casado con Rosalynn, más que ningún otro presidente
@@ -514,8 +459,6 @@ amistades | Max Brod | No quiso quemar los papeles de su amigo Kafka, y por eso 
 amistades | Michel de Montaigne | "Porque era él, porque era yo", escribió de su mejor amigo
 casa | Benito de Nursia | Su regla para vivir juntos funciona desde hace quince siglos
 casa | Alva Myrdal | Impulsó en Estocolmo un edificio con cocina y guardería en común
-vecinos | Corrie ten Boom | Escondió a vecinos perseguidos por los nazis detrás de una pared de su cuarto
-vecinos | Atanase Périfan = fr:Atanase Périfan | Inventó la Fiesta de los Vecinos, que se celebra en muchos países
 companeros | Miep Gies | Escondió a su jefe, a sus compañeros y a sus familias, y salvó el diario de Ana Frank
 companeros | Amos Tversky | Trabajó durante años en pareja con Daniel Kahneman, y sus ideas cambiaron la economía
 jefe | Louis Alexandre Berthier | El jefe de Estado Mayor que convertía las ideas de Napoleón en órdenes claras
@@ -548,8 +491,6 @@ recienllegados | Nicholas Winton | Encontró casa a 669 niños, y el mundo tard�
 recienllegados | Gilberto Bosques | El cónsul mexicano que salvó a miles de personas con sus visas
 hospitalidad | Bernardo de Menthon | Abrió un refugio para viajeros en la nieve de los Alpes, y sigue abierto
 hospitalidad | Dorothy Day | Abrió casas donde cualquiera podía comer y dormir
-duelo | Joan Didion | Contó el año que siguió a la muerte de su marido en un libro que acompaña a millones
-duelo | C. S. Lewis | Anotó día a día el duelo por su mujer, y al principio lo publicó con otro nombre
 final | Cicely Saunders | Fundó el primer hospicio moderno, para que nadie muriera con dolor
 final | Elisabeth Kübler-Ross | Se sentó a escuchar a quienes iban a morir cuando nadie les hablaba
 crisis | Chad Varah = en:Chad Varah | Fundó a los Samaritanos, la primera línea para personas en crisis
@@ -570,8 +511,6 @@ hambre | José Andrés | Cocina para quien lo perdió todo, de los terremotos a 
 hambre | John van Hengel = en:John van Hengel | Inventó el banco de alimentos al ver lo que tiraba un supermercado
 fiesta | Elsa Maxwell | Le pagaban por dar fiestas, y puso de moda la búsqueda del tesoro
 fiesta | Truman Capote | Todavía se habla de su baile en blanco y negro de 1966
-mesa | Madame Geoffrin = Marie-Thérèse Rodet Geoffrin | La Ilustración cenaba en su casa: los lunes, artistas; los miércoles, escritores
-mesa | Gertrude Stein | Picasso, Matisse y Hemingway se conocieron en su sala
 regalo | Nicolás de Bari | Dejó oro de noche para tres muchachas pobres, según la tradición, y hoy es Papá Noel
 regalo | Marcel Mauss | Explicó por qué todo regalo pide otro de vuelta
 boda | David Tutera = en:David Tutera | Organiza bodas, y rescata en televisión las que van mal

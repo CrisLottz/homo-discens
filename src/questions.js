@@ -5,12 +5,15 @@
 // Every skill of the body belongs to exactly one topic. A topic can also ask about skills of a branch, such as Programming:
 // they left the body when their branch was written, and people still know them. The questions themselves are in src/lang/.
 const TOPICS = `
-idiomas .5 espanol ingles frances italiano portugues aleman mandarin japones senas interpretacion
-cocina .55 cocina parrilla nutricion panaderia reposteria
-gente .6 gente amistad escuchar pareja
-fuerza .4 pesas calistenia boxeo jiujitsu esgrima
+idiomas .5 otralengua espanol ingles frances italiano portugues aleman mandarin japones senas interpretacion
+cocina .55 cocina parrilla nutricion panaderia reposteria conservar
+gente .6 gente amistad escuchar pareja gen-vecinos gen-mesa
+conversar .5 gen-conversacion gen-preguntar gen-lenguaje gen-agradecer gen-disculpa gen-pedir
+sentir .45 psi-emociones gen-empatia gen-perdonar gen-duelo psi-estres psi-habitos
+fuerza .4 pesas calistenia boxeo jiujitsu esgrima cue-defensa
+mover .5 cue-caminar cue-movilidad cue-equilibrio cue-respirar cue-descanso cue-caer cue-levantar
 computo .5 digital programacion datos ia sistemas nube redes seguridad reparacion mecanografia
-instrumento .35 canto guitarra piano bateria bajo violin viento
+instrumento .35 instrumento ritmo canto guitarra piano bateria bajo violin viento
 sociedad .4 psicologia filosofia historia economia geografia derecho
 aire .45 viajar senderismo acampar orientacion supervivencia montana pesca
 negocio .35 vender negociar emprender
@@ -19,25 +22,28 @@ cargo .4 liderazgo proyectos ensenar
 imagen .35 dibujo pintura diseno animacion modelado caligrafia
 camara .4 cine fotografia video
 publico .35 oratoria narrar debate humor actuacion
-manos .35 electricidad fontaneria mecanica carpinteria soldadura cerrajeria
-cuidado .45 hogar cuidar animales huerto
+manos .4 arreglar herramientas electricidad fontaneria mecanica carpinteria soldadura cerrajeria
+cuidado .45 hogar cuidar animales huerto gen-padres
 hijos .4 crianza buenpadre buenamadre
+infancia .5 jugar lanzar trepar cue-comba
 juegos .5 videojuegos ajedrez cubo magia billar malabares memoria
 aguante .4 correr natacion ciclismo remo yoga
 equipo .4 futbol baloncesto beisbol tenis arco
-baile .35 salsa tango urbano
+baile .4 bailar salsa tango urbano
 volante .55 conducir moto navegar
-escribir .35 diario escritura poesia
-caracter .45 autocontrol limites meditacion
+lectura .5 leer mirar raices fil-asombro fil-cambiar
+escribir .4 letra diario escritura poesia len-propia
+caracter .45 autocontrol limites meditacion rel-silencio
 ser .35 masculinidad caballerosidad feminidad sororidad
 musica .35 escucha teoria composicion produccion dj
+naturaleza .4 plantas estrellas cue-tiempo cue-fuego cue-nudos
 ciencia .3 biologia astronomia paleontologia botanica quimica fisica
-numeros .25 matematicas estadistica
+numeros .4 cuentas matematicas estadistica
 gusto .35 estilo interiores arte
 bebida .3 cafe cocteleria cata fermentacion
-taller .25 costura electronica impresion3d modelismo alfareria
+taller .3 costura tejer electronica impresion3d modelismo alfareria
 riesgo .2 surf patinaje escalada buceo apnea
-ayuda .3 auxilios voluntariado medicina
+ayuda .3 auxilios sal-emergencia voluntariado medicina
 intimidad .5 seduccion consentimiento hablarsexo placer saludsexual fertilidad suelopelvico parto
 `.trim().split("\n").map((line) => {
   const [id, base, ...skills] = line.split(" ");

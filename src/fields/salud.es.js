@@ -20,7 +20,6 @@ BRANCHES.salud.es = {
   ],
   skills: `
 signos | Signos vitales | Pulso firme | Te tomas el pulso, y cuentas las respiraciones de alguien sin que lo note; Tomas bien la presión y la temperatura, y sabes qué números preocupan; Interpretas el azúcar y el oxígeno en sangre según la persona y el momento; Los tomas a diario en un turno, y avisas a tiempo cuando uno cambia; Enseñas a medirlos, y descubres cuándo el que falla es el aparato | Notas un cambio que nadie había visto, y la persona sale viva | Una escala o un aparato tuyo vigila a los pacientes de muchos hospitales
-emergencia | Reconocer una emergencia | Ojo de guardia | Reconoces un infarto y un derrame por sus señales, y pides ayuda enseguida; Distingues un desmayo de un paro, y un susto de una alergia grave; Sabes qué señales no esperan a mañana en un bebé, una embarazada y un anciano; Decides a diario quién necesita ayuda ya, en tu trabajo o en un servicio voluntario; Entrenas a otros con casos que parecían poca cosa | Varias personas siguen vivas por lo que reconociste a tiempo | Una campaña tuya hace que la gente llegue antes al hospital
 botiquin | Medicinas de uso común | {Guardián/Guardiana} del botiquín | Lees la etiqueta entera: dosis, horario y caducidad; Sabes para qué sirve cada cosa de tu botiquín, y qué no se mezcla; Explicas por qué un antibiótico no cura un resfriado, y no lo tomas sin receta; Llevas durante meses las medicinas de alguien con varios tratamientos, sin un error; Enseñas a cuidadores o vecinos a usarlas sin peligro | Un envase, una hoja o una aplicación tuya evita errores en miles de casas | Una comunidad entera deja de automedicarse con algo peligroso por tu trabajo
 drogas | Drogas: efectos y riesgos | {Consejero/Consejera} sin sermones | Explicas qué hacen en el cuerpo el alcohol, el tabaco y la cafeína; Distingues estimulantes, depresores, opioides y alucinógenos, y sabes qué mezclas matan; Reconoces una sobredosis, y sabes qué hacer hasta que llegue la ayuda; Trabajas o sirves en prevención, y hablas con datos en vez de miedo; Formas a escuelas, policías o centros de salud | Las muertes por sobredosis bajan en un lugar por un programa tuyo | Un libro o un estudio tuyo cambia cómo se habla de una droga
 chequeos | Prevención y chequeos | Persona previsora | Sabes qué vacunas tienes y cuáles te faltan; Te haces los chequeos que te tocan por edad y antecedentes; Cambias una costumbre que te hacía daño, y la sostienes un año; Explicas cuándo un chequeo ayuda y cuándo solo asusta; Organizas jornadas de prevención, o llevas el control de una comunidad | Una prueba de detección se ofrece a todo un país en parte por tu trabajo | Miles de personas dejan un hábito dañino con tu método
@@ -163,19 +162,28 @@ sanitaria | Inspección sanitaria | {Inspector sanitario/Inspectora sanitaria} |
 hospital | Dirigir un hospital | {Director/Directora} de hospital | Explicas quién hace qué en un hospital; Organizas los turnos, y nada queda sin cubrir; Llevas las cuentas o las compras de un servicio; Diriges un hospital o una clínica, y mejora; Sostienes uno en una crisis, con el personal de tu lado | Fundas un hospital que sigue abierto | Tu manera de organizar un hospital se copia en otros países
 sistemas | Sistemas de salud | {Arquitecto/Arquitecta} de la salud | Explicas quién paga en tu país cuando alguien se enferma; Comparas dos países: cuánto gastan y cuánto viven; Calculas si un tratamiento vale lo que cuesta; Trabajas en un ministerio, un seguro o un organismo internacional; Una reforma tuya da atención a quien no la tenía | Un sistema de salud para todos nace en parte de ti | Muchos países deciden con una medida o un estudio tuyo
 divulgacion | Divulgar salud | {Divulgador/Divulgadora} | Le explicas una enfermedad a tu abuela, y la repite bien; Desmientes un bulo de salud sin humillar a quien lo mandó; Citas tus fuentes, y corriges cuando te equivocas; Miles siguen tus consejos, y no vendes nada escondido; Médicos y medios te buscan en una crisis | Das la cara en una epidemia, y la gente te cree | Un libro, un programa o unos datos tuyos cambian lo que la gente cree
+parto | Acompañar un parto | Partero | Conoces las etapas de un embarazo; Sabes cuándo hay que salir al hospital; Acompañas a alguien en su parto; Te formas como doula o en enfermería; Atiendes partos | Recibes a más de mil bebés | Una manera tuya de atender hace que mueran menos madres o bebés
 `,
   links: `
-signos emergencia el número que da la alarma
+parto *auxilios si el bebé no espera
+parto *fertilidad del ciclo al nacimiento
+parto *crianza la llegada
+parto *cuidar acompañar
+parto *suelopelvico recuperarse
+fisioterapia *cue-movilidad la articulación que perdió recorrido
+respiratoria *cue-respirar volver a aprender a respirar
+laboral *cue-levantar la espalda que trabaja todo el día
+sueno *cue-descanso lo que la noche repara
+signos *sal-emergencia el número que da la alarma
 signos enfermeria la ronda de cada turno
 signos hipertension el número que no avisa
 signos exploracion lo que va antes del estetoscopio
 signos sepsis fiebre, corazón y aire de prisa
 signos *auxilios si hay pulso y si respira
-emergencia ictus cara, brazo, habla y hora
-emergencia cardiologia el dolor que baja por el brazo
-emergencia despacho lo que dices en la primera llamada
-emergencia alergologia la garganta que se cierra
-emergencia *auxilios verlo y después actuar
+ictus *sal-emergencia cara, brazo, habla y hora
+cardiologia *sal-emergencia el dolor que baja por el brazo
+despacho *sal-emergencia lo que dices en la primera llamada
+alergologia *sal-emergencia la garganta que se cierra
 botiquin boticario a quién preguntarle
 botiquin farmacologia por qué cada ocho horas
 botiquin antibioticos la caja que no se abre por tu cuenta
@@ -406,7 +414,7 @@ ginecologia *saludsexual la prueba de cada pocos años
 ginecologia oncologia un cáncer que se puede borrar
 obstetricia parteria el parto normal y el otro
 obstetricia ecografia la primera foto
-parteria *parto quien te da la mano
+parteria parto quien te da la mano
 parteria tradicional el oficio de cuidar más antiguo
 parteria enfermeria dos profesiones hermanas
 reproduccion *fertilidad conocer el propio calendario
@@ -572,7 +580,7 @@ divulgacion *escritura el caso bien contado
 divulgacion *digital el bulo del grupo familiar
 divulgacion vacunacion responder al miedo`,
   also: `
-signos: tomar la presion, pulso, temperatura, tension arterial | emergencia: reconocer un infarto, senales de alarma | botiquin: medicamentos, remedios caseros, medicinas | drogas: sustancias, reduccion de danos, prevencion de drogas
+signos: tomar la presion, pulso, temperatura, tension arterial | botiquin: medicamentos, remedios caseros, medicinas | drogas: sustancias, reduccion de danos, prevencion de drogas
 chequeos: chequeo medico, medicina preventiva, prevencion | analisis: examenes de sangre, analisis de sangre, resultados de laboratorio | paciente: asociacion de pacientes, vivir con una enfermedad | medicina: medico, medica, doctor, doctora, ser medico
 anatomia: anatomia humana, diseccion | fisiologia: fisiologia humana | histologia: tejidos | patologia: fisiopatologia, como enferma el cuerpo
 farmacologia: como actuan las medicinas | microbiologia: bacterias, microbiologia, bacteriologia | inmunologia: sistema inmune, defensas | genetica: genetica, consejo genetico
@@ -611,8 +619,6 @@ sanitaria: inocuidad alimentaria, seguridad alimentaria, inspector de sanidad | 
   people: `
 signos | Scipione Riva-Rocci | Inventó el brazalete que todavía mide la presión en el brazo
 signos | Carl August Wunderlich | Midió la temperatura de unos 25.000 pacientes, y enseñó que la fiebre es una señal
-emergencia | James B. Herrick = en:James B. Herrick | Describió en 1912 cómo reconocer un infarto en un paciente vivo
-emergencia | Henry Heimlich | Su maniobra contra el atragantamiento se enseña en todo el mundo
 botiquin | Earle Dickson | Inventó la tirita para los cortes que su esposa se hacía en la cocina
 botiquin | James E. Burke = en:James E. Burke | Retiró de todas las tiendas una medicina envenenada, y la devolvió en envases sellados
 drogas | David Nutt | Ordenó las drogas por el daño que hacen, y el alcohol quedó arriba
@@ -898,5 +904,7 @@ divulgacion | Michael Mosley = Michael Mosley (locutor) | Probaba en su propio c
 medicina | Virginia Apgar | Su prueba de un minuto ha salvado recién nacidos en todo el mundo
 medicina | Donald Henderson | Dirigió la campaña que acabó con la viruela
 @ | Avicena | Médico y filósofo: su Canon enseñó medicina durante más de quinientos años
-@ | Florence Nightingale | Enfermera, cambió los hospitales con una lámpara y con estadísticas`,
+@ | Florence Nightingale | Enfermera, cambió los hospitales con una lámpara y con estadísticas
+parto | Justine Siegemund | Estudió tras un mal diagnóstico propio, y escribió el primer libro médico alemán de una mujer
+parto | Penny Simkin = en:Penny Simkin | Ayudó a fundar la gran organización de doulas, que acompañan a la madre durante el parto`,
 };

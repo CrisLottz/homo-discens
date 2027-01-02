@@ -362,6 +362,9 @@ restaurativa victimas repairing the harm
 restaurativa infancia young offenders
 fiscalia *debate holding the accusation
 defensa *debate holding the doubt
+restaurativa *gen-disculpa repairing before others
+capacidad *gen-padres deciding with them
+paz *gen-vecinos when talking wasn't enough
 `,
   also: `
 derecho: lawyer, attorney, solicitor, law degree, law school, jurist | teoria: jurisprudence, philosophy of law | argumentacion: legal argument, legal interpretation | etica: professional responsibility, deontology | comparado: foreign law | doctrina: law professor, legal scholar, academic, legal scholarship

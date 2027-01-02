@@ -14,11 +14,11 @@
 // the best objection, so that two people who disagree can both reach Master. And a claim that historians dispute says so.
 BRANCHES.filosofia = {
   prefix: "fil-",
+  kept: ["filosofia"],
   kinds: { base: ["pensar", "vivir"], matter: ["ser", "saber", "logica", "bien", "polis", "belleza", "ciencias", "antiguos", "modernos", "oriente", "mundo"],
     craft: ["oficio", "aula", "plaza", "consejo"] },
   boughs: {
     pensar: `
-asombro star-struck
 definir diagram
 argumento stone-tower
 falacias wolf-trap
@@ -28,7 +28,7 @@ mentales mad-scientist
 leer prank-glasses
 dialogo coffee-pot
 porescrito paper-tray
-cambiar divert`,
+filosofia philosopher-bust`,
     vivir: `
 examen watch
 buenavida cornucopia
@@ -217,6 +217,7 @@ politicas valve
 ontologias nested-hexagons
 escuela temple-door`,
   },
+  guests: { pensar: ["fil-asombro", "fil-cambiar"] },
   // What the scholarch needs, in the order of en.summit and es.summit. The rules are explained in leyes.js. No condition asks
   // for a degree or a chair: Diogenes had neither, and whoever runs a cafe or teaches children gets there too. But nobody does
   // without knowing the best objection to their own ideas, nor by only reading: one exercise of living has to be practiced.

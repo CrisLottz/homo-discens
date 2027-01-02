@@ -1,11 +1,14 @@
-// Asks Wikipedia whether the articles of the people in the branches still exist, are about one person or event and have
+// Asks Wikipedia whether the articles of the people on the body and in the branches still exist, are about one person or event and have
 // not moved. It needs internet and goes slowly on purpose, so it is run by hand and is not part of the build:
-//   node scripts/check-people.mjs [branch]
+//   node scripts/check-people.mjs [branch, or body]
 import { load } from "../load.mjs";
 
 const d = load(), only = process.argv[2], wait = (ms) => new Promise((done) => setTimeout(done, ms)), wrong = [], places = {};
-for (const [id, branch] of Object.entries(d.BRANCHES)) if (!only || id === only) for (const code of Object.keys(d.LANG)) if (branch[code])
-  for (const [skill, people] of Object.entries(d.fieldTexts(id, code).people)) for (const p of people) { const { hostname, pathname } = new URL(p.url), title = decodeURIComponent(pathname.slice(6)).replaceAll("_", " "); ((places[hostname] ??= {})[title] ??= []).push(`${id}, ${code}, ${skill}: ${p.name}`); }
+const note = (where, code, all) => { for (const [skill, people] of Object.entries(all)) for (const p of people) { const { hostname, pathname } = new URL(p.url), title = decodeURIComponent(pathname.slice(6)).replaceAll("_", " "); ((places[hostname] ??= {})[title] ??= []).push(`${where}, ${code}, ${skill}: ${p.name}`); } };
+for (const code of Object.keys(d.LANG)) {
+  if (!only || only === "body") note("body", code, d.texts(code).people);
+  for (const [id, branch] of Object.entries(d.BRANCHES)) if ((!only || id === only) && branch[code]) note(id, code, d.fieldTexts(id, code).people);
+}
 
 let n = 0;
 for (const [host, titles] of Object.entries(places)) {

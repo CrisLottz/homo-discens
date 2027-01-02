@@ -6,12 +6,19 @@ function makeBranches(app) {
   const stars = (n, name) => { const box = h("span", { className: name }); for (let i = 0; i < n; i++) { const s = document.createElementNS("http://www.w3.org/2000/svg", "svg"), p = document.createElementNS("http://www.w3.org/2000/svg", "path"); s.setAttribute("viewBox", "0 0 24 24"); s.setAttribute("aria-hidden", "true"); p.setAttribute("d", STAR); s.append(p); box.append(s); } return box; };
   const fieldOf = (id) => FIELDS.find((f) => f.id === id), own = (id) => LEAVES.filter((s) => s.field === id), up = (t) => t[0].toUpperCase() + t.slice(1);
   const link = (text, onclick, name = "link") => h("button", { className: name, textContent: text, onclick });
-  const status = (id) => (master(id) ? (rusted(id) ? T.ui.rustyLevel(T.plane.master) : T.plane.master) : levelText(id));
-  const row = (id, note) => h("li", {}, h("button", { className: "pick" + (known(id) ? " on" : "") + (rusted(id) ? " rusty" : ""), onclick: () => app.select(id) }, h("i"), h("b", { textContent: skillOf(id).name }), h("span", { textContent: note ?? (known(id) ? status(id) : "") })));
+  const row = (id, note) => h("li", {}, h("button", { className: "pick" + (known(id) ? " on" : "") + (rusted(id) ? " rusty" : ""), onclick: () => app.select(id) }, h("i"), h("b", { textContent: skillOf(id).name }), h("span", { textContent: note ?? (known(id) ? levelText(id) : "") })));
   const place = (s) => (written(s.field) ? BRANCHES[s.field][TONGUE].boughs[s.bough][0] : fieldOf(s.field).name); // its bough, or the whole branch while it is being written
   const famous = (list, title) => (list?.length ? [h("h3", { className: "gap", textContent: title }), h("ul", { className: "famous" }, ...list.map((p) => { const a = h("a", { href: p.url, target: "_blank", rel: "noopener noreferrer" }, h("b", { textContent: p.name }), h("span", { textContent: p.did }), p.tongue !== TONGUE && h("em", { textContent: T.plane.articleIn(p.tongue) })); return h("li", {}, a); })), h("p", { className: "dim by", textContent: T.plane.theirStory })] : []); // people of real life, each with their article
   const steps = (id) => ascent(id).steps, done = (id) => steps(id).filter((s) => s.ok).length;
   const count = (id) => { const all = own(id), n = all.filter((s) => known(s.id)).length, m = all.filter((s) => master(s.id)).length; return T.plane.count(n, all.length) + (m ? `. ${T.plane.masters(m)}` : ""); };
+
+  // The five tests and the two feats, the same for a skill of a branch and for one of the body.
+  const box = (key, text, on, name, mark, act) => { const b = h("button", { className: name, onclick: act }, mark, h("span", { textContent: text })); b.setAttribute("role", "checkbox"); b.setAttribute("aria-checked", on); b.dataset.key = key; return b; };
+  const tests = (id) => { const passed = passedTests(get(id)), next = TESTS.find((n) => !passed.includes(n));
+    return [h("h3", { textContent: T.ui.mark }), h("ol", {}, ...skillOf(id).tests.map((t, i) => h("li", {}, box("t" + i, t, passed.includes(i + 1), "test" + (i + 1 === next ? " next" : ""), h("i", { textContent: "✓" }), () => app.setTests(id, toggled(passed, i + 1), "t" + i)))))]; };
+  const feats = (id, how) => { const s = skillOf(id), v = get(id), passed = passedTests(v), won = doneFeats(v), feat = s.feats.map((t, i) => box("f" + i, t, won.includes(i + 1), "test", stars(1, "one"), () => app.mark(id, { feats: FEATS.filter((x) => (x === i + 1) !== won.includes(x)) }, "f" + i)));
+    const when = won.length > 0 && h("textarea", { className: "field", rows: 3, value: v.when ?? "", maxLength: STORY, placeholder: T.plane.when, oninput: (e) => app.when(id, e.target.value) }); if (when) when.setAttribute("aria-label", T.plane.when);
+    return [h("div", { className: "feat" }, h("h3", { textContent: T.plane.master }), h("p", { className: "how", textContent: how }), feat[0], h("div", { className: "or", textContent: T.or }), feat[1], when, won.length > 0 && passed.length < 5 && h("p", { className: "wait", textContent: T.plane.wait(5 - passed.length) })), ...famous(s.people, T.plane.famous)]; };
 
   const pages = {
     menu() {
@@ -38,17 +45,11 @@ function makeBranches(app) {
         ...engraving(f, lit), h("p", { textContent: T.plane.rule(need.length) }), h("ul", { className: "need" }, ...need), ...famous(fieldTexts(id, TONGUE).people["@"], T.plane.arrived)];
     },
     leaf(id) {
-      const s = skillOf(id), f = fieldOf(s.field), whole = written(s.field), v = get(id), passed = passedTests(v), next = TESTS.find((n) => !passed.includes(n)), rusty = rusted(id), top = master(id), feats = doneFeats(v);
-      const box = (n, text, on, name, mark, act) => { const b = h("button", { className: name, onclick: act }, mark, h("span", { textContent: text })); b.setAttribute("role", "checkbox"); b.setAttribute("aria-checked", on); b.dataset.key = n; return b; };
-      const tests = s.tests.map((t, i) => h("li", {}, box("t" + i, t, passed.includes(i + 1), "test" + (i + 1 === next ? " next" : ""), h("i", { textContent: "✓" }), () => app.mark(id, { tests: toggled(passed, i + 1) }, "t" + i))));
-      const feat = s.feats.map((t, i) => box("f" + i, t, feats.includes(i + 1), "test", stars(1, "one"), () => app.mark(id, { feats: FEATS.filter((x) => (x === i + 1) !== feats.includes(x)) }, "f" + i)));
-      const when = feats.length > 0 && h("textarea", { className: "field", rows: 3, value: v.when ?? "", maxLength: STORY, placeholder: T.plane.when, oninput: (e) => app.when(id, e.target.value) }); if (when) when.setAttribute("aria-label", T.plane.when);
+      const s = skillOf(id), f = fieldOf(s.field), whole = written(s.field), v = get(id), rusty = rusted(id), top = master(id);
       const links = [...ties[id]].sort((a, b) => get(b[0]).level - get(a[0]).level).map(([o, { why }]) => { const t = skillOf(o); return h("li", {}, h("button", { className: rusted(o) ? "rusty" : known(o) ? "on" : "", onclick: () => app.select(o) }, h("i"), h("b", { textContent: t.name }), h("span", { textContent: `${up(why)}. ${t.field ? place(t) : app.regionName(t.region)}` }))); });
       return [app.part(whole ? `${f.name}. ${place(s)}` : f.name, "field", s.field), h("h2", { textContent: s.name }),
-        h("p", { className: "level" + (rusty ? " rusty" : v.level ? "" : " off") }, h("span", { textContent: status(id) + (v.level && !top ? `. ${T.ui.ofFive(v.level)}` : "") }), top && stars(3, "stars")),
-        v.why && app.reason(v), h("h3", { textContent: T.ui.mark }), h("ol", {}, ...tests),
-        h("div", { className: "feat" }, h("h3", { textContent: T.plane.master }), h("p", { className: "how", textContent: T.plane.rare }), feat[0], h("div", { className: "or", textContent: T.or }), feat[1], when, feats.length > 0 && passed.length < 5 && h("p", { className: "wait", textContent: T.plane.wait(5 - passed.length) })),
-        ...famous(s.people, T.plane.famous),
+        h("p", { className: "level" + (rusty ? " rusty" : v.level ? "" : " off") }, h("span", { textContent: levelText(id) + (v.level && !top ? `. ${T.ui.ofFive(v.level)}` : "") }), top && stars(3, "stars")),
+        v.why && app.reason(v), ...tests(id), ...feats(id, T.plane.rare),
         v.level > 0 && link(rusty ? T.ui.again : T.ui.dropped, () => app.mark(id, { rusty: !rusty }), "btn"),
         h("h3", { className: "gap", textContent: T.plane.leads }), whole ? link(T.plane.steps(f.ascension, done(s.field), steps(s.field).length), () => app.visit("climb", s.field), "btn") : link(f.ascension, () => app.visit("field", s.field), "btn"), !whole && h("p", { className: "dim", textContent: T.plane.later }),
         h("h3", { className: "gap", textContent: T.ui.linkedTo }), h("ul", { className: "kin-list" }, ...links)];
@@ -62,5 +63,5 @@ function makeBranches(app) {
   }
   const inPlate = (id) => { const list = ties[id] ?? [], goes = FIELDS.filter((f) => f.root === id); // what the panel of a skill of the body adds
     return [...goes.map((f) => link(T.plane.goesOn(f.name), () => app.visit("field", f.id), "btn")), list.length > 0 && h("h3", { className: "gap", textContent: T.plane.inside }), list.length > 0 && h("ul", { className: "kin-list" }, ...list.map(([o, { why }]) => h("li", {}, h("button", { className: rusted(o) ? "rusty" : known(o) ? "on" : "", onclick: () => app.select(o) }, h("i"), h("b", { textContent: skillOf(o).name }), h("span", { textContent: `${up(why)}. ${fieldOf(skillOf(o).field).name}` })))))]; };
-  return { draw, inPlate, count, status, about: (id) => { const f = fieldOf(id); return written(id) ? T.plane.about(f.ascension, own(id).filter((s) => known(s.id)).length, own(id).length) : f.ascension; } };
+  return { draw, inPlate, stars, tests, feats, count, about: (id) => { const f = fieldOf(id); return written(id) ? T.plane.about(f.ascension, own(id).filter((s) => known(s.id)).length, own(id).length) : f.ascension; } };
 }

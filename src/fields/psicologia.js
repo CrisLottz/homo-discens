@@ -13,16 +13,14 @@
 // treat say so: with training. And a therapy whose evidence is disputed says that it is.
 BRANCHES.psicologia = {
   prefix: "psi-",
+  kept: ["psicologia"],
   kinds: { base: ["conocerte", "cimientos"], matter: ["mente", "cerebro", "edades", "animo", "heridas", "cuerpoymente", "distintas", "miradas"],
     craft: ["prueba", "consulta", "conducta", "divan", "escuela", "trabajo", "calle"] },
   boughs: {
     conocerte: `
-emociones heart-drop
 pensamientos enlightenment
 sesgos 3d-glasses
-habitos recycle
 postergar sloth
-estres tension-snowflake
 enojo burning-passion
 miedos dread
 trato self-love
@@ -41,7 +39,8 @@ numeros tally-mark-5
 mitos unicorn
 escuelas confrontation
 ensenar easel
-divulgar radar-dish`,
+divulgar radar-dish
+psicologia inner-self`,
     mente: `
 percepcion eye-target
 atencion concentration-orb
@@ -226,6 +225,7 @@ multitudes ants
 ambiental greenhouse
 sectas cultist`,
   },
+  guests: { conocerte: ["psi-emociones", "psi-habitos", "psi-estres"] },
   // What the guide of souls needs, in the order of en.summit and es.summit. The rules are explained in leyes.js. Whoever sees
   // patients, whoever does research and whoever works in a school all get there, each with a trade of their own; but nobody
   // does without looking at themselves first (the mirror), nor on faith alone (the evidence).

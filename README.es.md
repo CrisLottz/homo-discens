@@ -50,7 +50,7 @@
 
 Un árbol de habilidades como los de los juegos de rol, pero de la vida real: 142 habilidades en 14 partes del cuerpo y 263 conexiones entre ellas, cada una con su motivo. Los idiomas salen de la boca, la alfarería de la palma de la mano y el ajedrez del cerebro.
 
-Más allá de la hoja, treinta ramas del saber salen del cuerpo y viajan del papel viejo a un cielo pintado, donde cada una termina en una ascensión. Ocho ya están escritas: [Derecho](#las-treinta-ramas), con 104 habilidades, [Computación](#computación), con 139, [Don de gentes](#don-de-gentes), con 120, [Salud](#salud), con 144, [Cuerpo](#cuerpo), con 170, [Lenguas](#lenguas), con 187, [Psicología](#psicología), con 192, y [Filosofía](#filosofía), con 182. Otras seis ya empezaron, con oficios como la soldadura, la animación o el modelado 3D.
+Más allá de la hoja, treinta ramas del saber salen del cuerpo y viajan del papel viejo a un cielo pintado, donde cada una termina en una ascensión. Nueve ya están escritas: [Derecho](#las-treinta-ramas), con 104 habilidades, [Computación](#computación), con 139, [Don de gentes](#don-de-gentes), con 120, [Salud](#salud), con 144, [Cuerpo](#cuerpo), con 170, [Lenguas](#lenguas), con 187, [Psicología](#psicología), con 192, [Filosofía](#filosofía), con 182, y [Religión](#religión), con 179. Otras seis ya empezaron, con oficios como la soldadura, la animación o el modelado 3D.
 
 ## Cómo se usa
 
@@ -144,7 +144,7 @@ Su ascensión es la Rueda de Libros, dibujada en 1588 para saltar de un libro a 
 
 Su mapa es el capítulo de relaciones de la [Clasificación Internacional del Funcionamiento](https://www.who.int/standards/classifications/international-classification-of-functioning-disability-and-health) de la Organización Mundial de la Salud, de los extraños a la familia, más los oficios que viven de la gente: meseros, guías, trabajadores sociales, productores de eventos, negociadores, sociólogos.
 
-<p align="center"><img src="docs/media/es/people.jpg" width="640" alt="La rama de Don de gentes con los nombres de sus habilidades, del papel arriba a la izquierda al cielo abajo a la derecha, donde brilla San Martín"></p>
+<p align="center"><img src="docs/media/es/people.jpg" width="420" alt="La rama de Don de gentes con los nombres de sus habilidades, del papel arriba a la izquierda al cielo abajo a la derecha, donde brilla San Martín"></p>
 
 Su ascensión es San Martín, que partió su capa en dos para compartirla con un mendigo. Entre sus ocho condiciones están ser Experto en conversación y en empatía, Master con alguien y Master en algo que haces por otros, y Practicante con cuatro clases de gente o de momentos: el mejor anfitrión de la ciudad no llega si se va cuando duele. También pide saber poner límites, para que quien cuida a otros no se quede sin capa.
 
@@ -226,7 +226,7 @@ El mapa no diagnostica a nadie y no sustituye a un profesional. Las pruebas que 
 | **Lo que se piensa** | El ser · El saber · Lógica y lenguaje · Ética · Política · Arte y belleza · Ciencia y mente · De Grecia al Renacimiento · Escuelas modernas · Asia · Islam, África y América |
 | **Qué haces con ello por otros** | El estudio · El aula · La plaza · El consejo |
 
-Encuentra su lugar quien da clases de lógica, y también quien pone una mesa para desconocidos en un café, se sienta en el comité de ética de un hospital, piensa con niños de seis años, traduce sánscrito, enseña en una cárcel, practica el estoicismo antes del desayuno o guarda los proverbios de su pueblo. Están Grecia y Alemania, y también China, India, Japón, Corea, el Tíbet, el islam, África, los Andes y los mexicas. La fe tendrá su propia rama, Religión; aquí es un argumento, a favor y en contra.
+Encuentra su lugar quien da clases de lógica, y también quien pone una mesa para desconocidos en un café, se sienta en el comité de ética de un hospital, piensa con niños de seis años, traduce sánscrito, enseña en una cárcel, practica el estoicismo antes del desayuno o guarda los proverbios de su pueblo. Están Grecia y Alemania, y también China, India, Japón, Corea, el Tíbet, el islam, África, los Andes y los mexicas. La fe tiene su propia rama, [Religión](#religión); aquí es un argumento, a favor y en contra.
 
 <p align="center"><img src="docs/media/es/philosophy.jpg" width="820" alt="La rama de Filosofía con los nombres de sus habilidades, del papel a la izquierda al cielo a la derecha, donde brilla Diógenes"></p>
 
@@ -234,7 +234,25 @@ Su ascensión es Diógenes, que vivía en una tinaja y buscaba a una persona hon
 
 Ninguna prueba pregunta qué opinas, solo tus razones y el mejor argumento en contra. Dos personas que no coinciden sobre Dios, el mercado o la libertad pueden llegar al mismo lugar.
 
-Para recorrer una rama llena, abre [`examples/irene.json`](examples/irene.json), [`examples/teo.json`](examples/teo.json), [`examples/nora.json`](examples/nora.json), [`examples/ciro.json`](examples/ciro.json), [`examples/vera.json`](examples/vera.json), [`examples/elio.json`](examples/elio.json), [`examples/alma.json`](examples/alma.json) o [`examples/otto.json`](examples/otto.json) con *Opciones → Abrir datos*, después de guardar tu propio mapa.
+### Religión
+
+179 habilidades en 18 ramas más pequeñas, para quien reza, duda, sirve o estudia en cualquier tradición, para quien dejó una y para quien nunca tuvo ninguna:
+
+| | |
+|---|---|
+| **Para todos** | Creer y dudar · La práctica |
+| **Lo que se cree, o se estudia** | Judaísmo · La Biblia · Cristianismo · Islam · La India · Budismo · Asia oriental y del norte · África y su diáspora · América y Oceanía · Mitos · Otros caminos · Estudiar la religión |
+| **Qué haces por otros** | El templo · Acompañar · Arte sagrado · El encuentro |
+
+Encuentra su lugar un párroco, y también quien memoriza el Corán, acompaña a los que mueren en un hospital, toca las campanas de un pueblo, cuida un altar de los orishas, muele maíz para el Día de Muertos, pinta iconos, lee el tarot, estudia por qué creemos o no cree en ningún dios. También están Zeus, Odín e Isis, con quienes los cuentan hoy.
+
+**Ninguna prueba te pide creer, ni dejar de creer.** Un monje, una historiadora y un ateo pueden llegar a Master, cada quien por su camino. Una tradición cerrada a los de afuera se cuenta por quienes la guardan, y a veces la prueba es saber qué no te toca contar a ti. Lo que los historiadores o los creyentes discuten, lo dice.
+
+<p align="center"><img src="docs/media/es/religion.jpg" width="640" alt="La rama de Religión con los nombres de sus habilidades, del papel arriba a la izquierda al cielo abajo a la derecha, donde brilla San Miguel"></p>
+
+Su ascensión es San Miguel, que Martin Schongauer grabó hacia 1475 con el pie sobre el dragón. Su título es Hierofante, quien mostraba las cosas sagradas a los que llegaban a Eleusis. Ninguna condición pide una fe, un cargo ni un título. Entre las ocho están ser Master en una tradición y en un servicio, Experto en una práctica, Practicante en cinco de las doce ramas de lo que se cree o se estudia, y Avanzado tanto en entender la fe ajena como en dudar: nadie llega conociendo solo la suya.
+
+Para recorrer una rama llena, abre [`examples/irene.json`](examples/irene.json), [`examples/teo.json`](examples/teo.json), [`examples/nora.json`](examples/nora.json), [`examples/ciro.json`](examples/ciro.json), [`examples/vera.json`](examples/vera.json), [`examples/elio.json`](examples/elio.json), [`examples/alma.json`](examples/alma.json), [`examples/otto.json`](examples/otto.json) o [`examples/salma.json`](examples/salma.json) con *Opciones → Abrir datos*, después de guardar tu propio mapa.
 
 ### En Obsidian
 

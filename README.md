@@ -144,7 +144,7 @@ Its ascension is the Book Wheel, drawn in 1588 to jump from one book to another 
 
 Its map is the chapter on relationships of the [International Classification of Functioning](https://www.who.int/standards/classifications/international-classification-of-functioning-disability-and-health) of the World Health Organization, from strangers to family, plus the trades that live from people: waiters, tour guides, social workers, event producers, negotiators, sociologists.
 
-<p align="center"><img src="docs/media/people.jpg" width="640" alt="The branch of People skills with the names of its skills, from the paper at the top left to the sky at the bottom right, where Saint Martin shines"></p>
+<p align="center"><img src="docs/media/people.jpg" width="420" alt="The branch of People skills with the names of its skills, from the paper at the top left to the sky at the bottom right, where Saint Martin shines"></p>
 
 Its ascension is Saint Martin, who cut his cloak in two to share it with a beggar. Among its eight conditions are being an Expert in conversation and empathy, Master with someone and Master of something you do for others, and being Practitioner with four kinds of people or moments: the best host in town doesn't reach it by leaving when it hurts. It also asks for limits, so that whoever cares for others doesn't end up without a cloak.
 

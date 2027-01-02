@@ -144,7 +144,7 @@ Su ascensión es la Rueda de Libros, dibujada en 1588 para saltar de un libro a 
 
 Su mapa es el capítulo de relaciones de la [Clasificación Internacional del Funcionamiento](https://www.who.int/standards/classifications/international-classification-of-functioning-disability-and-health) de la Organización Mundial de la Salud, de los extraños a la familia, más los oficios que viven de la gente: meseros, guías, trabajadores sociales, productores de eventos, negociadores, sociólogos.
 
-<p align="center"><img src="docs/media/es/people.jpg" width="640" alt="La rama de Don de gentes con los nombres de sus habilidades, del papel arriba a la izquierda al cielo abajo a la derecha, donde brilla San Martín"></p>
+<p align="center"><img src="docs/media/es/people.jpg" width="420" alt="La rama de Don de gentes con los nombres de sus habilidades, del papel arriba a la izquierda al cielo abajo a la derecha, donde brilla San Martín"></p>
 
 Su ascensión es San Martín, que partió su capa en dos para compartirla con un mendigo. Entre sus ocho condiciones están ser Experto en conversación y en empatía, Master con alguien y Master en algo que haces por otros, y Practicante con cuatro clases de gente o de momentos: el mejor anfitrión de la ciudad no llega si se va cuando duele. También pide saber poner límites, para que quien cuida a otros no se quede sin capa.
 
